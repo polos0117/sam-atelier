@@ -760,12 +760,13 @@ def pick_variant(name, world, v):
 IMG_REPOS = ['sam-atelier-img', 'sam-atelier-img-2', 'sam-atelier-img-3']   # tools/img-repos.cjs 와 같은 차례
 
 
-def picks(check=False):
+def picks(check=False, repos=None):
     """그림 저장소 기록에서 고른 안 맞추기 — 세계 그림 기록(records/<장수>/<세계>.<화풍>-ui.json)의 generation.variant(ours2 · 기록 variant 2 면 2안,
     ours1 · gpt1 · gpt2 면 1안)를 세계마다 가장 늦게 올린 것으로 look.pick 에. variant 가 없는 옛 기록은 안 센다. GPT 세션 길(기록만 올린다) 뒤에 돌린다 —
     API 길은 tools/api-draw.cjs stage 가 바로 적는다"""
     d = load(); out = []
-    dirs = [os.path.join(os.path.dirname(ROOT), r) for r in IMG_REPOS if os.path.isdir(os.path.join(os.path.dirname(ROOT), r))]
+    # --repos a,b,c — 그림 저장소 폴더를 직접 준다(등록 워크플로는 img-repo · img-repo-2 · img-repo-3 에 받는다, 2026-11-29 사용자 「워크플로에서 자동으로 고치게해줘」)
+    dirs = [os.path.abspath(r) for r in repos if os.path.isdir(r)] if repos else [os.path.join(os.path.dirname(ROOT), r) for r in IMG_REPOS if os.path.isdir(os.path.join(os.path.dirname(ROOT), r))]
     if not dirs: sys.exit('그림 저장소(%s)를 코드 저장소 옆에 받아 둔다' % ' · '.join(IMG_REPOS))
     for g in d['generals']:
         seen = {}
@@ -815,6 +816,7 @@ if __name__ == '__main__':
     elif cmd == 'pick':
         pick_variant(*sys.argv[2:5])
     elif cmd == 'picks':
-        picks('--check' in sys.argv[2:])
+        ra = sys.argv[sys.argv.index('--repos') + 1].split(',') if '--repos' in sys.argv else None
+        picks('--check' in sys.argv[2:], ra)
     else:
         {'seed': seed, 'check': check, 'status': status, 'rehair': rehair, 'reface': reface}[cmd]()
