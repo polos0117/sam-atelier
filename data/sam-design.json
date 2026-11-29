@@ -2646,7 +2646,8 @@
      "samguk": {
       "silhouette": {
        "hair": "bob",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "oval",
@@ -2658,7 +2659,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "shag_layers",
-       "bangs": "parted"
+       "bangs": "parted",
+       "hair_length": "chin"
       },
       "face": {
        "face_shape": "round",
@@ -2701,7 +2703,8 @@
       "samguk": {
        "silhouette": {
         "hair": "half_up",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -2715,7 +2718,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_wavy",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": null
        },
        "face": {
         "face_shape": "heart",
@@ -2728,7 +2732,8 @@
       "mecha": {
        "silhouette": {
         "hair": "twin_loops",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "center"
        },
        "face": {
         "face_shape": "round",
@@ -2917,7 +2922,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "long_curly",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "center"
       },
       "face": {
        "face_shape": "baby_face",
@@ -2928,7 +2934,8 @@
      "mecha": {
       "silhouette": {
        "hair": "giant_twin_tails",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "v_line",
@@ -2973,7 +2980,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "bob",
-        "bangs": "parted"
+        "bangs": "parted",
+        "parting": null
        },
        "face": {
         "face_shape": "heart",
@@ -2986,7 +2994,8 @@
       "mecha": {
        "silhouette": {
         "hair": "hime_cut",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "center"
        },
        "face": {
         "face_shape": "round",
@@ -3466,7 +3475,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "wolf_cut",
-       "bangs": "straight"
+       "bangs": "straight",
+       "hair_length": "chin"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -3476,7 +3486,9 @@
      "mecha": {
       "silhouette": {
        "hair": "slicked_back",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "hair_length": "shoulder",
+       "parting": "none"
       },
       "face": {
        "face_shape": "v_line",
@@ -3523,7 +3535,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_layered",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "hair_length": null,
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "v_line",
@@ -3537,7 +3551,9 @@
       "mecha": {
        "silhouette": {
         "hair": "triple_tails",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": "waist",
+        "parting": null
        },
        "face": {
         "face_shape": "heart",
@@ -3808,7 +3824,8 @@
      "samguk": {
       "silhouette": {
        "hair": "windswept_long",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -3860,7 +3877,8 @@
       "samguk": {
        "silhouette": {
         "hair": "messy_bun",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -3873,7 +3891,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "braided_crown",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "round",
@@ -4254,7 +4273,8 @@
      "samguk": {
       "silhouette": {
        "hair": "cloud_updo",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -4266,7 +4286,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "ribbon_low_tail",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "v_line",
@@ -4278,7 +4299,8 @@
      "mecha": {
       "silhouette": {
        "hair": "drill_curls",
-       "bangs": "curtain"
+       "bangs": "curtain",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "heart",
@@ -4311,7 +4333,8 @@
       "samguk": {
        "silhouette": {
         "hair": "undercut_sweep",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "baby_face",
@@ -4325,7 +4348,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "lob",
-        "bangs": "straight"
+        "bangs": "straight",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -4339,7 +4363,9 @@
       "mecha": {
        "silhouette": {
         "hair": "short_crop",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "hair_length": null,
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "oval",
@@ -4424,7 +4450,8 @@
      "samguk": {
       "silhouette": {
        "hair": "giant_twin_tails",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -4444,7 +4471,8 @@
      "mecha": {
       "silhouette": {
        "hair": "long_curly",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -4476,7 +4504,8 @@
       "samguk": {
        "silhouette": {
         "hair": "horn_locks",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -4502,7 +4531,8 @@
       "mecha": {
        "silhouette": {
         "hair": "bob",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -5365,7 +5395,9 @@
      "samguk": {
       "silhouette": {
        "hair": "shag_layers",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "hair_length": "chin",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -5375,7 +5407,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "cloud_updo",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "v_line",
@@ -5417,7 +5450,9 @@
       "samguk": {
        "silhouette": {
         "hair": "voluminous",
-        "bangs": "parted"
+        "bangs": "parted",
+        "hair_length": "waist",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -5430,7 +5465,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_wavy",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -5443,7 +5479,8 @@
       "mecha": {
        "silhouette": {
         "hair": "jellyfish_cut",
-        "bangs": "none"
+        "bangs": "none",
+        "parting": "none"
        },
        "face": {
         "face_shape": "v_line",
@@ -6486,7 +6523,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "slicked_back",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "diamond",
@@ -6496,7 +6534,8 @@
      "mecha": {
       "silhouette": {
        "hair": "drill_curls",
-       "bangs": "straight"
+       "bangs": "straight",
+       "hair_length": "shoulder"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -6527,7 +6566,8 @@
       "samguk": {
        "silhouette": {
         "hair": "double_buns",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "baby_face",
@@ -6540,7 +6580,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "braids",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": null
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -6553,7 +6594,8 @@
       "mecha": {
        "silhouette": {
         "hair": "floor_length",
-        "bangs": "baby"
+        "bangs": "baby",
+        "hair_length": null
        },
        "face": {
         "face_shape": "oval",
@@ -7215,7 +7257,8 @@
      "samguk": {
       "silhouette": {
        "hair": "double_buns",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "oval",
@@ -7237,7 +7280,8 @@
      "mecha": {
       "silhouette": {
        "hair": "twin_tails",
-       "bangs": "baby"
+       "bangs": "baby",
+       "hair_length": "waist"
       },
       "face": {
        "face_shape": "oval",
@@ -7269,7 +7313,8 @@
       "samguk": {
        "silhouette": {
         "hair": "side_swept",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -7296,7 +7341,8 @@
       "mecha": {
        "silhouette": {
         "hair": "bob",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": null
        },
        "face": {
         "face_shape": "round",
@@ -7574,7 +7620,8 @@
      "samguk": {
       "silhouette": {
        "hair": "messy_bun",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "parting": "center"
       },
       "face": {
        "face_shape": "baby_face",
@@ -7584,7 +7631,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "voluminous",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "hair_length": "mid_back",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "oval",
@@ -7626,7 +7675,8 @@
       "samguk": {
        "silhouette": {
         "hair": "twin_loops",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "none"
        },
        "face": {
         "face_shape": "v_line",
@@ -7640,7 +7690,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "short_crop",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -7654,7 +7706,9 @@
       "mecha": {
        "silhouette": {
         "hair": "twin_tails",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "hair_length": "shoulder",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "diamond",
@@ -7737,7 +7791,8 @@
      "samguk": {
       "silhouette": {
        "hair": "long_layered",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -7758,7 +7813,8 @@
      "mecha": {
       "silhouette": {
        "hair": "long_wavy",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "diamond",
@@ -7788,7 +7844,8 @@
       "samguk": {
        "silhouette": {
         "hair": "chignon",
-        "bangs": "baby"
+        "bangs": "baby",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -7801,7 +7858,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "braids",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "heart",
@@ -7814,7 +7872,8 @@
       "mecha": {
        "silhouette": {
         "hair": "giant_twin_tails",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "v_line",
@@ -8002,7 +8061,8 @@
      "samguk": {
       "silhouette": {
        "hair": "segmented_tail",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -8022,7 +8082,8 @@
      "mecha": {
       "silhouette": {
        "hair": "bob",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "diamond",
@@ -8053,7 +8114,8 @@
       "samguk": {
        "silhouette": {
         "hair": "tilted_bun",
-        "bangs": "baby"
+        "bangs": "baby",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -8079,7 +8141,9 @@
       "mecha": {
        "silhouette": {
         "hair": "low_ponytail",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "shoulder",
+        "parting": "none"
        },
        "face": {
         "face_shape": "oval",
@@ -9631,7 +9695,8 @@
      "mecha": {
       "silhouette": {
        "hair": "long_layered",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -9663,7 +9728,8 @@
       "samguk": {
        "silhouette": {
         "hair": "finger_waves",
-        "bangs": "none"
+        "bangs": "none",
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -9677,7 +9743,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "flipped_shoulder",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "center"
        },
        "face": {
         "face_shape": "round",
@@ -9691,7 +9758,9 @@
       "mecha": {
        "silhouette": {
         "hair": "voluminous",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "hair_length": "waist",
+        "parting": null
        },
        "face": {
         "face_shape": "v_line",
@@ -9776,7 +9845,8 @@
      "samguk": {
       "silhouette": {
        "hair": "braids",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "oval",
@@ -9788,7 +9858,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "twin_tails",
-       "bangs": "parted"
+       "bangs": "parted",
+       "hair_length": "shoulder"
       },
       "face": {
        "face_shape": "baby_face",
@@ -9830,7 +9901,8 @@
       "samguk": {
        "silhouette": {
         "hair": "tilted_bun",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -9844,7 +9916,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "ponytail",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "hair_length": null,
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -10047,7 +10121,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "messy_bun",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -10057,7 +10132,8 @@
      "mecha": {
       "silhouette": {
        "hair": "slicked_back",
-       "bangs": "wispy"
+       "bangs": "wispy",
+       "hair_length": "shoulder"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -10088,7 +10164,8 @@
       "samguk": {
        "silhouette": {
         "hair": "side_swept",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -10101,7 +10178,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "short_crop",
-        "bangs": "baby"
+        "bangs": "baby",
+        "parting": null
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -10114,7 +10192,8 @@
       "mecha": {
        "silhouette": {
         "hair": "hime_cut",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": null
        },
        "face": {
         "face_shape": "v_line",
@@ -11191,7 +11270,8 @@
      "samguk": {
       "silhouette": {
        "hair": "pixie",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -11201,7 +11281,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "ponytail",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "v_line",
@@ -11244,7 +11325,8 @@
       "samguk": {
        "silhouette": {
         "hair": "double_buns",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -11257,7 +11339,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "short_crop",
-        "bangs": "baby"
+        "bangs": "baby",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -11271,7 +11354,8 @@
       "mecha": {
        "silhouette": {
         "hair": "twin_loops",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "v_line",
@@ -11833,7 +11917,8 @@
      "samguk": {
       "silhouette": {
        "hair": "side_swept",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "parting": "none"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -11843,7 +11928,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "short_crop",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "v_line",
@@ -11887,7 +11973,9 @@
       "samguk": {
        "silhouette": {
         "hair": "voluminous",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": "waist",
+        "parting": "center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -11900,7 +11988,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_wavy",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "none"
        },
        "face": {
         "face_shape": "heart",
@@ -12016,7 +12105,8 @@
      "mecha": {
       "silhouette": {
        "hair": "cloud_updo",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "center"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -12047,7 +12137,8 @@
       "samguk": {
        "silhouette": {
         "hair": "undercut_sweep",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -12061,7 +12152,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "wolf_cut",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "hair_length": "chin",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "oval",
@@ -12075,7 +12168,8 @@
       "mecha": {
        "silhouette": {
         "hair": "giant_twin_tails",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "round",
@@ -12352,7 +12446,8 @@
      "samguk": {
       "silhouette": {
        "hair": "triple_tails",
-       "bangs": "curtain"
+       "bangs": "curtain",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "heart",
@@ -12376,7 +12471,8 @@
      "mecha": {
       "silhouette": {
        "hair": "half_up",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -12409,7 +12505,8 @@
       "samguk": {
        "silhouette": {
         "hair": "voluminous",
-        "bangs": "parted"
+        "bangs": "parted",
+        "hair_length": "waist"
        },
        "face": {
         "face_shape": "baby_face",
@@ -12437,7 +12534,8 @@
       "mecha": {
        "silhouette": {
         "hair": "floor_length",
-        "bangs": "none"
+        "bangs": "none",
+        "parting": "none"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -12624,7 +12722,8 @@
      "samguk": {
       "silhouette": {
        "hair": "lob",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "parting": "center"
       },
       "face": {
        "face_shape": "v_line",
@@ -12645,7 +12744,8 @@
      "mecha": {
       "silhouette": {
        "hair": "side_ponytail",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "diamond",
@@ -12676,7 +12776,8 @@
       "samguk": {
        "silhouette": {
         "hair": "side_swept",
-        "bangs": "baby"
+        "bangs": "baby",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -12690,7 +12791,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "pixie",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "round",
@@ -12703,7 +12805,9 @@
       "mecha": {
        "silhouette": {
         "hair": "twin_tails",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "waist",
+        "parting": "none"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -14574,7 +14678,9 @@
      "samguk": {
       "silhouette": {
        "hair": "shag_layers",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "hair_length": "shoulder",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "v_line",
@@ -14585,7 +14691,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "low_ponytail",
-       "bangs": "none"
+       "bangs": "none",
+       "hair_length": "waist",
+       "parting": "center"
       },
       "face": {
        "face_shape": "diamond",
@@ -14630,7 +14738,9 @@
       "samguk": {
        "silhouette": {
         "hair": "half_up",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -14644,7 +14754,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "braided_crown",
-        "bangs": "baby"
+        "bangs": "baby",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -14657,7 +14769,8 @@
       "mecha": {
        "silhouette": {
         "hair": "twin_tails",
-        "bangs": "parted"
+        "bangs": "parted",
+        "hair_length": "mid_back"
        },
        "face": {
         "face_shape": "v_line",
@@ -14749,7 +14862,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "long_wavy",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "center"
       },
       "face": {
        "face_shape": "diamond",
@@ -14759,7 +14873,8 @@
      "mecha": {
       "silhouette": {
        "hair": "voluminous",
-       "bangs": "baby"
+       "bangs": "baby",
+       "hair_length": "shoulder"
       },
       "face": {
        "face_shape": "v_line",
@@ -14792,7 +14907,8 @@
       "samguk": {
        "silhouette": {
         "hair": "side_swept",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "baby_face",
@@ -14806,7 +14922,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "giant_braid",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "round",
@@ -14819,7 +14936,9 @@
       "mecha": {
        "silhouette": {
         "hair": "undercut_sweep",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "hair_length": null,
+        "parting": "none"
        },
        "face": {
         "face_shape": "heart",
@@ -15965,7 +16084,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "braids",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "heart",
@@ -15977,7 +16097,8 @@
      "mecha": {
       "silhouette": {
        "hair": "giant_twin_tails",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -16023,7 +16144,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "side_ponytail",
-        "bangs": "baby"
+        "bangs": "baby",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -16037,7 +16159,8 @@
       "mecha": {
        "silhouette": {
         "hair": "side_swept",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "v_line",
@@ -16509,7 +16632,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "bob",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -16521,7 +16645,8 @@
      "mecha": {
       "silhouette": {
        "hair": "horn_locks",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "none"
       },
       "face": {
        "face_shape": "v_line",
@@ -16552,7 +16677,9 @@
       "samguk": {
        "silhouette": {
         "hair": "low_ponytail",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "hair_length": "mid_back",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -16566,7 +16693,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_curly",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "parting": null
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -16580,7 +16708,8 @@
       "mecha": {
        "silhouette": {
         "hair": "long_layered",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "center"
        },
        "face": {
         "face_shape": "oval",
@@ -18463,7 +18592,9 @@
      "samguk": {
       "silhouette": {
        "hair": "twin_tails",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "hair_length": "waist",
+       "parting": "center"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -18484,7 +18615,8 @@
      "mecha": {
       "silhouette": {
        "hair": "windswept_long",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "heart",
@@ -18517,7 +18649,9 @@
       "samguk": {
        "silhouette": {
         "hair": "ribbon_low_tail",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "hair_length": null,
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "baby_face",
@@ -18530,7 +18664,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "bob",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "oval",
@@ -18544,7 +18679,8 @@
       "mecha": {
        "silhouette": {
         "hair": "ponytail",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "diamond",
@@ -18723,7 +18859,9 @@
      "samguk": {
       "silhouette": {
        "hair": "voluminous",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "hair_length": "mid_back",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "baby_face",
@@ -18734,7 +18872,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "asymmetric_bob",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -18777,7 +18916,9 @@
       "samguk": {
        "silhouette": {
         "hair": "lob",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -18790,7 +18931,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "finger_waves",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -18884,7 +19026,9 @@
      "samguk": {
       "silhouette": {
        "hair": "low_ponytail",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "hair_length": "mid_back",
+       "parting": "center"
       },
       "face": {
        "face_shape": "v_line",
@@ -18905,7 +19049,9 @@
      "mecha": {
       "silhouette": {
        "hair": "triple_tails",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "hair_length": "waist",
+       "parting": "none"
       },
       "face": {
        "face_shape": "oval",
@@ -18938,7 +19084,9 @@
       "samguk": {
        "silhouette": {
         "hair": "topknot_tails",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": null,
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -18951,7 +19099,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "drill_curls",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "hair_length": "waist",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "round",
@@ -18964,7 +19114,9 @@
       "mecha": {
        "silhouette": {
         "hair": "long_straight",
-        "bangs": "parted"
+        "bangs": "parted",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "v_line",
@@ -19625,7 +19777,8 @@
      "samguk": {
       "silhouette": {
        "hair": "lob",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "v_line",
@@ -19635,7 +19788,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "slicked_back",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "hair_length": "mid_back",
+       "parting": "none"
       },
       "face": {
        "face_shape": "diamond",
@@ -19676,7 +19831,8 @@
       "samguk": {
        "silhouette": {
         "hair": "chignon",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -19689,7 +19845,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_curly",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -19702,7 +19860,8 @@
       "mecha": {
        "silhouette": {
         "hair": "jellyfish_cut",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "center"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -20196,7 +20355,8 @@
      "samguk": {
       "silhouette": {
        "hair": "drill_curls",
-       "bangs": "parted"
+       "bangs": "parted",
+       "hair_length": "waist"
       },
       "face": {
        "face_shape": "round",
@@ -20218,7 +20378,9 @@
      "mecha": {
       "silhouette": {
        "hair": "spiky_wild",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "hair_length": "chin",
+       "parting": "none"
       },
       "face": {
        "face_shape": "baby_face",
@@ -20248,7 +20410,8 @@
       "samguk": {
        "silhouette": {
         "hair": "wolf_cut",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": "chin"
        },
        "face": {
         "face_shape": "baby_face",
@@ -20261,7 +20424,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_wavy",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "round",
@@ -20274,7 +20438,9 @@
       "mecha": {
        "silhouette": {
         "hair": "windswept_long",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "hair_length": null,
+        "parting": "center"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -20371,7 +20537,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "lion_mane",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "hair_length": "shoulder",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -20414,7 +20582,8 @@
       "samguk": {
        "silhouette": {
         "hair": "cloud_updo",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -20427,7 +20596,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_curly",
-        "bangs": "parted"
+        "bangs": "parted",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -20440,7 +20611,8 @@
       "mecha": {
        "silhouette": {
         "hair": "hime_cut",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "round",
@@ -20520,7 +20692,8 @@
      "samguk": {
       "silhouette": {
        "hair": "topknot_tails",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "v_line",
@@ -20532,7 +20705,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "braided_crown",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "round",
@@ -20578,7 +20752,8 @@
       "samguk": {
        "silhouette": {
         "hair": "tilted_bun",
-        "bangs": "parted"
+        "bangs": "parted",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -20592,7 +20767,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "side_swept",
-        "bangs": "baby"
+        "bangs": "baby",
+        "parting": null
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -20605,7 +20781,8 @@
       "mecha": {
        "silhouette": {
         "hair": "twin_loops",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "heart",
@@ -20686,7 +20863,8 @@
      "samguk": {
       "silhouette": {
        "hair": "double_buns",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -20696,7 +20874,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "segmented_tail",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "none"
       },
       "face": {
        "face_shape": "diamond",
@@ -20737,7 +20916,9 @@
       "samguk": {
        "silhouette": {
         "hair": "lion_mane",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "hair_length": "mid_back",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "baby_face",
@@ -20750,7 +20931,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "messy_bun",
-        "bangs": "straight"
+        "bangs": "straight",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -20842,7 +21024,8 @@
      "samguk": {
       "silhouette": {
        "hair": "chignon",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -20863,7 +21046,8 @@
      "mecha": {
       "silhouette": {
        "hair": "topknot_tails",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "diamond",
@@ -20893,7 +21077,8 @@
       "samguk": {
        "silhouette": {
         "hair": "half_up",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -20906,7 +21091,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "voluminous",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "hair_length": "mid_back",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "diamond",
@@ -20919,7 +21106,9 @@
       "mecha": {
        "silhouette": {
         "hair": "shag_layers",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": "chin",
+        "parting": null
        },
        "face": {
         "face_shape": "v_line",
@@ -21006,7 +21195,8 @@
      "samguk": {
       "silhouette": {
        "hair": "giant_braid",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -21017,7 +21207,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "spiky_wild",
-       "bangs": "none"
+       "bangs": "none",
+       "hair_length": "mid_back",
+       "parting": "center"
       },
       "face": {
        "face_shape": "v_line",
@@ -21059,7 +21251,8 @@
       "samguk": {
        "silhouette": {
         "hair": "messy_bun",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -21072,7 +21265,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "side_braid",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "hair_length": null,
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "round",
@@ -21267,7 +21462,8 @@
      "samguk": {
       "silhouette": {
        "hair": "long_straight",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -21277,7 +21473,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "ribbon_low_tail",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "diamond",
@@ -21320,7 +21517,9 @@
       "samguk": {
        "silhouette": {
         "hair": "slicked_back",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "chin",
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -21333,7 +21532,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "drill_curls",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "hair_length": "waist",
+        "parting": null
        },
        "face": {
         "face_shape": "heart",
@@ -21346,7 +21547,9 @@
       "mecha": {
        "silhouette": {
         "hair": "twin_tails",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "shoulder",
+        "parting": "center"
        },
        "face": {
         "face_shape": "v_line",
@@ -21717,7 +21920,8 @@
      "samguk": {
       "silhouette": {
        "hair": "side_swept",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "v_line",
@@ -21769,7 +21973,8 @@
       "samguk": {
        "silhouette": {
         "hair": "ponytail",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -21782,7 +21987,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "finger_waves",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "round",
@@ -22174,7 +22380,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "half_up",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "oval",
@@ -22227,7 +22434,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_layered",
-        "bangs": "baby"
+        "bangs": "baby",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -22240,7 +22448,9 @@
       "mecha": {
        "silhouette": {
         "hair": "voluminous",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "hair_length": "mid_back",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "oval",
@@ -22814,7 +23024,9 @@
      "samguk": {
       "silhouette": {
        "hair": "drill_curls",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "hair_length": "mid_back",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -22824,7 +23036,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "voluminous",
-       "bangs": "none"
+       "bangs": "none",
+       "hair_length": "shoulder",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -22836,7 +23050,9 @@
      "mecha": {
       "silhouette": {
        "hair": "slicked_back",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "hair_length": "chin",
+       "parting": "none"
       },
       "face": {
        "face_shape": "round",
@@ -22870,7 +23086,9 @@
       "samguk": {
        "silhouette": {
         "hair": "ribbon_low_tail",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -22883,7 +23101,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "braids",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "hair_length": null,
+        "parting": "none"
        },
        "face": {
         "face_shape": "round",
@@ -22897,7 +23117,9 @@
       "mecha": {
        "silhouette": {
         "hair": "triple_tails",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "hair_length": "shoulder",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "diamond",
@@ -22978,7 +23200,8 @@
      "samguk": {
       "silhouette": {
        "hair": "undercut_sweep",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "v_line",
@@ -23036,7 +23259,9 @@
       "samguk": {
        "silhouette": {
         "hair": "spiky_wild",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "hair_length": "chin",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -23064,7 +23289,8 @@
       "mecha": {
        "silhouette": {
         "hair": "side_braid",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "round",
@@ -23156,7 +23382,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "wolf_cut",
-       "bangs": "straight"
+       "bangs": "straight",
+       "hair_length": "chin"
       },
       "face": {
        "face_shape": "heart",
@@ -23168,7 +23395,8 @@
      "mecha": {
       "silhouette": {
        "hair": "lob",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "round",
@@ -23201,7 +23429,8 @@
       "samguk": {
        "silhouette": {
         "hair": "chignon",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "baby_face",
@@ -23215,7 +23444,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "messy_bun",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": null,
+        "parting": "center"
        },
        "face": {
         "face_shape": "round",
@@ -23229,7 +23460,8 @@
       "mecha": {
        "silhouette": {
         "hair": "horn_locks",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "parting": null
        },
        "face": {
         "face_shape": "diamond",
@@ -23520,7 +23752,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "shag_layers",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "hair_length": "shoulder",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -23561,7 +23795,8 @@
       "samguk": {
        "silhouette": {
         "hair": "pixie",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -23574,7 +23809,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "mermaid_waves",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "oval",
@@ -23588,7 +23825,9 @@
       "mecha": {
        "silhouette": {
         "hair": "triple_tails",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": "waist",
+        "parting": "center"
        },
        "face": {
         "face_shape": "diamond",
@@ -23685,7 +23924,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "hime_cut",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -23739,7 +23979,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "double_buns",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -24235,7 +24476,8 @@
      "samguk": {
       "silhouette": {
        "hair": "short_crop",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -24245,7 +24487,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "lob",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "oval",
@@ -24287,7 +24530,8 @@
       "samguk": {
        "silhouette": {
         "hair": "cloud_updo",
-        "bangs": "none"
+        "bangs": "none",
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -24300,7 +24544,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "updo_bun",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "none"
        },
        "face": {
         "face_shape": "round",
@@ -24313,7 +24558,8 @@
       "mecha": {
        "silhouette": {
         "hair": "asymmetric_bob",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "none"
        },
        "face": {
         "face_shape": "oval",
@@ -24489,7 +24735,8 @@
      "samguk": {
       "silhouette": {
        "hair": "hime_cut",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "parting": "center"
       },
       "face": {
        "face_shape": "round",
@@ -24499,7 +24746,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "pixie",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "oval",
@@ -24541,7 +24789,8 @@
       "samguk": {
        "silhouette": {
         "hair": "double_buns",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -24554,7 +24803,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_layered",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "round",
@@ -24568,7 +24818,9 @@
       "mecha": {
        "silhouette": {
         "hair": "shag_layers",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": "chin",
+        "parting": "none"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -24656,7 +24908,8 @@
      "samguk": {
       "silhouette": {
        "hair": "long_curly",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "oval",
@@ -24668,7 +24921,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "undercut_sweep",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "none"
       },
       "face": {
        "face_shape": "round",
@@ -24678,7 +24932,8 @@
      "mecha": {
       "silhouette": {
        "hair": "triple_tails",
-       "bangs": "curtain"
+       "bangs": "curtain",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "diamond",
@@ -24712,7 +24967,8 @@
       "samguk": {
        "silhouette": {
         "hair": "side_braid",
-        "bangs": "none"
+        "bangs": "none",
+        "parting": "center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -24726,7 +24982,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "braided_crown",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "parting": null
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -24739,7 +24996,9 @@
       "mecha": {
        "silhouette": {
         "hair": "wolf_cut",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "hair_length": "chin",
+        "parting": "center"
        },
        "face": {
         "face_shape": "round",
@@ -25115,7 +25374,8 @@
      "samguk": {
       "silhouette": {
        "hair": "lion_mane",
-       "bangs": "choppy"
+       "bangs": "choppy",
+       "hair_length": "waist"
       },
       "face": {
        "face_shape": "diamond",
@@ -25125,7 +25385,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "lob",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "oval",
@@ -25168,7 +25429,8 @@
       "samguk": {
        "silhouette": {
         "hair": "topknot_tails",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -25181,7 +25443,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "side_swept",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -25482,7 +25745,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "segmented_tail",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "oval",
@@ -25539,7 +25803,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "wolf_cut",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": "chin",
+        "parting": null
        },
        "face": {
         "face_shape": "diamond",
@@ -25742,7 +26008,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "long_curly",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "heart",
@@ -25788,7 +26055,8 @@
       "samguk": {
        "silhouette": {
         "hair": "shag_layers",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": "chin"
        },
        "face": {
         "face_shape": "baby_face",
@@ -25801,7 +26069,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "finger_waves",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "v_line",
@@ -25905,7 +26174,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "twin_loops",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "heart",
@@ -25917,7 +26187,8 @@
      "mecha": {
       "silhouette": {
        "hair": "twin_tails",
-       "bangs": "parted"
+       "bangs": "parted",
+       "hair_length": "waist"
       },
       "face": {
        "face_shape": "baby_face",
@@ -25950,7 +26221,8 @@
       "samguk": {
        "silhouette": {
         "hair": "lion_mane",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": "shoulder"
        },
        "face": {
         "face_shape": "baby_face",
@@ -25963,7 +26235,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "low_ponytail",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "hair_length": "mid_back",
+        "parting": "center"
        },
        "face": {
         "face_shape": "diamond",
@@ -25977,7 +26251,9 @@
       "mecha": {
        "silhouette": {
         "hair": "triple_tails",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "shoulder",
+        "parting": "center"
        },
        "face": {
         "face_shape": "oval",
@@ -26264,7 +26540,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "asymmetric_bob",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -26305,7 +26582,8 @@
       "samguk": {
        "silhouette": {
         "hair": "pixie",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -26318,7 +26596,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "mermaid_waves",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "heart",
@@ -26332,7 +26611,8 @@
       "mecha": {
        "silhouette": {
         "hair": "floor_length",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "none"
        },
        "face": {
         "face_shape": "oval",
@@ -26419,7 +26699,8 @@
      "samguk": {
       "silhouette": {
        "hair": "short_crop",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "oval",
@@ -26470,7 +26751,9 @@
       "samguk": {
        "silhouette": {
         "hair": "spiky_wild",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "hair_length": "chin",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "baby_face",
@@ -26483,7 +26766,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "braided_crown",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "none"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -26496,7 +26780,8 @@
       "mecha": {
        "silhouette": {
         "hair": "windswept_long",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "center"
        },
        "face": {
         "face_shape": "heart",
@@ -26609,7 +26894,8 @@
      "mecha": {
       "silhouette": {
        "hair": "half_up",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -26656,7 +26942,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_wavy",
-        "bangs": "none"
+        "bangs": "none",
+        "parting": "none"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -26670,7 +26957,8 @@
       "mecha": {
        "silhouette": {
         "hair": "windswept_long",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "v_line",
@@ -26769,7 +27057,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "drill_curls",
-       "bangs": "choppy"
+       "bangs": "choppy",
+       "hair_length": "waist"
       },
       "face": {
        "face_shape": "v_line",
@@ -26780,7 +27069,8 @@
      "mecha": {
       "silhouette": {
        "hair": "giant_braid",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -26825,7 +27115,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "side_ponytail",
-        "bangs": "baby"
+        "bangs": "baby",
+        "hair_length": null
        },
        "face": {
         "face_shape": "round",
@@ -26838,7 +27129,8 @@
       "mecha": {
        "silhouette": {
         "hair": "bob",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -26926,7 +27218,8 @@
      "samguk": {
       "silhouette": {
        "hair": "side_swept",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "parting": "none"
       },
       "face": {
        "face_shape": "round",
@@ -26937,7 +27230,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "twin_tails",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "hair_length": "mid_back",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "oval",
@@ -26979,7 +27274,8 @@
       "samguk": {
        "silhouette": {
         "hair": "lob",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -26992,7 +27288,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "short_crop",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -27006,7 +27304,8 @@
       "mecha": {
        "silhouette": {
         "hair": "asymmetric_bob",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "oval",
@@ -27094,7 +27393,8 @@
      "samguk": {
       "silhouette": {
        "hair": "floor_length",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "oval",
@@ -27104,7 +27404,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "lion_mane",
-       "bangs": "parted"
+       "bangs": "parted",
+       "hair_length": "waist"
       },
       "face": {
        "face_shape": "round",
@@ -27145,7 +27446,8 @@
       "samguk": {
        "silhouette": {
         "hair": "tilted_bun",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -27158,7 +27460,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "giant_braid",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": null
        },
        "face": {
         "face_shape": "v_line",
@@ -27355,7 +27658,8 @@
      "samguk": {
       "silhouette": {
        "hair": "lion_mane",
-       "bangs": "straight"
+       "bangs": "straight",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "oval",
@@ -27366,7 +27670,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "braids",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "baby_face",
@@ -27376,7 +27681,8 @@
      "mecha": {
       "silhouette": {
        "hair": "mermaid_waves",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -27410,7 +27716,8 @@
       "samguk": {
        "silhouette": {
         "hair": "long_layered",
-        "bangs": "baby"
+        "bangs": "baby",
+        "hair_length": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -27423,7 +27730,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "drill_curls",
-        "bangs": "parted"
+        "bangs": "parted",
+        "hair_length": "waist",
+        "parting": null
        },
        "face": {
         "face_shape": "heart",
@@ -27437,7 +27746,8 @@
       "mecha": {
        "silhouette": {
         "hair": "lob",
-        "bangs": "straight"
+        "bangs": "straight",
+        "parting": null
        },
        "face": {
         "face_shape": "v_line",
@@ -27632,7 +27942,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "shag_layers",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "hair_length": "chin",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -27676,7 +27988,8 @@
       "samguk": {
        "silhouette": {
         "hair": "half_up",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -27689,7 +28002,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "messy_bun",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": null,
+        "parting": "none"
        },
        "face": {
         "face_shape": "round",
@@ -27901,7 +28216,8 @@
      "mecha": {
       "silhouette": {
        "hair": "braided_crown",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "parting": "center"
       },
       "face": {
        "face_shape": "round",
@@ -27932,7 +28248,8 @@
       "samguk": {
        "silhouette": {
         "hair": "wolf_cut",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "hair_length": "shoulder"
        },
        "face": {
         "face_shape": "round",
@@ -27945,7 +28262,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_layered",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -27958,7 +28276,8 @@
       "mecha": {
        "silhouette": {
         "hair": "horn_locks",
-        "bangs": "baby"
+        "bangs": "baby",
+        "parting": null
        },
        "face": {
         "face_shape": "v_line",
@@ -28045,7 +28364,8 @@
      "samguk": {
       "silhouette": {
        "hair": "pixie",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -28057,7 +28377,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "chignon",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "v_line",
@@ -28100,7 +28421,8 @@
       "samguk": {
        "silhouette": {
         "hair": "ribbon_low_tail",
-        "bangs": "none"
+        "bangs": "none",
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -28114,7 +28436,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "side_braid",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "none"
        },
        "face": {
         "face_shape": "oval",
@@ -28128,7 +28451,9 @@
       "mecha": {
        "silhouette": {
         "hair": "twin_tails",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "hair_length": "shoulder",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "round",
@@ -28226,7 +28551,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "segmented_tail",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -28236,7 +28562,8 @@
      "mecha": {
       "silhouette": {
        "hair": "giant_twin_tails",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "v_line",
@@ -28280,7 +28607,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "finger_waves",
-        "bangs": "baby"
+        "bangs": "baby",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -28293,7 +28621,9 @@
       "mecha": {
        "silhouette": {
         "hair": "voluminous",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "mid_back",
+        "parting": "center"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -28477,7 +28807,8 @@
      "samguk": {
       "silhouette": {
        "hair": "topknot_tails",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "heart",
@@ -28487,7 +28818,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "lion_mane",
-       "bangs": "parted"
+       "bangs": "parted",
+       "hair_length": "shoulder"
       },
       "face": {
        "face_shape": "diamond",
@@ -28530,7 +28862,8 @@
       "samguk": {
        "silhouette": {
         "hair": "twin_loops",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "baby_face",
@@ -28543,7 +28876,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "side_ponytail",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": null,
+        "parting": "none"
        },
        "face": {
         "face_shape": "round",
@@ -28636,7 +28971,8 @@
      "samguk": {
       "silhouette": {
        "hair": "chignon",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -28646,7 +28982,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "pixie",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -28691,7 +29028,9 @@
       "samguk": {
        "silhouette": {
         "hair": "low_ponytail",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": "shoulder",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -28704,7 +29043,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_wavy",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -28805,7 +29145,8 @@
      "samguk": {
       "silhouette": {
        "hair": "chignon",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "oval",
@@ -28816,7 +29157,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "spiky_wild",
-       "bangs": "none"
+       "bangs": "none",
+       "hair_length": "chin",
+       "parting": "none"
       },
       "face": {
        "face_shape": "diamond",
@@ -28858,7 +29201,8 @@
       "samguk": {
        "silhouette": {
         "hair": "side_swept",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -28872,7 +29216,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "wolf_cut",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "hair_length": "shoulder",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "heart",
@@ -28994,7 +29340,8 @@
      "mecha": {
       "silhouette": {
        "hair": "segmented_tail",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "baby_face",
@@ -29039,7 +29386,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "bob",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "round",
@@ -29053,7 +29401,8 @@
       "mecha": {
        "silhouette": {
         "hair": "updo_bun",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "parting": null
        },
        "face": {
         "face_shape": "diamond",
@@ -29247,7 +29596,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "twin_tails",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "hair_length": "shoulder",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -29258,7 +29609,8 @@
      "mecha": {
       "silhouette": {
        "hair": "giant_braid",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "v_line",
@@ -29289,7 +29641,8 @@
       "samguk": {
        "silhouette": {
         "hair": "flipped_shoulder",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "baby_face",
@@ -29303,7 +29656,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "pixie",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -29317,7 +29672,9 @@
       "mecha": {
        "silhouette": {
         "hair": "triple_tails",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "mid_back",
+        "parting": "center"
        },
        "face": {
         "face_shape": "heart",
@@ -29602,7 +29959,8 @@
      "samguk": {
       "silhouette": {
        "hair": "giant_twin_tails",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "diamond",
@@ -29612,7 +29970,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "slicked_back",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "hair_length": "shoulder",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -29657,7 +30017,8 @@
       "samguk": {
        "silhouette": {
         "hair": "tilted_bun",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -29670,7 +30031,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "spiky_wild",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": "chin",
+        "parting": "center"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -29684,7 +30047,8 @@
       "mecha": {
        "silhouette": {
         "hair": "lob",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "oval",
@@ -29970,7 +30334,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "mermaid_waves",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -29980,7 +30345,8 @@
      "mecha": {
       "silhouette": {
        "hair": "slicked_back",
-       "bangs": "straight"
+       "bangs": "straight",
+       "hair_length": "shoulder"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -30023,7 +30389,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "lob",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "none"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -30036,7 +30403,9 @@
       "mecha": {
        "silhouette": {
         "hair": "jellyfish_cut",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "hair_length": null,
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "diamond",
@@ -30123,7 +30492,8 @@
      "samguk": {
       "silhouette": {
        "hair": "wolf_cut",
-       "bangs": "parted"
+       "bangs": "parted",
+       "hair_length": "chin"
       },
       "face": {
        "face_shape": "heart",
@@ -30145,7 +30515,8 @@
      "mecha": {
       "silhouette": {
        "hair": "tilted_bun",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "parting": "center"
       },
       "face": {
        "face_shape": "v_line",
@@ -30177,7 +30548,9 @@
       "samguk": {
        "silhouette": {
         "hair": "side_ponytail",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": null,
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -30191,7 +30564,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "shag_layers",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": "chin"
        },
        "face": {
         "face_shape": "round",
@@ -30204,7 +30578,8 @@
       "mecha": {
        "silhouette": {
         "hair": "lob",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "none"
        },
        "face": {
         "face_shape": "diamond",
@@ -30499,7 +30874,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "giant_braid",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "round",
@@ -30558,7 +30934,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "drill_curls",
-        "bangs": "parted"
+        "bangs": "parted",
+        "hair_length": "shoulder",
+        "parting": null
        },
        "face": {
         "face_shape": "diamond",
@@ -30869,7 +31247,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "triple_tails",
-       "bangs": "choppy"
+       "bangs": "choppy",
+       "hair_length": "waist"
       },
       "face": {
        "face_shape": "baby_face",
@@ -30879,7 +31258,8 @@
      "mecha": {
       "silhouette": {
        "hair": "segmented_tail",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "heart",
@@ -30914,7 +31294,9 @@
       "samguk": {
        "silhouette": {
         "hair": "lion_mane",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "mid_back",
+        "parting": "center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -30927,7 +31309,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "updo_bun",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": null,
+        "parting": "center"
        },
        "face": {
         "face_shape": "oval",
@@ -30940,7 +31324,8 @@
       "mecha": {
        "silhouette": {
         "hair": "lob",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "parting": null
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -31035,7 +31420,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "lion_mane",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "hair_length": "waist",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "heart",
@@ -31078,7 +31465,8 @@
       "samguk": {
        "silhouette": {
         "hair": "wolf_cut",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "hair_length": "chin"
        },
        "face": {
         "face_shape": "baby_face",
@@ -31091,7 +31479,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "ponytail",
-        "bangs": "baby"
+        "bangs": "baby",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -31104,7 +31494,9 @@
       "mecha": {
        "silhouette": {
         "hair": "low_ponytail",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "hair_length": "shoulder",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "oval",
@@ -31184,7 +31576,8 @@
      "samguk": {
       "silhouette": {
        "hair": "side_braid",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "oval",
@@ -31237,7 +31630,8 @@
       "samguk": {
        "silhouette": {
         "hair": "undercut_sweep",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -31251,7 +31645,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "shag_layers",
-        "bangs": "baby"
+        "bangs": "baby",
+        "hair_length": "chin"
        },
        "face": {
         "face_shape": "round",
@@ -31264,7 +31659,8 @@
       "mecha": {
        "silhouette": {
         "hair": "spiky_wild",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "hair_length": "mid_back"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -31353,7 +31749,8 @@
      "samguk": {
       "silhouette": {
        "hair": "messy_bun",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -31374,7 +31771,8 @@
      "mecha": {
       "silhouette": {
        "hair": "tilted_bun",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "diamond",
@@ -31404,7 +31802,8 @@
       "samguk": {
        "silhouette": {
         "hair": "flipped_shoulder",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -31417,7 +31816,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "wolf_cut",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "chin",
+        "parting": "none"
        },
        "face": {
         "face_shape": "round",
@@ -31430,7 +31831,8 @@
       "mecha": {
        "silhouette": {
         "hair": "horn_locks",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "center"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -31530,7 +31932,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "low_ponytail",
-       "bangs": "straight"
+       "bangs": "straight",
+       "hair_length": "waist"
       },
       "face": {
        "face_shape": "baby_face",
@@ -31540,7 +31943,8 @@
      "mecha": {
       "silhouette": {
        "hair": "messy_bun",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "heart",
@@ -31589,7 +31993,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "drill_curls",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": "shoulder",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "oval",
@@ -31603,7 +32009,8 @@
       "mecha": {
        "silhouette": {
         "hair": "horn_locks",
-        "bangs": "baby"
+        "bangs": "baby",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -31689,7 +32096,8 @@
      "samguk": {
       "silhouette": {
        "hair": "drill_curls",
-       "bangs": "choppy"
+       "bangs": "choppy",
+       "hair_length": "waist"
       },
       "face": {
        "face_shape": "v_line",
@@ -31700,7 +32108,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "giant_braid",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -31710,7 +32119,9 @@
      "mecha": {
       "silhouette": {
        "hair": "spiky_wild",
-       "bangs": "none"
+       "bangs": "none",
+       "hair_length": "chin",
+       "parting": "center"
       },
       "face": {
        "face_shape": "v_line",
@@ -31740,7 +32151,9 @@
       "samguk": {
        "silhouette": {
         "hair": "undercut_sweep",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": null,
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -31753,7 +32166,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "lion_mane",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": "waist",
+        "parting": null
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -31766,7 +32181,9 @@
       "mecha": {
        "silhouette": {
         "hair": "updo_bun",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "hair_length": null,
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "round",
@@ -31866,7 +32283,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "slicked_back",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "hair_length": "chin",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -31877,7 +32296,8 @@
      "mecha": {
       "silhouette": {
        "hair": "flipped_shoulder",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "v_line",
@@ -31909,7 +32329,8 @@
       "samguk": {
        "silhouette": {
         "hair": "cloud_updo",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -31923,7 +32344,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "short_crop",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -31937,7 +32360,8 @@
       "mecha": {
        "silhouette": {
         "hair": "segmented_tail",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "heart",
@@ -32025,7 +32449,8 @@
      "samguk": {
       "silhouette": {
        "hair": "side_ponytail",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "diamond",
@@ -32046,7 +32471,9 @@
      "mecha": {
       "silhouette": {
        "hair": "wolf_cut",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "hair_length": "shoulder",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -32077,7 +32504,8 @@
       "samguk": {
        "silhouette": {
         "hair": "flipped_shoulder",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -32104,7 +32532,9 @@
       "mecha": {
        "silhouette": {
         "hair": "double_buns",
-        "bangs": "baby"
+        "bangs": "baby",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "heart",
@@ -32201,7 +32631,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "long_layered",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "diamond",
@@ -32242,7 +32673,8 @@
       "samguk": {
        "silhouette": {
         "hair": "ribbon_low_tail",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -32255,7 +32687,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "giant_braid",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "parting": null
        },
        "face": {
         "face_shape": "heart",
@@ -32269,7 +32702,8 @@
       "mecha": {
        "silhouette": {
         "hair": "jellyfish_cut",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "center"
        },
        "face": {
         "face_shape": "diamond",
@@ -32357,7 +32791,9 @@
      "samguk": {
       "silhouette": {
        "hair": "spiky_wild",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "hair_length": "mid_back",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -32369,7 +32805,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "jellyfish_cut",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "none"
       },
       "face": {
        "face_shape": "v_line",
@@ -32381,7 +32818,8 @@
      "mecha": {
       "silhouette": {
        "hair": "triple_tails",
-       "bangs": "curtain"
+       "bangs": "curtain",
+       "hair_length": "waist"
       },
       "face": {
        "face_shape": "heart",
@@ -32414,7 +32852,9 @@
       "samguk": {
        "silhouette": {
         "hair": "slicked_back",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "shoulder",
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -32428,7 +32868,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_layered",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "heart",
@@ -32442,7 +32883,8 @@
       "mecha": {
        "silhouette": {
         "hair": "wolf_cut",
-        "bangs": "parted"
+        "bangs": "parted",
+        "hair_length": "shoulder"
        },
        "face": {
         "face_shape": "v_line",
@@ -32627,7 +33069,8 @@
      "samguk": {
       "silhouette": {
        "hair": "tilted_bun",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "baby_face",
@@ -32682,7 +33125,8 @@
       "samguk": {
        "silhouette": {
         "hair": "flipped_shoulder",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -32695,7 +33139,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "shag_layers",
-        "bangs": "baby"
+        "bangs": "baby",
+        "hair_length": "shoulder"
        },
        "face": {
         "face_shape": "baby_face",
@@ -32708,7 +33153,8 @@
       "mecha": {
        "silhouette": {
         "hair": "side_ponytail",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "none"
        },
        "face": {
         "face_shape": "v_line",
@@ -32794,7 +33240,8 @@
      "samguk": {
       "silhouette": {
        "hair": "braided_crown",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -32805,7 +33252,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "flipped_shoulder",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "v_line",
@@ -32846,7 +33294,9 @@
       "samguk": {
        "silhouette": {
         "hair": "shag_layers",
-        "bangs": "baby"
+        "bangs": "baby",
+        "hair_length": "shoulder",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -32859,7 +33309,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "slicked_back",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "chin",
+        "parting": "none"
        },
        "face": {
         "face_shape": "round",
@@ -32872,7 +33324,8 @@
       "mecha": {
        "silhouette": {
         "hair": "giant_twin_tails",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "center"
        },
        "face": {
         "face_shape": "v_line",
@@ -32961,7 +33414,8 @@
      "samguk": {
       "silhouette": {
        "hair": "triple_tails",
-       "bangs": "choppy"
+       "bangs": "choppy",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "v_line",
@@ -32972,7 +33426,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "undercut_sweep",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -32984,7 +33439,8 @@
      "mecha": {
       "silhouette": {
        "hair": "mermaid_waves",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "v_line",
@@ -33016,7 +33472,8 @@
       "samguk": {
        "silhouette": {
         "hair": "topknot_tails",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "hair_length": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -33030,7 +33487,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "low_ponytail",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "hair_length": "shoulder",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -33044,7 +33503,8 @@
       "mecha": {
        "silhouette": {
         "hair": "segmented_tail",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "diamond",
@@ -33143,7 +33603,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "hime_cut",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "heart",
@@ -33200,7 +33661,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "side_braid",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -33213,7 +33675,8 @@
       "mecha": {
        "silhouette": {
         "hair": "long_straight",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "center"
        },
        "face": {
         "face_shape": "v_line",
@@ -33493,7 +33956,8 @@
      "samguk": {
       "silhouette": {
        "hair": "slicked_back",
-       "bangs": "choppy"
+       "bangs": "choppy",
+       "hair_length": "shoulder"
       },
       "face": {
        "face_shape": "v_line",
@@ -33505,7 +33969,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "long_straight",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -33516,7 +33981,8 @@
      "mecha": {
       "silhouette": {
        "hair": "braided_crown",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "v_line",
@@ -33548,7 +34014,9 @@
       "samguk": {
        "silhouette": {
         "hair": "undercut_sweep",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "hair_length": null,
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "baby_face",
@@ -33562,7 +34030,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "shag_layers",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": "chin",
+        "parting": null
        },
        "face": {
         "face_shape": "oval",
@@ -33576,7 +34046,9 @@
       "mecha": {
        "silhouette": {
         "hair": "voluminous",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "hair_length": "waist",
+        "parting": null
        },
        "face": {
         "face_shape": "diamond",
@@ -33858,7 +34330,8 @@
      "samguk": {
       "silhouette": {
        "hair": "voluminous",
-       "bangs": "curtain"
+       "bangs": "curtain",
+       "hair_length": "waist"
       },
       "face": {
        "face_shape": "heart",
@@ -33882,7 +34355,8 @@
      "mecha": {
       "silhouette": {
        "hair": "short_crop",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -33915,7 +34389,9 @@
       "samguk": {
        "silhouette": {
         "hair": "flipped_shoulder",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": null,
+        "parting": "center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -33943,7 +34419,9 @@
       "mecha": {
        "silhouette": {
         "hair": "twin_tails",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": "mid_back",
+        "parting": null
        },
        "face": {
         "face_shape": "oval",
@@ -34031,7 +34509,8 @@
      "samguk": {
       "silhouette": {
        "hair": "windswept_long",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -34052,7 +34531,8 @@
      "mecha": {
       "silhouette": {
        "hair": "asymmetric_bob",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -34082,7 +34562,8 @@
       "samguk": {
        "silhouette": {
         "hair": "tilted_bun",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -34108,7 +34589,9 @@
       "mecha": {
        "silhouette": {
         "hair": "triple_tails",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": "shoulder",
+        "parting": null
        },
        "face": {
         "face_shape": "oval",
@@ -34195,7 +34678,8 @@
      "samguk": {
       "silhouette": {
        "hair": "long_wavy",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "diamond",
@@ -34215,7 +34699,8 @@
      "mecha": {
       "silhouette": {
        "hair": "side_swept",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "diamond",
@@ -34245,7 +34730,8 @@
       "samguk": {
        "silhouette": {
         "hair": "topknot_tails",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "baby_face",
@@ -34271,7 +34757,9 @@
       "mecha": {
        "silhouette": {
         "hair": "twin_tails",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": "mid_back",
+        "parting": null
        },
        "face": {
         "face_shape": "oval",
@@ -34368,7 +34856,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "long_layered",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -34378,7 +34867,9 @@
      "mecha": {
       "silhouette": {
        "hair": "spiky_wild",
-       "bangs": "none"
+       "bangs": "none",
+       "hair_length": "chin",
+       "parting": "none"
       },
       "face": {
        "face_shape": "v_line",
@@ -34421,7 +34912,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "braids",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "parting": null
        },
        "face": {
         "face_shape": "diamond",
@@ -34434,7 +34926,9 @@
       "mecha": {
        "silhouette": {
         "hair": "side_ponytail",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "hair_length": null,
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "round",
@@ -34817,7 +35311,8 @@
      "samguk": {
       "silhouette": {
        "hair": "side_swept",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -34827,7 +35322,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "twin_tails",
-       "bangs": "straight"
+       "bangs": "straight",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -34837,7 +35333,8 @@
      "mecha": {
       "silhouette": {
        "hair": "updo_bun",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "diamond",
@@ -34867,7 +35364,8 @@
       "samguk": {
        "silhouette": {
         "hair": "ribbon_low_tail",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -34880,7 +35378,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "braided_crown",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "hair_length": null,
+        "parting": "none"
        },
        "face": {
         "face_shape": "heart",
@@ -34893,7 +35393,8 @@
       "mecha": {
        "silhouette": {
         "hair": "asymmetric_bob",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -35294,7 +35795,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "cloud_updo",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -35304,7 +35806,8 @@
      "mecha": {
       "silhouette": {
        "hair": "voluminous",
-       "bangs": "wispy"
+       "bangs": "wispy",
+       "hair_length": "waist"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -35347,7 +35850,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "side_ponytail",
-        "bangs": "baby"
+        "bangs": "baby",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -35360,7 +35864,9 @@
       "mecha": {
        "silhouette": {
         "hair": "low_ponytail",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "mid_back",
+        "parting": "none"
        },
        "face": {
         "face_shape": "oval",
@@ -35471,7 +35977,8 @@
      "mecha": {
       "silhouette": {
        "hair": "long_curly",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "parting": "center"
       },
       "face": {
        "face_shape": "baby_face",
@@ -35514,7 +36021,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "low_ponytail",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "waist",
+        "parting": "none"
        },
        "face": {
         "face_shape": "diamond",
@@ -35528,7 +36037,8 @@
       "mecha": {
        "silhouette": {
         "hair": "asymmetric_bob",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "oval",
@@ -35628,7 +36138,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "long_straight",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "v_line",
@@ -35639,7 +36150,8 @@
      "mecha": {
       "silhouette": {
        "hair": "spiky_wild",
-       "bangs": "parted"
+       "bangs": "parted",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "diamond",
@@ -35686,7 +36198,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "giant_braid",
-        "bangs": "parted"
+        "bangs": "parted",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -35700,7 +36213,9 @@
       "mecha": {
        "silhouette": {
         "hair": "bob",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": null,
+        "parting": "center"
        },
        "face": {
         "face_shape": "v_line",
@@ -35786,7 +36301,8 @@
      "samguk": {
       "silhouette": {
        "hair": "spiky_wild",
-       "bangs": "wispy"
+       "bangs": "wispy",
+       "hair_length": "shoulder"
       },
       "face": {
        "face_shape": "round",
@@ -35797,7 +36313,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "slicked_back",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "hair_length": "mid_back",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -35838,7 +36356,9 @@
       "samguk": {
        "silhouette": {
         "hair": "cloud_updo",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": null,
+        "parting": "center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -35851,7 +36371,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "shag_layers",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "hair_length": "chin",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "diamond",
@@ -35864,7 +36386,9 @@
       "mecha": {
        "silhouette": {
         "hair": "triple_tails",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "hair_length": "waist",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "round",
@@ -36263,7 +36787,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "triple_tails",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "hair_length": "waist",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -36273,7 +36799,8 @@
      "mecha": {
       "silhouette": {
        "hair": "updo_bun",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "center"
       },
       "face": {
        "face_shape": "oval",
@@ -36307,7 +36834,9 @@
       "samguk": {
        "silhouette": {
         "hair": "low_ponytail",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "hair_length": "shoulder",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "baby_face",
@@ -36320,7 +36849,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "lion_mane",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": "mid_back",
+        "parting": null
        },
        "face": {
         "face_shape": "oval",
@@ -36334,7 +36865,8 @@
       "mecha": {
        "silhouette": {
         "hair": "long_layered",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "round",
@@ -36421,7 +36953,8 @@
      "samguk": {
       "silhouette": {
        "hair": "long_straight",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "parting": "center"
       },
       "face": {
        "face_shape": "baby_face",
@@ -36431,7 +36964,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "giant_twin_tails",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "oval",
@@ -36442,7 +36976,8 @@
      "mecha": {
       "silhouette": {
        "hair": "voluminous",
-       "bangs": "parted"
+       "bangs": "parted",
+       "hair_length": "waist"
       },
       "face": {
        "face_shape": "round",
@@ -36473,7 +37008,8 @@
       "samguk": {
        "silhouette": {
         "hair": "flipped_shoulder",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "parting": null
        },
        "face": {
         "face_shape": "oval",
@@ -36487,7 +37023,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "spiky_wild",
-        "bangs": "parted"
+        "bangs": "parted",
+        "hair_length": "mid_back",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -36501,7 +37039,9 @@
       "mecha": {
        "silhouette": {
         "hair": "short_crop",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "hair_length": null,
+        "parting": "center"
        },
        "face": {
         "face_shape": "diamond",
@@ -36610,7 +37150,8 @@
      "mecha": {
       "silhouette": {
        "hair": "cloud_updo",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "parting": "none"
       },
       "face": {
        "face_shape": "round",
@@ -36641,7 +37182,8 @@
       "samguk": {
        "silhouette": {
         "hair": "finger_waves",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "round",
@@ -36654,7 +37196,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "braids",
-        "bangs": "none"
+        "bangs": "none",
+        "parting": "center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -36668,7 +37211,9 @@
       "mecha": {
        "silhouette": {
         "hair": "twin_tails",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "hair_length": "waist",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -36859,7 +37404,8 @@
      "samguk": {
       "silhouette": {
        "hair": "shag_layers",
-       "bangs": "curtain"
+       "bangs": "curtain",
+       "hair_length": "chin"
       },
       "face": {
        "face_shape": "heart",
@@ -36883,7 +37429,8 @@
      "mecha": {
       "silhouette": {
        "hair": "long_wavy",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -36916,7 +37463,8 @@
       "samguk": {
        "silhouette": {
         "hair": "ribbon_low_tail",
-        "bangs": "parted"
+        "bangs": "parted",
+        "hair_length": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -36930,7 +37478,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "mermaid_waves",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "center"
        },
        "face": {
         "face_shape": "round",
@@ -36944,7 +37493,8 @@
       "mecha": {
        "silhouette": {
         "hair": "segmented_tail",
-        "bangs": "none"
+        "bangs": "none",
+        "parting": "none"
        },
        "face": {
         "face_shape": "v_line",
@@ -37033,7 +37583,8 @@
      "samguk": {
       "silhouette": {
        "hair": "hime_cut",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -37053,7 +37604,8 @@
      "mecha": {
       "silhouette": {
        "hair": "chignon",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -37084,7 +37636,9 @@
       "samguk": {
        "silhouette": {
         "hair": "low_ponytail",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "hair_length": "mid_back",
+        "parting": "center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -37097,7 +37651,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "side_braid",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "round",
@@ -37110,7 +37665,9 @@
       "mecha": {
        "silhouette": {
         "hair": "voluminous",
-        "bangs": "baby"
+        "bangs": "baby",
+        "hair_length": "waist",
+        "parting": null
        },
        "face": {
         "face_shape": "v_line",
@@ -37219,7 +37776,9 @@
      "mecha": {
       "silhouette": {
        "hair": "slicked_back",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "hair_length": "mid_back",
+       "parting": "none"
       },
       "face": {
        "face_shape": "round",
@@ -37262,7 +37821,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "giant_braid",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -37275,7 +37835,9 @@
       "mecha": {
        "silhouette": {
         "hair": "asymmetric_bob",
-        "bangs": "baby"
+        "bangs": "baby",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "v_line",
@@ -37363,7 +37925,8 @@
      "samguk": {
       "silhouette": {
        "hair": "wolf_cut",
-       "bangs": "choppy"
+       "bangs": "choppy",
+       "hair_length": "chin"
       },
       "face": {
        "face_shape": "diamond",
@@ -37374,7 +37937,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "braided_crown",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "baby_face",
@@ -37418,7 +37982,9 @@
       "samguk": {
        "silhouette": {
         "hair": "half_up",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "hair_length": null,
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -37431,7 +37997,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "side_ponytail",
-        "bangs": "straight"
+        "bangs": "straight",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -37525,7 +38092,8 @@
      "samguk": {
       "silhouette": {
        "hair": "messy_bun",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -37535,7 +38103,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "low_ponytail",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "hair_length": "waist",
+       "parting": "none"
       },
       "face": {
        "face_shape": "oval",
@@ -37546,7 +38116,9 @@
      "mecha": {
       "silhouette": {
        "hair": "wolf_cut",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "hair_length": "chin",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "heart",
@@ -37579,7 +38151,8 @@
       "samguk": {
        "silhouette": {
         "hair": "pixie",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -37592,7 +38165,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "braided_crown",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "hair_length": null,
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -37606,7 +38181,9 @@
       "mecha": {
        "silhouette": {
         "hair": "segmented_tail",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "v_line",
@@ -37687,7 +38264,8 @@
      "samguk": {
       "silhouette": {
        "hair": "segmented_tail",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "diamond",
@@ -37738,7 +38316,8 @@
       "samguk": {
        "silhouette": {
         "hair": "flipped_shoulder",
-        "bangs": "parted"
+        "bangs": "parted",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -37751,7 +38330,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "giant_braid",
-        "bangs": "none"
+        "bangs": "none",
+        "parting": "none"
        },
        "face": {
         "face_shape": "diamond",
@@ -37764,7 +38344,8 @@
       "mecha": {
        "silhouette": {
         "hair": "double_buns",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "round",
@@ -37946,7 +38527,8 @@
      "samguk": {
       "silhouette": {
        "hair": "voluminous",
-       "bangs": "choppy"
+       "bangs": "choppy",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "oval",
@@ -37958,7 +38540,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "topknot_tails",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -37968,7 +38551,8 @@
      "mecha": {
       "silhouette": {
        "hair": "lion_mane",
-       "bangs": "parted"
+       "bangs": "parted",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "diamond",
@@ -38001,7 +38585,8 @@
       "samguk": {
        "silhouette": {
         "hair": "ponytail",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -38015,7 +38600,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "spiky_wild",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": "chin",
+        "parting": null
        },
        "face": {
         "face_shape": "heart",
@@ -38029,7 +38616,8 @@
       "mecha": {
        "silhouette": {
         "hair": "floor_length",
-        "bangs": "baby"
+        "bangs": "baby",
+        "hair_length": null
        },
        "face": {
         "face_shape": "round",
@@ -38209,7 +38797,8 @@
      "samguk": {
       "silhouette": {
        "hair": "undercut_sweep",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -38220,7 +38809,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "finger_waves",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -38230,7 +38820,8 @@
      "mecha": {
       "silhouette": {
        "hair": "lion_mane",
-       "bangs": "curtain"
+       "bangs": "curtain",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "oval",
@@ -38264,7 +38855,8 @@
       "samguk": {
        "silhouette": {
         "hair": "double_buns",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -38277,7 +38869,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "voluminous",
-        "bangs": "parted"
+        "bangs": "parted",
+        "hair_length": "waist",
+        "parting": null
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -38290,7 +38884,9 @@
       "mecha": {
        "silhouette": {
         "hair": "wolf_cut",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "hair_length": "chin",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "round",
@@ -38572,7 +39168,9 @@
      "samguk": {
       "silhouette": {
        "hair": "wolf_cut",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "hair_length": "chin",
+       "parting": "center"
       },
       "face": {
        "face_shape": "oval",
@@ -38627,7 +39225,9 @@
       "samguk": {
        "silhouette": {
         "hair": "half_up",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "hair_length": null,
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -38641,7 +39241,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "giant_braid",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "none"
        },
        "face": {
         "face_shape": "diamond",
@@ -38655,7 +39256,8 @@
       "mecha": {
        "silhouette": {
         "hair": "triple_tails",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": "shoulder"
        },
        "face": {
         "face_shape": "v_line",
@@ -39133,7 +39735,8 @@
      "samguk": {
       "silhouette": {
        "hair": "low_ponytail",
-       "bangs": "choppy"
+       "bangs": "choppy",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -39143,7 +39746,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "long_curly",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "heart",
@@ -39188,7 +39792,8 @@
       "samguk": {
        "silhouette": {
         "hair": "twin_loops",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -39201,7 +39806,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "pixie",
-        "bangs": "baby"
+        "bangs": "baby",
+        "parting": null
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -39215,7 +39821,9 @@
       "mecha": {
        "silhouette": {
         "hair": "twin_tails",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": "mid_back",
+        "parting": "center"
        },
        "face": {
         "face_shape": "diamond",
@@ -39392,7 +40000,8 @@
      "samguk": {
       "silhouette": {
        "hair": "slicked_back",
-       "bangs": "choppy"
+       "bangs": "choppy",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "v_line",
@@ -39402,7 +40011,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "flipped_shoulder",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -39412,7 +40022,8 @@
      "mecha": {
       "silhouette": {
        "hair": "ribbon_low_tail",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "none"
       },
       "face": {
        "face_shape": "v_line",
@@ -39441,7 +40052,9 @@
       "samguk": {
        "silhouette": {
         "hair": "voluminous",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "waist",
+        "parting": "center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -39454,7 +40067,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_wavy",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -39467,7 +40081,8 @@
       "mecha": {
        "silhouette": {
         "hair": "twin_loops",
-        "bangs": "straight"
+        "bangs": "straight",
+        "parting": null
        },
        "face": {
         "face_shape": "diamond",
@@ -39565,7 +40180,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "topknot_tails",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -39576,7 +40192,8 @@
      "mecha": {
       "silhouette": {
        "hair": "side_swept",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "none"
       },
       "face": {
        "face_shape": "v_line",
@@ -39607,7 +40224,8 @@
       "samguk": {
        "silhouette": {
         "hair": "long_layered",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "baby_face",
@@ -39621,7 +40239,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "wolf_cut",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "chin",
+        "parting": "none"
        },
        "face": {
         "face_shape": "round",
@@ -39635,7 +40255,8 @@
       "mecha": {
        "silhouette": {
         "hair": "windswept_long",
-        "bangs": "baby"
+        "bangs": "baby",
+        "parting": null
        },
        "face": {
         "face_shape": "heart",
@@ -40314,7 +40935,8 @@
      "samguk": {
       "silhouette": {
        "hair": "voluminous",
-       "bangs": "straight"
+       "bangs": "straight",
+       "hair_length": "shoulder"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -40335,7 +40957,8 @@
      "mecha": {
       "silhouette": {
        "hair": "twin_loops",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "none"
       },
       "face": {
        "face_shape": "baby_face",
@@ -40367,7 +40990,8 @@
       "samguk": {
        "silhouette": {
         "hair": "short_crop",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "hair_length": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -40380,7 +41004,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_curly",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "center"
        },
        "face": {
         "face_shape": "round",
@@ -40393,7 +41018,8 @@
       "mecha": {
        "silhouette": {
         "hair": "asymmetric_bob",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "diamond",
@@ -40579,7 +41205,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "messy_bun",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "oval",
@@ -40590,7 +41217,8 @@
      "mecha": {
       "silhouette": {
        "hair": "side_braid",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "v_line",
@@ -40623,7 +41251,8 @@
       "samguk": {
        "silhouette": {
         "hair": "ponytail",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -40636,7 +41265,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "flipped_shoulder",
-        "bangs": "parted"
+        "bangs": "parted",
+        "parting": null
        },
        "face": {
         "face_shape": "heart",
@@ -40650,7 +41280,8 @@
       "mecha": {
        "silhouette": {
         "hair": "jellyfish_cut",
-        "bangs": "straight"
+        "bangs": "straight",
+        "parting": null
        },
        "face": {
         "face_shape": "diamond",
@@ -41027,7 +41658,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "triple_tails",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "hair_length": "waist",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -41038,7 +41671,8 @@
      "mecha": {
       "silhouette": {
        "hair": "undercut_sweep",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "none"
       },
       "face": {
        "face_shape": "v_line",
@@ -41069,7 +41703,8 @@
       "samguk": {
        "silhouette": {
         "hair": "side_ponytail",
-        "bangs": "none"
+        "bangs": "none",
+        "parting": "center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -41083,7 +41718,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "mermaid_waves",
-        "bangs": "parted"
+        "bangs": "parted",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "v_line",
@@ -41097,7 +41734,8 @@
       "mecha": {
        "silhouette": {
         "hair": "segmented_tail",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "parting": null
        },
        "face": {
         "face_shape": "heart",
@@ -41206,7 +41844,8 @@
      "mecha": {
       "silhouette": {
        "hair": "long_curly",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -41266,7 +41905,9 @@
       "mecha": {
        "silhouette": {
         "hair": "wolf_cut",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": "chin",
+        "parting": null
        },
        "face": {
         "face_shape": "v_line",
@@ -41350,7 +41991,8 @@
      "samguk": {
       "silhouette": {
        "hair": "hime_cut",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "oval",
@@ -41402,7 +42044,9 @@
       "samguk": {
        "silhouette": {
         "hair": "slicked_back",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "chin",
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -41415,7 +42059,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_wavy",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "heart",
@@ -41429,7 +42074,8 @@
       "mecha": {
        "silhouette": {
         "hair": "long_straight",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "diamond",
@@ -41513,7 +42159,8 @@
      "samguk": {
       "silhouette": {
        "hair": "long_curly",
-       "bangs": "swept_back"
+       "bangs": "swept_back",
+       "parting": "none"
       },
       "face": {
        "face_shape": "baby_face",
@@ -41523,7 +42170,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "finger_waves",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "oval",
@@ -41566,7 +42214,8 @@
       "samguk": {
        "silhouette": {
         "hair": "bob",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -41579,7 +42228,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "long_layered",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -41877,7 +42527,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "messy_bun",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "heart",
@@ -41888,7 +42539,8 @@
      "mecha": {
       "silhouette": {
        "hair": "flipped_shoulder",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "none"
       },
       "face": {
        "face_shape": "round",
@@ -41920,7 +42572,8 @@
       "samguk": {
        "silhouette": {
         "hair": "horn_locks",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "baby_face",
@@ -41933,7 +42586,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "braided_crown",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "oval",
@@ -41947,7 +42601,8 @@
       "mecha": {
        "silhouette": {
         "hair": "giant_twin_tails",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "heart",
@@ -42222,7 +42877,8 @@
      "samguk": {
       "silhouette": {
        "hair": "floor_length",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -42234,7 +42890,9 @@
      "fantasy": {
       "silhouette": {
        "hair": "low_ponytail",
-       "bangs": "none"
+       "bangs": "none",
+       "hair_length": "shoulder",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "v_line",
@@ -42277,7 +42935,8 @@
       "samguk": {
        "silhouette": {
         "hair": "bob",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -42291,7 +42950,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "finger_waves",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "hair_length": null,
+        "parting": "center"
        },
        "face": {
         "face_shape": "round",
@@ -42305,7 +42966,8 @@
       "mecha": {
        "silhouette": {
         "hair": "windswept_long",
-        "bangs": "none"
+        "bangs": "none",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "v_line",
@@ -42389,7 +43051,8 @@
      "samguk": {
       "silhouette": {
        "hair": "spiky_wild",
-       "bangs": "straight"
+       "bangs": "straight",
+       "hair_length": "chin"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -42399,7 +43062,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "asymmetric_bob",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "diamond",
@@ -42439,7 +43103,8 @@
       "samguk": {
        "silhouette": {
         "hair": "side_swept",
-        "bangs": "choppy"
+        "bangs": "choppy",
+        "hair_length": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -42452,7 +43117,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "updo_bun",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "v_line",
@@ -42465,7 +43131,9 @@
       "mecha": {
        "silhouette": {
         "hair": "slicked_back",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "shoulder",
+        "parting": "none"
        },
        "face": {
         "face_shape": "oval",
@@ -42572,7 +43240,9 @@
      "mecha": {
       "silhouette": {
        "hair": "voluminous",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "hair_length": "mid_back",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "round",
@@ -42618,7 +43288,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "flipped_shoulder",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "oval",
@@ -42632,7 +43303,9 @@
       "mecha": {
        "silhouette": {
         "hair": "bob",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": null,
+        "parting": "none"
        },
        "face": {
         "face_shape": "heart",
@@ -42732,7 +43405,8 @@
      "mecha": {
       "silhouette": {
        "hair": "windswept_long",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "heart",
@@ -42793,7 +43467,8 @@
       "mecha": {
        "silhouette": {
         "hair": "finger_waves",
-        "bangs": "straight"
+        "bangs": "straight",
+        "parting": null
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -42985,7 +43660,8 @@
      "samguk": {
       "silhouette": {
        "hair": "low_ponytail",
-       "bangs": "straight"
+       "bangs": "straight",
+       "hair_length": "shoulder"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -42995,7 +43671,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "short_crop",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -43036,7 +43713,8 @@
       "samguk": {
        "silhouette": {
         "hair": "topknot_tails",
-        "bangs": "parted"
+        "bangs": "parted",
+        "hair_length": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -43049,7 +43727,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "slicked_back",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "chin",
+        "parting": "none"
        },
        "face": {
         "face_shape": "oval",
@@ -43062,7 +43742,8 @@
       "mecha": {
        "silhouette": {
         "hair": "double_buns",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "center"
        },
        "face": {
         "face_shape": "round",
@@ -43258,7 +43939,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "hime_cut",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -43268,7 +43950,9 @@
      "mecha": {
       "silhouette": {
        "hair": "drill_curls",
-       "bangs": "none"
+       "bangs": "none",
+       "hair_length": "waist",
+       "parting": "center"
       },
       "face": {
        "face_shape": "v_line",
@@ -43311,7 +43995,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "ponytail",
-        "bangs": "none"
+        "bangs": "none",
+        "parting": "center"
        },
        "face": {
         "face_shape": "round",
@@ -43324,7 +44009,9 @@
       "mecha": {
        "silhouette": {
         "hair": "short_crop",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": null,
+        "parting": "none"
        },
        "face": {
         "face_shape": "diamond",
@@ -43411,7 +44098,8 @@
      "samguk": {
       "silhouette": {
        "hair": "spiky_wild",
-       "bangs": "wispy"
+       "bangs": "wispy",
+       "hair_length": "chin"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -43421,7 +44109,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "jellyfish_cut",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "diamond",
@@ -43431,7 +44120,8 @@
      "mecha": {
       "silhouette": {
        "hair": "triple_tails",
-       "bangs": "straight"
+       "bangs": "straight",
+       "hair_length": "waist"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -43461,7 +44151,9 @@
       "samguk": {
        "silhouette": {
         "hair": "slicked_back",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": "mid_back",
+        "parting": "none"
        },
        "face": {
         "face_shape": "baby_face",
@@ -43474,7 +44166,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "braids",
-        "bangs": "none"
+        "bangs": "none",
+        "parting": "center"
        },
        "face": {
         "face_shape": "oval",
@@ -43488,7 +44181,9 @@
       "mecha": {
        "silhouette": {
         "hair": "finger_waves",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "hair_length": null,
+        "parting": "center"
        },
        "face": {
         "face_shape": "heart",
@@ -43573,7 +44268,9 @@
      "samguk": {
       "silhouette": {
        "hair": "wolf_cut",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "hair_length": "chin",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "oval",
@@ -43583,7 +44280,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "floor_length",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -43627,7 +44325,9 @@
       "samguk": {
        "silhouette": {
         "hair": "half_up",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -43640,7 +44340,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "side_ponytail",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "v_line",
@@ -43654,7 +44355,8 @@
       "mecha": {
        "silhouette": {
         "hair": "messy_bun",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -43842,7 +44544,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "jellyfish_cut",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -43885,7 +44588,8 @@
       "samguk": {
        "silhouette": {
         "hair": "shag_layers",
-        "bangs": "baby"
+        "bangs": "baby",
+        "hair_length": "shoulder"
        },
        "face": {
         "face_shape": "oval",
@@ -43899,7 +44603,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "braids",
-        "bangs": "one_eye"
+        "bangs": "one_eye",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "baby_face",
@@ -43912,7 +44617,8 @@
       "mecha": {
        "silhouette": {
         "hair": "giant_twin_tails",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "v_line",
@@ -44191,7 +44897,8 @@
      "samguk": {
       "silhouette": {
        "hair": "ribbon_low_tail",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -44201,7 +44908,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "mermaid_waves",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "heart",
@@ -44245,7 +44953,8 @@
       "samguk": {
        "silhouette": {
         "hair": "messy_bun",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -44258,7 +44967,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "spiky_wild",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": "chin",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -44271,7 +44982,8 @@
       "mecha": {
        "silhouette": {
         "hair": "jellyfish_cut",
-        "bangs": "swept_back"
+        "bangs": "swept_back",
+        "parting": "none"
        },
        "face": {
         "face_shape": "diamond",
@@ -44355,7 +45067,8 @@
      "samguk": {
       "silhouette": {
        "hair": "triple_tails",
-       "bangs": "baby"
+       "bangs": "baby",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "round",
@@ -44366,7 +45079,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "voluminous",
-       "bangs": "parted"
+       "bangs": "parted",
+       "hair_length": "waist"
       },
       "face": {
        "face_shape": "oval",
@@ -44411,7 +45125,8 @@
       "samguk": {
        "silhouette": {
         "hair": "bob",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -44424,7 +45139,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "braids",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": null,
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "round",
@@ -44438,7 +45155,8 @@
       "mecha": {
        "silhouette": {
         "hair": "floor_length",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "inverted_triangle",
@@ -44528,7 +45246,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "updo_bun",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "round",
@@ -44538,7 +45257,8 @@
      "mecha": {
       "silhouette": {
        "hair": "tilted_bun",
-       "bangs": "none"
+       "bangs": "none",
+       "parting": "center"
       },
       "face": {
        "face_shape": "diamond",
@@ -44585,7 +45305,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "drill_curls",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": "waist",
+        "parting": null
        },
        "face": {
         "face_shape": "heart",
@@ -44598,7 +45320,8 @@
       "mecha": {
        "silhouette": {
         "hair": "floor_length",
-        "bangs": "side_swept"
+        "bangs": "side_swept",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "oval",
@@ -44675,7 +45398,8 @@
      "samguk": {
       "silhouette": {
        "hair": "triple_tails",
-       "bangs": "choppy"
+       "bangs": "choppy",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "round",
@@ -44686,7 +45410,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "finger_waves",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -44728,7 +45453,8 @@
       "samguk": {
        "silhouette": {
         "hair": "double_buns",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "hair_length": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -44741,7 +45467,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "short_crop",
-        "bangs": "baby"
+        "bangs": "baby",
+        "parting": null
        },
        "face": {
         "face_shape": "round",
@@ -44754,7 +45481,9 @@
       "mecha": {
        "silhouette": {
         "hair": "low_ponytail",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "hair_length": "waist",
+        "parting": "deep_side"
        },
        "face": {
         "face_shape": "oval",
@@ -45125,7 +45854,9 @@
      "samguk": {
       "silhouette": {
        "hair": "lion_mane",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "hair_length": "shoulder",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "oval",
@@ -45179,7 +45910,9 @@
       "samguk": {
        "silhouette": {
         "hair": "double_buns",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -45193,7 +45926,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "pixie",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "heart",
@@ -45418,7 +46152,9 @@
      "mecha": {
       "silhouette": {
        "hair": "shag_layers",
-       "bangs": "side_locks"
+       "bangs": "side_locks",
+       "hair_length": "shoulder",
+       "parting": "none"
       },
       "face": {
        "face_shape": "heart",
@@ -45462,7 +46198,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "braided_crown",
-        "bangs": "side_locks"
+        "bangs": "side_locks",
+        "parting": "center"
        },
        "face": {
         "face_shape": "heart",
@@ -45476,7 +46213,9 @@
       "mecha": {
        "silhouette": {
         "hair": "windswept_long",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": null,
+        "parting": null
        },
        "face": {
         "face_shape": "diamond",
@@ -45563,7 +46302,8 @@
      "samguk": {
       "silhouette": {
        "hair": "mermaid_waves",
-       "bangs": "asymmetric"
+       "bangs": "asymmetric",
+       "parting": "deep_side"
       },
       "face": {
        "face_shape": "diamond",
@@ -45573,7 +46313,8 @@
      "fantasy": {
       "silhouette": {
        "hair": "lion_mane",
-       "bangs": "straight"
+       "bangs": "straight",
+       "hair_length": "mid_back"
       },
       "face": {
        "face_shape": "inverted_triangle",
@@ -45584,7 +46325,8 @@
      "mecha": {
       "silhouette": {
        "hair": "windswept_long",
-       "bangs": "one_eye"
+       "bangs": "one_eye",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "diamond",
@@ -45615,7 +46357,8 @@
       "samguk": {
        "silhouette": {
         "hair": "double_buns",
-        "bangs": "straight"
+        "bangs": "straight",
+        "parting": null
        },
        "face": {
         "face_shape": "baby_face",
@@ -45628,7 +46371,9 @@
       "fantasy": {
        "silhouette": {
         "hair": "side_braid",
-        "bangs": "none"
+        "bangs": "none",
+        "hair_length": null,
+        "parting": "none"
        },
        "face": {
         "face_shape": "round",
@@ -45641,7 +46386,8 @@
       "mecha": {
        "silhouette": {
         "hair": "ponytail",
-        "bangs": "wispy"
+        "bangs": "wispy",
+        "parting": null
        },
        "face": {
         "face_shape": "heart",
@@ -45747,7 +46493,8 @@
      "mecha": {
       "silhouette": {
        "hair": "topknot_tails",
-       "bangs": "side_swept"
+       "bangs": "side_swept",
+       "parting": "off_center"
       },
       "face": {
        "face_shape": "heart",
@@ -45783,7 +46530,8 @@
       "samguk": {
        "silhouette": {
         "hair": "long_layered",
-        "bangs": "asymmetric"
+        "bangs": "asymmetric",
+        "parting": "off_center"
        },
        "face": {
         "face_shape": "baby_face",
@@ -45796,7 +46544,8 @@
       "fantasy": {
        "silhouette": {
         "hair": "lion_mane",
-        "bangs": "straight"
+        "bangs": "straight",
+        "hair_length": "waist"
        },
        "face": {
         "face_shape": "heart",
@@ -45810,7 +46559,8 @@
       "mecha": {
        "silhouette": {
         "hair": "updo_bun",
-        "bangs": "curtain"
+        "bangs": "curtain",
+        "parting": null
        },
        "face": {
         "face_shape": "oval",

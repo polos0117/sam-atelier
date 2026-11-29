@@ -326,3 +326,25 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
   }
   console.log('PASS 옷 색 shade: ' + nc + ' 꼴 — Outfit 줄에 shade 글 하나 · 옛 장면은 결정적');
 }
+/* 가르마 · 머리 길이(2026-11-29 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고」, core v10) — 그림 없는 장수의 1안 · 2안 세계 실루엣에만.
+   헤어 칸 「<헤어스타일>[, <길이>] with <앞머리>[ and <가르마>]」, 그린 장수는 칸이 없어 글자 그대로. 생성기에서 직접 고른 머리 길이 · 앞머리 · 가르마가 이긴다. GPT 칸 틀은 길이 · 가르마까지 비운다 */
+{ const SF = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/style.json'), 'utf8')), opt = { style: SF.default }, drawn = JSON.parse(fs.readFileSync(path.join(R, 'data/img.json'), 'utf8')).img, FD = T.FACE_DESIGN;
+  let np = 0, nl = 0;
+  for (const g of D.generals) for (const w of ['samguk', 'fantasy', 'mecha']) for (const v of [1, 2]) {
+    if (v === 2 && !g.look.alt) continue;
+    const DD = P.designWithPick(D, g.key, w, v), s = P.lookOf(P.card(DD, g.key), w).silhouette;
+    if (drawn[g.key]) { assert(!s.parting && !s.hair_length, g.key + ' 그린 장수엔 가르마 · 길이 없음'); continue; }
+    if (!s.parting && !s.hair_length) continue;
+    const p = P.build(DD, SF, g.key, w, opt), hd = T.VOCAB_EN.hair[s.hair] + (s.hair_length ? ', ' + FD.hair_length[s.hair_length] : '') + ' with ' + FD.bangs[s.bangs] + (s.parting ? ' and ' + FD.parting[s.parting] : '');
+    assert(p.includes(hd), g.key + ' ' + w + ' ' + v + '안 헤어 칸 — ' + hd);
+    const t = P.worldFillTemplate(DD, SF, g.key, w, opt); assert(!t.includes(hd) && !(s.parting && t.includes(FD.parting[s.parting])) && !(s.hair_length && t.includes(', ' + FD.hair_length[s.hair_length] + ' with')), g.key + ' ' + w + ' GPT 칸 틀이 길이 · 가르마까지 비운다');
+    np += !!s.parting; nl += !!s.hair_length;
+  }
+  assert(np > 100 && nl > 50, '가르마 ' + np + ' · 길이 ' + nl);
+  const g = D.generals.find(x => !drawn[x.key] && x.look.worlds.samguk.silhouette.parting && x.look.worlds.samguk.silhouette.hair_length) || D.generals.find(x => !drawn[x.key] && x.look.worlds.samguk.silhouette.parting), s = g.look.worlds.samguk.silhouette;
+  const base = P.build(D, SF, g.key, 'samguk', opt), own = (params) => P.build(D, SF, g.key, 'samguk', Object.assign({}, opt, { look: { params } }));
+  assert(base.includes(FD.parting[s.parting]) && !own({ parting: 'deep side part' }).includes(' and ' + FD.parting[s.parting]) && !own({ bangs: 'curtain bangs' }).includes(' and ' + FD.parting[s.parting]), '직접 고른 가르마 · 앞머리가 설계 가르마를 뺀다');
+  if (s.hair_length) assert(!own({ 'hair length': 'long' }).includes(', ' + FD.hair_length[s.hair_length] + ' with'), '직접 고른 머리 길이가 설계 길이를 뺀다');
+  assert(/give its length unless the cut already fixes it, and its parting when the bangs leave the parting visible/.test(P.buildWorldFree(D, SF, g.key, 'samguk', opt)), 'GPT 주문 — 헤어 글에 길이 · 가르마');
+  console.log('PASS 가르마 · 머리 길이: 가르마 ' + np + ' · 길이 ' + nl + '칸 — 헤어 칸 · GPT 칸 틀 · 직접 고른 값이 이김 · 그린 장수 없음');
+}

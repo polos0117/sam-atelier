@@ -12,6 +12,8 @@
   python3 tools/sam-design.py rehair                 머리 다시 나누기(2026-11-14) — 확정 · 기본 화풍 그림 장수는 두고 나머지 세 세계 머리를 47가지에서
   python3 tools/sam-design.py alt [<장수>…] [--redo]  우리 2안(2026-11-29) — 이름이 없으면 그림이 하나도 없는 장수 모두(2안이 있으면 건너뛴다), 이름을 주면 그 장수(그린 장수를 다시 그릴 때).
                                                      look.alt 에 1안과 얼굴 · 헤어 · 머리색 · 체형 · 옷 실루엣이 다 다른 둘째 설계를 짓는다(1안은 그대로)
+  python3 tools/sam-design.py hairdetail [<장수>…] [--redo]  가르마 · 머리 길이(2026-11-29, core v10) — 이름이 없으면 그림이 하나도 없는 장수의 1안 · 2안, 이름을 주면 그 장수(그린 장수를 다시 그릴 때).
+                                                     길이는 헤어스타일 글에 길이가 없는 스타일에만(LENGTH_OF), 가르마는 앞머리가 가르마를 드러낼 때만(PARTING_OF). 맞는 값은 둔다(--redo 면 다시 고른다)
   python3 tools/sam-design.py pick <장수> <세계> <1|2>  그 세계에서 고른 안 — 2 면 look.pick.<세계> = 2(조립부가 2안으로 짓는다), 1 이면 지운다
   python3 tools/sam-design.py picks [--check]          그림 저장소 기록(generation.variant — ours1 · ours2 · gpt1 · gpt2)에서 세계마다 고른 안을 look.pick 에 맞춘다(GPT 세션 길 뒤)
 
@@ -273,9 +275,131 @@ def seed():
 def vocab():
     js = "global.window=global;require('./lib/prompt-spec.js');require('./lib/look-spec.js');const T=window.AtelierSpec;" \
          "const F=T.FACE_DESIGN||{};const o={};for(const k in T.VOCAB_EN)o[k]=Object.keys(T.VOCAB_EN[k]);" \
-         "for(const k of ['age','impression','skin_tone','eye_size','eye_tilt','mark','bangs','cheeks','eye_spacing','eye_detail'])o[k]=Object.keys(F[k]||{});o.expr=Object.keys(T.EXPRESSION_DETAIL||{});" \
-         "console.log(JSON.stringify(o))"
+         "for(const k of ['age','impression','skin_tone','eye_size','eye_tilt','mark','bangs','cheeks','eye_spacing','eye_detail','parting','hair_length'])o[k]=Object.keys(F[k]||{});o.expr=Object.keys(T.EXPRESSION_DETAIL||{});" \
+         "o.hair_text=T.VOCAB_EN.hair;console.log(JSON.stringify(o))"
     return json.loads(subprocess.check_output(['node', '-e', js], cwd=ROOT))
+
+
+# ── 가르마 · 머리 길이(2026-11-29) ───────────────────────────────────────────────────
+# 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → (가르마 칸 — 앞머리가 가르마를 덮을 땐 안 붙임 · 길이는 헤어스타일 글에 길이가 없는 스타일에만 ·
+# 안 그린 사람 1안 · 2안에만 · GPT 는 헤어스타일 자유 글에) → 「둘 다 넣어주고 다른 공방도 같이 작업해줘.」(core v10 FACE_DESIGN.parting · hair_length)
+# 세계마다 look.worlds.<세계>.silhouette(2안은 look.alt.worlds.<세계>.silhouette — 2안에 맞지 않는 1안 값은 null 로 지운다).
+# 조립부 lib/prompt-sam.js hairDetail — 「<헤어스타일>[, <길이>] with <앞머리>[ and <가르마>]」.
+#
+# 길이 — 헤어스타일 글(VOCAB_EN.hair)에 길이 말(LENGTH_RX)이 없는 스타일(length-free)만. 그 목록은 글에서 센다(hair_rules) — LENGTH_OF 는 그 스타일마다
+# 어울리는 길이(빈 목록 = 길이를 안 붙인다: 올림머리 · 번은 묶은 꼴이 길이를 정하고, 뿔 머리는 길이가 뿔 두 가닥 길이로 읽힌다).
+# 「over one shoulder」(side_ponytail · side_braid)도 어깨를 넘는 길이를 말하니 길이 있는 글로 센다. check 가 LENGTH_OF 의 열쇠 = 글에서 센 목록인지 본다.
+LENGTH_RX = re.compile(r'long|short|chin|shoulder|waist|floor|mid-back|knee|crop|bob|lob|pixie', re.I)
+LENGTH_OF = {
+ 'voluminous': ['shoulder', 'mid_back', 'waist'], 'twin_tails': ['shoulder', 'mid_back', 'waist'], 'low_ponytail': ['shoulder', 'mid_back', 'waist'],
+ 'drill_curls': ['shoulder', 'mid_back', 'waist'], 'lion_mane': ['shoulder', 'mid_back', 'waist'], 'triple_tails': ['shoulder', 'mid_back', 'waist'],
+ 'wolf_cut': ['chin', 'shoulder'], 'shag_layers': ['chin', 'shoulder'], 'spiky_wild': ['chin', 'shoulder', 'mid_back'], 'slicked_back': ['chin', 'shoulder', 'mid_back'],
+ 'updo_bun': [], 'double_buns': [], 'chignon': [], 'messy_bun': [], 'twin_loops': [], 'cloud_updo': [], 'tilted_bun': [], 'horn_locks': [],
+}
+# 가르마 — 앞머리가 가르마를 드러낼 때만. 덮거나 이미 말하는 앞머리(straight · baby · choppy · wispy · curtain · parted = 「center-parted bangs」)는 없다.
+# 옆으로 넘긴 앞머리는 비낀 · 깊은 옆, 이마를 넘긴 앞머리는 없음 · 가운데. 헤어스타일이 한쪽으로 쏠리거나 다 넘긴 꼴은 PARTING_HAIR 와 겹치는 것만
+PARTING_OF = {'none': ['center', 'off_center', 'deep_side', 'none'], 'side_locks': ['center', 'off_center', 'deep_side', 'none'], 'swept_back': ['none', 'center'],
+              'side_swept': ['off_center', 'deep_side'], 'one_eye': ['off_center', 'deep_side'], 'asymmetric': ['off_center', 'deep_side']}
+PARTING_HAIR = {'slicked_back': ['none'], 'undercut_sweep': ['deep_side', 'none'], 'side_swept': ['off_center', 'deep_side', 'none'], 'asymmetric_bob': ['off_center', 'deep_side', 'none']}
+
+
+def length_free(V):
+    """헤어스타일 글에 길이 말이 없는 열쇠 — 글에서 센다"""
+    return sorted(k for k, t in (V.get('hair_text') or {}).items() if not LENGTH_RX.search(t))
+
+
+def length_opts(hair):
+    return LENGTH_OF.get(hair, [])
+
+
+def parting_opts(hair, bangs):
+    o = PARTING_OF.get(bangs, [])
+    return [x for x in o if x in PARTING_HAIR[hair]] if hair in PARTING_HAIR else o
+
+
+def detail_errors(where, s, V):
+    """그 세계 실루엣(효력 값)의 가르마 · 길이 — 어휘 · 길이 없는 글에만 · 가르마가 보이는 앞머리에만"""
+    errs, h, b = [], s.get('hair'), s.get('bangs')
+    if s.get('hair_length'):
+        if s['hair_length'] not in V.get('hair_length', []): errs.append('%s hair_length=%s 어휘에 없다' % (where, s['hair_length']))
+        elif s['hair_length'] not in length_opts(h): errs.append('%s hair_length=%s — 헤어스타일 %s 엔 길이를 안 붙이거나 맞지 않는다(%s)' % (where, s['hair_length'], h, ' · '.join(length_opts(h)) or '없음'))
+    if s.get('parting'):
+        if s['parting'] not in V.get('parting', []): errs.append('%s parting=%s 어휘에 없다' % (where, s['parting']))
+        elif s['parting'] not in parting_opts(h, b): errs.append('%s parting=%s — 앞머리 %s · 헤어 %s 엔 안 맞는다(%s)' % (where, s['parting'], b, h, ' · '.join(parting_opts(h, b)) or '가르마 없음'))
+    return errs
+
+
+def detail_pick(axis, opts, key, cnt):
+    """덜 쓴 값 먼저, 같으면 열쇠 해시"""
+    if not opts: return None
+    c0 = cnt.setdefault(axis, {})
+    best = min(opts, key=lambda v: (c0.get(v, 0), hkey('%s|%s|%s' % (key, axis, v))))
+    c0[best] = c0.get(best, 0) + 1
+    return best
+
+
+def detail_fill(g, w, v, cnt, V, redo=False):
+    """그 장수 · 세계 · 안(1 · 2)에 가르마 · 길이를 채운다 — 맞는 값이 이미 있으면 둔다(redo 면 다시 고른다). 바뀐 칸 목록"""
+    lk = g['look']
+    if v == 2 and not lk.get('alt'): return []
+    s = (eff_alt if v == 2 else eff)(lk, w)[1]
+    s1 = eff(lk, w)[1]
+    if v == 2: tgt = lk['alt'].setdefault('worlds', {}).setdefault(w, {}).setdefault('silhouette', {})
+    else: tgt = lk['worlds'][w].setdefault('silhouette', {})
+    out = []
+    for axis, opts in (('hair_length', length_opts(s.get('hair'))), ('parting', parting_opts(s.get('hair'), s.get('bangs')))):
+        cur = s.get(axis)
+        own = tgt.get(axis) is not None if v == 2 else bool(cur)   # 2안은 제 칸에 적은 값만 제 것(1안에서 물려받은 값은 다시 고른다)
+        if cur in opts and own and not redo:
+            cnt.setdefault(axis, {})[cur] = cnt.setdefault(axis, {}).get(cur, 0) + 1
+            continue
+        new = detail_pick(axis, opts, '%s|%s|%d' % (g['key'], w, v), cnt)
+        if new: tgt[axis] = new
+        elif v == 2 and s1.get(axis): tgt[axis] = None   # 2안에 안 맞는 1안 값은 지운다
+        else: tgt.pop(axis, None)
+        if new != cur or (v == 2 and new and not own): out.append('%s %s안 %s %s→%s' % (w, v, axis, cur, new))
+    return out
+
+
+def detail_count(gs):
+    """1안 · 2안의 가르마 · 길이 수"""
+    cnt = {'parting': {}, 'hair_length': {}}
+    for g in gs:
+        for w in WORLDS:
+            for lookf in ((eff,) + ((eff_alt,) if g['look'].get('alt') else ())):
+                s = lookf(g['look'], w)[1]
+                for ax in cnt:
+                    if s.get(ax): cnt[ax][s[ax]] = cnt[ax].get(s[ax], 0) + 1
+    return cnt
+
+
+def hairdetail(names, redo=False):
+    """가르마 · 머리 길이 채우기 — 이름이 없으면 그림이 하나도 없는 장수의 1안 · 2안, 이름을 주면 그 장수(그린 장수도 — 다시 그릴 때)"""
+    d = load()
+    img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
+    V = vocab()
+    G = {g['key']: g for g in d['generals']}
+    for n in names:
+        if n not in G: sys.exit('없는 장수: %s' % n)
+    todo = [G[n] for n in names] if names else [g for g in d['generals'] if not img.get(g['key'])]
+    tk = {g['key'] for g in todo}
+    cnt = detail_count([g for g in d['generals'] if g['key'] not in tk])   # 손대지 않는 장수 몫부터 센다 — 덜 쓴 값 먼저
+    notes = 0
+    for g in sorted(todo, key=lambda g: hkey(g['key'] + '|hair10')):
+        for w in WORLDS:
+            for v in (1, 2):
+                notes += len(detail_fill(g, w, v, cnt, V, redo))
+    errs = []
+    for g in todo:
+        for w in WORLDS:
+            errs += detail_errors('%s %s 1안' % (g['key'], w), eff(g['look'], w)[1], V)
+            if g['look'].get('alt'): errs += detail_errors('%s %s 2안' % (g['key'], w), eff_alt(g['look'], w)[1], V)
+    if errs:
+        print('\n'.join(errs[:40])); sys.exit('가르마 · 길이가 규칙을 어겼다 — 쓰지 않았다(%d)' % len(errs))
+    save(d)
+    c = detail_count(todo)
+    print('가르마 · 머리 길이 — %d명(%s) · 바뀐 칸 %d · 가르마 %s · 길이 %s' % (len(todo), '그림 없는 장수' if not names else ' · '.join(g['key'] for g in todo), notes,
+          ' '.join('%s %d' % x for x in sorted(c['parting'].items())), ' '.join('%s %d' % x for x in sorted(c['hair_length'].items()))))
 
 
 def check():
@@ -377,6 +501,7 @@ def check():
                     errs.append('%s look.worlds.%s.%s=%s 어휘에 없다' % (k, w, a, v))
             if not sw.get('hair') or not fw.get('face_shape') or not fw.get('eyes'):
                 errs.append('%s look.worlds.%s 헤어·얼굴형·눈' % (k, w))
+            errs += detail_errors('%s look.worlds.%s' % (k, w), eff(lk, w)[1], V)   # 가르마 · 머리 길이(2026-11-29)
             seen.append((sw.get('hair'), fw.get('face_shape'), fw.get('eyes')))
         if len(set(seen)) < len(seen):
             errs.append('%s 세계끼리 같은 사람(헤어·얼굴형·눈이 같다)' % k)
@@ -388,6 +513,11 @@ def check():
             for sc in gw.get('scenes') or []:
                 if not sc.get('key') or not sc.get('ko') or not sc.get('en'):
                     errs.append('%s worlds.%s 장면 칸' % (k, w))
+    lf = length_free(V)
+    if sorted(LENGTH_OF) != lf:   # 길이 없는 헤어스타일 목록은 글에서 센다 — 표와 어긋나면(새 헤어 · 글 바뀜) LENGTH_OF 를 고친다
+        errs.append('LENGTH_OF 열쇠가 길이 없는 헤어스타일(%s)과 다르다' % ' · '.join(lf))
+    for x in (set(PARTING_OF) - set(V['bangs'])) | (set(PARTING_HAIR) - set(V['hair'])):
+        errs.append('PARTING_OF · PARTING_HAIR 의 %s 가 어휘에 없다' % x)
     SP = spec_lists()
     for g in d.get('generals', []):   # 우리 2안(2026-11-29) — 1안과 다 다르게 · 어휘 · 설계 규칙 · 고른 안
         errs += alt_errors(g, V, SP)
@@ -396,8 +526,9 @@ def check():
         print('틀림 %d' % len(errs))
         sys.exit(1)
     gs = d['generals']
-    print('설계표 맞음 — 장수 %d(%s · 다시 설계 요청 %d · 2안 %d · 2안 고른 세계 %d) · 세력 %d · 역할 %d · 세계 %d' % (len(gs), ' · '.join('%s %d' % (st, sum(1 for g in gs if g['designed'] == st)) for st in STATES), sum(1 for g in gs if g.get('redo')),
-          sum(1 for g in gs if g['look'].get('alt')), sum(1 for g in gs for v in (g['look'].get('pick') or {}).values() if v == 2), len(facs), len(roles), len(WORLDS)))
+    dc = detail_count(gs)
+    print('설계표 맞음 — 장수 %d(%s · 다시 설계 요청 %d · 2안 %d · 2안 고른 세계 %d · 가르마 %d · 머리 길이 %d) · 세력 %d · 역할 %d · 세계 %d' % (len(gs), ' · '.join('%s %d' % (st, sum(1 for g in gs if g['designed'] == st)) for st in STATES), sum(1 for g in gs if g.get('redo')),
+          sum(1 for g in gs if g['look'].get('alt')), sum(1 for g in gs for v in (g['look'].get('pick') or {}).values() if v == 2), sum(dc['parting'].values()), sum(dc['hair_length'].values()), len(facs), len(roles), len(WORLDS)))
 
 
 def approve(names):
@@ -489,6 +620,8 @@ def rehair():
             if sil.get('hair') != h: changed += 1
             sil['hair'] = h
             if h == 'slicked_back': sil['bangs'] = 'swept_back'
+            if sil.get('hair_length') not in length_opts(h): sil.pop('hair_length', None)   # 새 머리에 안 맞는 길이 · 가르마는 뺀다(2026-11-29 — hairdetail 로 다시)
+            if sil.get('parting') not in parting_opts(h, sil.get('bangs')): sil.pop('parting', None)
     save(d)
     redo_slots = len(todo) * len(WORLDS)
     newn = sum(1 for g in todo for w in WORLDS if g['look']['worlds'][w]['silhouette']['hair'] in NEW_HAIR)
@@ -699,6 +832,7 @@ def alt_errors(g, V, SP):
         if EYE_SIZE_FIX.get((f2.get('eye_size'), f2.get('eyes'))) or EYE_TILT_FIX.get((f2.get('eye_tilt'), f2.get('eyes'))):
             errs.append('%s 2안 %s 눈 크기 · 눈꼬리가 눈 모양 %s 와 부딪친다' % (k, w, f2.get('eyes')))
         if s2.get('hair') == 'slicked_back' and s2.get('bangs') != 'swept_back': errs.append('%s 2안 %s 넘긴 머리엔 넘긴 앞머리' % (k, w))
+        errs += detail_errors('%s 2안 %s' % (k, w), s2, V)   # 가르마 · 머리 길이(2026-11-29) — 1안과 달라야 하는 칸은 아니다
         seen.append((s2.get('hair'), f2.get('face_shape'), f2.get('eyes')))
     if len(set(seen)) < len(seen): errs.append('%s 2안 세계끼리 같은 사람(헤어 · 얼굴형 · 눈이 같다)' % k)
     return errs
@@ -733,8 +867,13 @@ def alt(names, redo=False):
             for ax in ('impression', 'skin_tone', 'eye_color', 'brows', 'nose', 'lips', 'mark'): tally(ax, f.get(ax))
             for ax in ('body', 'hair_color'): tally(ax, s.get(ax))
     errs = []
+    tk = {g['key'] for g in todo}
+    dcnt = detail_count([g for g in d['generals'] if g['key'] not in tk])
     for g in sorted(todo, key=lambda g: hkey(g['key'] + '|alt')):
         g['look']['alt'] = alt_look(g, V, SP, cnt)
+        for w in WORLDS:   # 가르마 · 머리 길이(2026-11-29) — 2안에, 그림 없는 장수면 1안에도(그린 장수의 1안은 그대로)
+            if not img.get(g['key']): detail_fill(g, w, 1, dcnt, V)
+            detail_fill(g, w, 2, dcnt, V)
         errs += alt_errors(g, V, SP)
     if errs:
         print('\n'.join(errs[:40])); sys.exit('2안이 규칙을 어겼다 — 쓰지 않았다(%d)' % len(errs))
@@ -813,6 +952,8 @@ if __name__ == '__main__':
         redo(sys.argv[2], ' '.join(sys.argv[3:]))
     elif cmd == 'alt':
         alt([x for x in sys.argv[2:] if x != '--redo'], '--redo' in sys.argv[2:])
+    elif cmd == 'hairdetail':
+        hairdetail([x for x in sys.argv[2:] if x != '--redo'], '--redo' in sys.argv[2:])
     elif cmd == 'pick':
         pick_variant(*sys.argv[2:5])
     elif cmd == 'picks':

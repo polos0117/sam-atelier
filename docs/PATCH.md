@@ -1,5 +1,16 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-29 · claude · 가르마 · 머리 길이 설계
+- 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → (가르마 칸 — 앞머리가 가르마를 덮을 땐 안 붙임 · 길이는 헤어스타일 글에 길이가 없는 스타일에만 · 안 그린 사람 1안 · 2안에만 · GPT 는 헤어스타일 자유 글에) → 「둘 다 넣어주고 다른 공방도 같이 작업해줘.」
+- lib/prompt-spec.js — FACE_DESIGN.parting(center · off_center · deep_side · none) · hair_length(chin · shoulder · mid_back · waist) · param(parting · hair length) — 글은 core v10 블록이 덮는다(sync --check 같음). WORLD_FREE.fill.hair 에 「그 글에 길이(컷이 정하지 않으면) · 가르마(앞머리가 드러내면)도」 한 마디 — 새 칸은 없다
+- lib/look-spec.js · lib/prompt-spec.js — core v10 블록(style-atelier core/sync.cjs)
+- lib/prompt-sam.js — hairDetail · hairPhrase: 헤어 칸 「<헤어스타일>[, <길이>] with <앞머리>[ and <가르마>]」(silhouetteItems · kv 판 Hair 줄). 빈 칸은 아무것도 안 붙여 그린 장수 지시문은 글자 그대로(26 화풍 × 그린 장수 세 세계 대조). 생성기에서 직접 고른 머리 길이 · 앞머리 · 가르마가 설계 값을 뺀다(앞머리를 고르면 설계 가르마도). GPT 칸 틀(worldFillTemplate)은 우리 길이 · 가르마까지 [HAIRSTYLE: …] 로 비운다
+- tools/sam-design.py — `hairdetail [<장수>…] [--redo]`(이름이 없으면 그림 없는 장수의 1안 · 2안, 이름을 주면 그린 장수도): 길이는 헤어스타일 글에 길이 말이 없는 18가지(LENGTH_OF — 그중 올림머리 · 번 일곱과 뿔 머리는 길이 없음)만, 가르마는 앞머리 none · side_locks · swept_back · side_swept · one_eye · asymmetric 만(PARTING_OF · 헤어가 한쪽으로 쏠리거나 다 넘긴 꼴은 PARTING_HAIR 와 겹치는 것). 덜 쓴 값 먼저 · 장수 열쇠 + 세계 해시. 2안은 look.alt.worlds.<세계>.silhouette(2안에 안 맞는 1안 값은 null). `alt` 가 새 2안에 같이 채우고(그림 없는 장수면 1안도), `rehair` 는 안 맞게 된 값을 뺀다. `check` — 어휘 · 길이 없는 글에만 · 가르마가 보이는 앞머리에만 · LENGTH_OF 열쇠 = 글에서 센 목록
+- data/sam-design.json — 그림 없는 장수 132명: 가르마 388칸(1안 195 · 2안 193 — center 95 · off_center 98 · deep_side 99 · none 96) · 머리 길이 177칸(1안 90 · 2안 87 — chin 44 · shoulder 44 · mid_back 45 · waist 44). 그린 장수는 그대로
+- lib/words.js · lib/studio.js — 생성기 설계 판의 앞머리 · 가르마 · 머리 길이 이름과 글
+- api.html · battle.html · dex.html · index.html · prompt.html · promptapi.html · styles.html — 바뀐 JS ?v=hair10
+- tests/prompt-v2.cjs(가르마 · 머리 길이 묶음) · tests/look-spec.cjs(실루엣 칸에 parting · hair_length) · AGENTS.md 3절 · IMAGE_RULES.md 1절(GPT 헤어 글)
+
 ## 2026-11-29 · claude · 일상컷 사건 — 이 공방에도(「무슨 일이 일어나고 있나」)
 - 사용자 「다른 공방에도 적용해줘」 — 포켓몬공방의 사건 층을 옮겼다. 장소 · 옷 · 자세는 잘게 나뉘었는데 일상컷마다 「장소 앞에서 서 있는 여자」 로 보였다(무슨 일이 일어나는지가 없었다).
 - data/casual-tree-v2.json — 끝에 사건 표: 종류 아홉(event_kinds — 포켓몬공방과 같다) · 사건 105(events — 포켓몬공방 손 사건 77 을 이 공방 장소 · 묶음에 맞추고(@arcade → arcade_hall, 없는 장소 work_train 뺌), 오늘의 물건이 드는 사건은 eras 를 지금 현실 · 역사의 자리(+ 무대 · 환상)로, 불꽃놀이 · 유리창 · 책은 worlds 로 판타지 · 메카의 세계 안에만, 풍등은 삼국시대만(오늘 · 판타지 · 메카 컷의 OBJECTS 줄 「종이 등 없음」 과 부딪친다) + 무리 사건 28 — 역할 넷 · 세력 넷마다 셋(책사 — 말한 대로 바뀐 바람에 모자가 날아간다 · 무장 — 굴러오는 수레를 한 손으로 세운다 · 오 — 떠나는 배에 뛰어오른다 · 촉 — 끊어진 짚신 끈 · 복숭아꽃 아래 잔 …)과 장수 넷(제갈량 공성 · 장비 고함 · 여포 먼 던지기 · 초선 구름 뒤 달), 노출을 일으키는 사건은 없다) · 틀 12(event_templates — 포켓몬공방 그대로, 큰 물건(고쟁 · 비파 · 바둑판 · 빨래 …)은 not_rx 로 뺌) · event_prop_skip(그 장수의 물건 · 갑옷 · 괄호 긴 설명 소품) · event_modern(삼국시대 · 판타지의 세계 안 컷엔 이 낱말이 든 사건 — 틀의 소품까지 — 없이) · 풀이 note_events · note_event_templates
