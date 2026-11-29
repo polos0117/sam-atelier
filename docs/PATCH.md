@@ -1,5 +1,7 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-29 · claude · 생성기 낱말 — 새 옷 특징 · 카메라 사유
+- lib/words.js — 2026-11-27 에 더한 옷 특징(allure · undies · heels · legwear · 그 앞의 underlayer)과 카메라 프레이밍 사유(why.frame)의 한글 낱말이 빠져 있었다(studio.feature.* · studio.why.frame — 새 도시 설계 에이전트가 screen 검사 「생성기 콘솔」 실패로 찾았다). words.js ?v= 올림
 ## 2026-11-29 · gpt · 전종 선택 1·2·1과 일상·전용컷 27장
 - 그림 저장소 sam-atelier-img-3 — 삼국시대 1번·판타지 2번·메카 1번, 일상 21장과 악단 지휘자 전용컷 3장, 생성·검수 기록과 계획.
 - data/img.json · data/casual-index.json — 공식 등록·색인 워크플로로 세계컷 3장과 일상·전용 24줄을 반영한다.
