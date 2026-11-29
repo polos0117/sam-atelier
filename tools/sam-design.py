@@ -8,6 +8,7 @@
   python3 tools/sam-design.py approve <장수>…        시안(draft)을 확정(hand)으로 — 사용자가 「좋아」 한 장수
   python3 tools/sam-design.py redo <장수> <까닭>      다시 설계 요청 — redo 칸에 까닭. 다음 설계자가 까닭을 읽고 새 시안을 쓴다
   python3 tools/sam-design.py status                 상태별 수 · 다시 설계 요청 목록
+  python3 tools/sam-design.py reface                 외형 문구 늘리기(2026-11-29, core v9) — 그림 없는 시안 장수만: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다
   python3 tools/sam-design.py rehair                 머리 다시 나누기(2026-11-14) — 확정 · 기본 화풍 그림 장수는 두고 나머지 세 세계 머리를 47가지에서
 
 설계 상태(사용자 2026-11-02 「손 설계가 마음에 안 들면 다시 설계」 · 「가로 진행」 — 시안 상태로도 그린다):
@@ -123,10 +124,10 @@ SKIN_SOUTH = ['golden_tan', 'bronze', 'deep_brown']
 AXES = {
  'age': ['early_20s', 'mid_20s', 'late_20s'],   # 2026-11-08 사용자 「장수들 기본 나이 설계를 지금보다 한단계 어리게」 — early_30s 를 뺐다(있던 장수는 한 단계씩 내림)
  'eye_size': ['small', 'medium', 'large'], 'eye_tilt': ['up', 'level', 'down'],
- 'mark': ['bare', 'mole_eye', 'winged_liner', 'red_lip', 'freckles', 'blush', 'smoky', 'gloss', 'scar', 'dark_lip'],
- 'brows': ['straight_thick', 'arched_thin', 'soft_round', 'angled_sharp', 'low_heavy', 'feathered', 'straight_thin', 'high_arched'],
- 'nose': ['small_button', 'straight_narrow', 'aquiline', 'broad_soft', 'upturned', 'high_bridge', 'petite_straight'],
- 'lips': ['full_wide', 'thin_long', 'small_bow', 'heart_full', 'plush_pout', 'thin_bow', 'soft_medium'],   # wide_smile(크게 웃는 입)은 뺐다 — 2026-11-03 「호탕하게 웃는 얼굴은 빼자」
+ 'mark': ['bare', 'mole_eye', 'winged_liner', 'red_lip', 'freckles', 'blush', 'smoky', 'gloss', 'scar', 'dark_lip', 'sun_kissed', 'mole_cheek'],   # 2026-11-29 core v9 — 보조개는 없다
+ 'brows': ['straight_thick', 'arched_thin', 'soft_round', 'angled_sharp', 'low_heavy', 'feathered', 'straight_thin', 'high_arched', 'straight_short', 'thick_arched', 'faint'],
+ 'nose': ['small_button', 'straight_narrow', 'aquiline', 'broad_soft', 'upturned', 'high_bridge', 'petite_straight', 'snub', 'pointed_tip'],
+ 'lips': ['full_wide', 'thin_long', 'small_bow', 'heart_full', 'plush_pout', 'thin_bow', 'soft_medium', 'm_lip', 'downturned', 'cat_mouth'],   # wide_smile(크게 웃는 입)은 뺐다 — 2026-11-03 「호탕하게 웃는 얼굴은 빼자」
 }
 PER_WORLD = {
  'hair': ['long_straight', 'long_wavy', 'ponytail', 'braids', 'voluminous', 'side_swept', 'bob', 'twin_tails', 'short_crop', 'updo_bun',
@@ -136,8 +137,8 @@ PER_WORLD = {
           'drill_curls', 'giant_twin_tails', 'giant_braid', 'floor_length', 'spiky_wild', 'lion_mane', 'jellyfish_cut', 'windswept_long', 'triple_tails', 'horn_locks',
           'undercut_sweep', 'asymmetric_bob', 'mermaid_waves', 'long_curly', 'slicked_back', 'shag_layers', 'flipped_shoulder', 'finger_waves'],
  # 길고 각진 쪽(long · square_soft · angular)은 돌림에서 뺀다 — 어휘엔 남는다(2026-11-03 「손책 … 일상컷 얼굴이 길고 각지고 못생기게」)
- 'face_shape': ['oval', 'heart', 'diamond', 'round', 'v_line', 'inverted_triangle'],
- 'eyes': ['almond_wide', 'narrow_upturned', 'round_large', 'droopy_soft', 'deep_set', 'monolid_long', 'phoenix', 'hooded', 'cat', 'peach_blossom'],
+ 'face_shape': ['oval', 'heart', 'diamond', 'round', 'v_line', 'inverted_triangle', 'baby_face'],
+ 'eyes': ['almond_wide', 'narrow_upturned', 'round_large', 'droopy_soft', 'deep_set', 'monolid_long', 'phoenix', 'hooded', 'cat', 'peach_blossom', 'fox', 'doe', 'sleepy', 'double_lid'],
  'bangs': ['none', 'straight', 'side_swept', 'curtain', 'one_eye', 'parted', 'choppy', 'wispy', 'baby', 'side_locks', 'asymmetric', 'swept_back'],
 }
 
@@ -167,8 +168,9 @@ def weighted(lst, w, key, salt):
 # (사용자 2026-11-10 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」 — 문앙 eye_size small + 무협 round_large 가
 #  「smaller, narrower eyes … — large round eyes」 로 한 줄에 나갔다. tests/look-spec.cjs 가 같은 규칙을 본다)
 EYE_SIZE_FIX = {('small', 'round_large'): 'large', ('small', 'almond_wide'): 'medium',
-                ('large', 'narrow_upturned'): 'medium', ('large', 'phoenix'): 'medium', ('large', 'monolid_long'): 'medium'}
-EYE_TILT_FIX = {('down', 'narrow_upturned'): 'up', ('down', 'phoenix'): 'up', ('down', 'cat'): 'up', ('up', 'droopy_soft'): 'down'}
+                ('large', 'narrow_upturned'): 'medium', ('large', 'phoenix'): 'medium', ('large', 'monolid_long'): 'medium',
+                ('small', 'doe'): 'large', ('large', 'fox'): 'medium', ('small', 'double_lid'): 'medium'}   # 새 눈(2026-11-29 core v9)
+EYE_TILT_FIX = {('down', 'narrow_upturned'): 'up', ('down', 'phoenix'): 'up', ('down', 'cat'): 'up', ('up', 'droopy_soft'): 'down', ('down', 'fox'): 'up'}
 
 
 def fix_eye_clash(look):
@@ -267,7 +269,7 @@ def seed():
 def vocab():
     js = "global.window=global;require('./lib/prompt-spec.js');require('./lib/look-spec.js');const T=window.AtelierSpec;" \
          "const F=T.FACE_DESIGN||{};const o={};for(const k in T.VOCAB_EN)o[k]=Object.keys(T.VOCAB_EN[k]);" \
-         "for(const k of ['age','impression','skin_tone','eye_size','eye_tilt','mark','bangs'])o[k]=Object.keys(F[k]||{});o.expr=Object.keys(T.EXPRESSION_DETAIL||{});" \
+         "for(const k of ['age','impression','skin_tone','eye_size','eye_tilt','mark','bangs','cheeks','eye_spacing','eye_detail'])o[k]=Object.keys(F[k]||{});o.expr=Object.keys(T.EXPRESSION_DETAIL||{});" \
          "console.log(JSON.stringify(o))"
     return json.loads(subprocess.check_output(['node', '-e', js], cwd=ROOT))
 
@@ -487,6 +489,76 @@ def rehair():
         ' '.join('%s %d' % x for x in sorted(cnt.items(), key=lambda x: -x[1])[:6])))
 
 
+# ── 외형 문구 늘리기(2026-11-29) ─────────────────────────────────────────────────────
+# 사용자 「얼굴이 다 비슷비슷한 느낌」 → 시험 → 「e넣고 2번만 먼저하자」 → 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」(core v9).
+# 그림이 하나도 없는 시안 장수만(확정 · 그림 있는 장수는 기록과 맞아야 해 그대로). 설계 의도(why · 요약 글)를 해치지 않게
+# 비슷한 옛 값만 새 값으로 다듬고(REFINE — 장수 열쇠로 정한 몫만), 새 칸 셋(광대 · 눈 간격 · 눈매 디테일)은 얼굴형 · 인상에 맞춰 더한다.
+REFINE = {   # 칸: {옛 값: [(새 값, 몫 %)]}
+ 'eyes': {'narrow_upturned': [('fox', 50)], 'cat': [('fox', 30)], 'round_large': [('doe', 60)], 'hooded': [('sleepy', 60)],
+          'almond_wide': [('double_lid', 40)], 'droopy_soft': [('sleepy', 25)]},
+ 'face_shape': {'round': [('baby_face', 50)]},
+ 'brows': {'straight_thin': [('straight_short', 50)], 'high_arched': [('thick_arched', 40)], 'arched_thin': [('faint', 30)], 'soft_round': [('faint', 20)]},
+ 'nose': {'small_button': [('snub', 50)], 'petite_straight': [('pointed_tip', 40)], 'high_bridge': [('pointed_tip', 40)]},
+ 'lips': {'soft_medium': [('downturned', 35), ('cat_mouth', 35)], 'heart_full': [('m_lip', 40)], 'small_bow': [('m_lip', 30)], 'thin_bow': [('cat_mouth', 30)]},
+ 'mark': {'bare': [('sun_kissed', 30)], 'blush': [('sun_kissed', 30)], 'mole_eye': [('mole_cheek', 30)]},
+}
+# 광대는 세계마다(얼굴형이 세계마다 다르다) — 얼굴형 글에 이미 광대 · 볼이 있는 것(round · baby_face · diamond · inverted_triangle · angular)은 더하지 않는다
+CHEEK_OF = {'heart': ['high'], 'v_line': ['lean'], 'long': ['lean', 'high'], 'square_soft': ['high'], 'oval': ['high', 'full', 'lean']}
+SOFT_IMP = {'cute', 'innocent', 'cheerful', 'soft', 'shy', 'coquettish', 'boyish', 'dreamy', 'wistful'}
+SHARP_IMP = {'sharp', 'fierce', 'icy', 'cool', 'stoic', 'haughty', 'femme_fatale', 'rugged', 'regal'}
+LIDS_IMP = {'languid', 'decadent', 'seductive', 'mature', 'femme_fatale', 'mysterious', 'provocative', 'glamorous'}
+
+
+def refine(axis, v, key):
+    r = hkey(key + '|' + axis) % 100
+    for new, pct in REFINE.get(axis, {}).get(v, []):
+        if r < pct: return new
+        r -= pct
+    return v
+
+
+def reface():
+    """그림 없는 시안 장수 — 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다(한 번만 — 새 칸이 있으면 건너뛴다)"""
+    d = load()
+    img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
+    todo = [g for g in d['generals'] if g.get('designed') == 'draft' and not img.get(g['key']) and not g['look'].get('reface')]
+    cnt = {}
+    for g in todo:
+        k, lk = g['key'], g['look']; f = lk['face']; imp = f.get('impression'); notes = []
+        for axis in ('brows', 'nose', 'lips', 'mark'):
+            nv = refine(axis, f.get(axis), k)
+            if nv != f.get(axis): notes.append('%s %s→%s' % (axis, f.get(axis), nv)); f[axis] = nv; cnt[nv] = cnt.get(nv, 0) + 1
+        for w in WORLDS:
+            fw = lk['worlds'][w]['face']
+            for axis in ('face_shape', 'eyes'):
+                nv = refine(axis, fw.get(axis), k + '|' + w)
+                others = [(lk['worlds'][o]['silhouette'].get('hair'), lk['worlds'][o]['face'].get('face_shape'), lk['worlds'][o]['face'].get('eyes')) for o in WORLDS if o != w]
+                trial = dict(fw, **{axis: nv})
+                if nv != fw.get(axis) and (lk['worlds'][w]['silhouette'].get('hair'), trial.get('face_shape'), trial.get('eyes')) not in others:
+                    notes.append('%s %s %s→%s' % (w, axis, fw.get(axis), nv)); fw[axis] = nv; cnt[nv] = cnt.get(nv, 0) + 1
+        if hkey(k + '|v9') % 100 < 65:
+            for w in WORLDS:
+                fw = lk['worlds'][w]['face']; opts = CHEEK_OF.get(fw.get('face_shape'))
+                if opts:
+                    fw['cheeks'] = opts[hkey(k + '|ck|' + w) % len(opts)]; notes.append('%s cheeks %s' % (w, fw['cheeks'])); cnt['cheeks:' + fw['cheeks']] = cnt.get('cheeks:' + fw['cheeks'], 0) + 1
+        r2 = hkey(k + '|sp') % 100
+        if r2 < 40:
+            f['eye_spacing'] = 'wide' if imp in SOFT_IMP else 'close' if imp in SHARP_IMP else ['close', 'wide'][hkey(k + '|sp2') % 2]
+        r3 = hkey(k + '|dt') % 100
+        eyes_all = {lk['worlds'][w]['face'].get('eyes') for w in WORLDS}
+        if r3 < 55:
+            det = 'aegyo_sal' if imp in SOFT_IMP else 'heavy_lids' if imp in LIDS_IMP else 'long_lashes'
+            if det == 'heavy_lids' and eyes_all & {'doe', 'round_large'}: det = 'long_lashes'
+            f['eye_detail'] = det
+        for a in ('eye_spacing', 'eye_detail'):
+            if f.get(a): notes.append('%s %s' % (a, f[a])); cnt[a + ':' + f[a]] = cnt.get(a + ':' + f[a], 0) + 1
+        lk['reface'] = '2026-11-29'   # 다시 돌려도 두 번 다듬지 않는다
+        fix_eye_clash(lk)
+        lk['why'] = (lk.get('why') or '') + ' · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — ' + (', '.join(notes) or '그대로')
+    save(d)
+    print('외형 문구 늘리기 — 시안(그림 없음) %d명 · %s' % (len(todo), ' '.join('%s %d' % x for x in sorted(cnt.items(), key=lambda x: -x[1]))))
+
+
 def status():
     d = load(); gs = d['generals']
     for st in STATES:
@@ -503,4 +575,4 @@ if __name__ == '__main__':
     elif cmd == 'redo':
         redo(sys.argv[2], ' '.join(sys.argv[3:]))
     else:
-        {'seed': seed, 'check': check, 'status': status, 'rehair': rehair}[cmd]()
+        {'seed': seed, 'check': check, 'status': status, 'rehair': rehair, 'reface': reface}[cmd]()

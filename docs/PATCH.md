@@ -1,5 +1,13 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-29 · claude · 외형 문구 늘리기(core v9) — 새 값 · 광대 · 눈 간격 · 눈매 디테일
+- lib/look-spec.js · lib/prompt-spec.js — 사용자 「e넣고 2번만 먼저하자」 → 시험 H → 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」. 어휘 새 열쇠(눈 fox · doe · sleepy · double_lid, 눈썹 straight_short · thick_arched · faint, 코 snub · pointed_tip, 입 m_lip · downturned · cat_mouth, 얼굴형 baby_face, 표식 sun_kissed · mole_cheek)와 FACE_DESIGN 새 칸 cheeks · eye_spacing · eye_detail(param 셋). 글은 core v9 블록
+- lib/prompt-sam.js — 얼굴 줄에 광대(얼굴형 뒤) · 눈 간격 · 눈매 디테일(눈 뒤). 칸 꼴(kv) 얼굴 목록도 같이. 비면 그대로라 그린 장수 지시문은 안 바뀐다
+- tools/sam-design.py — 돌림 목록에 새 값, 눈 부딪침 표(doe · fox · double_lid), reface — 그림 없는 시안 132명만 비슷한 옛 값을 새 값으로 다듬고(장수 열쇠로 정한 몫) 광대는 세계마다 얼굴형에 맞춰 · 눈 간격 · 눈매 디테일은 인상에 맞춰 더했다(look.reface · why 에 적음)
+- data/sam-design.json — reface 결과(시안 132명). 확정 16 · 그림 있는 시안 222명은 그대로
+- tests/look-spec.cjs — 새 칸 셋 · 눈 크기 보통 빈 글(core v8)도 어휘로 본다
+- prompt.html · promptapi.html — ?v=face9
+
 ## 2026-11-29 · claude · 얼굴 틀 줄 순화 · core v8
 - data/style.json · lib/prompt-spec.js — 세계 그림 얼굴 틀 줄 「작고 부드러운 얼굴 · 짧은 중안부 · 1.3배」 → 「길거나 무겁지 않되 윤곽은 Face 줄대로」(사용자 2026-11-29 「얼굴이 다 비슷비슷한 느낌」 → 네 공방 시험 A~G(72장) → 「e로 할건데」 → 「e넣고 2번만 먼저하자」). 짧은 판은 「긴 얼굴 · 긴 턱 아님」 을 남겼다. 일상컷(첨부 그림 따름)은 그대로
 - lib/prompt-spec.js · lib/look-spec.js — core v8 블록(얼굴 낱말)
