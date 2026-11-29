@@ -1,5 +1,10 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-29 · claude · 얼굴 틀 줄 순화 · core v8
+- data/style.json · lib/prompt-spec.js — 세계 그림 얼굴 틀 줄 「작고 부드러운 얼굴 · 짧은 중안부 · 1.3배」 → 「길거나 무겁지 않되 윤곽은 Face 줄대로」(사용자 2026-11-29 「얼굴이 다 비슷비슷한 느낌」 → 네 공방 시험 A~G(72장) → 「e로 할건데」 → 「e넣고 2번만 먼저하자」). 짧은 판은 「긴 얼굴 · 긴 턱 아님」 을 남겼다. 일상컷(첨부 그림 따름)은 그대로
+- lib/prompt-spec.js · lib/look-spec.js — core v8 블록(얼굴 낱말)
+- prompt.html · promptapi.html — ?v=face8
+
 ## 2026-11-29 · claude · 배 위에선 물속 자세 없음 · 일상컷 몸 줄
 - data/casual-tree-v2.json — 사용자 「고쳐줘」(새 도시 설계 에이전트가 남긴 공용 틀 문제 셋): 장소 특징 aboard(배 · 탈것 위)를 카약 · 래프트 · 바나나보트 · 오리배 · 운하 곤돌라 · 뱃놀이에, 물에 몸 담그기 · 물에 뜨기 · 헤엄 · 물속에 떠 있기 · 의자 거꾸로 앉기 자세에 not_has ['aboard'](암스테르담 운하 배에서 「물에 몸 담그기」 가 뽑혔다). 물 특징(water)은 배 옆 물에 손 담그기 때문에 둔다
 - lib/prompt-spec.js — 일상컷 몸 줄 「following her curvy figure — a slim waist and rounded hips」 → 「following her own figure exactly as in the attached image — her build and proportions unchanged」: 체형이 슬림 글래머 · 늘씬 · 탄탄인 사람에게도 「curvy」 가 붙었다. prompt-spec ?v= 올림
