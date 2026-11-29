@@ -1,0 +1,214 @@
+/* 일상컷 사건(2026-11-29 — 포켓몬공방에서 옮겼다, 사용자 「다른 공방에도 적용해줘」).
+   node tests/casual-events.cjs [--against <커밋>]
+   - 표(data/casual-tree-v2.json events · event_kinds · event_templates · event_modern): 열쇠가 안 겹치고, 종류 · 표정 · 장소 특징 · 장소 · 묶음 · 날씨 · 시간대 · 프레이밍 · 시대 · 세계 · 무리가 다 있는 값,
+     영어 칸에 한글이 없다. 종류마다 사건, 필수 갈래(란제리풍 · 수영복 · 역할극)마다 사건, 역할 넷 · 세력 넷마다 무리 사건 둘 이상, 장소 대부분에 고를 사건이 있다.
+     오늘의 물건이 드는 사건은 삼국시대 · 판타지의 「세계 안」 컷에 못 든다
+   - 계획기(tools/casual-plan.cjs eventize): 일곱 장 묶음의 계획 장면 사건 EVENT_N 장까지(넓은 컷 · 상황 노출 · 순간 · 코스프레 · 자유 설계와 안 겹침), 자유 설계 칸엔 사건 종류,
+     묶음의 사건 컷 EVENT_TOTAL 장까지 · 평균은 일곱 장의 반쯤, 한 묶음 안 종류 안 겹침, 무리 사건은 그 장수에게만 · 두 장까지, 묶음 규칙(check) 통과, 기록 · --check · 쓴 횟수(sceneUsage)
+   - 지시문(lib/prompt-sam.js): 사건 컷엔 EVENT · ACTION · 사건 시선 줄이 있고 자세 · 받침 · 손 · 소품 · 다리 · 돌아보기 줄이 없다, 표정은 분명하게, 주변의 반응(world),
+     자유 설계 칸엔 사건 종류 주문(덩어리 안 — api-draw 의 틀 검사가 지킨다), 다른 컷은 그대로(화풍 꼴마다).
+     --against <커밋> 이면 그 커밋의 조립부(lib/prompt-spec.js · lib/prompt-sam.js)로도 지어 사건 없는 컷의 지시문이 글자 하나 안 바뀌었나 본다(바꾼 날의 증명 — 평소엔 안 돈다) */
+'use strict';
+const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), os = require('node:os'), vm = require('node:vm'), cp = require('node:child_process');
+const ROOT = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+const C = require('../tools/casual-plan.cjs');
+const load = src => { const ctx = { window: {}, console }; vm.createContext(ctx); for (const [f, s] of src) vm.runInContext(s, ctx, { filename: f }); ctx.window.AtelierGameCosplay = JSON.parse(read('data/game-cosplay.json')); return ctx.window; };
+const LIBS = ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-sam.js'];
+const W = load(LIBS.map(f => [f, read(f)])), P = W.AtelierPrompt, T = W.AtelierSpec, C2 = W.AtelierCasualTreeV2;
+const D = JSON.parse(read('data/sam-design.json')), S = JSON.parse(read('data/style.json'));
+const tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json'));
+const t = C2.make(tree2, tree), EV = tree2.events, KD = tree2.event_kinds, kinds = KD.map(k => k.key), TP = tree2.event_templates;
+const MODERN = new RegExp(tree2.event_modern, 'i'), WORLDS = ['samguk', 'fantasy', 'mecha'];
+const ROLES = Object.keys(D.roles), FACTIONS = D.factions.map(f => f.key), GENERALS = D.generals.map(g => g.key);
+
+/* 1. 표 */
+{
+  const HAN = /[가-힣]/, places = C2.allPlaces(t).map(p => p.key), groups = new Set(C2.allPlaces(t).map(p => p.group)), feats = Object.keys(tree2.has);
+  const exprs = Object.keys(tree2.expressions), weathers = [''].concat(tree2.weather.map(w => w.key)), times = [''].concat(T.CASUAL.times.map(x => x.key)), frames = Object.keys(tree2.frames), eras = tree.eras.map(e => e.key);
+  assert.equal(kinds.length, 9, '종류 아홉(포켓몬공방과 같다)');
+  assert.equal(new Set(kinds).size, kinds.length, '종류 열쇠가 겹친다'); assert.equal(new Set(EV.map(r => r.key)).size, EV.length, '사건 열쇠가 겹친다');
+  for (const k of KD) assert(k.ko && HAN.test(k.ko) && k.en && !HAN.test(k.en), '종류 ' + k.key + ' 이름');
+  const rowOk = (r, w) => {
+    assert(kinds.includes(r.kind), w + ' 종류 ' + r.kind);
+    assert(r.exprs && r.exprs.length >= 2 && r.exprs.every(e => exprs.includes(e)), w + ' 표정 ' + r.exprs);
+    assert(r.exprs.some(e => !C.EXPR_EVENT_SKIP.includes(e)), w + ' 일상컷에 쓸 표정이 하나는 있어야 한다');
+    for (const k of ['needs', 'needs_any', 'not_has']) for (const f of r[k] || []) assert(feats.includes(f), w + ' 장소 특징 ' + f);
+    for (const p of r.places || []) assert(p[0] === '@' ? groups.has(p.slice(1)) : places.includes(p), w + ' 장소 ' + p);
+    for (const x of r.weather || []) assert(weathers.includes(x), w + ' 날씨 ' + x);
+    for (const x of r.times || []) assert(times.includes(x), w + ' 시간대 ' + x);
+    for (const x of r.frames || []) assert(frames.includes(x), w + ' 프레이밍 ' + x);
+    for (const x of r.eras || []) assert(eras.includes(x), w + ' 시대 ' + x);
+    for (const x of r.worlds || []) assert(WORLDS.includes(x), w + ' 세계 ' + x);
+    for (const x of r.ofams || []) assert(tree.required.outfits.includes(x), w + ' ofams ' + x);
+    for (const x of r.types || []) assert(ROLES.includes(x) || FACTIONS.includes(x) || GENERALS.includes(x), w + ' 무리 ' + x);
+    assert((r.weather || ['']).includes('') && (r.times || ['']).includes(''), w + ' 날씨 · 시간대 조건엔 빈 값이 있어야 한다(계획기가 안 맞으면 비운다)');
+  };
+  for (const r of EV) {
+    const w = '사건 ' + r.key;
+    rowOk(r, w);
+    assert(r.ko && HAN.test(r.ko) && r.en && !HAN.test(r.en) && !/[.]$/.test(r.en) && (!r.world || (!HAN.test(r.world) && !/[.]$/.test(r.world))), w + ' 글(영어 칸에 한글 · 끝 마침표 없음)');
+    /* 넓은 컷에서 그 장소의 시대로 고를 곳이 하나는 있다 */
+    const sub = { types: r.types || [] }, can = C2.allPlaces(t).filter(p => tree2.places[p.key]).some(p => (p.eras || ['now']).some(era => C2.eventOk(t, { place: p.key, era, frame: 'environmental', ofam: (r.ofams || [''])[0], weather: '', time: '' }, r, sub)));
+    assert(can, w + ' — 고를 장소가 없다');
+  }
+  for (const k of kinds) assert(EV.filter(r => r.kind === k).length >= 3, '종류 ' + k + ' 의 사건이 셋은 돼야 돌려 쓴다');
+  for (const o of tree.required.outfits) assert(EV.filter(r => (r.ofams || []).includes(o)).length >= 8, '필수 갈래 ' + o + ' 의 사건');
+  /* 무리 사건(types) — 역할 넷 · 세력 넷마다 둘 이상, 다른 장수에겐 안 된다 */
+  for (const k of [...ROLES, ...FACTIONS]) assert(EV.filter(r => (r.types || []).includes(k)).length >= 2, '무리 ' + k + ' 사건');
+  { const r = EV.find(x => (x.types || []).includes('strategist')), cc = { place: 'street_park', era: 'now', ofam: 'everyday', frame: 'environmental', weather: '', time: '' };
+    assert(C2.eventOk(t, cc, r, { types: ['strategist', 'wei', '조조'] }) && !C2.eventOk(t, cc, r, { types: ['general', 'wei', '조조'] }) && !C2.eventOk(t, cc, r, null), '무리가 다르면 무리 사건 안 됨'); }
+  /* 틀(event_templates) — {prop} 은 한국어 칸에, {her} 는 영어 칸에. 틀마다 풀린 사건이 있다 */
+  assert(TP.length >= 10 && new Set(TP.map(x => x.key)).size === TP.length && TP.every(x => !EV.some(r => r.key === x.key)), '틀 열쇠');
+  for (const tp of TP) {
+    rowOk(tp, '틀 ' + tp.key);
+    assert(/\{prop\}/.test(tp.ko) && /\{her(_gift)?\}/.test(tp.en) && !HAN.test(tp.en), '틀 ' + tp.key);
+    const ps = tree2.props.filter(pr => C2.propFits(t, tp, pr));
+    assert(ps.length >= 2, '틀 ' + tp.key + ' 에 맞는 소품 ' + ps.length);
+    const r = C2.eventRowOf(t, tp.key + '.' + ps[0].key);
+    assert(r && r.kind === tp.kind && !/\{/.test(r.en + r.ko), '틀 풀이 ' + tp.key + ' ' + JSON.stringify(r));
+  }
+  assert(!tree2.props.filter(pr => /^her |\(/.test(pr.en)).some(pr => TP.some(tp => C2.propFits(t, tp, pr))), '그 장수의 물건 · 갑옷 · 긴 설명 소품은 틀에 안 든다(event_prop_skip)');
+  assert.equal(C2.eventRowOf(t, 'nope.cup'), null); assert.equal(C2.eventRowOf(t, TP[0].key + '.nope'), null);
+  /* 세계 — 오늘의 물건이 드는 사건은 삼국시대 · 판타지의 「세계 안」 컷에 못 든다(eras · worlds · event_modern) */
+  const nationPlaces = w => C2.allPlaces(t).filter(p => (p.eras || []).includes('nation') && tree2.places[p.key] && (!p.worlds_only || p.worlds_only.includes(w)));
+  for (const k of ['sunscreen_squirt', 'missed_stop', 'jackpot', 'burnt_toast', 'stranded', 'bag_burst', 'ice_cream_drop', 'fireworks_first', 'window_rush', 'lantern_release']) {
+    const r = EV.find(x => x.key === k); assert(r, k);
+    for (const w of ['samguk', 'fantasy'].filter(w => k !== 'lantern_release' || w !== 'samguk')) assert(!nationPlaces(w).some(p => C2.eventOk(t, { place: p.key, era: 'nation', frame: 'environmental', ofam: (r.ofams || [''])[0], weather: '', time: '' }, r, null) && C.evWorldOk(r, { era: 'nation' }, w)), k + ' 가 ' + w + ' 세계 안에 든다');
+  }
+  for (const r of EV) if (MODERN.test([r.en, r.world].join(' ')) && !(r.eras && !r.eras.includes('nation'))) assert(!C.evWorldOk(r, { era: 'nation' }, 'samguk') && !C.evWorldOk(r, { era: 'nation' }, 'fantasy'), '오늘의 물건 사건 ' + r.key);
+  assert(C.evWorldOk(EV.find(x => x.key === 'window_rush'), { era: 'nation' }, 'mecha') && !C.evWorldOk(EV.find(x => x.key === 'window_rush'), { era: 'nation' }, 'samguk'), 'worlds — 세계 안 컷은 그 세계에만');
+  /* 장소마다 고를 사건 — 넓은 컷 기준(아이들 장소 · 동물 돌봄 장소는 계획기가 뺀다) */
+  const here = C2.allPlaces(t).filter(p => tree2.places[p.key] && !C2.placeHas(t, p.key).includes('k_kids') && !C2.companionAt(t, p.key)).map(p => EV.filter(r => !r.ofams && !r.types && C2.eventOk(t, { place: p.key, era: (p.eras || ['now'])[0], frame: 'environmental', weather: '', time: '' }, r, null)).length);
+  assert(here.filter(n => n >= 1).length / here.length > 0.95 && here.filter(n => n >= 3).length / here.length > 0.8, '장소 대부분에 사건이 셋은 있어야 한다 — ' + here.filter(n => !n).length + ' 곳 없음');
+  assert.deepEqual([...C.EVENT_FRAMES], ['environmental', 'full_body', 'three_quarter']);
+}
+
+/* 2. 계획기 */
+const KEYS = ['조조', '제갈량', '장비', '손권', '초선', '향총'], FULL = [1, 2, 3, 4, 5, 6, 7];
+const plans = [], totals = [], planned = [], seen = [];
+let traitN = 0, reqN = 0, tplN = 0, ofN = 0;
+for (const key of KEYS) {
+  const card = C.cardOf(key), sub = C.subjectOf(card), mine = [];
+  assert.deepEqual(sub.types, [card.c.general.role, card.c.general.faction, key], key + ' 무리 — 역할 · 세력 · 장수');
+  for (const w of card.worlds) {
+    card.world = w;
+    const res = C.plan(card, FULL, [], { seed: 4, others: mine.slice() }), cuts = res.cuts, tag = key + ' ' + w + ' ';
+    assert.deepEqual(C.check(cuts, card, [], mine), [], tag + '묶음 규칙');
+    const ev = cuts.filter(c => c.event), fk = cuts.filter(c => c.evkind);
+    assert(ev.length <= C.EVENT_N && ev.length + fk.length <= C.EVENT_TOTAL, tag + '사건 컷 수 ' + ev.length + ' + ' + fk.length);
+    assert(ev.filter(c => C.requiredType(c)).length <= C.REQ_EVENT_MAX, tag + '필수 갈래 컷 사건');
+    assert(ev.filter(c => (C.evRow(c.event) || {}).types).length <= C.TYPE_EVENT_MAX, tag + '무리 사건은 두 장까지');
+    for (const c of ev) {
+      const r = C.evRow(c.event), at = tag + c.n + '번 ';
+      assert(r, at + '표에 없는 사건 ' + c.event);
+      assert(C.EVENT_FRAMES.includes(c.frame), at + '사건 컷은 넓은 프레이밍 — ' + c.frame);
+      assert(!c.situ && !c.moment && !c.ofree && !c.cosplay && c.ofam !== 'costume' && c.ofam !== C.COS_FAM && !c.evkind, at + '사건은 상황 노출 · 순간 · 자유 설계 · 코스프레 · 무대 의상과 안 겹친다');
+      assert(C2.eventOk(t, c, r, sub) && C.evWorldOk(r, c, w), at + '그 장소 · 날씨 · 시간대 · 세계에 되는 사건 — ' + c.event + ' @ ' + c.place + ' ' + (c.weather || '-') + ' ' + (c.time || '-'));
+      assert(!r.types || r.types.some(x => sub.types.includes(x)), at + '무리 사건은 그 장수에게만 — ' + c.event);
+      assert(!c.expr || (r.exprs.includes(c.expr) && !C.EXPR_EVENT_SKIP.includes(c.expr)), at + '표정은 사건의 exprs 에서 — ' + c.expr);
+      if (c.era === 'nation' && w !== 'mecha') assert(!MODERN.test([r.en, r.world].join(' ')), at + w + ' 세계 안에 오늘의 물건 — ' + r.en);
+      if (r.types) traitN++; if (C.requiredType(c)) reqN++; if (c.event.includes('.')) tplN++; if (r.ofams) ofN++;
+      seen.push(C.evFamily(c.event));
+    }
+    for (const c of fk) assert(c.ofree && kinds.includes(c.evkind) && !c.event, tag + c.n + '번 사건 종류는 자유 설계 칸에만');
+    const ks = [...ev, ...fk].map(C.evKind);
+    assert.equal(new Set(ks).size, ks.length, tag + '한 묶음 안에서 사건 종류가 안 겹친다 — ' + ks);
+    totals.push(ev.length + fk.length); planned.push(ev.length);
+    plans.push({ key, w, card: { ...card }, cuts }); mine.push(...cuts);
+  }
+}
+const avg = totals.reduce((a, b) => a + b, 0) / totals.length;
+assert(avg >= 0.4 * 7 && avg <= 0.6 * 7 && Math.min(...totals) >= 2, '사건 컷은 일곱 장의 반쯤(40 ~ 60%) — ' + totals.join(''));
+assert(planned.filter(n => n >= 1).length >= planned.length * 0.8, '계획 장면 사건이 묶음 대부분에 — ' + planned.join(''));
+assert(traitN >= KEYS.length && reqN >= KEYS.length && tplN >= 2, '무리 사건 ' + traitN + ' · 필수 갈래 컷 사건 ' + reqN + ' · 틀 사건 ' + tplN);
+assert(new Set(seen).size >= seen.length * 0.8, '사건이 퍼진다 — 서로 다른 사건 ' + new Set(seen).size + ' / ' + seen.length);
+/* 일곱 장이 아닌 묶음(옛 여섯 장 · 몇 칸만)엔 사건을 안 얹는다 */
+{ const card = C.cardOf('관우'); card.world = 'samguk'; assert(!C.plan(card, [1, 2, 3, 4, 5, 6], [], { seed: 2 }).cuts.some(c => c.event || c.evkind), '여섯 칸 계획엔 사건 없음'); }
+/* 묶음 규칙이 사건 칸을 본다 */
+{ const { card, cuts } = plans.find(p => p.cuts.some(c => c.event)), c = cuts.find(x => x.event), alt = cuts.find(x => !x.event && !x.ofree);
+  card.world = plans.find(p => p.cuts === cuts).w;
+  const errs = x => C.check(cuts.map(y => y === c ? { ...c, ...x } : y), card, []);
+  assert(errs({ event: 'nope_event' }).some(e => /표에 없다/.test(e)), '없는 사건');
+  assert(errs({ situ: 'wet' }).some(e => /사건은 자유 설계/.test(e)), '사건 + 상황 노출');
+  assert(errs({ expr: 'bored' }).some(e => /표정 bored/.test(e)), '사건에 안 맞는 표정');
+  assert(errs({ evkind: 'weather' }).some(e => /사건 종류 weather 는 자유 설계 칸에만/.test(e)), '사건 종류는 자유 설계 칸에만');
+  assert(C.check(cuts.map(y => y === alt ? { ...alt, event: c.event } : y), card, []).some(e => /^사건 |^사건 종류 /.test(e) || /안 된다/.test(e)), '같은 사건 두 번 · 넓지 않은 컷의 사건');
+  const free = cuts.find(x => x.ofree && !x.evkind) || cuts.find(x => x.ofree), other = [...cuts].map(C.evKind).filter(Boolean)[0];
+  if (free && other) assert(C.check(cuts.map(y => y === free ? { ...free, evkind: other } : y), card, []).some(e => /사건 종류/.test(e)), '한 묶음 안 같은 사건 종류'); }
+/* 기록 · --check · 쓴 횟수 — 사건 · 사건 종류가 기록 장면에 남고, 옛 컷으로 읽어도 묶음 규칙을 통과하고, 다른 장수의 쓴 횟수로 센다 */
+{
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'casual-events-'));
+  try {
+    const p0 = plans.find(p => p.cuts.some(c => c.event) && p.cuts.some(c => c.evkind)), dir = path.join(tmp, p0.key);
+    fs.mkdirSync(dir, { recursive: true });
+    const card = C.cardOf(p0.key); card.world = p0.w;
+    for (const c of p0.cuts) { const rec = C.record(card, p0.w, c); assert.equal(rec.scene.event || '', c.event || '', '기록 장면에 사건'); assert.equal(rec.scene.evkind || '', c.evkind || '', '기록 장면에 사건 종류'); fs.writeFileSync(path.join(dir, `${p0.w}-casual${c.n}.${C.STYLE}-ui.json`), JSON.stringify(rec)); }
+    const back = C.oldCuts(dir, card, p0.w);
+    assert.deepEqual(back.filter(c => c.event).map(c => c.event).sort(), p0.cuts.filter(c => c.event).map(c => c.event).sort(), '옛 컷으로 읽어도 사건');
+    assert.deepEqual(C.check(back.map(c => ({ ...c, old: false })), card, []), [], '--check — 기록 묶음이 규칙을 통과');
+    const out = cp.spawnSync(process.execPath, [path.join(ROOT, 'tools/casual-plan.cjs'), p0.key, '--world', p0.w, '--check', dir], { encoding: 'utf8' });
+    assert.equal(out.status, 0, '--check 도구 ' + out.stdout.slice(-400));
+    assert(/ · 사건 /.test(out.stdout) && / · 사건 종류 /.test(out.stdout), '계획 줄에 사건 · 사건 종류');
+    const u = C.sceneUsage(tmp, '');
+    assert.equal(Object.values(u.event).reduce((a, b) => a + b, 0), p0.cuts.filter(c => c.event).length, '쓴 횟수 — 사건');
+    assert.equal(Object.values(u.evkind).reduce((a, b) => a + b, 0), p0.cuts.filter(c => c.event || c.evkind).length, '쓴 횟수 — 사건 종류(자유 설계 칸까지)');
+    /* 쓴 사건은 뒤로 — 같은 장수 · 세계를 그 쓴 횟수로 다시 짜면 앞서 쓴 사건이 덜 나온다 */
+    const heavy = { place: {}, event: Object.fromEntries(EV.map(r => [r.key, 0]).concat(p0.cuts.filter(c => c.event).map(c => [C.evFamily(c.event), 50]))) };
+    const again = C.plan(card, FULL, [], { seed: 4, usage: heavy }).cuts.filter(c => c.event).map(c => C.evFamily(c.event));
+    assert(again.filter(k => heavy.event[k]).length < Math.max(1, p0.cuts.filter(c => c.event).length), '많이 쓴 사건은 뒤로 — ' + again);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+
+/* 3. 지시문 — 화풍 꼴마다(줄 꼴 · 2.5 API · 짧은 판 · 칸 꼴 · 자연판). 사건 컷 · 자유 설계 칸 · 보통 컷 */
+const BODY = /^(POSTURE|SUPPORT|RIGHT HAND|LEFT HAND|BOTH HANDS|PROP|LEGS|LOOK-BACK|Small moment): /m;
+const styleKeys = [S['default'], 'api25', ...Object.keys(S.styles)].filter((k, i, a) => S.styles[k] && a.indexOf(k) === i);
+const forms = {};
+for (const { key, w, cuts } of plans) {
+  for (const st of styleKeys) {
+    const make = c => { const { n, ...sc } = c; return P.buildCasual(D, S, key, sc, { world: w, style: st, tree, tree2, n }); };
+    for (const c of cuts) {
+      const p = make(c), at = key + ' ' + w + ' ' + c.n + '번 ' + st + ' ';
+      if (c.event) {
+        const r = C.evRow(c.event);
+        forms[st] = (forms[st] || 0) + 1;
+        assert(p.includes(T.CASUAL.eventLine.replace('{event}', r.en)) && p.includes(T.CASUAL.eventAction), at + 'EVENT · ACTION 줄\n' + p);
+        assert(!BODY.test(p), at + '사건 컷엔 자세 · 받침 · 손 · 소품 · 다리 · 돌아보기 · 순간 줄이 없다 — ' + (p.match(BODY) || [''])[0]);
+        const gz = p.match(/^GAZE: .*$/gm) || [];
+        assert(gz.length === 1 && gz[0] === T.CASUAL.eventGaze, at + '시선 줄은 사건 시선 하나 — ' + gz);
+        assert(/^COMPOSITION: /m.test(p) && /^Place: /m.test(p) && /^Outfit/m.test(p), at + '장소 · 옷 · 구도 줄은 그대로');
+        assert(c.frame !== 'environmental' || p.includes(T.CASUAL.eventWide), at + '환경 컷은 인물이 삼분의 일까지');
+        assert(!r.world || p.includes(r.world), at + '주변의 반응(world)');
+        if (/^EXPRESSION: /m.test(p)) assert(p.includes(T.CASUAL.eventExpr.trim()) && !/Show it mildly|Keep it subtle and natural|lips softly closed/.test((p.match(/^EXPRESSION: .*$/m) || [''])[0]), at + '사건 컷 표정은 분명하게');
+        if (!c.expr) assert(!/^EXPRESSION: /m.test(p), at + '표정 줄은 사건에 맞는 표정이 있을 때만');
+      } else if (c.evkind) {
+        const kd = KD.find(k => k.key === c.evkind), line = T.FREE_DESIGN.event.replace('{kind}', kd.en), blk = P.freeBlockOf(p);
+        assert(blk && blk.split('\n').includes(line), at + '자유 설계 덩어리 안에 사건 종류 주문\n' + (blk || p).slice(0, 1500));
+        assert(!/^EVENT — /m.test(p) && !/^ACTION: she is caught/m.test(p), at + '자유 설계 칸엔 EVENT 줄 없음');
+      } else {
+        assert(!/^EVENT — /m.test(p) && !/^ACTION: she is caught/m.test(p) && !p.includes(T.CASUAL.eventGaze) && !p.includes(T.CASUAL.eventExpr.trim()) && !/^Event \(required/m.test(p), at + '보통 컷엔 사건 줄 없음');
+        if (!c.ofree && c.posture && C2.posture(t, c.posture) && !/^Create ONE finished illustration/.test(p)) assert(/^POSTURE: /m.test(p) || /POSTURE: /.test(p), at + '보통 컷은 자세 줄 그대로');
+      }
+      /* 사건 칸을 지우면 사건 없는 지시문 — 사건 줄만 바뀐다 */
+      if (c.event || c.evkind) { const q = make({ ...c, event: '', evkind: '' }); assert(!/^EVENT — |^Event \(required/m.test(q), at + '사건 칸을 비우면 사건 줄 없음'); }
+    }
+  }
+}
+assert(Object.keys(forms).length >= 5, '화풍 꼴 여럿에서 사건 컷 — ' + Object.keys(forms).join(' · '));
+/* 구조형(GPT 세션 — lib/prompt-gpt.js)도 사건 줄을 칸으로 옮긴다 */
+{ const G = require('../lib/prompt-gpt.js'), { key, w, cuts } = plans.find(p => p.cuts.some(c => c.event)), c = cuts.find(x => x.event), { n, ...sc } = c;
+  const lg = Object.keys(S.styles).find(k => { const r = S.styles[k], v = (r.versions || []).find(x => x.v === r.current) || {}; return !v.legacy25 && !v.casualLegacy && !v.casualNatural && !P.casualShortOn(S, k) && !P.sectionsOn(S, k, 'casual'); });
+  if (lg) { const g = G.casual(P.buildCasual(D, S, key, sc, { world: w, style: lg, tree, tree2, n }), {}); assert.deepEqual(g.unknown, [], '구조형 — 못 옮긴 줄'); assert(/\* Action: Event — /.test(g.text), '구조형 Action 칸에 사건'); } }
+/* --against <커밋> — 그 커밋의 조립부로 지은 지시문과 사건 없는 컷이 같다(바꾼 날의 증명) */
+const ai = process.argv.indexOf('--against');
+if (ai > 0) {
+  const sha = process.argv[ai + 1], old = load(LIBS.map(f => [f, cp.execFileSync('git', ['show', sha + ':' + f], { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 26 })])).AtelierPrompt;
+  let n = 0;
+  for (const { key, w, cuts } of plans) for (const st of Object.keys(S.styles)) for (const c of cuts) {
+    const { n: cn, ...sc } = c, plain = { ...sc }; delete plain.event; delete plain.evkind;
+    const a = P.buildCasual(D, S, key, plain, { world: w, style: st, tree, tree2, n: cn }), b = old.buildCasual(D, S, key, plain, { world: w, style: st, tree, tree2, n: cn });
+    assert.equal(a, b, key + ' ' + w + ' ' + cn + ' ' + st + ' — 사건 없는 지시문이 ' + sha + ' 와 다르다'); n++;
+  }
+  console.log('  --against ' + sha + ': 사건 없는 지시문 ' + n + ' 개가 글자 하나 안 바뀌었다');
+}
+console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개(무리 ' + EV.filter(r => r.types).length + ' · 필수 갈래 ' + EV.filter(r => r.ofams).length + ') · 틀 ' + TP.length + ' · 종류 ' + kinds.length +
+  ' · 장수 ' + KEYS.length + ' × 세계 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' — 평균 ' + avg.toFixed(1) + '/7 · 무리 ' + traitN + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ') · 묶음 규칙 · 기록 · --check · 쓴 횟수 · 지시문(화풍 ' + Object.keys(forms).length + ' 꼴 — EVENT · ACTION · 사건 시선 · 분명한 표정 · 주변 반응 · 자유 설계 사건 종류 · 보통 컷 그대로)');

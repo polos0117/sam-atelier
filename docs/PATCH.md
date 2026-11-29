@@ -1,5 +1,15 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-29 · claude · 일상컷 사건 — 이 공방에도(「무슨 일이 일어나고 있나」)
+- 사용자 「다른 공방에도 적용해줘」 — 포켓몬공방의 사건 층을 옮겼다. 장소 · 옷 · 자세는 잘게 나뉘었는데 일상컷마다 「장소 앞에서 서 있는 여자」 로 보였다(무슨 일이 일어나는지가 없었다).
+- data/casual-tree-v2.json — 끝에 사건 표: 종류 아홉(event_kinds — 포켓몬공방과 같다) · 사건 105(events — 포켓몬공방 손 사건 77 을 이 공방 장소 · 묶음에 맞추고(@arcade → arcade_hall, 없는 장소 work_train 뺌), 오늘의 물건이 드는 사건은 eras 를 지금 현실 · 역사의 자리(+ 무대 · 환상)로, 불꽃놀이 · 유리창 · 책은 worlds 로 판타지 · 메카의 세계 안에만, 풍등은 삼국시대만(오늘 · 판타지 · 메카 컷의 OBJECTS 줄 「종이 등 없음」 과 부딪친다) + 무리 사건 28 — 역할 넷 · 세력 넷마다 셋(책사 — 말한 대로 바뀐 바람에 모자가 날아간다 · 무장 — 굴러오는 수레를 한 손으로 세운다 · 오 — 떠나는 배에 뛰어오른다 · 촉 — 끊어진 짚신 끈 · 복숭아꽃 아래 잔 …)과 장수 넷(제갈량 공성 · 장비 고함 · 여포 먼 던지기 · 초선 구름 뒤 달), 노출을 일으키는 사건은 없다) · 틀 12(event_templates — 포켓몬공방 그대로, 큰 물건(고쟁 · 비파 · 바둑판 · 빨래 …)은 not_rx 로 뺌) · event_prop_skip(그 장수의 물건 · 갑옷 · 괄호 긴 설명 소품) · event_modern(삼국시대 · 판타지의 세계 안 컷엔 이 낱말이 든 사건 — 틀의 소품까지 — 없이) · 풀이 note_events · note_event_templates
+- tools/casual-plan.cjs — eventize(상황 노출 뒤 · 빛 앞): 일곱 장 묶음의 계획 장면 두세 장(씨앗으로)에 사건(필수 갈래 컷 먼저 두 장까지 · 넓은 컷 environmental · full_body · three_quarter 만 — 좁은 컷은 넓히되 묶음 규칙(check)이 새로 걸리는 것이 없을 때만 · 게임 코스프레 · 무대 의상 · 상황 노출 · 그 장수의 물건 · 무기 손질 · 아이들 장소 · 동물 돌봄 장소 컷은 뺀다), 자유 설계 칸(ofree)엔 사건 종류(evkind) — 묶음의 사건 컷 네 장까지, 한 묶음 안 종류 안 겹침, 그림 저장소 기록(sceneUsage 의 event · evkind)이 덜 쓴 것 · 같은 장수의 다른 세계가 안 쓴 것부터, 무리 사건(subject.types = 역할 · 세력 · 장수)은 두 장까지 · 첫 장만 조금 먼저, 표정은 사건의 exprs(일상컷에 어색한 것 빼고 · 묶음이 안 쓴 것, 없으면 빈 칸). eventAmbient — 사건과 안 맞는 날씨 · 시간대는 비운다. 순간(moments)은 사건 컷에 안 얹는다. check 가 사건 칸(표 · 넓은 컷 · eventOk · 세계 · 표정 · 수 · 종류 겹침)을 보고, 계획 줄에 「사건 · 사건 종류」
+- lib/prompt-sam.js · lib/prompt-spec.js(CASUAL.eventLine · eventAction · eventGaze · eventWide · eventExpr · figureEvent · eventAround, FREE_DESIGN.event) — 사건 컷은 SCENE 의 자세 · 받침 · 손 · 소품 · 다리 · 시선 · 돌아보기 · 순간 줄 대신 EVENT · ACTION · 사건 시선 줄, COMPOSITION 은 프레이밍 · 카메라 · 화면 자리만(환경 컷은 「삼분의 일까지」), 표정은 「분명하게」 꼬리(은은하게 꼬리 대신), 사건에 world 가 있으면 ONE MAIN FIGURE 줄이 figureEvent(짧은 판 · 칸 꼴 · 자연판은 Around her 한 줄). 자유 설계 칸에 사건 종류가 있으면 덩어리 안에 Event (required — kind …) 줄(api-draw 의 틀 검사가 지킨다). SCENE_V2 에 event · evkind — 기록 · api-draw · 묶음 도구가 같이 싣는다. 사건 없는 컷은 글자 하나 안 바뀐다(화풍 26 × 18 묶음 3,276 지시문 — `node tests/casual-events.cjs --against 16b58f2`)
+- lib/prompt-gpt.js — 구조형(GPT 세션)이 EVENT · ACTION · Around her 줄을 Action 칸으로
+- prompt.html · promptapi.html — prompt-spec · prompt-sam · casual-tree-v2 ?v=event1
+- tests/casual-events.cjs — 새 검사(표 · 계획기 · 묶음 규칙 · 기록 · --check · 쓴 횟수 · 지시문 화풍 꼴마다 · 구조형)
+- IMAGE_RULES.md 2절 · .claude/skills/api25/SKILL.md — 사건 컷 · 사건 종류 한 줄
+
 ## 2026-11-29 · claude · 일상컷 사건 — 풀이를 공용 모듈로
 - lib/casual-tree-v2.js(공용 모듈 sync) · tools/casual-detail.cjs(네 공방 같은 글) — 사건 풀이 · 조건 · 후보(eventRowOf · eventOk · eventCands)가 공용 모듈로 갔다(사용자 「다른 공방에도 적용해줘」 — 이 공방 사건은 다음 커밋에서). 지금은 이 공방 표에 사건이 없어 보이는 것은 그대로다.
 
