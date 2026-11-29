@@ -1,5 +1,8 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-29 · claude · 도감 장면 풀이 — 사건 컷은 사건 이름
+- tools/casual-detail.cjs — 포켓몬공방에서 고친 같은 글로 맞춤(사용자 「사건이 있는 컷에 바닥에 앉기 같은 자세 설명이 들어가 있어 … 헷갈릴거 같아」): 사건 컷이면 하는 일 = 사건 이름, 시선 · 몸 방향 · 순간은 안 싣는다. 이 공방 표엔 사건(events)이 아직 없어 보이는 것은 그대로다.
+
 ## 2026-11-29 · claude · 등록 워크플로가 고른 안(look.pick)을 적는다
 - .github/workflows/register-images.yml — 사용자 「워크플로에서 자동으로 고치게해줘. gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」. 「고른 안」 단계가 그림 저장소 기록(generation.variant)에서 설계표 look.pick 을 맞추고 data/sam-design.json 도 되커밋한다. 설계표 검사가 깨지면 설계표만 되돌리고 그림 등록은 계속한다(원소 공방과 같은 꼴). GPT 세션은 설계표를 손대지 않는다
 - tools/sam-design.py — picks --repos a,b,c(워크플로의 img-repo · img-repo-2 · img-repo-3 폴더)
