@@ -1,5 +1,20 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-29 · claude · 우리 2안 · 세계컷 6장
+- 사용자 결정(2026-11-29) 「A1 추천대로 · A2 삼국지랑 도시는 지금 설계처럼 손설계 식 자유, 원소랑 포켓몬은 팔렛트 안에서 · A3 추천대로 · A4 추천대로 · A5 1안도 남기는식으로 · B6 추천대로 1,2랑 우리설계 다 다르게 · B7 고정 해제 · B8 넣어줘 · B9 체형만 꼭 바꾸게 · C10 다 같은 꼴로 · C11 같은 꼴로 · 세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘.」
+- tools/sam-design.py — `alt`(그림 없는 장수 모두 · 이름을 주면 그린 장수도, `--redo`): 1안과 얼굴 칸 모두(인상 · 피부 · 얼굴형 · 눈매 · 눈 색 · 눈썹 · 코 · 입 · 눈 크기 · 눈꼬리 · 표식, 광대 · 눈 간격 · 눈매 디테일은 1안 값이 있으면 다르게 — 비우기도) · 헤어(1안 세 세계 머리 · 다른 머리 갈래 먼저) · 앞머리 · 머리색(낱말 전부) · 체형(돌림 무게) · 옷 실루엣(역할 묶음)이 세계마다 다른 둘째 설계를 덜 쓴 값 먼저 열쇠 해시로. 체형 · 웃는 입 · 눈 부딪침 · 세계끼리 같은 사람 · 넘긴 머리 앞머리 · 광대 규칙을 지킨다. `pick <장수> <세계> <1|2>` · `picks`(그림 저장소 기록 generation.variant 로 맞추기) · `check` 가 2안 · 고른 안을 본다
+- data/sam-design.json — 그림이 하나도 없는 장수 132명에 look.alt(1안 look 은 그대로, look.pick 은 아직 없다)
+- lib/prompt-sam.js — 2안을 섞는 곳 한 곳: lookOf · silKey(2안 옷 실루엣 look.alt.worlds.<세계>.sil) · variantOf · designWithPick(D, 장수, 세계, 1|2) · hasAlt. 고르지 않은 세계는 1안 지시문 글자 그대로(장수 370 × 세계 셋 × 살아 있는 화풍 일곱 7,770 지시문 · 기록 · 체형 · 머리 대조 — 같다). 기록에 2안이면 variant 2. GPT 설계 주문 · 검사: 실루엣 · 체형 · 머리색 · 얼굴 목록이 1안 · 2안 둘 다 뺀다, [HAIR COLOUR: …] 칸(도시 공방 글), 체형은 꼭 다르게, 피부색 · 눈 색은 우리 것도 된다, 얼굴 칸 열하나(+ 광대 · 눈 간격 · 눈매 디테일), 두 GPT 설계끼리 머리색 · 체형도 다르게, 다른 세계의 우리 1안 · 2안과 헤어 같음 · 얼굴 넷 이상 같음을 막는다, 머리 갈래는 1안 · 2안 갈래를 뺀다
+- lib/prompt-spec.js — WORLD_FREE.fill 글(hair · hcol · sil · body · face · two · worlds · ours)과 검사 말(hcol · two_hcol · two_body · ours_hair · ours_face)
+- tools/prompt-pack.cjs — 세계마다 <세계>-prompt.txt(1안) · <세계>-prompt2.txt · -prompt2-ui.json(2안), settings worlds.<세계>.variant(일상컷 · 체형 줄을 고른 안으로), INDEX.md 에 여섯 장 번호(1 · 2 = 1안, 3 · 4 = 2안, 5 = GPT 1, 6 = GPT 2) · variant 기록 · picks
+- tools/api-draw.cjs — world 가 1안 둘(-ours1 · 2) + 2안 둘(-alt1 · 2)(`--variant 1|2`), 기록 generation.variant(ours1 · ours2 · gpt1 · gpt2), sheet 이름표 기본 1~6, casual 은 참고 그림의 안(옆 기록 · -altN · `--variant`)으로, stage 가 세계 그림의 안을 설계표 look.pick 에 적는다(API_DRAW_DESIGN 으로 사본)
+- tools/casual-plan.cjs — 등록된 세계 기록의 variant 로 그 세계 일상컷 체형 줄 · 머리색 갈래 · 짧은 머리를 고른 안으로(refVariant · designFor)
+- tools/free-brief.cjs · tools/world-fill-check.cjs — 부탁 글 · 머리말에 새 규칙
+- lib/studio.js · dex.html · lib/words.js · lib/sam.css — 2안을 고른 세계면 생성기 설계 줄에 「2안」 과 2안 값 · 까닭, 도감 이름 칸에 「2안」 표
+- tests/prompt-v2.cjs · tests/api-draw.cjs · tests/prompt-gpt.cjs — 2안(1안 그대로 · A1 칸 · 기록 variant · 주문 둘 다 빼기 · 검사 · 여섯 장 · 일상컷 체형 · stage 고른 안 · 묶음 prompt2 · variant)
+- IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md · .claude/skills/api25/SKILL.md · AGENTS.md — 세계 그림 여섯 장 · 번호 · 우리 2안 · 고른 안 적기
+- prompt.html · promptapi.html · dex.html · api.html · battle.html · index.html · styles.html — ?v=alt2(words · prompt-spec · prompt-sam · studio · sam.css). 게임(draft.html)은 그대로
+
 ## 2026-11-29 · claude · 외형 문구 늘리기(core v9) — 새 값 · 광대 · 눈 간격 · 눈매 디테일
 - lib/look-spec.js · lib/prompt-spec.js — 사용자 「e넣고 2번만 먼저하자」 → 시험 H → 「보조개는 없는게 낫겠어. 나머지는 넣어줘.」. 어휘 새 열쇠(눈 fox · doe · sleepy · double_lid, 눈썹 straight_short · thick_arched · faint, 코 snub · pointed_tip, 입 m_lip · downturned · cat_mouth, 얼굴형 baby_face, 표식 sun_kissed · mole_cheek)와 FACE_DESIGN 새 칸 cheeks · eye_spacing · eye_detail(param 셋). 글은 core v9 블록
 - lib/prompt-sam.js — 얼굴 줄에 광대(얼굴형 뒤) · 눈 간격 · 눈매 디테일(눈 뒤). 칸 꼴(kv) 얼굴 목록도 같이. 비면 그대로라 그린 장수 지시문은 안 바뀐다

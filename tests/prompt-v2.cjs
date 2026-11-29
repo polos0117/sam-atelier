@@ -168,11 +168,14 @@ console.log('PASS 프롬프트 v2: 실루엣 표 · 무리 색 · 기본 화풍 
     assert(T.SILHOUETTES[w].every(x => listPara.includes(x.en.replace(/[.;:]+$/, '').trim()) === (pool.includes(x.key) && x.key !== own)), key + ' ' + w + ' 실루엣 목록 = 역할 묶음에서 우리 것 빼고');
     assert(tpl.includes('[HAIRSTYLE: …]') && tpl.includes('[COSTUME SILHOUETTE: …]') && /^Design idea: …$/m.test(tpl) && !/^(Hairstyle|Costume silhouette): \[/m.test(tpl), key + ' ' + w + ' 칸이 제자리에');
     const pick = listPara.match(/1\) ([^;]+?)(?:; 2\)|\.$)/)[1];
-    const good = 'SUMMARY: x\n' + tpl.replace('[HAIRSTYLE: …]', 'a sleek low chignon').replace('[COSTUME SILHOUETTE: …]', pick).replace('Design idea: …', 'Design idea: plates layered like feathers').replace('Stance and hands: …\n', '').replace('Setting detail: …', 'Setting detail: a banner hall behind her.').replace('[BUILD: …]', 'slender build').replace(/\[(IMPRESSION|SKIN TONE|FACE SHAPE|EYE SHAPE|EYE COLOUR|BROWS|NOSE|LIPS): …\]/g, (m0, lab) => Object.values(P.worldFillFace(D, key, w)).find(x => x.label === lab).list[0]);
-    assert(/^Face[^:]*: \[IMPRESSION: …\]; \[SKIN TONE: …\]; \[FACE SHAPE: …\]; \[EYE SHAPE: …\]; \[EYE COLOUR: …\]; \[BROWS: …\]; \[NOSE: …\]; \[LIPS: …\]\.$/m.test(tpl) && /^Must differ — her face: /m.test(t) && Object.values(P.worldFillFace(D, key, w)).every(x => x.list.length && !x.list.includes(x.ours)), key + ' ' + w + ' 얼굴 칸 여덟(우리 것 뺀 목록, 2026-11-19)');
-    assert(tpl.includes('[BUILD: …]') && /^May keep or change — build: /m.test(t), key + ' ' + w + ' 체형 칸(우리 체형 목록에서, 2026-11-18)');
+    const fo = P.worldFillOpts(D, key, w);
+    const good = 'SUMMARY: x\n' + tpl.replace('[HAIRSTYLE: …]', 'a sleek low chignon').replace('[COSTUME SILHOUETTE: …]', pick).replace('Design idea: …', 'Design idea: plates layered like feathers').replace('Stance and hands: …\n', '').replace('Setting detail: …', 'Setting detail: a banner hall behind her.').replace('[BUILD: …]', fo.bodies[0]).replace('[HAIR COLOUR: …]', fo.hcols[0]).replace(/\[(IMPRESSION|SKIN TONE|FACE SHAPE|EYE SHAPE|EYE COLOUR|BROWS|NOSE|LIPS|CHEEKS|EYE SPACING|EYE DETAIL): …\]/g, (m0, lab) => Object.values(P.worldFillFace(D, key, w)).find(x => x.label === lab).list[0]);
+    /* 2026-11-29 B8 — 광대 · 눈 간격 · 눈매 디테일 칸이 더해져 열하나, B9 — 피부색 · 눈 색은 우리 것도 목록에(그대로도 된다) */
+    assert(/^Face[^:]*: \[IMPRESSION: …\]; \[SKIN TONE: …\]; \[FACE SHAPE: …\]; \[EYE SHAPE: …\]; \[EYE COLOUR: …\]; \[BROWS: …\]; \[NOSE: …\]; \[LIPS: …\]; \[CHEEKS: …\]; \[EYE SPACING: …\]; \[EYE DETAIL: …\]\.$/m.test(tpl) && /^Must differ — her face: /m.test(t) && Object.values(P.worldFillFace(D, key, w)).every(x => x.list.length && (x.keep ? !x.ours || x.list.includes(x.ours) : !x.list.includes(x.ours))), key + ' ' + w + ' 얼굴 칸 열하나(우리 것 뺀 목록 — 피부색 · 눈 색은 우리 것도, 2026-11-19 · 11-29)');
+    assert(tpl.includes('[BUILD: …]') && /^Must differ — build: /m.test(t) && !fo.bodies.includes(fo.body), key + ' ' + w + ' 체형 칸(우리 체형 목록에서 우리 것 빼고 — 2026-11-29 「체형만 꼭 바꾸게」)');
+    assert(tpl.split('[HAIR COLOUR: …]').length === 2 && !tpl.includes(fo.hcol) && /^Must differ — hair colour: /m.test(t) && !fo.hcols.includes(fo.hcol.replace(/[.;:]+$/, '')) && fo.hcols.length > 50, key + ' ' + w + ' 머리색 칸(고정 해제 — 낱말 전부에서 우리 것 빼고, 2026-11-29 B7)');
     assert.equal(JSON.stringify(P.worldFillErrors(D, SF, key, w, good, { style: SF.default })), '[]', key + ' ' + w + ' 채운 글 통과');
-    assert(P.worldFillErrors(D, SF, key, w, good.replace('slender build', 'a giant muscular build'), { style: SF.default }).some(e => /체형이 우리 체형 목록의 글이 아니다/.test(e)), key + ' ' + w + ' 목록 밖 체형은 걸린다');
+    assert(P.worldFillErrors(D, SF, key, w, good.replace(fo.bodies[0], 'a giant muscular build'), { style: SF.default }).some(e => /체형이 우리 체형 목록의 글이 아니다/.test(e)), key + ' ' + w + ' 목록 밖 체형은 걸린다');
     const bad = good.replace(/^(Light: )/m, '$1bright daylight; ');
     assert(P.worldFillErrors(D, SF, key, w, bad, { style: SF.default }).some(e => /줄이 바뀌었다/.test(e)), key + ' ' + w + ' 칸 밖이 바뀌면 걸린다');
   }
@@ -182,11 +185,11 @@ console.log('PASS 프롬프트 v2: 실루엣 표 · 무리 색 · 기본 화풍 
   { const key = '조조', [w1, w2] = P.worldsOf(D, key), opt = { style: SF.default };
     const fillOf = (w, hair, n) => { const t = P.buildWorldFree(D, SF, key, w, opt), tpl = P.worldFillTemplate(D, SF, key, w, opt), fo = P.worldFillFace(D, key, w);
       const sil = (t.match(/^Must differ — costume silhouette:.*$/m)[0].match(/1\) ([^;]+?)(?:; 2\)|\.$)/) || [])[1];
-      let g = 'SUMMARY: x\n' + tpl.replace('[HAIRSTYLE: …]', hair).replace('[COSTUME SILHOUETTE: …]', sil).replace('Design idea: …', 'Design idea: plates layered like feathers').replace('Stance and hands: …\n', '').replace('Setting detail: …\n', '').replace('[BUILD: …]', 'slender build');
-      for (const [k, lab] of [['impression', 'IMPRESSION'], ['skin_tone', 'SKIN TONE'], ['face_shape', 'FACE SHAPE'], ['eyes', 'EYE SHAPE'], ['eye_color', 'EYE COLOUR'], ['brows', 'BROWS'], ['nose', 'NOSE'], ['lips', 'LIPS']])
+      let g = 'SUMMARY: x\n' + tpl.replace('[HAIRSTYLE: …]', hair).replace('[COSTUME SILHOUETTE: …]', sil).replace('Design idea: …', 'Design idea: plates layered like feathers').replace('Stance and hands: …\n', '').replace('Setting detail: …\n', '').replace('[BUILD: …]', P.worldFillOpts(D, key, w).bodies[0]).replace('[HAIR COLOUR: …]', P.worldFillOpts(D, key, w).hcols[0]);
+      for (const [k, lab] of [['impression', 'IMPRESSION'], ['skin_tone', 'SKIN TONE'], ['face_shape', 'FACE SHAPE'], ['eyes', 'EYE SHAPE'], ['eye_color', 'EYE COLOUR'], ['brows', 'BROWS'], ['nose', 'NOSE'], ['lips', 'LIPS'], ['cheeks', 'CHEEKS'], ['eye_spacing', 'EYE SPACING'], ['eye_detail', 'EYE DETAIL']])
         g = g.replace('[' + lab + ': …]', fo[k].list[(n[k] || 0) % fo[k].list.length]);
       return g; };
-    const a = fillOf(w1, 'a sleek low chignon', {}), shift = { impression: 3, skin_tone: 1, face_shape: 2, eyes: 2, eye_color: 5 };
+    const a = fillOf(w1, 'a sleek low chignon', {}), shift = { impression: 3, skin_tone: 1, face_shape: 2, eyes: 2, eye_color: 5, cheeks: 1, eye_spacing: 1, eye_detail: 1 };
     assert.equal(JSON.stringify(P.worldFillErrors(D, SF, key, w1, a, opt)), '[]', '세계 하나 채운 글 통과');
     const prior = [{ world: w1, tag: 'gpt1', text: a }];
     const okB = fillOf(w2, 'twin braids looped at the nape', shift);   /* 얼굴 셋(눈썹 · 코 · 입술)만 같다 */
@@ -198,6 +201,45 @@ console.log('PASS 프롬프트 v2: 실루엣 표 · 무리 색 · 기본 화풍 
     assert(brief.includes(T.WORLD_FREE.fill.worlds) && /^Already written for her other worlds — keep clear of these: 1\) \w+ gpt1 — hairstyle a sleek low chignon; silhouette /m.test(brief), '주문 — 세 세계 줄 · 다른 세계 설계 줄');
     assert(!/^Already written/m.test(P.buildWorldFree(D, SF, key, w1, opt)), '다른 세계 글이 없으면 그 줄 없음');
   }
+}
+/* 우리 2안(2026-11-29 사용자 「A1 추천대로 … A5 1안도 남기는식으로 · B6 추천대로 1,2랑 우리설계 다 다르게 · B7 고정 해제 · B8 넣어줘 · B9 체형만 꼭 바꾸게」) —
+   설계표 look.alt · look.pick, 조립부 lookOf · silKey · designWithPick 한 곳. 2안이 있어도 고르지 않은 세계는 1안 지시문 그대로, 2안은 A1 칸이 다 다르다.
+   GPT 설계 주문 · 검사는 1안 · 2안 둘 다와 다르게 — 실루엣 · 체형 · 머리색 목록, 헤어스타일 · 머리 갈래, 다른 세계 우리 설계와의 겹침 */
+{ const SF = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/style.json'), 'utf8')), opt = { style: SF.default };
+  const alts = D.generals.filter(g => g.look.alt), drawn = JSON.parse(fs.readFileSync(path.join(R, 'data/img.json'), 'utf8')).img;
+  assert(alts.length >= 100 && alts.every(g => !drawn[g.key]) && !D.generals.some(g => Object.values(g.look.pick || {}).includes(2) && !g.look.alt), '2안 — 그림 없는 장수에게(' + alts.length + ')');
+  let n2 = 0;
+  for (const g of alts) for (const w of ['samguk', 'fantasy', 'mecha']) {
+    const c1 = P.card(D, g.key), D1 = P.designWithPick(D, g.key, w, 1), D2 = P.designWithPick(D, g.key, w, 2), c2 = P.card(D2, g.key);
+    if ((g.look.pick || {})[w] !== 2) assert(P.build(D, SF, g.key, w, opt) === P.build(D1, SF, g.key, w, opt) && !P.record(D, SF, g.key, w, opt).variant, g.key + ' ' + w + ' 고르지 않은 세계는 1안 그대로');
+    const L1 = P.lookOf(P.card(D1, g.key), w), L2 = P.lookOf(c2, w);
+    for (const k of ['impression', 'skin_tone', 'face_shape', 'eyes', 'eye_color', 'brows', 'nose', 'lips', 'eye_size', 'eye_tilt', 'mark']) assert(L2.face[k] && L2.face[k] !== L1.face[k], g.key + ' ' + w + ' 2안 ' + k);
+    for (const k of ['cheeks', 'eye_spacing', 'eye_detail']) assert(!L1.face[k] || L2.face[k] !== L1.face[k], g.key + ' ' + w + ' 2안 ' + k + '(1안 값이 있으면 다르게)');
+    for (const k of ['hair', 'bangs', 'hair_color', 'body']) assert(L2.silhouette[k] && L2.silhouette[k] !== L1.silhouette[k], g.key + ' ' + w + ' 2안 ' + k);
+    assert(L2.face.expr === L1.face.expr && L2.face.age === L1.face.age, g.key + ' ' + w + ' 표정 · 나이는 그대로');
+    assert(P.silKey(c2, w) && P.silKey(c2, w) !== P.silKey(c1, w) && P.variantOf(c2, w) === 2 && P.record(D2, SF, g.key, w, opt).variant === 2, g.key + ' ' + w + ' 2안 옷 실루엣 · 기록 variant');
+    const p2 = P.build(D2, SF, g.key, w, opt); assert(p2 !== P.build(D1, SF, g.key, w, opt) && p2.includes(P.silOf(c2, w).en.replace(/[.;:]+$/, '')), g.key + ' ' + w + ' 2안 지시문'); n2++;
+  }
+  /* GPT 주문 — 둘 다 뺀 목록 · 검사 */
+  const key = alts[0].key, w = 'samguk', D2 = P.designWithPick(D, key, w, 2), c = P.card(D, key), c2 = P.card(D2, key), L1 = P.lookOf(c, w), L2 = P.lookOf(c2, w);
+  const fo = P.worldFillOpts(D, key, w), ff = P.worldFillFace(D, key, w), T2 = T.VOCAB_EN, noDot = x => String(x).replace(/[.;:]+$/, '').trim();
+  assert(!fo.list.includes(noDot(P.silOf(c2, w).en)) && !fo.list.includes(noDot(P.silOf(c, w).en)), '주문 실루엣 목록 — 1안 · 2안 둘 다 뺀다');
+  assert(!fo.bodies.includes(T2.body[L2.silhouette.body] + ' build') && !fo.hcols.includes(noDot(T2.hair_color[L2.silhouette.hair_color])) && fo.hairs.length === 2, '주문 체형 · 머리색 목록 — 2안 것도 뺀다');
+  for (const k of ['impression', 'face_shape', 'eyes', 'brows', 'nose', 'lips']) { const tab = k === 'impression' ? T.FACE_DESIGN.impression : T2[k]; assert(!ff[k].list.includes(noDot(tab[L2.face[k]])) && !ff[k].list.includes(noDot(tab[L1.face[k]])), '주문 얼굴 ' + k + ' — 둘 다 뺀다'); }
+  assert(ff.skin_tone.list.includes(noDot(T.FACE_DESIGN.skin_tone[L1.face.skin_tone])) && ff.eye_color.list.includes(noDot(T2.eye_color[L1.face.eye_color])), '피부색 · 눈 색은 우리 것도 목록에');
+  const fam = P.hairFamilyPlan(D, key)[w].map(f => f.keys).flat(); assert(![L1.silhouette.hair, L2.silhouette.hair].some(h => fam.includes(h)), '머리 갈래 — 1안 · 2안 갈래는 GPT 에 안 준다');
+  const t = P.buildWorldFree(D, SF, key, w, opt), tpl = P.worldFillTemplate(D, SF, key, w, opt);
+  assert(/^Our own designs in her other worlds — keep clear of these too: 1\) \w+ ours 1 — hairstyle /m.test(t) && t.includes(T2.hair[L2.silhouette.hair]), '주문 — 2안 헤어 · 다른 세계 우리 설계 줄');
+  const fill = (hair, over) => { let x = 'SUMMARY: x\n' + tpl.replace('[HAIRSTYLE: …]', hair).replace('[COSTUME SILHOUETTE: …]', fo.list[0]).replace('Design idea: …', 'Design idea: plates layered like feathers').replace('Stance and hands: …\n', '').replace('Setting detail: …\n', '').replace('[BUILD: …]', (over || {}).body || fo.bodies[0]).replace('[HAIR COLOUR: …]', (over || {}).hcol || fo.hcols[0]);
+    return x.replace(/\[(IMPRESSION|SKIN TONE|FACE SHAPE|EYE SHAPE|EYE COLOUR|BROWS|NOSE|LIPS|CHEEKS|EYE SPACING|EYE DETAIL): …\]/g, (m0, lab) => { const o = Object.values(ff).find(v => v.label === lab); return o.list[o.list.length - 1]; }); };
+  const ok = fill('a sleek low chignon'); assert.equal(JSON.stringify(P.worldFillErrors(D, SF, key, w, ok, opt)), '[]', '2안 장수 — 채운 글 통과');
+  const errOf = (txt, re) => P.worldFillErrors(D, SF, key, w, txt, opt).some(e => re.test(e));
+  assert(errOf(fill(T2.hair[L2.silhouette.hair] + ' with a ribbon'), /우리 설계\(1안 · 2안\)와 같다/), '2안과 같은 헤어스타일은 걸린다');
+  assert(errOf(fill('a sleek low chignon', { body: T2.body[L2.silhouette.body] + ' build' }), /체형이 우리 체형 목록/), '2안 체형은 걸린다');
+  assert(errOf(fill('a sleek low chignon', { hcol: noDot(T2.hair_color[L2.silhouette.hair_color]) }), /머리색이 목록의 글이 아니다/), '2안 머리색은 걸린다');
+  const other = ['fantasy', 'mecha'].map(x => P.lookOf(c, x).silhouette.hair).find(h => T2.hair[h] && !fo.hairs.includes(T2.hair[h]));
+  assert(!other || errOf(fill(T2.hair[other]), /다른 세계 우리 설계와 헤어스타일이 같다/), '다른 세계 우리 1안 헤어스타일은 걸린다');
+  console.log('PASS 우리 2안: ' + alts.length + '명 · ' + n2 + '세계 — 1안 그대로 · A1 칸 다 다르게 · 기록 variant · GPT 주문 둘 다 빼기 · 검사');
 }
 /* 놀이터(k_kids, 2026-11-25) — 노출 축을 많이(bold)로 줘도 드러내는 노출 글 · 상황 노출이 없고, 배경 아이들 · 덮인 옷 줄이 실린다(화풍 다섯 꼴) */
 { const tree = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree.json'), 'utf8')), tree2 = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree-v2.json'), 'utf8'));

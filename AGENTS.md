@@ -96,6 +96,7 @@
 | `draft` | 시안 — `title` · `traits` · `hold` · `look`(+`why`) · `summary.ko`(도감에 보일 한국어 요약) · `design_by`(claude · gpt) · `design_date` 를 적었고 사용자가 아직 안 봤다. **그려도 된다** |
 | `hand` | 확정 — 사용자가 「좋아」 한 것. `python3 tools/sam-design.py approve <장수>…` |
 
+**우리 2안**(2026-11-29 사용자 「A1 추천대로 … A5 1안도 남기는식으로 … 세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘」): 그림이 하나도 없는 장수는 설계표 `look.alt` 에 같은 장수를 통째로 다르게 지은 둘째 설계(얼굴 칸 모두 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 1안과 다르다 — 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정 · 이름 · 일화는 그대로)를 둔다 — `python3 tools/sam-design.py alt`(그린 장수는 다시 그릴 때 `alt <장수>`). 1안 `look` 은 그대로, 세계마다 고른 안은 `look.pick = {<세계>: 2}`(`pick <장수> <세계> <1|2>` · 그림 저장소 기록에서 `picks`). 조립부 `lib/prompt-sam.js` 의 `lookOf` · `silKey` · `designWithPick` 한 곳이 두 안을 섞는다. 세계 그림은 세계마다 여섯 장(1 · 2 = 1안, 3 · 4 = 2안, 5 · 6 = GPT — `IMAGE_RULES.md` 1절). `check` 가 2안이 1안과 다 다른지 · 설계 규칙을 본다.
 사용자가 「다시」 와 까닭을 말하면 `python3 tools/sam-design.py redo <장수> <까닭>` — `redo: {why, date}` 가 붙고 도감에 ↺ 로 보인다. 다음 설계자(claude · gpt)는 까닭을 읽고 새 시안을 쓰며, **앞 설계(summary · title · traits · hold · look 의 요지 · 까닭)를 `history` 에 넣고 `redo` 를 지운다**. 이미 그린 그림은 「다시 그려」 라고 할 때만 새로 뽑는다(교체는 `IMAGE_RULES.md` 1절). 도감은 상태로 거른다(`?st=draft` — 검토할 시안).
 
 #### 손 설계와 자동 설계

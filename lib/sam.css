@@ -201,6 +201,8 @@ body.dx-page {margin:0;background:var(--bg);color:var(--text);-webkit-text-size-
 .dx-who .marks em {font-style:normal;white-space:nowrap}
 .dx-who .marks .new {padding:0 5px;border-radius:7px;background:#ff5a4d;color:#fff;font-weight:700}
 .dx-who .marks .none {padding:0 5px;border:1px dashed var(--muted);border-radius:7px}
+/* 우리 2안을 고른 장수 · 세계(2026-11-29 — 설계표 look.pick) — 도감 이름 칸 · 생성기 설계 줄 */
+.dx-who .marks .alt2, h3 .alt2 {padding:0 5px;border:1px solid currentColor;border-radius:7px;font-style:normal;font-size:.8em;font-weight:700}
 .dx-who .st-hand {color:var(--accent)} .dx-who .st-draft {color:var(--warn,#c78a00)} .dx-who .st-redo {color:#d0453a}
 .dx-who .stats {font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
 .dx-who .more {margin-top:1px;color:var(--signal);font-weight:700}

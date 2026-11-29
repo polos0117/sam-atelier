@@ -14,7 +14,7 @@ GPT 세션이 장수 그림을 채우는 길이다. 사람이 지켜보는 세�
 | 올리기 전에 사람이 본다 — 「올릴까?」 | 묻지 않는다. 4절 검수를 적고 올린다 |
 | 계획대로 안 나오면(삼국시대가 일본 옷으로, 판타지가 한푸로) 원인을 적어 먼저 묻는다 | 묻지도, 고쳐 다시 그리지도 않는다. 어긋난 데와 원인을 검수 기록에 적고 올린다 |
 
-**세계 그림 → 일상컷 사이는 멈춘다(사용자가 고른다)** — 세계마다 세계 그림 네 장(우리 설계 `<세계>-prompt.txt` 두 장 + GPT 임의 설계 `<세계>-free.txt` 두 장 — 2026-11-09, 의상은 우리 실루엣에서 · 무기는 우리 것, 얼굴 · 머리는 자유)을 뽑아 「우리 설계 1 · 2 / GPT 설계 1 · 2」 로 보이고 묻는다. 사용자가 고른 장만 올리고, 그 장을 붙여 일상컷을 그린다. 고르기 전엔 일상컷으로 넘어가지 않는다 — 화풍이 무엇이든(`IMAGE_RULES.md` 1절, 2026-11-08 「세계컷 생성 후 되묻는거 없이 바로 일상컷으로 가네?」). 위 「묻지 않는다」 는 일상컷과 고른 뒤의 올리기에만 닿는다.
+**세계 그림 → 일상컷 사이는 멈춘다(사용자가 고른다)** — 세계마다 세계 그림 **여섯 장**(2026-11-29 사용자 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘」 — 우리 1안 `<세계>-prompt.txt` 두 장 + 우리 2안 `<세계>-prompt2.txt` 두 장 + GPT 설계 `<세계>-free.txt` 로 두 설계 한 장씩, 전엔 우리 둘 + GPT 둘의 네 장)을 뽑아 「1 · 2 우리 1안 / 3 · 4 우리 2안 / 5 GPT 설계 1 / 6 GPT 설계 2」 로 보이고 묻는다. 2안이 없는 장수(그린 장수)는 1 · 2 와 5 · 6 만 — 다시 그릴 때 2안을 더하려면 코드 저장소에서 `python3 tools/sam-design.py alt <장수>`. 고른 장의 기록에 `generation.variant`(`ours1` · `ours2` · `gpt1` · `gpt2`), 2안을 골랐으면 그 세계 일상컷은 묶음 settings `worlds.<세계>.variant: 2` 로 build 를 다시 돌려 그리고(체형 줄이 2안), 올린 뒤 코드 저장소에서 `python3 tools/sam-design.py picks`(설계표 `look.pick` — `IMAGE_RULES.md` 1절 「우리 2안」). 사용자가 고른 장만 올리고, 그 장을 붙여 일상컷을 그린다. 고르기 전엔 일상컷으로 넘어가지 않는다 — 화풍이 무엇이든(`IMAGE_RULES.md` 1절, 2026-11-08 「세계컷 생성 후 되묻는거 없이 바로 일상컷으로 가네?」). 위 「묻지 않는다」 는 일상컷과 고른 뒤의 올리기에만 닿는다.
 
 이 승인이 닿지 **않는** 것 — 그 자리에서 멈추고(5절 block) 보고한다: 안전 필터 거절이 `IMAGE_RULES.md` 1절 순서(같은 지시문 한 번 → 노출 한 단계씩 → 계획 바꾸기 한 번)를 다 밟고도 남을 때,
 결과가 불분명한 응답, 원본을 잃음, 도구 오류, 다른 세션의 잠금, 받은 그림이 그 자리의 크기(세계 그림 1024×1536 · 일상컷은 `INDEX.md` 「크기」)가 아님(같은 비율로 더 크게 온 것 — 1:1 1254×1254 등 — 은 맞다. 한 번 더 — 그래도 아니면 멈춤), 이미 있는 파일 이름.
@@ -54,7 +54,7 @@ node tools/image-claim.cjs claim <장수> --execution $ATELIER_EXECUTION_ID
 ```sh
 node tools/casual-plan.cjs <장수> --world all --out $W      # $W/plan-<세계>/plan.json · 기록 · 지시문 — 기록은 옆의 두 그림 저장소 records/<장수> 를 다 읽는다
 node tools/prompt-pack.cjs init <장수> --dir $W/pack --plan $W/plan-samguk/plan.json --plan $W/plan-fantasy/plan.json --plan $W/plan-mecha/plan.json
-node tools/prompt-pack.cjs build --dir $W/pack                                  # 자리마다 <자리>-prompt.txt(세계 그림에 낸다) · <자리>-gpt.md(일상컷에 낸다) · <자리>-ui.json · INDEX.md
+node tools/prompt-pack.cjs build --dir $W/pack                                  # 자리마다 <자리>-prompt.txt(세계 그림 1안에 낸다) · <세계>-prompt2.txt(2안) · <세계>-free.txt(GPT 주문) · <자리>-gpt.md(일상컷에 낸다) · <자리>-ui.json · INDEX.md
 ```
 
 - 계획기가 묶음 규칙을 지킨다: 세계마다 일곱 장 중 **정해 둔 세 갈래**(노출 갈래 한 장 — 란제리풍 · 수영복 · 역할극, 세계 안 갈래 한 장 — 방 · 목욕탕 · 지붕 · 여관 · 서재 · 부엌 · 군영 · 정원 · 다리 · 사당 · 숲길 · 나루, 게임 코스프레 한 장 — 2026-11-15 상황 노출 자리, 서로 다른 컷. 상황 노출은 일반 컷에 가끔 · 갈래 자유 칸엔 그대로) · **자유 설계 두 장**(옷 자유 · 갈래 자유 — 장면 줄 대신 FREE DESIGN 덩어리, 아래) · 네 시대 · 장소 · 의상 · 자세 · 소품 ·
@@ -117,6 +117,7 @@ node tools/image-claim.cjs done <장수> --execution $ATELIER_EXECUTION_ID
 ```json
 {"generation": {"tool": "<도구>", "endpoint": "images/generations | images/edits", "ref_sha256": "<일상컷 — 붙인 세계 그림의 sha256>",
                 "size": [1024, 1536], "png_sha256": "<원본>", "webp": {"quality": 90}, "retries": [{"n": 1, "status": "<응답>", "exposure": "<노출>"}],
+                "variant": "<세계 그림 — ours1(우리 1안) | ours2(우리 2안) | gpt1 | gpt2, 2026-11-29>",
                 "prompt_form": "en-prompt | gpt-structured(일상컷)", "prompt_sha256": "<낸 파일의 sha256>", "redo": {"previous_sha256": "<다시 그렸으면 앞 장>", "why": "<걸린 항목>"}},
  "execution": "<실행 ID>", "imported": "<YYYY-MM-DD>",
  "qa": {"reviewer": "<세션>", "image_sha256": "<원본>", "passed": true, "anatomy": "ok", "exposure": "match | weaker | stronger", "observations": ["<본 것 하나씩>"], "cause": "<어긋났으면 부딪힌 줄>"},
@@ -131,9 +132,9 @@ node tools/image-claim.cjs done <장수> --execution $ATELIER_EXECUTION_ID
 
 ## 9. GPT 세션이 설계 지시문만 — 그림은 API (2026-11-09)
 
-사용자 「gpt 세션에서도 내 git 읽을 수 있으니까 git에 올려놓고 추론 해달라고 부탁해도 되겠네. 이미지 생성은 api 로 하고」 — GPT 자유 설계(세계 그림 네 장 중 둘)와 일상컷 자유 설계 컷(옷 자유 · 갈래 자유)의 「설계 글」 은 ChatGPT 세션이 쓰고(구독 — API 대화 토큰 0), 그림은 API 생성 탭(`api.html`)이 2.5 로 그린다.
+사용자 「gpt 세션에서도 내 git 읽을 수 있으니까 git에 올려놓고 추론 해달라고 부탁해도 되겠네. 이미지 생성은 api 로 하고」 — GPT 자유 설계(세계 그림 여섯 장 중 둘 — 2026-11-29 전엔 네 장 중 둘)와 일상컷 자유 설계 컷(옷 자유 · 갈래 자유)의 「설계 글」 은 ChatGPT 세션이 쓰고(구독 — API 대화 토큰 0), 그림은 API 생성 탭(`api.html`)이 2.5 로 그린다.
 
-1. 주문 올리기 — `node tools/free-brief.cjs <장수> [--style api25] [--plan <계획 plan.json> …]` 가 첫 그림 저장소(`sam-atelier-img` — 둘째를 열어도 주문 자리는 그대로) `free/<장수>/` 에 `<세계>.<화풍>-brief.txt`(세계마다) · `<세계>-casualN.<화풍>-brief.txt`(계획의 자유 설계 컷마다 — 지시문 + 「FREE DESIGN 덩어리만 채워라」) · `REQUEST.md`(부탁 글), `free/outfit-catalog.md` 를 쓴다. 그림 저장소에서 일반 push.
+1. 주문 올리기(세계 그림 여섯 장 중 5 · 6번 — 2026-11-29 부터 GPT 설계는 우리 1안 · 2안 둘 다와 다르게, 머리색 칸 · 얼굴 칸 열하나) — `node tools/free-brief.cjs <장수> [--style api25] [--plan <계획 plan.json> …]` 가 첫 그림 저장소(`sam-atelier-img` — 둘째를 열어도 주문 자리는 그대로) `free/<장수>/` 에 `<세계>.<화풍>-brief.txt`(세계마다) · `<세계>-casualN.<화풍>-brief.txt`(계획의 자유 설계 컷마다 — 지시문 + 「FREE DESIGN 덩어리만 채워라」) · `REQUEST.md`(부탁 글), `free/outfit-catalog.md` 를 쓴다. 그림 저장소에서 일반 push.
 2. GPT 세션에 `free/<장수>/REQUEST.md` 를 그대로 붙여 넣는다(세 세계 여섯 설계는 서로 겹치지 않게 — 헤어스타일 · 실루엣 같으면 안 되고 얼굴 칸 넷 이상 같아도 안 된다, 2026-11-27. `node tools/world-fill-check.cjs` 가 같은 폴더의 다른 세계 글과 견준다) — 세션은 주문을 읽고 **그림 없이** 지시문 글만 `<세계>.<화풍>-gpt1.txt` · `-gpt2.txt`(서로 다르게) · `<세계>-casualN.<화풍>-gpt1.txt`(자유 설계 덩어리의 「…」 다섯 줄만 채운 지시문 전체)로 같은 폴더에 올린다. 「fixed」 칸(실루엣 목록 · 무기 · 색 · 노출 · 얼굴 비율 · 구도)은 그대로, 이미 있는 `-gpt*.txt` 는 덮지 않는다.
 3. API 프롬프트 탭에서 그 자리를 「GPT 자유 설계로 보내기」(일상컷은 자유 설계 컷 체크 — 갈래 자유면 갈래 · 상황도) → API 생성 탭의 「GPT 세션이 쓴 지시문」 에서 「git 에서 N번 불러오기」(Pages 가 돈 뒤) 또는 붙여 넣기 → 「그리기」. 대화 모델은 부르지 않는다. 기록 `generation` 에 `chat_model: gpt-session` · `free_source`(git 경로 또는 pasted) · `free_prompt`(그 글).
 

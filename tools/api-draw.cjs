@@ -4,9 +4,13 @@
    지시문은 생성기 조립부(lib/prompt-sam.js)가 짓는다 — 손으로 고치지 않는다. GPT 설계 글만 밖에서 온다(Claude · GPT 세션 · --text).
 
    node tools/api-draw.cjs brief  <장수> <세계> [--style api25] [--dir <폴더>]          GPT 자유 설계 주문을 찍는다(Claude 가 읽고 지시문을 쓴다) — --dir 에 다른 세계 GPT 설계 글(<세계>-gpt1.txt …)이 있으면 그것과 겹치지 않게(2026-11-27)
-   node tools/api-draw.cjs world  <장수> <세계> --out <폴더> [--n 2] [--exposure moderate|low]   우리 설계 n 장 → <세계>-ours1.png …
-   node tools/api-draw.cjs free   <장수> <세계> --text <글 파일> --tag gpt1 --out <폴더>        GPT 설계 글로 한 장 → <세계>-gpt1.png
-   node tools/api-draw.cjs casual <plan.json> --ref <세계 그림 png|webp> --out <폴더> [--slots 1,2] [--free N=<글 파일>] [--cosplay N=<글 파일>|again] [--exposure N=moderate|low] [--ref-size 768|0] [--ref-free yes|no]
+   node tools/api-draw.cjs world  <장수> <세계> --out <폴더> [--n 2] [--variant 1|2] [--exposure moderate|low]
+                                                                                     우리 설계 — 1안 n 장 → <세계>-ours1.png · -ours2.png, 2안 n 장 → <세계>-alt1.png · -alt2.png
+                                                                                     (2026-11-29 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장」 — 설계표 look.alt 가 있으면 둘 다,
+                                                                                     --variant 1|2 면 그 안만). 기록 generation.design ours · variant ours1(1안) | ours2(2안)
+   node tools/api-draw.cjs free   <장수> <세계> --text <글 파일> --tag gpt1 --out <폴더>        GPT 설계 글로 한 장 → <세계>-gpt1.png(기록 variant gpt1 · gpt2)
+   node tools/api-draw.cjs casual <plan.json> --ref <세계 그림 png|webp> --out <폴더> [--slots 1,2] [--free N=<글 파일>] [--cosplay N=<글 파일>|again] [--exposure N=moderate|low] [--ref-size 768|0] [--ref-free yes|no] [--variant 1|2]
+                                                                                     고른 세계 그림이 우리 2안이면(참고 그림 옆 기록 variant ours2 · 이름 -altN · --variant 2) 체형 줄 · 기록이 2안으로
                                                                                      일상컷(편집 API) → <세계>-casualN.png. 자유 설계 컷(옷 자유 · 갈래 자유 — 계획의 ofree)은
                                                                                      --free 로 받은 채운 자유 설계 덩어리(FREE DESIGN … Outfit 줄 — 지시문 전체를 줘도 그 덩어리만 쓴다)를
                                                                                      지시문의 빈 덩어리 자리에 넣는다(2026-11-11 — 다른 줄은 늘 조립부 그대로). 기록 free_design · free_prompt
@@ -15,9 +19,10 @@
                                                                                      「Outfit: … (…)」 자리에 넣는다(게임 이름 · 재단 글 · 이미 쓴 캐릭터가 아닌지 대조). again 이면 계획이 정해 둔
                                                                                      2회차 몫(cosplay.again — 캐릭터 · 재단)으로 다시 지은 지시문. 기록 generation.cosplay = { game, character, cut } — 코스프레 컷은 늘
    node tools/api-draw.cjs usage  <폴더>                                              그 폴더의 호출 · 토큰 합계(usage.jsonl)
-   node tools/api-draw.cjs sheet  <out.jpg> <그림>… [--labels a,b,…]                   붙여 보기(사용자에게 보여 줄 때)
+   node tools/api-draw.cjs sheet  <out.jpg> <그림>… [--labels a,b,…]                   붙여 보기(사용자에게 보여 줄 때) — 이름표를 안 주면 1 · 2 · 3 …(세계 그림 여섯 장: 1 · 2 = 1안, 3 · 4 = 2안, 5 = GPT 1, 6 = GPT 2)
    node tools/api-draw.cjs stage  <장수> --img <그림 저장소> <png>=<자리>…                 webp(품질 90) + 기록을 그림 저장소에 둔다(commit 은 하지 않는다)
                                                                                      자리 = <세계> | <세계>-casualN — 그 png 옆의 _record.json 을 기록으로. 같은 이름이 있으면 멈춘다
+                                                                                     세계 그림이 우리 2안(기록 variant ours2)이면 설계표 look.pick.<세계> = 2, 1안 · GPT 설계면 지운다(2026-11-29)
                                                                                      --img 는 열린 그림 저장소(2026-11-18 부터 ../sam-atelier-img-3, 안 주면 그것 — tools/img-repos.cjs).
                                                                                      닫힌 저장소(sam-atelier-img)엔 새 그림을 두지 않는다 · 같은 이름은 옆의 그림 저장소 모두에서 본다
    공통: [--style api25] [--model <그림 모델 — 기본 판의 model>] [--quality medium]
@@ -28,7 +33,7 @@ const ROOT = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(R
 const ctx = { window: {}, console }; vm.createContext(ctx);
 for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-sam.js']) vm.runInContext(read(f), ctx);
 const P = ctx.window.AtelierPrompt, T = ctx.window.AtelierSpec;
-const D = JSON.parse(read('data/sam-design.json')), S = JSON.parse(read('data/style.json'));
+const S = JSON.parse(read('data/style.json'));
 const tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json'));
 const GC = JSON.parse(read('data/game-cosplay.json')); ctx.window.AtelierGameCosplay = GC;   /* 게임 코스프레 목록(2026-11-15) */
 const BASE = process.env.API_DRAW_BASE || 'https://api.openai.com/v1';   /* 검사(tests/api-draw.cjs)는 가짜 서버로 */
@@ -36,6 +41,9 @@ const BASE = process.env.API_DRAW_BASE || 'https://api.openai.com/v1';   /* 검�
 const PRIOR = require('./gpt-prior.cjs').priorFrom;
 const NEAR = (card, world) => { try { return require('./design-near.cjs').near(card, world); } catch (e) { return []; } };
 const SIZE = '1024x1536', FIXED = { overall_intensity: 'strong', skin_exposure: 'bold' };
+/* 설계표 — 고른 안(look.pick)을 stage 가 적는다. 검사는 사본으로(API_DRAW_DESIGN) */
+const DESIGN = process.env.API_DRAW_DESIGN || path.join(ROOT, 'data', 'sam-design.json');
+const D0 = JSON.parse(fs.readFileSync(DESIGN, 'utf8')), D = D0;
 /* 일상컷 화면비(2026-11-23) — 계획의 scene.aspect 대로 그림 크기(그림 API 가 받는 셋). 세계 그림 · 모르는 값은 2:3 */
 const SIZES = { '2:3': '1024x1536', '1:1': '1024x1024', '3:2': '1536x1024' }, sizeOf = a => SIZES[a] || SIZE;
 
@@ -127,15 +135,23 @@ function cosplayLineCheck(line, cut) {
 }
 function writeRec(out, name, rec) { fs.writeFileSync(path.join(out, name + '_record.json'), JSON.stringify(rec, null, 1) + '\n'); }
 
+/* 우리 설계 — 1안 · 2안(2026-11-29 「세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장」). 1안 → -oursN, 2안 → -altN. 기록 variant ours1 · ours2 */
 async function cmdWorld(o) {
   const [card, world] = o._; const out = o.out; fs.mkdirSync(out, { recursive: true });
+  const c = P.card(D, card); if (!c) throw new Error('장수가 없다: ' + card);
   const look = { params: {}, faceDesignOn: true, silhouetteOn: true, exposure: o.exposure && typeof o.exposure === 'string' ? o.exposure : T.EXPOSURE_DEFAULT };
-  const opts = { style: o.style, notes: {}, look, shot: P.normShot(D, card, world, {}) }, prompt = P.build(D, S, card, world, opts), model = o.model || styleModel(o.style);
-  const blocked = [];
-  for (let i = 1; i <= Number(o.n); i++) {
-    const name = world + '-ours' + i, gen = await draw({ model, quality: o.quality, prompt, out, name, exposure: look.exposure });
-    if (gen.blocked) { blocked.push(name); continue; }
-    writeRec(out, name, { ...P.record(D, S, card, world, opts), generation: { ...gen, design: 'ours' } });
+  const want = o.variant ? [Number(o.variant)] : P.hasAlt(c.general) ? [1, 2] : [1];
+  if (want.includes(2) && !P.hasAlt(c.general)) throw new Error(card + ' 에 2안이 없다 — python3 tools/sam-design.py alt ' + card);
+  if (!want.every(v => v === 1 || v === 2)) throw new Error('--variant 는 1 · 2');
+  if (!P.hasAlt(c.general)) console.log(card + ' 는 2안이 없다 — 1안만 그린다(다시 그릴 때 2안을 더하려면 python3 tools/sam-design.py alt ' + card + ')');
+  const model = o.model || styleModel(o.style), blocked = [];
+  for (const v of want) {
+    const Dv = P.designWithPick(D, card, world, v), opts = { style: o.style, notes: {}, look, shot: P.normShot(Dv, card, world, {}) }, prompt = P.build(Dv, S, card, world, opts);
+    for (let i = 1; i <= Number(o.n); i++) {
+      const name = world + (v === 2 ? '-alt' : '-ours') + i, gen = await draw({ model, quality: o.quality, prompt, out, name, exposure: look.exposure });
+      if (gen.blocked) { blocked.push(name); continue; }
+      writeRec(out, name, { ...P.record(Dv, S, card, world, opts), generation: { ...gen, design: 'ours', variant: 'ours' + v } });
+    }
   }
   return blocked;
 }
@@ -150,7 +166,7 @@ async function cmdFree(o) {
   const gen = await draw({ model, quality: o.quality, prompt: text.replace(/^SUMMARY:.*\n+/, ''), out, name });
   if (gen.blocked) return [name];
   const rec = { ...P.record(D, S, card, world, { style: o.style }), prompt: P.buildWorldFree(D, S, card, world, { style: o.style, near: NEAR(card, world), prior }) };
-  writeRec(out, name, { ...rec, generation: { ...gen, design: 'gpt_free', plan: /gpt2$/.test(name) ? 'B' : 'A', summary: ((/^SUMMARY:\s*(.+)$/m.exec(text) || [])[1] || '').trim() || undefined, free_prompt: text, free_by: o.by || 'claude' } });   /* plan — 세계컷 GPT 설계안 A(목록 실루엣) · B(역할 출발, 목록 밖도 — 2026-11-18) */
+  writeRec(out, name, { ...rec, generation: { ...gen, design: 'gpt_free', variant: /gpt2$/.test(name) ? 'gpt2' : 'gpt1', plan: /gpt2$/.test(name) ? 'B' : 'A', summary: ((/^SUMMARY:\s*(.+)$/m.exec(text) || [])[1] || '').trim() || undefined, free_prompt: text, free_by: o.by || 'claude' } });   /* plan — 세계컷 GPT 설계안 A(목록 실루엣) · B(역할 출발, 목록 밖도 — 2026-11-18) */
   return [];
 }
 /* 참고 그림이 GPT 임의 설계인가(2026-11-15 — 일상컷 체형 줄을 그림의 몸만으로). --ref-free 가 있으면 그것, 없으면 참고 png 옆 _record.json 의 generation.design,
@@ -168,9 +184,26 @@ function refIsFree(ref, flag) {
   }
   return false;
 }
+/* 참고 그림이 우리 2안인가(2026-11-29) — --variant 가 있으면 그것, 없으면 참고 png 옆 _record.json 의 generation.variant(ours2 · ours1 · gpt*),
+   이름이 <세계>-altN 꼴이면 2안, 등록된 webp 면 그림 저장소 기록. 모르면 null(설계표 look.pick 그대로) */
+function refVariant(ref, flag) {
+  if (flag != null) return Number(flag) === 2 ? 2 : 1;
+  if (!ref) return null;
+  const of = r => { const v = (r.generation || {}).variant; return v === 'ours2' || r.variant === 2 ? 2 : v ? 1 : null; };
+  const side = ref.replace(/\.(png|webp|jpe?g)$/i, '') + '_record.json';
+  if (fs.existsSync(side)) { try { return of(JSON.parse(fs.readFileSync(side, 'utf8'))); } catch (e) { return null; } }
+  if (/-alt\d+\.(png|webp)$/i.test(ref)) return 2;
+  const m = /^(.+?)_([a-z]+)_(.+)_f\.webp$/.exec(path.basename(ref));
+  if (m) for (const d of require('./img-repos.cjs').recordDirs(m[1])) {
+    const f = path.join(d, `${m[2]}.${m[3]}-ui.json`);
+    if (fs.existsSync(f)) { try { return of(JSON.parse(fs.readFileSync(f, 'utf8'))); } catch (e) { return null; } }
+  }
+  return null;
+}
 async function cmdCasual(o) {
   const plan = JSON.parse(fs.readFileSync(o._[0], 'utf8')), out = o.out; fs.mkdirSync(out, { recursive: true });
   const model = o.model || styleModel(o.style), blocked = [];
+  const D = P.designWithPick(D0, plan.card, plan.world, refVariant(o.ref, o.variant));   /* 고른 세계 그림의 안(1안 · 2안)으로 — 체형 줄 · 기록 */
   for (const cut of plan.cuts.filter(c => !o.slots || o.slots.includes(c.n))) {
     const { n, ...sc } = cut, exp = o.exposure[n] || 'bold', name = plan.world + '-casual' + n;
     const scene = { ...sc, axes: { ...FIXED, ...(sc.axes || {}), skin_exposure: exp }, aspect: sc.aspect || '2:3', unlocked: sc.unlocked || [] };   /* 화면비는 계획대로(옛 계획은 2:3) */
@@ -235,7 +268,7 @@ im=Image.new('RGB',(W*len(fs),TOP+H),'white'); d=ImageDraw.Draw(im)
 for i,f in enumerate(fs):
     t=Image.open(f).convert('RGB'); t.thumbnail((W,H)); im.paste(t,(i*W+(W-t.width)//2,TOP+(H-t.height)//2))   # 1:1 · 3:2 일상컷은 칸 안에 맞춘다(2026-11-23)
     d.text((i*W+8,5),lab[i] if i<len(lab) and lab[i] else f.split('/')[-1],fill='black',font=F)
-im.save(out,quality=88)`, [outFile, o.labels || '', ...files]);
+im.save(out,quality=88)`, [outFile, o.labels || files.map((_, i) => i + 1).join(','), ...files]);   /* 이름표 기본 1 · 2 · 3 …(2026-11-29 — 세계 그림 1 · 2 = 1안, 3 · 4 = 2안, 5 · 6 = GPT) */
   console.log('→ ' + outFile);
 }
 function cmdStage(o) {
@@ -245,7 +278,7 @@ function cmdStage(o) {
   if (at >= 0 && REPOS.REPOS[at] !== REPOS.OPEN) throw new Error(REPOS.REPOS[at] + ' 는 닫힌 그림 저장소다 — 새 그림은 ' + REPOS.OPEN + ' 에(--img ../' + REPOS.OPEN + ')');
   /* 같은 이름은 옆에 받아 둔 그림 저장소 모두에서 본다 — 두 저장소에 같은 이름이 있으면 등록이 멈춘다 */
   const twins = file => REPOS.REPOS.map(r => path.join(path.dirname(img), r, 'img', file)).filter(f => fs.existsSync(f));
-  const pairs = o._.slice(1).map(x => { const i = x.lastIndexOf('='); return [x.slice(0, i), x.slice(i + 1)]; });
+  const pairs = o._.slice(1).map(x => { const i = x.lastIndexOf('='); return [x.slice(0, i), x.slice(i + 1)]; }), picks = [];
   for (const [png, slot] of pairs) {
     const m = slot.match(/^(samguk|fantasy|mecha)(?:-casual(\d+))?$/); if (!m) throw new Error('자리 꼴이 아니다: ' + slot);
     const recFile = png.replace(/\.png$/, '_record.json'); if (!fs.existsSync(recFile)) throw new Error('기록이 없다: ' + recFile);
@@ -265,7 +298,21 @@ im.save(sys.argv[2],'WEBP',quality=90,method=6)`, [png, dst, ...want(m[2] ? (rec
     rec.generation = { ...rec.generation, webp: { quality: 90 } }; rec.imported = new Date().toISOString().slice(0, 10);
     fs.mkdirSync(path.dirname(recDst), { recursive: true }); fs.writeFileSync(recDst, JSON.stringify(rec, null, 1) + '\n');
     console.log('  + img/' + file + ' · ' + path.relative(img, recDst));
+    if (!m[2]) picks.push([m[1], rec]);
   }
+  for (const [world, rec] of picks) setPick(card, world, rec);
+}
+/* 고른 안을 설계표에(2026-11-29 — 「A5 1안도 남기는식으로」) — 올린 세계 그림의 기록 variant 가 ours2 면 look.pick.<세계> = 2, ours1 · gpt* 면 지운다(없으면 1안).
+   variant 칸이 없는 옛 기록은 건드리지 않는다. tools/sam-design.py pick 과 같은 일 — 설계표 꼴(들여쓰기 1)이 같다 */
+function setPick(card, world, rec) {
+  const g = rec.generation || {}, v = g.variant === 'ours2' || rec.variant === 2 ? 2 : g.variant ? 1 : 0; if (!v) return;
+  const d = JSON.parse(fs.readFileSync(DESIGN, 'utf8')), gen = (d.generals || []).find(x => x.key === card); if (!gen) return;
+  const lk = gen.look || {}, before = JSON.stringify(lk.pick || {}), pick = { ...(lk.pick || {}) };
+  if (v === 2) { if (!P.hasAlt(gen)) throw new Error(card + ' 에 2안이 없는데 2안 그림이다 — 설계표를 본다'); pick[world] = 2; } else delete pick[world];
+  if (Object.keys(pick).length) lk.pick = pick; else delete lk.pick;
+  if (JSON.stringify(lk.pick || {}) === before) return;
+  fs.writeFileSync(DESIGN, JSON.stringify(d, null, 1) + '\n');
+  console.log('  설계표 ' + card + ' ' + world + ' — ' + v + '안(look.pick, ' + path.relative(ROOT, DESIGN) + ' — 코드 저장소에 커밋)');
 }
 async function main() {
   const [cmd, ...rest] = process.argv.slice(2), o = parse(rest);

@@ -5,7 +5,8 @@
    - tools/prompt-pack.cjs build 가 자리마다 <자리>-gpt.md 를 쓴다 */
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), os = require('node:os'), cp = require('node:child_process');
 const R = path.join(__dirname, '..'), G = require('../lib/prompt-gpt.js'), C = require('../tools/casual-plan.cjs');
-const P = (() => { const vm = require('node:vm'), ctx = { window: {}, console }; vm.createContext(ctx);
+const vm = require('node:vm');
+const P = (() => { const ctx = { window: {}, console }; vm.createContext(ctx);
   for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-sam.js']) vm.runInContext(fs.readFileSync(path.join(R, f), 'utf8'), ctx);
   return ctx.window.AtelierPrompt; })();
 const D = JSON.parse(fs.readFileSync(path.join(R, 'data/sam-design.json'), 'utf8')), S = (x => (x.styles.kr_mmorpg.current = 'v4', x.worldShort = false, x))(JSON.parse(fs.readFileSync(path.join(R, 'data/style.json'), 'utf8'))), STYLE = 'kr_mmorpg';   /* 줄 단위 꼴 시험 — kr_mmorpg 는 v4 로 고정(v5 일상컷 묶음 · v6 세계 그림 끝 칸은 구조형으로 옮기지 않는 판, 2026-11-08) */   /* 구조형 옮기기는 영어 v1 지시문(kr_mmorpg) 몫 — 기본 판 kv_kmmo_lock(2026-11-05)은 이미 네 칸이라 옮기지 않는다(아래 묶음 확인) */
@@ -67,5 +68,24 @@ try {
   const S0 = JSON.parse(fs.readFileSync(path.join(R, 'data/style.json'), 'utf8')), DV = S0.styles[S0['default']].versions.find(v => v.v === S0.styles[S0['default']].current), rd = f => fs.readFileSync(path.join(tmp, 'pack', f), 'utf8');
   if (DV.legacy25 || DV.format === 'kv' || DV.worldTail || S0.worldShort) assert.equal(rd('samguk-gpt.md'), rd('samguk-prompt.txt'), '기준 판 · 화풍 칸 판(kr_mmorpg v6) 세계 그림은 영문 그대로');
   if (DV.legacy25 || DV.casualKit || DV.casualShort) assert.equal(rd('samguk-casual1-gpt.md'), rd('samguk-casual1-prompt.txt'), '일상컷 묶음 판(kr_mmorpg v5~) 일상컷은 영문 그대로 — 화풍 글 · 설계 얼굴을 지키게');
+  /* 우리 2안(2026-11-29 「세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장」) — 2안이 있는 장수는 <세계>-prompt2.txt(+ -prompt2-ui.json), INDEX 에 여섯 장 번호.
+     settings worlds.<세계>.variant 2 면 일상컷 체형 줄이 2안으로, 2안 없는 장수에 2 면 build 가 멈춘다 */
+  { const vctx = { window: {}, console }; vm.createContext(vctx); for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-sam.js']) vm.runInContext(fs.readFileSync(path.join(R, f), 'utf8'), vctx);
+    const PV = vctx.window.AtelierPrompt, DD = JSON.parse(fs.readFileSync(path.join(R, 'data/sam-design.json'), 'utf8')), g = DD.generals.find(x => x.look.alt && !x.look.pick), key = g.key;
+    const pk = path.join(tmp, 'pack2'), run = (...a) => cp.spawnSync(process.execPath, [path.join(R, 'tools/prompt-pack.cjs'), ...a], { encoding: 'utf8' }), rd2 = f => fs.readFileSync(path.join(pk, f), 'utf8');
+    cp.execFileSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), key, '--world', 'samguk', '--slots', '1', '--seed', '3', '--usage', 'none', '--cosplay-usage', 'none', '--records', path.join(tmp, 'x'), '--out', path.join(tmp, 'plan2')], { stdio: 'pipe' });
+    assert.equal(run('init', key, '--dir', pk, '--plan', path.join(tmp, 'plan2', 'plan.json')).status, 0);
+    assert.equal(run('build', '--dir', pk).status, 0);
+    const b1 = PV.bodyText(DD, key, 'samguk').replace(/ build$/, ''), b2 = PV.bodyText(PV.designWithPick(DD, key, 'samguk', 2), key, 'samguk').replace(/ build$/, '');
+    assert(['samguk', 'fantasy', 'mecha'].every(w => rd2(w + '-prompt2.txt') !== rd2(w + '-prompt.txt') && JSON.parse(rd2(w + '-prompt2-ui.json')).variant === 2), '2안 세계 그림 지시문 · 기록');
+    assert(rd2('samguk-prompt2.txt').includes(b2) && rd2('samguk-prompt.txt').includes(b1) && rd2('samguk-casual1-prompt.txt').includes(b1), '1안 지시문 · 일상컷은 1안 체형');
+    assert(/\*\*1 · 2 = 우리 1안 `<세계>-prompt\.txt` 두 번, 3 · 4 = 우리 2안 `<세계>-prompt2\.txt` 두 번/.test(rd2('INDEX.md')) && /5 = GPT 설계 1, 6 = GPT 설계 2/.test(rd2('INDEX.md')), 'INDEX — 여섯 장 번호');
+    const st = JSON.parse(rd2('settings.json')); assert(st.worlds.samguk.variant === 1, 'settings — 처음 값은 설계표 look.pick(없으면 1)');
+    st.worlds.samguk.variant = 2; fs.writeFileSync(path.join(pk, 'settings.json'), JSON.stringify(st));
+    assert.equal(run('build', '--dir', pk).status, 0);
+    assert(rd2('samguk-casual1-prompt.txt').includes(b2) && !rd2('samguk-casual1-prompt.txt').includes(b1 + ' —') && rd2('samguk-prompt.txt').includes(b1), 'variant 2 — 일상컷 체형 줄이 2안으로(세계 그림 1안 글은 그대로)');
+    const s0 = JSON.parse(fs.readFileSync(path.join(tmp, 'pack', 'settings.json'), 'utf8')); s0.worlds.samguk.variant = 2; fs.writeFileSync(path.join(tmp, 'pack', 'settings.json'), JSON.stringify(s0));
+    const bad = run('build', '--dir', path.join(tmp, 'pack')); assert(bad.status === 1 && /2안\(look\.alt\)이 없다/.test(bad.stderr), '2안 없는 장수에 variant 2 면 멈춘다 ' + bad.stderr);
+    assert(!fs.existsSync(path.join(tmp, 'pack', 'samguk-prompt2.txt')) && /이 장수는 2안이 없다/.test(fs.readFileSync(path.join(tmp, 'pack', 'INDEX.md'), 'utf8')), '2안 없는 장수 — prompt2 없음 · INDEX 알림'); }
 } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
-console.log(`PASS GPT 구조형: 세계 그림 ${nw} · 일상컷 ${nc} — 못 옮긴 줄 없음 · 고정 화풍 칸 · 세력 팔레트 · 손에 든 것 · 일상은 화풍 칸 없이 첨부 그림 · 작은 턱 · 체형 볼륨 · 묶음 도구가 <자리>-gpt.md`);
+console.log(`PASS GPT 구조형: 세계 그림 ${nw} · 일상컷 ${nc} — 못 옮긴 줄 없음 · 고정 화풍 칸 · 세력 팔레트 · 손에 든 것 · 일상은 화풍 칸 없이 첨부 그림 · 작은 턱 · 체형 볼륨 · 묶음 도구가 <자리>-gpt.md · 우리 2안(<세계>-prompt2.txt · 여섯 장 번호 · variant)`);

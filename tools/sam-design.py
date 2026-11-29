@@ -10,6 +10,10 @@
   python3 tools/sam-design.py status                 상태별 수 · 다시 설계 요청 목록
   python3 tools/sam-design.py reface                 외형 문구 늘리기(2026-11-29, core v9) — 그림 없는 시안 장수만: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다
   python3 tools/sam-design.py rehair                 머리 다시 나누기(2026-11-14) — 확정 · 기본 화풍 그림 장수는 두고 나머지 세 세계 머리를 47가지에서
+  python3 tools/sam-design.py alt [<장수>…] [--redo]  우리 2안(2026-11-29) — 이름이 없으면 그림이 하나도 없는 장수 모두(2안이 있으면 건너뛴다), 이름을 주면 그 장수(그린 장수를 다시 그릴 때).
+                                                     look.alt 에 1안과 얼굴 · 헤어 · 머리색 · 체형 · 옷 실루엣이 다 다른 둘째 설계를 짓는다(1안은 그대로)
+  python3 tools/sam-design.py pick <장수> <세계> <1|2>  그 세계에서 고른 안 — 2 면 look.pick.<세계> = 2(조립부가 2안으로 짓는다), 1 이면 지운다
+  python3 tools/sam-design.py picks [--check]          그림 저장소 기록(generation.variant — ours1 · ours2 · gpt1 · gpt2)에서 세계마다 고른 안을 look.pick 에 맞춘다(GPT 세션 길 뒤)
 
 설계 상태(사용자 2026-11-02 「손 설계가 마음에 안 들면 다시 설계」 · 「가로 진행」 — 시안 상태로도 그린다):
   auto  — 자동 설계(seed 가 세력 팔레트 · 역할 · 열쇠로 돌렸다). 그리기 전에 시안으로 올린다
@@ -384,12 +388,16 @@ def check():
             for sc in gw.get('scenes') or []:
                 if not sc.get('key') or not sc.get('ko') or not sc.get('en'):
                     errs.append('%s worlds.%s 장면 칸' % (k, w))
+    SP = spec_lists()
+    for g in d.get('generals', []):   # 우리 2안(2026-11-29) — 1안과 다 다르게 · 어휘 · 설계 규칙 · 고른 안
+        errs += alt_errors(g, V, SP)
     if errs:
         print('\n'.join(errs[:60]))
         print('틀림 %d' % len(errs))
         sys.exit(1)
     gs = d['generals']
-    print('설계표 맞음 — 장수 %d(%s · 다시 설계 요청 %d) · 세력 %d · 역할 %d · 세계 %d' % (len(gs), ' · '.join('%s %d' % (st, sum(1 for g in gs if g['designed'] == st)) for st in STATES), sum(1 for g in gs if g.get('redo')), len(facs), len(roles), len(WORLDS)))
+    print('설계표 맞음 — 장수 %d(%s · 다시 설계 요청 %d · 2안 %d · 2안 고른 세계 %d) · 세력 %d · 역할 %d · 세계 %d' % (len(gs), ' · '.join('%s %d' % (st, sum(1 for g in gs if g['designed'] == st)) for st in STATES), sum(1 for g in gs if g.get('redo')),
+          sum(1 for g in gs if g['look'].get('alt')), sum(1 for g in gs for v in (g['look'].get('pick') or {}).values() if v == 2), len(facs), len(roles), len(WORLDS)))
 
 
 def approve(names):
@@ -559,6 +567,234 @@ def reface():
     print('외형 문구 늘리기 — 시안(그림 없음) %d명 · %s' % (len(todo), ' '.join('%s %d' % x for x in sorted(cnt.items(), key=lambda x: -x[1]))))
 
 
+# ── 우리 2안(2026-11-29) ─────────────────────────────────────────────────────────────
+# 사용자 「A1 추천대로 · A2 삼국지랑 도시는 지금 설계처럼 손설계 식 자유 · A3 추천대로 · A4 추천대로 · A5 1안도 남기는식으로 …
+# 세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘.」
+# 같은 장수의 둘째 설계 — 얼굴(인상 · 피부 · 얼굴형 · 눈매 · 눈 색 · 눈썹 · 코 · 입 · 눈 크기 · 눈꼬리 · 표식 · 광대 · 눈 간격 · 눈매 디테일 — 1안이 빈 칸은 비워도 된다) ·
+# 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 1안과 다 다르다. 화풍 · 세계 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 이름 · 성정 · 일화는 그대로(표정도 그대로).
+# 색은 손 설계처럼 낱말 전부에서(1안 것만 뺀다 — A2). 장수 열쇠 해시 + 덜 쓴 값 먼저라 다시 돌려도 같다(A3). 그림이 하나도 없는 장수만(A4) — 그린 장수는 이름을 주면.
+# 1안은 그대로 두고 look.alt 에 2안 값만(같은 꼴 — face · silhouette · worlds.<세계>.face|silhouette · worlds.<세계>.sil(옷 실루엣)), null 은 「1안 값을 지운다」.
+# 세계마다 고른 안은 look.pick = {<세계>: 2}(없거나 1 이면 1안) — 조립부(lib/prompt-sam.js lookOf · silKey)가 고른 안을 읽는다(A5).
+ALT_SKIN = ['fair', 'porcelain', 'warm_beige', 'olive', 'golden_tan', 'honey_tan']
+ALT_FACE = ('impression', 'skin_tone', 'eye_color', 'brows', 'nose', 'lips', 'mark')   # 공통 얼굴 — 꼭 다르게
+ALT_OPT = ('eye_spacing', 'eye_detail', 'cheeks')                                      # 1안이 비었으면 비워도 된다 — 1안 값이 있으면 다르게(비우기도 다름)
+ALT_WORLD = ('face_shape', 'eyes', 'eye_size', 'eye_tilt')                             # 세계마다 꼭 다르게
+ALT_KEYS = {'face', 'silhouette', 'worlds', 'why', 'by', 'date'}
+
+
+def spec_lists():
+    js = "global.window=global;require('./lib/prompt-spec.js');require('./lib/look-spec.js');const T=window.AtelierSpec;" \
+         "const sil={};for(const w in T.SILHOUETTES)sil[w]=T.SILHOUETTES[w].map(x=>x.key);" \
+         "console.log(JSON.stringify({pools:T.SIL_POOLS,sil,fam:T.WORLD_FREE.hairFamilies.map(f=>f.keys)}))"
+    return json.loads(subprocess.check_output(['node', '-e', js], cwd=ROOT))
+
+
+def eff(lk, w):
+    """1안의 그 세계 얼굴 · 실루엣(공통 + 세계 덮어쓰기)"""
+    lw = (lk.get('worlds') or {}).get(w) or {}
+    return dict(lk.get('face') or {}, **(lw.get('face') or {})), dict(lk.get('silhouette') or {}, **(lw.get('silhouette') or {}))
+
+
+def eff_alt(lk, w):
+    """2안의 그 세계 얼굴 · 실루엣 — lib/prompt-sam.js lookOf 와 같은 셈(null 은 지운다)"""
+    f, s = eff(lk, w)
+    a = lk.get('alt') or {}
+    aw = (a.get('worlds') or {}).get(w) or {}
+    for dst, srcs in ((f, (a.get('face'), aw.get('face'))), (s, (a.get('silhouette'), aw.get('silhouette')))):
+        for src in srcs:
+            for k, v in (src or {}).items():
+                if v is None: dst.pop(k, None)
+                else: dst[k] = v
+    return f, s
+
+
+def fam_of(fams, hair):
+    return next((i for i, ks in enumerate(fams) if hair in ks), -1)
+
+
+def alt_look(g, V, SP, cnt):
+    """2안 하나 — 1안과 A1 의 칸이 다 다르게, 덜 쓴 값 먼저(cnt — 칸마다 쓴 수), 같으면 열쇠 해시"""
+    k, lk, role = g['key'], g['look'], g.get('role')
+    mine = {}   # 이 2안 안에서 세계끼리 같은 얼굴형 · 눈 · 앞머리는 뒤로
+    def choose(axis, cands, salt='', bonus=None, weight=None):
+        cands = [c for c in dict.fromkeys(cands) if c]
+        if not cands: return None
+        c0, m0 = cnt.setdefault(axis, {}), mine.setdefault(axis, set())
+        score = lambda v: ((v in m0) * 1000 + (c0.get(v, 0) + 1) / (weight(v) if weight else 1) - (bonus(v) if bonus else 0), hkey('%s|alt|%s|%s|%s' % (k, axis, salt, v)))
+        best = min(cands, key=score)
+        c0[best] = c0.get(best, 0) + 1
+        m0.add(best)
+        return best
+    f1 = lk.get('face') or {}
+    s1 = lk.get('silhouette') or {}
+    face = {}
+    imp = [x for x in IMPRESSION.get(role, []) if x != f1.get('impression')] or [x for x in V['impression'] if x != f1.get('impression')]
+    face['impression'] = choose('impression', imp)
+    face['skin_tone'] = choose('skin_tone', [x for x in (SKIN_SOUTH if k in SOUTH else ALT_SKIN) if x != f1.get('skin_tone')])
+    face['eye_color'] = choose('eye_color', [x for x in V['eye_color'] if x != f1.get('eye_color')])
+    for a in ('brows', 'nose', 'lips', 'mark'):
+        face[a] = choose(a, [x for x in AXES[a] if x != f1.get(a)])
+    sil = {'body': choose('body', [x for x in BODY if x != s1.get('body')], weight=lambda v: BODY_W[BODY.index(v)]),   # 체형은 돌림 무게(BODY_W)에 맞춰 — 드문 체형만 몰리지 않게
+           'hair_color': choose('hair_color', [x for x in V['hair_color'] if x != s1.get('hair_color')])}
+    worlds, hairs1 = {}, {eff(lk, w)[1].get('hair') for w in WORLDS}
+    used_hair = set()
+    for w in WORLDS:
+        fw1, sw1 = eff(lk, w)
+        fam1 = fam_of(SP['fam'], sw1.get('hair'))
+        hc = [h for h in PER_WORLD['hair'] if h not in hairs1 and h not in used_hair and not (h == 'slicked_back' and sw1.get('bangs') == 'swept_back')]
+        hc = [h for h in hc if fam_of(SP['fam'], h) != fam1 or fam1 < 0] or hc   # 1안과 다른 머리 갈래 먼저
+        hair = choose('hair', hc, w, bonus=lambda v: 1 if v in HAIR_WORLD[w] else 0)
+        used_hair.add(hair)
+        bangs = 'swept_back' if hair == 'slicked_back' else choose('bangs', [b for b in PER_WORLD['bangs'] if b != sw1.get('bangs')], w)
+        fs = choose('face_shape', [x for x in PER_WORLD['face_shape'] if x != fw1.get('face_shape')], w)
+        eyes = choose('eyes', [x for x in PER_WORLD['eyes'] if x != fw1.get('eyes')], w)
+        size = choose('eye_size', [x for x in AXES['eye_size'] if x != fw1.get('eye_size') and (x, eyes) not in EYE_SIZE_FIX], w)
+        tilt = choose('eye_tilt', [x for x in AXES['eye_tilt'] if x != fw1.get('eye_tilt') and (x, eyes) not in EYE_TILT_FIX], w)
+        wf = {'face_shape': fs, 'eyes': eyes, 'eye_size': size, 'eye_tilt': tilt}
+        opts = [x for x in CHEEK_OF.get(fs, []) if x != fw1.get('cheeks')]   # 광대 — 얼굴형 글에 광대 · 볼이 이미 있는 꼴엔 더하지 않는다(core v9 규칙)
+        if opts and hkey(k + '|alt|ck|' + w) % 100 < 65: wf['cheeks'] = choose('cheeks', opts, w)
+        elif fw1.get('cheeks'): wf['cheeks'] = None
+        pool = [x for x in SP['pools'].get(role, {}).get(w, SP['sil'][w]) if x != ((g.get('worlds') or {}).get(w) or {}).get('sil')]
+        worlds[w] = {'silhouette': {'hair': hair, 'bangs': bangs}, 'face': wf, 'sil': choose('sil:' + w, pool, w)}
+    imp2 = face['impression']
+    eyes2 = {worlds[w]['face']['eyes'] for w in WORLDS}
+    if f1.get('eye_spacing'): face['eye_spacing'] = None   # 값이 둘뿐 — 1안의 반대를 주면 GPT 설계가 고를 것이 없다
+    elif hkey(k + '|alt|sp') % 100 < 40: face['eye_spacing'] = 'wide' if imp2 in SOFT_IMP else 'close' if imp2 in SHARP_IMP else ['close', 'wide'][hkey(k + '|alt|sp2') % 2]
+    det = [x for x in ('aegyo_sal', 'heavy_lids', 'long_lashes') if x != f1.get('eye_detail') and not (x == 'heavy_lids' and eyes2 & {'doe', 'round_large'})]
+    want = 'aegyo_sal' if imp2 in SOFT_IMP else 'heavy_lids' if imp2 in LIDS_IMP else 'long_lashes'
+    if hkey(k + '|alt|dt') % 100 < 55 and det: face['eye_detail'] = want if want in det else det[hkey(k + '|alt|dt2') % len(det)]
+    elif f1.get('eye_detail'): face['eye_detail'] = None
+    return {'face': face, 'silhouette': sil, 'worlds': worlds, 'by': 'tools/sam-design.py alt', 'date': '2026-11-29',
+            'why': '2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.'}
+
+
+def alt_errors(g, V, SP):
+    """2안이 1안과 A1 의 칸이 다 다른가 · 어휘 · 설계 규칙(체형 · 웃는 입 · 눈 부딪침 · 세계끼리 같은 사람) — 틀린 것 목록"""
+    k, lk, errs = g['key'], g['look'], []
+    a = lk.get('alt')
+    pick = lk.get('pick') or {}
+    for w, v in pick.items():
+        if w not in WORLDS or v not in (1, 2): errs.append('%s look.pick.%s=%s — 세계 열쇠에 1 · 2' % (k, w, v))
+        if v == 2 and not a: errs.append('%s look.pick.%s=2 인데 2안(look.alt)이 없다' % (k, w))
+    if not a: return errs
+    for x in set(a) - ALT_KEYS: errs.append('%s look.alt.%s 모르는 칸' % (k, x))
+    seen = []
+    for w in WORLDS:
+        f1, s1 = eff(lk, w)
+        f2, s2 = eff_alt(lk, w)
+        for ax in ALT_FACE + ALT_WORLD:
+            if not f2.get(ax) or f2.get(ax) == f1.get(ax): errs.append('%s 2안 %s %s 가 1안과 같거나 비었다(%s)' % (k, w, ax, f2.get(ax)))
+        for ax in ALT_OPT:
+            if f1.get(ax) and f2.get(ax) == f1.get(ax): errs.append('%s 2안 %s %s 가 1안과 같다(%s)' % (k, w, ax, f2.get(ax)))
+        for ax in ('hair', 'bangs', 'hair_color', 'body'):
+            if not s2.get(ax) or s2.get(ax) == s1.get(ax): errs.append('%s 2안 %s %s 가 1안과 같거나 비었다(%s)' % (k, w, ax, s2.get(ax)))
+        sil2, sil1 = ((a.get('worlds') or {}).get(w) or {}).get('sil'), ((g.get('worlds') or {}).get(w) or {}).get('sil')
+        if not sil2 or sil2 == sil1: errs.append('%s 2안 %s 옷 실루엣이 1안과 같거나 비었다(%s)' % (k, w, sil2))
+        elif sil2 not in SP['sil'][w]: errs.append('%s 2안 %s 옷 실루엣 %s 가 표에 없다' % (k, w, sil2))
+        for ax, v in list(f2.items()) + list(s2.items()):
+            axis = ax
+            if axis in V and v not in V[axis]: errs.append('%s 2안 %s %s=%s 어휘에 없다' % (k, w, ax, v))
+        if s2.get('body') not in BODY: errs.append('%s 2안 체형 %s — 볼륨 · 굴곡 체형만' % (k, s2.get('body')))
+        if f2.get('lips') == 'wide_smile': errs.append('%s 2안 크게 웃는 입' % k)
+        if EYE_SIZE_FIX.get((f2.get('eye_size'), f2.get('eyes'))) or EYE_TILT_FIX.get((f2.get('eye_tilt'), f2.get('eyes'))):
+            errs.append('%s 2안 %s 눈 크기 · 눈꼬리가 눈 모양 %s 와 부딪친다' % (k, w, f2.get('eyes')))
+        if s2.get('hair') == 'slicked_back' and s2.get('bangs') != 'swept_back': errs.append('%s 2안 %s 넘긴 머리엔 넘긴 앞머리' % (k, w))
+        seen.append((s2.get('hair'), f2.get('face_shape'), f2.get('eyes')))
+    if len(set(seen)) < len(seen): errs.append('%s 2안 세계끼리 같은 사람(헤어 · 얼굴형 · 눈이 같다)' % k)
+    return errs
+
+
+def alt(names, redo=False):
+    """2안 짓기 — 이름이 없으면 그림이 하나도 없는 장수 모두(이미 2안이 있으면 건너뛴다), 이름을 주면 그 장수(그린 장수도 — 다시 그릴 때)"""
+    d = load()
+    img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
+    V, SP = vocab(), spec_lists()
+    G = {g['key']: g for g in d['generals']}
+    for n in names:
+        if n not in G: sys.exit('없는 장수: %s' % n)
+    todo = [G[n] for n in names] if names else [g for g in d['generals'] if not img.get(g['key'])]
+    todo = [g for g in todo if redo or not g['look'].get('alt')]
+    for g in todo:
+        if redo and 2 in (g['look'].get('pick') or {}).values(): sys.exit('%s 는 2안을 골라 그린 세계가 있다 — 다시 짓지 않는다' % g['key'])
+    cnt = {}
+    def tally(axis, v):
+        if v: cnt.setdefault(axis, {})[v] = cnt.setdefault(axis, {}).get(v, 0) + 1
+    for g in d['generals']:   # 1안 모두와 이미 있는 2안 — 덜 쓴 값 먼저
+        if g in todo: g['look'].pop('alt', None)
+        for w in WORLDS:
+            for lookf in ((eff,) + ((eff_alt,) if g['look'].get('alt') else ())):
+                f, s = lookf(g['look'], w)
+                for ax in ('face_shape', 'eyes', 'eye_size', 'eye_tilt', 'cheeks'): tally(ax, f.get(ax))
+                for ax in ('hair', 'bangs'): tally(ax, s.get(ax))
+            tally('sil:' + w, ((g.get('worlds') or {}).get(w) or {}).get('sil'))
+            if g['look'].get('alt'): tally('sil:' + w, ((g['look']['alt'].get('worlds') or {}).get(w) or {}).get('sil'))
+        for lookf in ((eff,) + ((eff_alt,) if g['look'].get('alt') else ())):
+            f, s = lookf(g['look'], 'samguk')
+            for ax in ('impression', 'skin_tone', 'eye_color', 'brows', 'nose', 'lips', 'mark'): tally(ax, f.get(ax))
+            for ax in ('body', 'hair_color'): tally(ax, s.get(ax))
+    errs = []
+    for g in sorted(todo, key=lambda g: hkey(g['key'] + '|alt')):
+        g['look']['alt'] = alt_look(g, V, SP, cnt)
+        errs += alt_errors(g, V, SP)
+    if errs:
+        print('\n'.join(errs[:40])); sys.exit('2안이 규칙을 어겼다 — 쓰지 않았다(%d)' % len(errs))
+    save(d)
+    print('2안 — %d명(%s)' % (len(todo), '그림 없는 장수' if not names else ' · '.join(g['key'] for g in todo)))
+
+
+def pick_variant(name, world, v):
+    """세계마다 고른 안 — 2 면 look.pick.<세계> = 2, 1 이면 지운다(없으면 1안)"""
+    d = load(); g = next((x for x in d['generals'] if x['key'] == name), None)
+    if not g: sys.exit('없는 장수: %s' % name)
+    if world not in WORLDS or v not in ('1', '2'): sys.exit('pick <장수> <samguk|fantasy|mecha> <1|2>')
+    lk = g['look']
+    if v == '2' and not lk.get('alt'): sys.exit('%s 에 2안이 없다 — python3 tools/sam-design.py alt %s' % (name, name))
+    p = dict(lk.get('pick') or {})
+    if v == '2': p[world] = 2
+    else: p.pop(world, None)
+    if p: lk['pick'] = p
+    else: lk.pop('pick', None)
+    save(d); print('%s %s — %s안' % (name, world, v))
+
+
+IMG_REPOS = ['sam-atelier-img', 'sam-atelier-img-2', 'sam-atelier-img-3']   # tools/img-repos.cjs 와 같은 차례
+
+
+def picks(check=False):
+    """그림 저장소 기록에서 고른 안 맞추기 — 세계 그림 기록(records/<장수>/<세계>.<화풍>-ui.json)의 generation.variant(ours2 · 기록 variant 2 면 2안,
+    ours1 · gpt1 · gpt2 면 1안)를 세계마다 가장 늦게 올린 것으로 look.pick 에. variant 가 없는 옛 기록은 안 센다. GPT 세션 길(기록만 올린다) 뒤에 돌린다 —
+    API 길은 tools/api-draw.cjs stage 가 바로 적는다"""
+    d = load(); out = []
+    dirs = [os.path.join(os.path.dirname(ROOT), r) for r in IMG_REPOS if os.path.isdir(os.path.join(os.path.dirname(ROOT), r))]
+    if not dirs: sys.exit('그림 저장소(%s)를 코드 저장소 옆에 받아 둔다' % ' · '.join(IMG_REPOS))
+    for g in d['generals']:
+        seen = {}
+        for base in dirs:
+            rd = os.path.join(base, 'records', g['key'])
+            if not os.path.isdir(rd): continue
+            for f in os.listdir(rd):
+                m = re.match(r'^(samguk|fantasy|mecha)\.([A-Za-z0-9_]+)-ui\.json$', f)
+                if not m: continue
+                try: r = json.load(open(os.path.join(rd, f), encoding='utf-8'))
+                except ValueError: continue
+                gen = r.get('generation') or {}
+                v = gen.get('variant')
+                if not v and r.get('variant') != 2: continue
+                seen.setdefault(m.group(1), []).append((r.get('imported') or gen.get('date') or r.get('date') or '', 2 if v == 'ours2' or r.get('variant') == 2 else 1))
+        lk = g['look']; p = dict(lk.get('pick') or {})
+        for w, lst in seen.items():
+            v = max(lst)[1]
+            if v == 2 and not lk.get('alt'): out.append('%s %s — 2안 그림인데 설계표에 2안이 없다(건너뜀)' % (g['key'], w)); continue
+            if (p.get(w) or 1) != v:
+                out.append('%s %s — %s안' % (g['key'], w, v))
+                if v == 2: p[w] = 2
+                else: p.pop(w, None)
+        if p: lk['pick'] = p
+        else: lk.pop('pick', None)
+    if not check: save(d)
+    print('고른 안 맞추기%s — %s' % (' (대조만)' if check else '', ' · '.join(out) or '바뀐 것 없음'))
+
+
 def status():
     d = load(); gs = d['generals']
     for st in STATES:
@@ -574,5 +810,11 @@ if __name__ == '__main__':
         approve(sys.argv[2:])
     elif cmd == 'redo':
         redo(sys.argv[2], ' '.join(sys.argv[3:]))
+    elif cmd == 'alt':
+        alt([x for x in sys.argv[2:] if x != '--redo'], '--redo' in sys.argv[2:])
+    elif cmd == 'pick':
+        pick_variant(*sys.argv[2:5])
+    elif cmd == 'picks':
+        picks('--check' in sys.argv[2:])
     else:
         {'seed': seed, 'check': check, 'status': status, 'rehair': rehair, 'reface': reface}[cmd]()

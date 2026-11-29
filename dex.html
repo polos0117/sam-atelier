@@ -22,13 +22,13 @@
      머리 항해(lib/workspace-ui.js) · 꽃 장식 틀(lib/material.css) · 공간 배경(lib/room.css)은 싣지 않는다 — 다른 화면은 「‹ 지도」 의 도구 상자에서. 색은 고른 공간의 것(lib/workspace.css). -->
 <link rel="stylesheet" href="lib/workspace.css?v=5">
 <script src="lib/workspace-theme.js?v=4"></script>
-<script src="lib/words.js?v=33"></script>
+<script src="lib/words.js?v=alt2"></script>
 <script src="lib/img.js?v=3"></script>
 <script src="lib/fresh.js?v=cdn1"></script>
 <!-- 즐겨찾기 — lib/favorites.js(공방들과 공방 모음이 글자 하나 다르지 않게 나눠 쓴다. 삼국지는 a: samguk) -->
 <script src="lib/favorites.js?v=3"></script>
 <script src="lib/tianxia-core.js?v=7"></script>   <!-- 그림 없음 · 새 그림 판정과 확인 기록(hasArt · lastAdded · isNew · today · seen) — 지도 · 막사와 같은 셈 -->
-<link rel="stylesheet" href="lib/sam.css?v=13">
+<link rel="stylesheet" href="lib/sam.css?v=alt2">
 </head>
 <body class="dx-page">
 <div id="app"></div>
@@ -116,15 +116,17 @@ function Row({doc,g,view,wf,open,setOpen,onOpen,favs}){
   const o=view!=='world'||!!open[g.key],art=worldArt(doc,g,wf),nw=isNew(doc,g.key),st=g.stats||{};
   const own=(doc.own[g.key]||{}).worlds||{},job=(own[wf||d.vocab.worlds[0]]||own[d.vocab.worlds.find(w=>own[w])]||{}).job_ko;
   const fav=pics.filter(p=>favs.some(x=>x.a===A&&x.file===p.file)).length;
+  const alt2=d.vocab.worlds.filter(w=>(((g.look||{}).pick)||{})[w]===2&&(g.look||{}).alt);   /* 우리 2안을 고른 세계(2026-11-29 — 설계표 look.pick) */
   return h('article',{class:'dx-row',id:'c-'+g.key,'data-name':g.key,'data-fac':g.faction,style:{'--cat':facColor(doc,T.dexKey(doc.src,g))},'data-art':art?'1':'0','data-new':nw?'1':'0','data-open':o?'1':'0'},
     h('div',{class:'dx-main'},
       h('div',{class:'dx-slots'},worlds.map(w=>h(Slot,{key:w,g,world:w,pic:pics.find(p=>p.kind==='world'&&p.world===w),onOpen}))),
       h('button',{type:'button',class:'dx-who','aria-expanded':o,disabled:view!=='world',onClick:()=>setOpen(Object.assign({},open,{[g.key]:!open[g.key]}))},
         h('b',null,g.seal&&h('span',{class:'seal'},g.seal),g.key,fav>0&&h('span',{class:'fav-mark',title:W('dex.fav.inCard',{n:fav})},' ♥'+fav)),
         h('small',{class:'job'},d.roles[g.role].ko+(job?' · '+job:'')),
-        (nw||!art||g.designed!=='auto'||g.redo)&&h('small',{class:'marks'},
+        (nw||!art||g.designed!=='auto'||g.redo||alt2.length)&&h('small',{class:'marks'},
           nw&&h('em',{class:'new'},W('tx.new')),!art&&h('em',{class:'none'},W('dx.noart')),
-          g.designed!=='auto'&&h('em',{class:'st-'+g.designed,title:W('dex.state.'+g.designed+'.title')},W('dex.state.'+g.designed)),g.redo&&h('em',{class:'st-redo',title:g.redo.why},W('dex.state.redo'))),
+          g.designed!=='auto'&&h('em',{class:'st-'+g.designed,title:W('dex.state.'+g.designed+'.title')},W('dex.state.'+g.designed)),g.redo&&h('em',{class:'st-redo',title:g.redo.why},W('dex.state.redo')),
+          alt2.length>0&&h('em',{class:'alt2',title:W('dex.alt2.title',{worlds:alt2.map(w=>W('world.'+w)).join(' · ')})},W('dex.alt2'))),
         h('small',{class:'stats','aria-label':W('dex.stats')},STATS.map(k=>W('stat.s.'+k)+st[k]).join(' ')),
         view==='world'&&h('small',{class:'more'},o?W('dx.less'):casuals.length?W('dex.more.casual',{n:casuals.length}):W('dx.more.info')))),
     o&&h('div',{class:'dx-detail'},
