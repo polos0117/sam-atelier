@@ -23,9 +23,7 @@ def mod(name, path):
 S = mod('spec', os.path.abspath(sys.argv[1]))
 SD = mod('samdesign', os.path.join(ROOT, 'tools', 'sam-design.py'))
 DATE = S.DATE
-BODY_KO = {'hourglass': '모래시계형', 'voluptuous': '풍만형', 'curvy_athletic': '탄탄한 굴곡형', 'busty_slender': '가늘고 풍만한 형', 'curvy': '굴곡형',
-           'tall_curvy': '장신 굴곡형', 'strong_curvy': '건장한 굴곡형', 'petite_curvy': '아담한 굴곡형', 'pear_curvy': '골반 굴곡형',
-           'willowy_curvy': '낭창한 굴곡형', 'lean_toned': '슬림 근육형', 'petite_voluptuous': '아담한 풍만형'}
+BODY_KO = SD.BODY_KO   # 체형 이름 — tools/sam-design.py 한 곳(2026-11-29 core v11 체형 여섯 더함)
 BODY = getattr(S, 'BODY', {})   # 체형을 손으로 바꾼 장수
 
 

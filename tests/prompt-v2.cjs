@@ -5,12 +5,17 @@ const assert = require('node:assert/strict'), fs = require('node:fs'), path = re
 const R = path.join(__dirname, '..'), ctx = { window: {}, console }; vm.createContext(ctx);
 for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-sam.js']) vm.runInContext(fs.readFileSync(path.join(R, f), 'utf8'), ctx);
 const P = ctx.window.AtelierPrompt, T = ctx.window.AtelierSpec;
+/* 의상 디테일 칸 채우기(2026-11-29) — 고른 실루엣과 안 부딪치고 부위가 다른 둘, 우리 짝(1안 · 2안)이 아닌 것 */
+const detFor = (fo, w, sil, skip) => { const nd = x => String(x).replace(/[.;:]+$/, '').trim(), sk = (T.SILHOUETTES[w].find(x => nd(x.en) === nd(sil)) || {}).key, rows = fo.detRows.filter(r => !(r.not_with || []).includes(sk));
+  for (const a of rows) for (const b of rows) { const pr = [a.key, b.key].sort().join('|'); if (a.part !== b.part && !fo.detPairs.includes(pr) && pr !== skip) return nd(a.en) + '; ' + nd(b.en); } };
 const D = JSON.parse(fs.readFileSync(path.join(R, 'data/sam-design.json'), 'utf8')), S = JSON.parse(fs.readFileSync(path.join(R, 'data/style.json'), 'utf8')), SS = JSON.parse(JSON.stringify(S)), SX = JSON.parse(JSON.stringify(S)); S.sections = false; SS.sections = false; S.worldShort = false;   /* SX — 칸 꼴 정리판(2026-11-10) 검사용, 판 그대로. 아래 옛 꼴 검사는 sections 를 끄고 본다 */ /* */   /* 긴 세계 그림 꼴 검사 — 짧은 꼴(2026-11-08 기본)은 SS 로 따로 본다 */
 for (const [w, list] of Object.entries(T.SILHOUETTES)) { assert(list.length >= 10, w + ' 실루엣 갈래'); assert.equal(new Set(list.map(m => m.key)).size, list.length, w + ' 실루엣 열쇠 겹침'); for (const m of list) assert(m.ko && m.kot && m.en, w + ' 실루엣 ' + m.key); }
-/* 장수 설계 실루엣 — 모든 장수 · 세계에 표의 값, 갈래마다 고르게(tools/sil-spread.py — 사용자 2026-11-06 「장수마다 고르게 분배하자」) */
-for (const [w, list] of Object.entries(T.SILHOUETTES)) { const cnt = Object.fromEntries(list.map(m => [m.key, 0]));
-  for (const g of D.generals) { const k = ((g.worlds || {})[w] || {}).sil; assert(k in cnt, g.key + ' ' + w + ' 설계 실루엣 ' + k); cnt[k]++; }
-  const v = Object.values(cnt); assert(Math.max(...v) - Math.min(...v) <= 3, w + ' 실루엣 고르게 ' + JSON.stringify(cnt)); }
+/* 장수 설계 실루엣 — 모든 장수 · 세계에 표의 값, 갈래마다 고르게(tools/sil-spread.py — 사용자 2026-11-06 「장수마다 고르게 분배하자」).
+   2026-11-29 세계컷 확장(새 실루엣 여덟씩) — 그린 장수 1안은 그대로라 1안만으로는 고를 수 없다: 1안 · 2안을 합쳐 고르게(차 4 까지), 새 갈래도 1안에 한 번은 */
+for (const [w, list] of Object.entries(T.SILHOUETTES)) { const cnt = Object.fromEntries(list.map(m => [m.key, 0])), c1 = Object.fromEntries(list.map(m => [m.key, 0]));
+  for (const g of D.generals) { const k = ((g.worlds || {})[w] || {}).sil; assert(k in cnt, g.key + ' ' + w + ' 설계 실루엣 ' + k); cnt[k]++; c1[k]++;
+    const k2 = ((((g.look.alt || {}).worlds || {})[w]) || {}).sil; if (k2) { assert(k2 in cnt, g.key + ' ' + w + ' 2안 실루엣 ' + k2); cnt[k2]++; } }
+  const v = Object.values(cnt); assert(Math.max(...v) - Math.min(...v) <= 4 && Math.min(...Object.values(c1)) > 0, w + ' 실루엣 고르게(1안 · 2안) ' + JSON.stringify(cnt)); }
 /* kv_jp_mobile(2026-11-06 사용자 「이것도 옮겨줘」) — 일본 리얼 모바일게임 지시문 꼴: 머리말 · STYLE · ANATOMY 는 그 글, 인물 · 옷 · 장면은 설계표에서. 칸이 다 차고, 공용 줄의 WORLD 칸 이름은 바꿔 적는다 */
 /* kv_jp_paint(같은 날 사용자 「이거 화풍추가」) — 일본 유화풍 지시문 꼴, ANATOMY AND FINISH */
 for (const [sk, anat] of [['kv_jp_mobile', 'ANATOMY: Exactly one head'], ['kv_jp_paint', 'ANATOMY AND FINISH: One head'], ['kv_anime_gloss', 'ANATOMY AND FINISH: One head']]) { const jv = S.styles[sk].versions.find(v => v.v === S.styles[sk].current); let nj = 0;
@@ -183,7 +188,7 @@ console.log('PASS 프롬프트 v2: 실루엣 표 · 무리 색 · 기본 화풍 
     assert(tpl.includes('[HAIRSTYLE: …]') && tpl.includes('[COSTUME SILHOUETTE: …]') && /^Design idea: …$/m.test(tpl) && !/^(Hairstyle|Costume silhouette): \[/m.test(tpl), key + ' ' + w + ' 칸이 제자리에');
     const pick = listPara.match(/1\) ([^;]+?)(?:; 2\)|\.$)/)[1];
     const fo = P.worldFillOpts(D, key, w);
-    const good = 'SUMMARY: x\n' + tpl.replace('[HAIRSTYLE: …]', 'a sleek low chignon').replace('[COSTUME SILHOUETTE: …]', pick).replace('Design idea: …', 'Design idea: plates layered like feathers').replace('Stance and hands: …\n', '').replace('Setting detail: …', 'Setting detail: a banner hall behind her.').replace('[BUILD: …]', fo.bodies[0]).replace('[HAIR COLOUR: …]', fo.hcols[0]).replace(/\[(IMPRESSION|SKIN TONE|FACE SHAPE|EYE SHAPE|EYE COLOUR|BROWS|NOSE|LIPS|CHEEKS|EYE SPACING|EYE DETAIL): …\]/g, (m0, lab) => Object.values(P.worldFillFace(D, key, w)).find(x => x.label === lab).list[0]);
+    const good = 'SUMMARY: x\n' + tpl.replace('[HAIRSTYLE: …]', 'a sleek low chignon').replace('[COSTUME SILHOUETTE: …]', pick).replace('Design idea: …', 'Design idea: plates layered like feathers').replace('Stance and hands: …\n', '').replace('Setting detail: …', 'Setting detail: a banner hall behind her.').replace('[BUILD: …]', fo.bodies[0]).replace('[HAIR COLOUR: …]', fo.hcols[0]).replace('[COSTUME DETAILS: …]', detFor(fo, w, pick)).replace(/\[(IMPRESSION|SKIN TONE|FACE SHAPE|EYE SHAPE|EYE COLOUR|BROWS|NOSE|LIPS|CHEEKS|EYE SPACING|EYE DETAIL): …\]/g, (m0, lab) => Object.values(P.worldFillFace(D, key, w)).find(x => x.label === lab).list[0]);
     /* 2026-11-29 B8 — 광대 · 눈 간격 · 눈매 디테일 칸이 더해져 열하나, B9 — 피부색 · 눈 색은 우리 것도 목록에(그대로도 된다) */
     assert(/^Face[^:]*: \[IMPRESSION: …\]; \[SKIN TONE: …\]; \[FACE SHAPE: …\]; \[EYE SHAPE: …\]; \[EYE COLOUR: …\]; \[BROWS: …\]; \[NOSE: …\]; \[LIPS: …\]; \[CHEEKS: …\]; \[EYE SPACING: …\]; \[EYE DETAIL: …\]\.$/m.test(tpl) && /^Must differ — her face: /m.test(t) && Object.values(P.worldFillFace(D, key, w)).every(x => x.list.length && (x.keep ? !x.ours || x.list.includes(x.ours) : !x.list.includes(x.ours))), key + ' ' + w + ' 얼굴 칸 열하나(우리 것 뺀 목록 — 피부색 · 눈 색은 우리 것도, 2026-11-19 · 11-29)');
     assert(tpl.includes('[BUILD: …]') && /^Must differ — build: /m.test(t) && !fo.bodies.includes(fo.body), key + ' ' + w + ' 체형 칸(우리 체형 목록에서 우리 것 빼고 — 2026-11-29 「체형만 꼭 바꾸게」)');
@@ -199,7 +204,7 @@ console.log('PASS 프롬프트 v2: 실루엣 표 · 무리 색 · 기본 화풍 
   { const key = '조조', [w1, w2] = P.worldsOf(D, key), opt = { style: SF.default };
     const fillOf = (w, hair, n) => { const t = P.buildWorldFree(D, SF, key, w, opt), tpl = P.worldFillTemplate(D, SF, key, w, opt), fo = P.worldFillFace(D, key, w);
       const sil = (t.match(/^Must differ — costume silhouette:.*$/m)[0].match(/1\) ([^;]+?)(?:; 2\)|\.$)/) || [])[1];
-      let g = 'SUMMARY: x\n' + tpl.replace('[HAIRSTYLE: …]', hair).replace('[COSTUME SILHOUETTE: …]', sil).replace('Design idea: …', 'Design idea: plates layered like feathers').replace('Stance and hands: …\n', '').replace('Setting detail: …\n', '').replace('[BUILD: …]', P.worldFillOpts(D, key, w).bodies[0]).replace('[HAIR COLOUR: …]', P.worldFillOpts(D, key, w).hcols[0]);
+      let g = 'SUMMARY: x\n' + tpl.replace('[HAIRSTYLE: …]', hair).replace('[COSTUME SILHOUETTE: …]', sil).replace('Design idea: …', 'Design idea: plates layered like feathers').replace('Stance and hands: …\n', '').replace('Setting detail: …\n', '').replace('[BUILD: …]', P.worldFillOpts(D, key, w).bodies[0]).replace('[HAIR COLOUR: …]', P.worldFillOpts(D, key, w).hcols[0]).replace('[COSTUME DETAILS: …]', detFor(P.worldFillOpts(D, key, w), w, sil));
       for (const [k, lab] of [['impression', 'IMPRESSION'], ['skin_tone', 'SKIN TONE'], ['face_shape', 'FACE SHAPE'], ['eyes', 'EYE SHAPE'], ['eye_color', 'EYE COLOUR'], ['brows', 'BROWS'], ['nose', 'NOSE'], ['lips', 'LIPS'], ['cheeks', 'CHEEKS'], ['eye_spacing', 'EYE SPACING'], ['eye_detail', 'EYE DETAIL']])
         g = g.replace('[' + lab + ': …]', fo[k].list[(n[k] || 0) % fo[k].list.length]);
       return g; };
@@ -244,7 +249,7 @@ console.log('PASS 프롬프트 v2: 실루엣 표 · 무리 색 · 기본 화풍 
   const fam = P.hairFamilyPlan(D, key)[w].map(f => f.keys).flat(); assert(![L1.silhouette.hair, L2.silhouette.hair].some(h => fam.includes(h)), '머리 갈래 — 1안 · 2안 갈래는 GPT 에 안 준다');
   const t = P.buildWorldFree(D, SF, key, w, opt), tpl = P.worldFillTemplate(D, SF, key, w, opt);
   assert(/^Our own designs in her other worlds — keep clear of these too: 1\) \w+ ours 1 — hairstyle /m.test(t) && t.includes(T2.hair[L2.silhouette.hair]), '주문 — 2안 헤어 · 다른 세계 우리 설계 줄');
-  const fill = (hair, over) => { let x = 'SUMMARY: x\n' + tpl.replace('[HAIRSTYLE: …]', hair).replace('[COSTUME SILHOUETTE: …]', fo.list[0]).replace('Design idea: …', 'Design idea: plates layered like feathers').replace('Stance and hands: …\n', '').replace('Setting detail: …\n', '').replace('[BUILD: …]', (over || {}).body || fo.bodies[0]).replace('[HAIR COLOUR: …]', (over || {}).hcol || fo.hcols[0]);
+  const fill = (hair, over) => { let x = 'SUMMARY: x\n' + tpl.replace('[HAIRSTYLE: …]', hair).replace('[COSTUME SILHOUETTE: …]', fo.list[0]).replace('Design idea: …', 'Design idea: plates layered like feathers').replace('Stance and hands: …\n', '').replace('Setting detail: …\n', '').replace('[BUILD: …]', (over || {}).body || fo.bodies[0]).replace('[HAIR COLOUR: …]', (over || {}).hcol || fo.hcols[0]).replace('[COSTUME DETAILS: …]', (over || {}).det || detFor(fo, w, fo.list[0]));
     return x.replace(/\[(IMPRESSION|SKIN TONE|FACE SHAPE|EYE SHAPE|EYE COLOUR|BROWS|NOSE|LIPS|CHEEKS|EYE SPACING|EYE DETAIL): …\]/g, (m0, lab) => { const o = Object.values(ff).find(v => v.label === lab); return o.list[o.list.length - 1]; }); };
   const ok = fill('a sleek low chignon'); assert.equal(JSON.stringify(P.worldFillErrors(D, SF, key, w, ok, opt)), '[]', '2안 장수 — 채운 글 통과');
   const errOf = (txt, re) => P.worldFillErrors(D, SF, key, w, txt, opt).some(e => re.test(e));
@@ -363,4 +368,54 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
   assert(/give its length unless the cut already fixes it, and its parting when the bangs leave the parting visible/.test(P.buildWorldFree(D, SF, g.key, 'samguk', opt)), 'GPT 주문 — 헤어 글에 길이 · 가르마');
   assert(D.generals.every(g => g.look.alt), '모든 장수에 2안(2026-11-29 — 그린 장수도)');
   console.log('PASS 가르마 · 머리 길이: 가르마 ' + np + ' · 길이 ' + nl + '칸 — 헤어 칸 · GPT 칸 틀 · 직접 고른 값이 이김 · 그린 장수의 1안엔 없음');
+}
+/* 세계컷 확장(2026-11-29 사용자 「가장 눈에 띄는 변화는 실루엣이나 체형, 외모, 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자」 → 「응 추천대로해주고, 실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자.」) —
+   core v11 체형 여섯 · 헤어 열둘, 세계마다 실루엣 여덟 더 · 넓힌 역할 묶음, 의상 디테일 칸(부위가 다른 둘 — 1안 worlds.<세계>.outfit_detail · 2안 look.alt.worlds.<세계>.outfit_detail).
+   그린 장수 1안은 디테일이 없어 지시문 글자 그대로, 2안은 모두 디테일 둘. 디테일은 실루엣과 안 부딪치고(not_with) 살이 더 드러나는 것(bare)은 과감 노출에서만. GPT 칸 [COSTUME DETAILS: …] */
+{ const SF = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/style.json'), 'utf8')), opt = { style: SF.default }, drawn = JSON.parse(fs.readFileSync(path.join(R, 'data/img.json'), 'utf8')).img, OD = T.OUTFIT_DETAILS, nd = x => String(x).replace(/[.;:]+$/, '').trim();
+  for (const k of ['athletic_hourglass', 'soft_plush', 'long_legged_curvy', 'muscular_curvy', 'wasp_waist', 'top_heavy_slim']) assert(T.VOCAB_EN.body[k], '체형 ' + k);
+  for (const k of ['high_ponytail', 'braided_pigtails', 'french_braid', 'bubble_ponytail', 'bun_tails', 'butterfly_layers', 'blunt_long', 'crimped_waves', 'bob_tails', 'wavy_bob', 'half_up_buns', 'side_shaved_braid'])
+    assert(T.VOCAB_EN.hair[k] && T.WORLD_FREE.hairFamilies.some(f => f.keys.includes(k)), '헤어 ' + k + ' — 어휘 · 머리 갈래');
+  for (const [w, n] of [['samguk', 22], ['fantasy', 22], ['mecha', 26]]) { assert.equal(T.SILHOUETTES[w].length, n, w + ' 실루엣 갈래');
+    for (const r of Object.keys(T.SIL_POOLS)) assert(T.SIL_POOLS[r][w].length >= 9, r + ' ' + w + ' 묶음 아홉 이상');
+    const parts = T.OUTFIT_PARTS[w].map(p => p.key); assert(parts.length === 8 && T.OUTFIT_PARTS[w].every(p => p.ko && p.en), w + ' 디테일 부위 여덟');
+    for (const p of parts) { const c = OD[w].filter(d => d.part === p).length; assert(c >= 5 && c <= 8, w + ' ' + p + ' 디테일 ' + c); }
+    for (const d of OD[w]) { assert(d.ko && d.en && parts.includes(d.part) && (d.not_with || []).every(k => T.SILHOUETTES[w].some(x => x.key === k)), w + ' 디테일 ' + d.key); assert(w !== 'mecha' || !d.bare, '메카 맨살 디테일 없음'); assert(d.en.split(' ').length <= 6, w + ' 디테일 글 짧게 ' + d.key); } }
+  let n1 = 0, n2 = 0, nb = 0, maxW = 0;
+  for (const g of D.generals) for (const w of ['samguk', 'fantasy', 'mecha']) {
+    const d1 = ((g.worlds || {})[w] || {}).outfit_detail, d2 = (((g.look.alt || {}).worlds || {})[w] || {}).outfit_detail, row = k => OD[w].find(d => d.key === k);
+    if (drawn[g.key]) assert(!d1, g.key + ' 그린 장수 1안엔 디테일 없음');
+    for (const [dd, sil] of [[d1, g.worlds[w].sil], [d2, g.look.alt.worlds[w].sil]]) if (dd) { assert(dd.length === 2 && row(dd[0]) && row(dd[1]) && row(dd[0]).part !== row(dd[1]).part && dd.every(k => !(row(k).not_with || []).includes(sil)), g.key + ' ' + w + ' 디테일 ' + dd); }
+    assert(d2 && !(d1 || []).some(k => d2.includes(k)), g.key + ' ' + w + ' 2안 디테일 — 있고 1안과 안 겹친다');
+    const D2 = P.designWithPick(D, g.key, w, 2), p2 = P.build(D2, SF, g.key, w, opt), L = p2.split('\n'), si = L.findIndex(l => l.startsWith('Silhouette: ')), txt = P.detailText(D2, g.key, w, opt);
+    assert(txt && L[si + 1] === 'Costume details: ' + txt + '.' && !/the details are free/.test(L[si]), g.key + ' ' + w + ' 2안 — 실루엣 줄 뒤 디테일 한 줄');
+    const p1 = P.build(P.designWithPick(D, g.key, w, 1), SF, g.key, w, opt); assert(!!d1 === /\nCostume details: /.test(p1), g.key + ' ' + w + ' 1안 — 디테일이 있을 때만 그 줄');
+    maxW = Math.max(maxW, p1.split(/\s+/).length, p2.split(/\s+/).length); n1 += !!d1; n2++;
+    if (d2.some(k => row(k).bare)) { nb++; assert(P.detailText(D2, g.key, w, Object.assign({ look: { exposure: 'low' } }, opt)).split('; ').length === 1, g.key + ' ' + w + ' 노출을 낮추면 살이 드러나는 디테일은 빠진다'); }
+  }
+  assert(maxW < 900, '기본 화풍 1안 · 2안 지시문 낱말 한도 900 — ' + maxW);
+  assert(n1 === D.generals.filter(g => !drawn[g.key]).length * 3 && nb > 0, '그림 없는 장수 1안 디테일 ' + n1 + ' · 살 디테일 ' + nb);
+  /* 생성기에서 고른 실루엣이 부딪치면 그 디테일은 빠진다 · 기록 · 긴 꼴(api25_r2) · kv */
+  { const g = D.generals.find(x => !drawn[x.key]), w = 'samguk', dd = g.worlds[w].outfit_detail, clash = T.SILHOUETTES[w].find(x => dd.some(k => (OD[w].find(d => d.key === k).not_with || []).includes(x.key)));
+    if (clash) assert(P.detailText(D, g.key, w, { shot: { frame: clash.key } }).split('; ').length < 2, '고른 실루엣과 부딪치는 디테일은 빠진다');
+    assert.deepEqual(P.record(D, SF, g.key, w, opt).design.outfit_detail, dd, '기록 design.outfit_detail');
+    assert(!('outfit_detail' in P.record(D, SF, D.generals.find(x => drawn[x.key]).key, w, opt).design), '그린 장수 1안 기록 그대로');
+    const lp = P.build(D, SF, g.key, w, { style: 'api25_r2' }); assert(lp.includes('\nCOSTUME DETAILS: ' + P.detailText(D, g.key, w, {}) + '.') && lp.includes('the costume details below are fixed; design the rest freely'), '긴 꼴 — COSTUME DETAILS 줄');
+    const SK = JSON.parse(JSON.stringify(SF)); SK.sections = false; SK.worldShort = false; const kp = P.build(D, SK, g.key, w, { style: 'kv_kmmo_23d' }); assert(kp.includes(' Costume details: ' + P.detailText(D, g.key, w, {}) + '.') && !/details freely\. Costume details/.test(kp), 'kv — 실루엣 칸 뒤'); }
+  /* GPT 칸 — 틀 · 주문 · 검사 */
+  { const key = D.generals.find(x => !drawn[x.key]).key, w = 'fantasy', tpl = P.worldFillTemplate(D, SF, key, w, opt), t = P.buildWorldFree(D, SF, key, w, opt), fo = P.worldFillOpts(D, key, w, opt), ff = P.worldFillFace(D, key, w);
+    assert(/^Costume details: \[COSTUME DETAILS: …\]\.$/m.test(tpl) && /^Must differ — costume details: [^\n]*SLEEVES — 1\) /m.test(t) && fo.detPairs.length === 2, '틀 · 주문 — 디테일 칸과 부위별 목록');
+    const dk = D.generals.find(x => drawn[x.key]).key; assert(/^Costume details: \[COSTUME DETAILS: …\]\.$/m.test(P.worldFillTemplate(D, SF, dk, w, opt)), '우리 디테일이 없는 1안도 칸 한 줄');
+    const sil = fo.list[0], base = 'SUMMARY: x\n' + tpl.replace('[HAIRSTYLE: …]', 'a sleek low chignon').replace('[COSTUME SILHOUETTE: …]', sil).replace('Design idea: …', 'Design idea: plates layered like feathers').replace('Stance and hands: …\n', '').replace('Setting detail: …\n', '').replace('[BUILD: …]', fo.bodies[0]).replace('[HAIR COLOUR: …]', fo.hcols[0])
+      .replace(/\[(IMPRESSION|SKIN TONE|FACE SHAPE|EYE SHAPE|EYE COLOUR|BROWS|NOSE|LIPS|CHEEKS|EYE SPACING|EYE DETAIL): …\]/g, (m0, lab) => Object.values(ff).find(x => x.label === lab).list[0]);
+    const withDet = v => base.replace('[COSTUME DETAILS: …]', v), errs = v => P.worldFillErrors(D, SF, key, w, withDet(v), opt), good = detFor(fo, w, sil);
+    assert.equal(JSON.stringify(errs(good)), '[]', '디테일 칸 — 채운 글 통과');
+    const sk = T.SILHOUETTES[w].find(x => nd(x.en) === nd(sil)).key, rows = fo.detRows, same = rows.filter(r => r.part === rows[0].part).slice(0, 2);
+    assert(errs(same.map(r => nd(r.en)).join('; ')).some(e => /같은 부위/.test(e)), '같은 부위 둘은 걸린다');
+    assert(errs(nd(rows[0].en)).some(e => /안 채웠다/.test(e)) && errs('a gold tiara; ' + nd(rows[1].en)).some(e => /목록의 글이 아니다/.test(e)), '하나만 · 목록 밖은 걸린다');
+    const ours = D.generals.find(x => x.key === key).worlds[w].outfit_detail.map(k => nd(OD[w].find(d => d.key === k).en)).join('; '); assert(errs(ours).some(e => /우리 설계\(1안 · 2안\)와 같다/.test(e)), '우리 짝은 걸린다');
+    const bad = rows.find(r => (r.not_with || []).includes(sk)); if (bad) { const o2 = rows.find(r => r.part !== bad.part && !(r.not_with || []).includes(sk)); assert(errs(nd(bad.en) + '; ' + nd(o2.en)).some(e => /실루엣과 부딪친다/.test(e)), '고른 실루엣과 부딪치면 걸린다'); }
+    assert(P.worldFillErrors(D, SF, key, w, withDet(good), opt, withDet(good)).some(e => /두 설계의 의상 디테일 짝이 같다/.test(e)), '두 GPT 설계가 같은 짝이면 걸린다');
+    const fl = P.worldFillOpts(D, key, 'samguk', { look: { exposure: 'low' } }); assert(fl.detRows.every(r => !r.bare) && P.worldFillOpts(D, key, 'samguk', opt).detRows.some(r => r.bare), '노출을 낮추면 GPT 목록에서도 살 디테일을 뺀다'); }
+  console.log('PASS 세계컷 확장: 체형 6 · 헤어 12 · 실루엣 +8×3 · 의상 디테일 ' + Object.values(OD).map(l => l.length).join('/') + ' — 2안 ' + n2 + '칸 · 그림 없는 장수 1안 ' + n1 + '칸 · 낱말 최대 ' + maxW + ' · GPT 칸 검사');
 }

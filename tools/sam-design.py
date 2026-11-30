@@ -14,6 +14,8 @@
                                                      look.alt 에 1안과 얼굴 · 헤어 · 머리색 · 체형 · 옷 실루엣이 다 다른 둘째 설계를 짓는다(1안은 그대로)
   python3 tools/sam-design.py hairdetail [<장수>…] [--redo]  가르마 · 머리 길이(2026-11-29, core v10) — 이름이 없으면 지금 판 그림이 없는 장수의 1안 · 2안(옛 판 그림 장수는 2안만), 이름을 주면 그 장수(다시 그릴 때 — 옛 판 그림 장수는 2안만).
                                                      길이는 헤어스타일 글에 길이가 없는 스타일에만(LENGTH_OF), 가르마는 앞머리가 가르마를 드러낼 때만(PARTING_OF). 맞는 값은 둔다(--redo 면 다시 고른다)
+  python3 tools/sam-design.py reshape                세계컷 확장(2026-11-29, core v11) — 그림이 하나도 없는 장수의 1안만: 비슷한 옛 체형 · 헤어 일부를 새 값으로(요약 · 까닭에 이름이 나온 값은 그대로,
+                                                     요약의 체형 이름은 같이 바꾼다) · 의상 디테일 둘(outfit_detail). 한 번만(look.reshape 가 있으면 건너뛴다)
   python3 tools/sam-design.py pick <장수> <세계> <1|2>  그 세계에서 고른 안 — 2 면 look.pick.<세계> = 2(조립부가 2안으로 짓는다), 1 이면 지운다
   python3 tools/sam-design.py picks [--check]          그림 저장소 기록(generation.variant — ours1 · ours2 · gpt1 · gpt2)에서 세계마다 고른 안을 look.pick 에 맞춘다(GPT 세션 길 뒤)
 
@@ -106,12 +108,25 @@ EYE_COLOR = {
 }
 # 볼륨 · 굴곡이 있는 체형만(사용자 2026-11-02 「체형을 전체적으로 볼륨감과 굴곡감이 느껴지게」). check 가 이 밖의 체형을 막는다
 # 2026-11-03 사용자 「외형 관련 분류가 부족하면 더 추가해도 괜찮아 … 돌려쓰는 입장이라 겹치는게 있을 수 밖에」 — 체형 · 머리 · 앞머리 · 얼굴형 · 눈매 · 눈썹 · 코 · 입술을 늘렸다
-BODY = ['hourglass', 'voluptuous', 'curvy_athletic', 'busty_slender', 'curvy', 'tall_curvy', 'strong_curvy', 'petite_curvy', 'pear_curvy', 'willowy_curvy', 'lean_toned', 'petite_voluptuous']
+BODY = ['hourglass', 'voluptuous', 'curvy_athletic', 'busty_slender', 'curvy', 'tall_curvy', 'strong_curvy', 'petite_curvy', 'pear_curvy', 'willowy_curvy', 'lean_toned', 'petite_voluptuous',
+        'athletic_hourglass', 'soft_plush', 'long_legged_curvy', 'muscular_curvy', 'wasp_waist', 'top_heavy_slim']
+# 2026-11-29 core v11 — 체형 여섯(사용자 「가장 눈에 띄는 변화는 실루엣이나 체형, 외모, 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자」 → 「응 추천대로해주고」).
+# 모두 볼륨 · 굴곡이 있는 꼴(top_heavy_slim 은 busty_slender 처럼 가슴 볼륨 — 골반은 좁다)이라 이 공방 체형 규칙 안에 든다. 무게는 비슷한 옛 체형 쪽(근육형은 strong_curvy 처럼 드물게)
 # lean_toned(슬림 근육형 — 은은한 11자 복근) 은 2026-11-12 사용자 「여성의 11자 복근이나, 날씬한 근육이 있는 체형」,
 # petite_voluptuous(아담한 풍만형) 은 같은 날 「키는 좀 작게하고 볼륨감은 키워줘」 → 「새 체형으로 넣어서 왕원희에게 주고」 — 처음엔 손으로만(무게 0).
 # 같은 날 「다른 공방 케릭터설계 자동배분에는 써줘 케릭터 추가될 때 분배가 되지 않아?」 — 드문 쪽 무게 2 로 자동 돌림에도 넣었다.
 # 돌림은 look 이 없는 새 장수만(seed) — 이미 적힌 장수의 체형은 그대로다
-BODY_W = [5, 5, 4, 3, 3, 3, 1, 1, 3, 3, 2, 2]
+BODY_W = [5, 5, 4, 3, 3, 3, 1, 1, 3, 3, 2, 2, 3, 2, 3, 1, 3, 2]
+# 체형 이름(요약 summary.ko 끝 칸 · 도구 tools/add-generals.py 가 같이 쓴다)
+BODY_KO = {'hourglass': '모래시계형', 'voluptuous': '풍만형', 'curvy_athletic': '탄탄한 굴곡형', 'busty_slender': '가늘고 풍만한 형', 'curvy': '굴곡형',
+           'tall_curvy': '장신 굴곡형', 'strong_curvy': '건장한 굴곡형', 'petite_curvy': '아담한 굴곡형', 'pear_curvy': '골반 굴곡형',
+           'willowy_curvy': '낭창한 굴곡형', 'lean_toned': '슬림 근육형', 'petite_voluptuous': '아담한 풍만형',
+           'athletic_hourglass': '탄탄한 모래시계형', 'soft_plush': '말랑한 풍만형', 'long_legged_curvy': '롱다리 굴곡형', 'muscular_curvy': '근육 굴곡형',
+           'wasp_waist': '개미허리형', 'top_heavy_slim': '가슴 볼륨 슬림형'}
+# 헤어 이름(core v11 새 열둘 — 문서 · 설계 까닭에)
+HAIR_KO = {'high_ponytail': '높은 포니테일', 'braided_pigtails': '땋은 양갈래', 'french_braid': '프렌치 브레이드', 'bubble_ponytail': '버블 포니테일',
+           'bun_tails': '꼬리 달린 쌍번', 'butterfly_layers': '버터플라이 레이어드', 'blunt_long': '일자 긴 머리', 'crimped_waves': '잔물결 크림프',
+           'bob_tails': '옆가닥 단발', 'wavy_bob': '웨이브 단발', 'half_up_buns': '반묶음 쌍번', 'side_shaved_braid': '한쪽 민 땋은 머리'}
 # 인상 열네 열쇠(2026-11-23 사용자 「다 넣어주고 공방 다 적용해줘」 — 섹시 · 도발 · 퇴폐 · 팜파탈 …)도 역할마다 어울리는 것을 돌림에 넣었다. 돌림은 look 이 없는 새 장수만
 IMPRESSION = {
  'lord': ['regal', 'glamorous', 'elegant', 'mature', 'cool', 'fierce', 'haughty', 'femme_fatale', 'confident', 'icy'],
@@ -141,7 +156,10 @@ PER_WORLD = {
           # 2026-11-14 사용자 「머리 스타일을 더 늘려서 재분배도 가능할까?」 → 「응 그렇게 진행해줘」 — 결의 머리 여섯 · 과장된 게임풍 열 · 원소공방 여덟
           'topknot_tails', 'twin_loops', 'cloud_updo', 'tilted_bun', 'ribbon_low_tail', 'segmented_tail',
           'drill_curls', 'giant_twin_tails', 'giant_braid', 'floor_length', 'spiky_wild', 'lion_mane', 'jellyfish_cut', 'windswept_long', 'triple_tails', 'horn_locks',
-          'undercut_sweep', 'asymmetric_bob', 'mermaid_waves', 'long_curly', 'slicked_back', 'shag_layers', 'flipped_shoulder', 'finger_waves'],
+          'undercut_sweep', 'asymmetric_bob', 'mermaid_waves', 'long_curly', 'slicked_back', 'shag_layers', 'flipped_shoulder', 'finger_waves',
+          # 2026-11-29 core v11 — 헤어 열둘(사용자 「… 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자」 → 「응 추천대로해주고」)
+          'high_ponytail', 'braided_pigtails', 'french_braid', 'bubble_ponytail', 'bun_tails', 'butterfly_layers', 'blunt_long', 'crimped_waves',
+          'bob_tails', 'wavy_bob', 'half_up_buns', 'side_shaved_braid'],
  # 길고 각진 쪽(long · square_soft · angular)은 돌림에서 뺀다 — 어휘엔 남는다(2026-11-03 「손책 … 일상컷 얼굴이 길고 각지고 못생기게」)
  'face_shape': ['oval', 'heart', 'diamond', 'round', 'v_line', 'inverted_triangle', 'baby_face'],
  'eyes': ['almond_wide', 'narrow_upturned', 'round_large', 'droopy_soft', 'deep_set', 'monolid_long', 'phoenix', 'hooded', 'cat', 'peach_blossom', 'fox', 'doe', 'sleepy', 'double_lid'],
@@ -295,12 +313,15 @@ LENGTH_OF = {
  'drill_curls': ['shoulder', 'mid_back', 'waist'], 'lion_mane': ['shoulder', 'mid_back', 'waist'], 'triple_tails': ['shoulder', 'mid_back', 'waist'],
  'wolf_cut': ['chin', 'shoulder'], 'shag_layers': ['chin', 'shoulder'], 'spiky_wild': ['chin', 'shoulder', 'mid_back'], 'slicked_back': ['chin', 'shoulder', 'mid_back'],
  'updo_bun': [], 'double_buns': [], 'chignon': [], 'messy_bun': [], 'twin_loops': [], 'cloud_updo': [], 'tilted_bun': [], 'horn_locks': [],
+ # core v11 — 새 열둘 가운데 글에 길이 말이 없는 둘만(나머지 열은 long · chin-length · bob 이 글에 있다). 프렌치 브레이드는 등을 타고 내려가 어깨 길이는 안 붙인다
+ 'high_ponytail': ['shoulder', 'mid_back', 'waist'], 'french_braid': ['mid_back', 'waist'],
 }
 # 가르마 — 앞머리가 가르마를 드러낼 때만. 덮거나 이미 말하는 앞머리(straight · baby · choppy · wispy · curtain · parted = 「center-parted bangs」)는 없다.
 # 옆으로 넘긴 앞머리는 비낀 · 깊은 옆, 이마를 넘긴 앞머리는 없음 · 가운데. 헤어스타일이 한쪽으로 쏠리거나 다 넘긴 꼴은 PARTING_HAIR 와 겹치는 것만
 PARTING_OF = {'none': ['center', 'off_center', 'deep_side', 'none'], 'side_locks': ['center', 'off_center', 'deep_side', 'none'], 'swept_back': ['none', 'center'],
               'side_swept': ['off_center', 'deep_side'], 'one_eye': ['off_center', 'deep_side'], 'asymmetric': ['off_center', 'deep_side']}
-PARTING_HAIR = {'slicked_back': ['none'], 'undercut_sweep': ['deep_side', 'none'], 'side_swept': ['off_center', 'deep_side', 'none'], 'asymmetric_bob': ['off_center', 'deep_side', 'none']}
+PARTING_HAIR = {'slicked_back': ['none'], 'undercut_sweep': ['deep_side', 'none'], 'side_swept': ['off_center', 'deep_side', 'none'], 'asymmetric_bob': ['off_center', 'deep_side', 'none'],
+                'side_shaved_braid': ['deep_side', 'none']}   # 한쪽을 민 머리(core v11)는 민 쪽 반대로 깊게 가르거나 없다
 
 
 def length_free(V):
@@ -440,6 +461,16 @@ def check():
     if len(set(keys)) != len(keys):
         errs.append('장수 열쇠가 겹친다')
     fv = {'face_shape', 'eyes', 'brows', 'nose', 'lips', 'eye_color', 'age', 'impression', 'skin_tone', 'eye_size', 'eye_tilt', 'mark', 'expr'}
+    SP0 = spec_lists()
+    for w in WORLDS:   # 의상 디테일 표(2026-11-29) — 부위마다 다섯 이상, not_with 는 그 세계 실루엣 열쇠
+        pk = {p['key'] for p in SP0['parts'].get(w, [])}
+        for pkey in pk:
+            if sum(1 for r in SP0['det'].get(w, []) if r['part'] == pkey) < 5: errs.append('의상 디테일 %s %s 부위가 다섯이 안 된다' % (w, pkey))
+        for r in SP0['det'].get(w, []):
+            if r['part'] not in pk: errs.append('의상 디테일 %s %s 부위 %s 가 없다' % (w, r['key'], r['part']))
+            for x in r.get('not_with') or []:
+                if x not in SP0['sil'][w]: errs.append('의상 디테일 %s %s not_with %s 가 실루엣 표에 없다' % (w, r['key'], x))
+            if w == 'mecha' and r.get('bare'): errs.append('의상 디테일 mecha %s — 메카는 맨살 디테일이 없다' % r['key'])
     for g in d.get('generals', []):
         k = g['key']
         if g.get('faction') not in facs:
@@ -503,6 +534,8 @@ def check():
             if not sw.get('hair') or not fw.get('face_shape') or not fw.get('eyes'):
                 errs.append('%s look.worlds.%s 헤어·얼굴형·눈' % (k, w))
             errs += detail_errors('%s look.worlds.%s' % (k, w), eff(lk, w)[1], V)   # 가르마 · 머리 길이(2026-11-29)
+            od1 = ((g.get('worlds') or {}).get(w) or {}).get('outfit_detail')
+            if od1 is not None: errs += det_errors('%s worlds.%s' % (k, w), SP0, w, od1, ((g.get('worlds') or {}).get(w) or {}).get('sil'))   # 의상 디테일(2026-11-29)
             seen.append((sw.get('hair'), fw.get('face_shape'), fw.get('eyes')))
         if len(set(seen)) < len(seen):
             errs.append('%s 세계끼리 같은 사람(헤어·얼굴형·눈이 같다)' % k)
@@ -528,8 +561,9 @@ def check():
         sys.exit(1)
     gs = d['generals']
     dc = detail_count(gs)
-    print('설계표 맞음 — 장수 %d(%s · 다시 설계 요청 %d · 2안 %d · 2안 고른 세계 %d · 가르마 %d · 머리 길이 %d) · 세력 %d · 역할 %d · 세계 %d' % (len(gs), ' · '.join('%s %d' % (st, sum(1 for g in gs if g['designed'] == st)) for st in STATES), sum(1 for g in gs if g.get('redo')),
-          sum(1 for g in gs if g['look'].get('alt')), sum(1 for g in gs for v in (g['look'].get('pick') or {}).values() if v == 2), sum(dc['parting'].values()), sum(dc['hair_length'].values()), len(facs), len(roles), len(WORLDS)))
+    nd1 = sum(1 for g in gs for w in WORLDS if det1(g, w)); nd2 = sum(1 for g in gs for w in WORLDS if (((g['look'].get('alt') or {}).get('worlds') or {}).get(w) or {}).get('outfit_detail'))
+    print('설계표 맞음 — 장수 %d(%s · 다시 설계 요청 %d · 2안 %d · 2안 고른 세계 %d · 가르마 %d · 머리 길이 %d · 의상 디테일 1안 %d · 2안 %d칸) · 세력 %d · 역할 %d · 세계 %d' % (len(gs), ' · '.join('%s %d' % (st, sum(1 for g in gs if g['designed'] == st)) for st in STATES), sum(1 for g in gs if g.get('redo')),
+          sum(1 for g in gs if g['look'].get('alt')), sum(1 for g in gs for v in (g['look'].get('pick') or {}).values() if v == 2), sum(dc['parting'].values()), sum(dc['hair_length'].values()), nd1, nd2, len(facs), len(roles), len(WORLDS)))
 
 
 def approve(names):
@@ -562,16 +596,16 @@ def redo(name, why):
 NEW_HAIR = PER_WORLD['hair'][23:]
 FAVOR = 1.8
 HAIR_WORLD = {
- 'samguk': ['topknot_tails', 'twin_loops', 'cloud_updo', 'tilted_bun', 'ribbon_low_tail', 'chignon', 'half_up'],
- 'fantasy': ['braids', 'giant_braid', 'braided_crown', 'mermaid_waves', 'long_curly', 'drill_curls', 'long_wavy'],
+ 'samguk': ['topknot_tails', 'twin_loops', 'cloud_updo', 'tilted_bun', 'ribbon_low_tail', 'chignon', 'half_up', 'bun_tails', 'half_up_buns', 'high_ponytail'],
+ 'fantasy': ['braids', 'giant_braid', 'braided_crown', 'mermaid_waves', 'long_curly', 'drill_curls', 'long_wavy', 'french_braid', 'braided_pigtails', 'butterfly_layers', 'crimped_waves'],
  'mecha': ['long_straight', 'hime_cut', 'jellyfish_cut', 'asymmetric_bob', 'twin_tails', 'giant_twin_tails', 'triple_tails', 'segmented_tail',
-           'floor_length', 'windswept_long', 'twin_loops'],
-}
+           'floor_length', 'windswept_long', 'twin_loops', 'bob_tails', 'wavy_bob', 'bubble_ponytail', 'blunt_long', 'side_shaved_braid'],
+}   # 2026-11-29 core v11 새 헤어 — 삼국시대는 쌍번 · 반묶음 번 · 높은 묶음, 판타지는 땋기 · 결, 메카는 기하학 단발 · 마디 묶음 · 일자 · 한쪽 민 머리
 HAIR_ROLE = {
- 'lord': ['cloud_updo', 'floor_length', 'drill_curls'],
- 'general': ['topknot_tails', 'segmented_tail', 'lion_mane'],
- 'strategist': ['hime_cut', 'long_straight', 'ribbon_low_tail'],
- 'official': ['chignon', 'updo_bun', 'tilted_bun'],
+ 'lord': ['cloud_updo', 'floor_length', 'drill_curls', 'bun_tails'],
+ 'general': ['topknot_tails', 'segmented_tail', 'lion_mane', 'high_ponytail', 'side_shaved_braid'],
+ 'strategist': ['hime_cut', 'long_straight', 'ribbon_low_tail', 'blunt_long'],
+ 'official': ['chignon', 'updo_bun', 'tilted_bun', 'half_up_buns'],
 }
 HAIR_CAP = 30          # 한 머리가 837자리에서 차지하는 수
 NEW_BONUS = 0.0        # 새 머리 몫 맞추기 — 그대로 두는 자리가 옛 머리라 고르게 나누기만으로 다시 고르는 자리의 약 60% 가 새 머리다
@@ -719,6 +753,67 @@ def reface():
     print('외형 문구 늘리기 — 시안(그림 없음) %d명 · %s' % (len(todo), ' '.join('%s %d' % x for x in sorted(cnt.items(), key=lambda x: -x[1]))))
 
 
+# ── 세계컷 확장(2026-11-29, core v11) ───────────────────────────────────────────────
+# 사용자 「가장 눈에 띄는 변화는 실루엣이나 체형, 외모, 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자」 → 「응 추천대로해주고, 실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자.」
+# 그림이 하나도 없는 장수의 1안만(그린 장수 1안은 그 그림의 설계라 그대로 — drawn_any). v9 reface 처럼 비슷한 옛 값 일부만 새 값으로(장수 열쇠로 정한 몫),
+# 까닭(look.why)에 그 체형 · 헤어 이름이 나온 장수는 그대로. 요약(summary.ko)의 체형 이름 칸은 같이 바꾼다. 의상 디테일 둘도 여기서(없을 때만).
+# 새 실루엣은 tools/sil-spread.py --rebalance(그림 없는 장수만 옮긴다)가 1안에, 2안은 alt --redo 가 넓힌 묶음에서.
+RESHAPE_BODY = {'hourglass': [('wasp_waist', 25), ('athletic_hourglass', 20)], 'curvy_athletic': [('athletic_hourglass', 40)], 'tall_curvy': [('long_legged_curvy', 45)],
+                'strong_curvy': [('muscular_curvy', 50)], 'voluptuous': [('soft_plush', 35)], 'busty_slender': [('top_heavy_slim', 45)], 'willowy_curvy': [('long_legged_curvy', 30)],
+                'curvy': [('wasp_waist', 20), ('soft_plush', 15)], 'pear_curvy': [('soft_plush', 25)]}
+RESHAPE_HAIR = {'ponytail': [('high_ponytail', 40)], 'braids': [('braided_pigtails', 30), ('french_braid', 25)], 'side_braid': [('french_braid', 30)],
+                'twin_tails': [('bubble_ponytail', 20), ('bun_tails', 20)], 'double_buns': [('bun_tails', 40)], 'half_up': [('half_up_buns', 40)],
+                'long_layered': [('butterfly_layers', 45)], 'long_straight': [('blunt_long', 40)], 'long_wavy': [('crimped_waves', 25)],
+                'bob': [('wavy_bob', 30), ('bob_tails', 25)], 'lob': [('wavy_bob', 25)], 'undercut_sweep': [('side_shaved_braid', 40)], 'low_ponytail': [('bubble_ponytail', 25)]}
+
+
+def reshape_pick(table, v, key):
+    r = hkey(key) % 100
+    for new, pct in table.get(v, []):
+        if r < pct: return new
+        r -= pct
+    return v
+
+
+def reshape():
+    """그림 없는 장수 1안 — 체형 · 헤어 일부를 새 값으로, 의상 디테일 둘(한 번만 — look.reshape 가 있으면 건너뛴다)"""
+    d = load()
+    img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
+    V, SP = vocab(), spec_lists()
+    todo = [g for g in d['generals'] if not drawn_any(img, g['key']) and g.get('designed') != 'hand' and not g['look'].get('reshape')]
+    cnt = det_tally(d['generals'], {})
+    dcnt = detail_count([g for g in d['generals'] if g not in todo])
+    tally, errs = {}, []
+    for g in sorted(todo, key=lambda g: hkey(g['key'] + '|v11')):
+        k, lk, notes = g['key'], g['look'], []
+        why, sm = lk.get('why') or '', (g.get('summary') or {}).get('ko') or ''
+        b = lk['silhouette'].get('body'); nb = reshape_pick(RESHAPE_BODY, b, k + '|body')
+        if nb != b and b not in why and BODY_KO.get(b, '?') not in why:
+            lk['silhouette']['body'] = nb; notes.append('body %s→%s' % (b, nb)); tally[nb] = tally.get(nb, 0) + 1
+            parts = sm.split(' · ')
+            if BODY_KO.get(b) in parts: g['summary']['ko'] = ' · '.join(BODY_KO[nb] if x == BODY_KO[b] else x for x in parts)
+        for w in WORLDS:
+            sw = lk['worlds'][w]['silhouette']; h = sw.get('hair'); nh = reshape_pick(RESHAPE_HAIR, h, k + '|hair|' + w)
+            others = {lk['worlds'][o]['silhouette'].get('hair') for o in WORLDS if o != w}
+            trial = [(lk['worlds'][o]['silhouette'].get('hair') if o != w else nh, lk['worlds'][o]['face'].get('face_shape'), lk['worlds'][o]['face'].get('eyes')) for o in WORLDS]
+            if nh != h and h not in why and h not in sm and nh not in others and len(set(trial)) == len(trial):
+                sw['hair'] = nh; notes.append('%s hair %s→%s' % (w, h, nh)); tally[nh] = tally.get(nh, 0) + 1
+                if sw.get('hair_length') not in length_opts(nh): sw.pop('hair_length', None)   # 새 머리에 안 맞는 길이 · 가르마는 빼고 다시 고른다
+                if sw.get('parting') not in parting_opts(nh, sw.get('bangs')): sw.pop('parting', None)
+                detail_fill(g, w, 1, dcnt, V)
+            if not det1(g, w):
+                od = det_choose(SP, w, g['worlds'][w]['sil'], [], '%s|1|%s' % (k, w), cnt)
+                if od: g['worlds'][w]['outfit_detail'] = od; notes.append('%s 디테일 %s' % (w, ' + '.join(od)))
+            errs += detail_errors('%s %s 1안' % (k, w), eff(lk, w)[1], V)
+            errs += det_errors('%s %s 1안' % (k, w), SP, w, det1(g, w), g['worlds'][w]['sil'])
+        lk['reshape'] = '2026-11-29'
+        lk['why'] = why + ' · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — ' + (', '.join(notes) or '그대로')
+    if errs:
+        print('\n'.join(errs[:40])); sys.exit('규칙을 어겼다 — 쓰지 않았다(%d)' % len(errs))
+    save(d)
+    print('세계컷 확장 — 그림 없는 장수 %d명 1안 · 새 값 %s' % (len(todo), ' '.join('%s %d' % x for x in sorted(tally.items(), key=lambda x: -x[1]))))
+
+
 # ── 우리 2안(2026-11-29) ─────────────────────────────────────────────────────────────
 # 사용자 「A1 추천대로 · A2 삼국지랑 도시는 지금 설계처럼 손설계 식 자유 · A3 추천대로 · A4 추천대로 · A5 1안도 남기는식으로 …
 # 세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장으로 바꿔줘.」
@@ -734,10 +829,57 @@ ALT_WORLD = ('face_shape', 'eyes', 'eye_size', 'eye_tilt')                      
 ALT_KEYS = {'face', 'silhouette', 'worlds', 'why', 'by', 'date'}
 
 
+# ── 의상 디테일(2026-11-29) ────────────────────────────────────────────────────────
+# 사용자 「가장 눈에 띄는 변화는 실루엣이나 체형, 외모, 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자」 → 「응 추천대로해주고, 실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자.」
+# 실루엣 하나가 옷 전체를 정하던 것에 몸 부위 디테일 둘(lib/prompt-spec.js OUTFIT_DETAILS — 세계마다 부위 여덟 · 부위마다 5~6). 1안 worlds.<세계>.outfit_detail,
+# 2안 look.alt.worlds.<세계>.outfit_detail — 서로 다른 부위 둘, 그 안의 실루엣과 안 부딪치게(not_with), 덜 쓴 값 먼저. 2안은 1안과 겹치지 않게.
+# 1안은 그림이 하나도 없는 장수에만(reshape · alt) — 그린 장수 1안은 칸이 없어 지시문이 글자 그대로다.
+def det1(g, w):
+    return ((g.get('worlds') or {}).get(w) or {}).get('outfit_detail') or []
+
+
+def det_rows(SP, w):
+    return {r['key']: r for r in (SP.get('det') or {}).get(w, [])}
+
+
+def det_choose(SP, w, sil, avoid, key, cnt):
+    """디테일 둘 — 실루엣과 안 부딪치는 것 가운데 덜 쓴 것 먼저(같으면 열쇠 해시), 둘째는 다른 부위에서"""
+    rows = [r for r in (SP.get('det') or {}).get(w, []) if sil not in (r.get('not_with') or []) and r['key'] not in avoid]
+    c0, out = cnt.setdefault('det:' + w, {}), []
+    for _ in range(2):
+        cand = [r for r in rows if all(r['part'] != o['part'] for o in out)]
+        if not cand: return None
+        best = min(cand, key=lambda r: (c0.get(r['key'], 0), hkey('%s|det|%d|%s' % (key, len(out), r['key']))))
+        out.append(best)
+        c0[best['key']] = c0.get(best['key'], 0) + 1
+    return [r['key'] for r in out]
+
+
+def det_errors(where, SP, w, od, sil):
+    """그 세계 디테일 칸 — 표에 있는 열쇠 둘 · 부위가 다르게 · 실루엣과 안 부딪치게"""
+    R, errs = det_rows(SP, w), []
+    if not isinstance(od, list) or len(od) != 2: return ['%s 의상 디테일은 열쇠 둘(%s)' % (where, od)]
+    for x in od:
+        if x not in R: errs.append('%s 의상 디테일 %s 가 표에 없다' % (where, x))
+    if all(x in R for x in od):
+        if R[od[0]]['part'] == R[od[1]]['part']: errs.append('%s 의상 디테일 둘이 같은 부위(%s)' % (where, R[od[0]]['part']))
+        for x in od:
+            if sil in (R[x].get('not_with') or []): errs.append('%s 의상 디테일 %s 가 실루엣 %s 와 부딪친다' % (where, x, sil))
+    return errs
+
+
+def det_tally(gs, cnt):
+    for g in gs:
+        for w in WORLDS:
+            for od in (det1(g, w), (((g['look'].get('alt') or {}).get('worlds') or {}).get(w) or {}).get('outfit_detail') or []):
+                for x in od: cnt.setdefault('det:' + w, {})[x] = cnt.setdefault('det:' + w, {}).get(x, 0) + 1
+    return cnt
+
+
 def spec_lists():
     js = "global.window=global;require('./lib/prompt-spec.js');require('./lib/look-spec.js');const T=window.AtelierSpec;" \
          "const sil={};for(const w in T.SILHOUETTES)sil[w]=T.SILHOUETTES[w].map(x=>x.key);" \
-         "console.log(JSON.stringify({pools:T.SIL_POOLS,sil,fam:T.WORLD_FREE.hairFamilies.map(f=>f.keys)}))"
+         "console.log(JSON.stringify({pools:T.SIL_POOLS,sil,fam:T.WORLD_FREE.hairFamilies.map(f=>f.keys),det:T.OUTFIT_DETAILS||{},parts:T.OUTFIT_PARTS||{},silw:Object.fromEntries(Object.entries(T.SILHOUETTES).map(([w,l])=>[w,Object.fromEntries(l.map(x=>[x.key,x.en.split(/\\s+/).length]))]))}))"
     return json.loads(subprocess.check_output(['node', '-e', js], cwd=ROOT))
 
 
@@ -808,6 +950,8 @@ def alt_look(g, V, SP, cnt):
         elif fw1.get('cheeks'): wf['cheeks'] = None
         pool = [x for x in SP['pools'].get(role, {}).get(w, SP['sil'][w]) if x != ((g.get('worlds') or {}).get(w) or {}).get('sil')]
         worlds[w] = {'silhouette': {'hair': hair, 'bangs': bangs}, 'face': wf, 'sil': choose('sil:' + w, pool, w)}
+        od = det_choose(SP, w, worlds[w]['sil'], det1(g, w), '%s|alt|%s' % (k, w), cnt)   # 의상 디테일 둘(2026-11-29) — 2안 실루엣과 안 부딪치게, 1안 디테일과 겹치지 않게
+        if od: worlds[w]['outfit_detail'] = od
     imp2 = face['impression']
     eyes2 = {worlds[w]['face']['eyes'] for w in WORLDS}
     if f1.get('eye_spacing'): face['eye_spacing'] = None   # 값이 둘뿐 — 1안의 반대를 주면 GPT 설계가 고를 것이 없다
@@ -852,9 +996,29 @@ def alt_errors(g, V, SP):
             errs.append('%s 2안 %s 눈 크기 · 눈꼬리가 눈 모양 %s 와 부딪친다' % (k, w, f2.get('eyes')))
         if s2.get('hair') == 'slicked_back' and s2.get('bangs') != 'swept_back': errs.append('%s 2안 %s 넘긴 머리엔 넘긴 앞머리' % (k, w))
         errs += detail_errors('%s 2안 %s' % (k, w), s2, V)   # 가르마 · 머리 길이(2026-11-29) — 1안과 달라야 하는 칸은 아니다
+        od2 = ((a.get('worlds') or {}).get(w) or {}).get('outfit_detail')
+        if od2 is not None:   # 의상 디테일(2026-11-29) — 표 · 둘 · 부위 · 실루엣 · 1안과 겹침
+            errs += det_errors('%s 2안 %s' % (k, w), SP, w, od2, sil2)
+            if set(od2) & set(det1(g, w)): errs.append('%s 2안 %s 의상 디테일이 1안과 겹친다(%s)' % (k, w, ' · '.join(sorted(set(od2) & set(det1(g, w))))))
         seen.append((s2.get('hair'), f2.get('face_shape'), f2.get('eyes')))
     if len(set(seen)) < len(seen): errs.append('%s 2안 세계끼리 같은 사람(헤어 · 얼굴형 · 눈이 같다)' % k)
     return errs
+
+
+WORD_CAP = 900   # 기본 화풍(칸 꼴) 세계 그림 낱말 한도 — tests/prompt-v2.cjs 와 같다
+
+
+def prompt_words(d, keys):
+    """장수마다 2안 세 세계 기본 화풍 지시문의 가장 긴 낱말 수 — {장수: (낱말, 세계)}"""
+    import tempfile
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
+        json.dump({'D': d, 'keys': keys}, f, ensure_ascii=False); tmp = f.name
+    js = "const fs=require('fs'),vm=require('vm');const ctx={window:{},console};vm.createContext(ctx);" \
+         "for(const f of ['lib/prompt-spec.js','lib/look-spec.js','lib/casual-tree.js','lib/casual-tree-v2.js','lib/prompt-sam.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);" \
+         "const P=ctx.window.AtelierPrompt,S=JSON.parse(fs.readFileSync('data/style.json','utf8')),A=JSON.parse(fs.readFileSync(process.argv[1],'utf8')),o={};" \
+         "for(const k of A.keys){let m=[0,''];for(const w of ['samguk','fantasy','mecha']){const n=P.build(P.designWithPick(A.D,k,w,2),S,k,w,{style:S.default}).split(/\\s+/).length;if(n>m[0])m=[n,w];}o[k]=m;}console.log(JSON.stringify(o))"
+    try: return json.loads(subprocess.check_output(['node', '-e', js, tmp], cwd=ROOT))
+    finally: os.unlink(tmp)
 
 
 def alt(names, redo=False):
@@ -886,6 +1050,12 @@ def alt(names, redo=False):
             f, s = lookf(g['look'], 'samguk')
             for ax in ('impression', 'skin_tone', 'eye_color', 'brows', 'nose', 'lips', 'mark'): tally(ax, f.get(ax))
             for ax in ('body', 'hair_color'): tally(ax, s.get(ax))
+    det_tally(d['generals'], cnt)   # 의상 디테일(2026-11-29) — 1안 모두와 남는 2안
+    for g in todo:   # 그림 없는 장수의 1안 디테일(없을 때만) — 2안이 1안과 겹치지 않게 먼저
+        for w in WORLDS:
+            if not drawn_any(img, g['key']) and not det1(g, w):
+                od = det_choose(SP, w, g['worlds'][w]['sil'], [], '%s|1|%s' % (g['key'], w), cnt)
+                if od: g['worlds'][w]['outfit_detail'] = od
     errs = []
     tk = {g['key'] for g in todo}
     dcnt = detail_count([g for g in d['generals'] if g['key'] not in tk])
@@ -894,7 +1064,34 @@ def alt(names, redo=False):
         for w in WORLDS:   # 가르마 · 머리 길이(2026-11-29) — 2안에, 그림 없는 장수면 1안에도(그린 장수의 1안은 그대로)
             if not drawn_any(img, g['key']): detail_fill(g, w, 1, dcnt, V)
             detail_fill(g, w, 2, dcnt, V)
-        errs += alt_errors(g, V, SP)
+    # 낱말 한도(2026-11-29 세계컷 확장) — 2안 지시문이 WORD_CAP 을 넘으면 체형을 글이 짧은 덜 쓴 체형으로(체형 글이 4 ~ 25 낱말로 가장 크게 흔들린다)
+    BT = {b: len(t.split()) for b, t in json.loads(subprocess.check_output(['node', '-e', "global.window=global;require('./lib/prompt-spec.js');require('./lib/look-spec.js');console.log(JSON.stringify(window.AtelierSpec.VOCAB_EN.body))"], cwd=ROOT)).items()}
+    for _ in range(3):
+        over = {k: v for k, v in prompt_words(d, [g['key'] for g in todo]).items() if v[0] >= WORD_CAP}
+        if not over: break
+        for g in todo:
+            if g['key'] not in over: continue
+            a, b1 = g['look']['alt'], g['look']['silhouette'].get('body')
+            cur = a['silhouette']['body']; need = over[g['key']][0] - WORD_CAP + 1
+            cands = [b for b in BODY if b not in (b1, cur) and BT[b] <= BT[cur] - need] or [b for b in BODY if b not in (b1, cur) and BT[b] < BT[cur]]
+            if cands:
+                c0 = cnt.setdefault('body', {})
+                nb = min(cands, key=lambda b: ((c0.get(b, 0) + 1) / BODY_W[BODY.index(b)], hkey('%s|alt|cap|%s' % (g['key'], b))))
+                c0[cur] = c0.get(cur, 1) - 1; c0[nb] = c0.get(nb, 0) + 1
+                a['silhouette']['body'] = nb; need -= BT[cur] - BT[nb]
+            if need > 0:   # 그래도 넘으면 그 세계 옷 실루엣을 글이 짧은 덜 쓴 것으로(역할 묶음 · 1안과 다르게) — 디테일은 새 실루엣에 맞춰 다시
+                w = over[g['key']][1]; aw = a['worlds'][w]; SW = SP['silw'][w]; s1 = g['worlds'][w]['sil']
+                pool = [x for x in SP['pools'].get(g.get('role'), {}).get(w, SP['sil'][w]) if x not in (s1, aw['sil']) and SW[x] <= SW[aw['sil']] - need]
+                if pool:
+                    c1 = cnt.setdefault('sil:' + w, {})
+                    ns = min(pool, key=lambda x: (c1.get(x, 0), hkey('%s|alt|cap|%s|%s' % (g['key'], w, x))))
+                    c1[aw['sil']] = c1.get(aw['sil'], 1) - 1; c1[ns] = c1.get(ns, 0) + 1; aw['sil'] = ns
+                    if any(ns in (det_rows(SP, w)[x].get('not_with') or []) for x in aw.get('outfit_detail') or []):
+                        od = det_choose(SP, w, ns, det1(g, w), '%s|alt|cap|%s' % (g['key'], w), cnt)
+                        if od: aw['outfit_detail'] = od
+    for g in todo: errs += alt_errors(g, V, SP)
+    over = {k: v for k, v in prompt_words(d, [g['key'] for g in todo]).items() if v[0] >= WORD_CAP}
+    errs += ['%s 2안 %s 지시문 %d 낱말 — 한도 %d' % (k, v[1], v[0], WORD_CAP) for k, v in over.items()]
     if errs:
         print('\n'.join(errs[:40])); sys.exit('2안이 규칙을 어겼다 — 쓰지 않았다(%d)' % len(errs))
     save(d)
@@ -980,4 +1177,4 @@ if __name__ == '__main__':
         ra = sys.argv[sys.argv.index('--repos') + 1].split(',') if '--repos' in sys.argv else None
         picks('--check' in sys.argv[2:], ra)
     else:
-        {'seed': seed, 'check': check, 'status': status, 'rehair': rehair, 'reface': reface}[cmd]()
+        {'seed': seed, 'check': check, 'status': status, 'rehair': rehair, 'reface': reface, 'reshape': reshape}[cmd]()

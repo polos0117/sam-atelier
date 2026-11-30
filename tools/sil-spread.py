@@ -4,7 +4,7 @@
   python3 tools/sil-spread.py           비어 있는 장수 · 세계만 채운다(이미 적힌 값은 건드리지 않는다)
   python3 tools/sil-spread.py --check   모든 장수 · 세계에 표에 있는 실루엣이 있는지, 갈래마다 몇 명인지만 본다(안 쓴다)
   python3 tools/sil-spread.py --rebalance   갈래마다 수의 차(가장 많은 - 가장 적은)가 2 를 넘는 세계만 다시 고르게(2026-11-24):
-                                            그 세계 그림이 없는 시안 장수(draft)만, 가장 많이 쓴 갈래에서 역할 묶음 안의 가장 덜 쓴 갈래로 한 명씩 옮긴다
+                                            그림이 하나도 없는 시안 장수(draft)만(2026-11-29 — 그림이 있으면 1안 그대로), 가장 많이 쓴 갈래에서 역할 묶음 안의 가장 덜 쓴 갈래로 한 명씩 옮긴다
                                             (같은 무리 — 군웅은 camp, 나머지는 세력 — 에서 덜 쓴 갈래 먼저). 그린 장수 · 확정(hand) 장수는 그대로
 
 나누는 법 — 역할마다 어울리는 갈래 묶음(lib/prompt-spec.js SIL_POOLS) 안에서, 지금까지 가장 적게 쓰인 갈래를 고른다
@@ -65,7 +65,7 @@ def rebalance(G, keys, img):
             s = g['worlds'][w]['sil']
             cnt[s] += 1
             gcnt[(grp(g), s)] += 1
-        free = [g for g in G if g.get('designed') != 'hand' and not drawn_in(img, g['key'], w)]
+        free = [g for g in G if g.get('designed') != 'hand' and not img.get(g['key'])]   # 2026-11-29 — 그림이 한 장이라도 있으면(어느 세계 · 판이든) 1안 그대로(그 전엔 그 세계 그림만 봤다)
         while max(cnt.values()) - min(cnt.values()) > SPREAD_MAX:
             hi, lo = max(cnt.values()), min(cnt.values())
             best = None
