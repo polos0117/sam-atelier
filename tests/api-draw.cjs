@@ -57,10 +57,10 @@ srv.listen(0, async () => {
       fs.writeFileSync(path.join(z0, 'img', '조조_samguk_' + AS + '_f.webp'), '');
       r = await run(['stage', '조조', '--img', z1, path.join(out, 'samguk-ours2.png') + '=samguk']); assert(r.status !== 0 && /덮지 않는다/.test(r.stderr) && !fs.readdirSync(path.join(z1, 'img')).length, 'stage — 옆 저장소의 같은 이름: ' + r.stderr);
       r = await run(['stage', '조조', '--img', z1, path.join(out, 'samguk-casual1.png') + '=samguk-casual1']); assert(r.status === 0 && fs.existsSync(path.join(z1, 'img', '조조_samguk_' + AS + '_f_casual1.webp')) && fs.existsSync(path.join(z1, 'records', '조조', 'samguk-casual1.' + AS + '-ui.json')), 'stage — 열린 저장소에 그림 · 기록: ' + r.stderr); }
-    /* 자유 설계 컷(2026-11-11) — 일곱 장 계획의 갈래 자유 컷 하나: 채운 덩어리를 받아 빈 덩어리 자리에, 틀 줄을 바꾸거나 안 채우면 건너뛴다 */
-    const p7 = path.join(tmp, 'plan7'); cp.execFileSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), '조조', '--world', 'fantasy', '--style', AS, '--slots', '1,2,3,4,5,6,7', '--records', path.join(tmp, 'norec'), '--usage', 'none', '--cosplay-usage', 'none', '--seed', '4', '--out', p7], { stdio: 'pipe' });
+    /* 자유 설계 컷(2026-11-11) — 여덟 장 계획(2026-11-30, 전엔 일곱 장)의 갈래 자유 컷 하나: 채운 덩어리를 받아 빈 덩어리 자리에, 틀 줄을 바꾸거나 안 채우면 건너뛴다 */
+    const p7 = path.join(tmp, 'plan7'); cp.execFileSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), '조조', '--world', 'fantasy', '--style', AS, '--slots', '1,2,3,4,5,6,7,8', '--records', path.join(tmp, 'norec'), '--usage', 'none', '--cosplay-usage', 'none', '--seed', '4', '--out', p7], { stdio: 'pipe' });
     const pl7 = JSON.parse(fs.readFileSync(path.join(p7, 'plan.json'), 'utf8')), fam = pl7.cuts.find(c => c.ofree && c.ofreeFamily);
-    assert(fam && pl7.cuts.filter(c => c.ofree).length === 2, '일곱 장 계획 — 자유 설계 두 장(옷 자유 · 갈래 자유)');
+    assert(fam && pl7.cuts.filter(c => c.ofree).length === 2, '여덟 장 계획 — 자유 설계 두 장(옷 자유 · 갈래 자유)');
     fs.writeFileSync(path.join(p7, 'one.json'), JSON.stringify({ ...pl7, cuts: [fam] }));
     const tplP = fs.readFileSync(path.join(p7, 'fantasy-casual' + fam.n + '-prompt.txt'), 'utf8'), tpl = tplP.slice(tplP.indexOf('FREE DESIGN:'), tplP.indexOf('\n', tplP.indexOf('\nOutfit: ') + 1));
     const filled = tpl.replace('Place: …', 'Place: a rain-swept rooftop greenhouse at dusk').replace('Activity: …', 'Activity: repotting a stubborn orchid').replace('Pose: …', 'Pose: kneeling on one knee').replace('Framing: …', 'Framing: waist-up, slightly high angle').replace(/^Outfit: …$/m, 'Outfit: a sheer-paneled one-piece swimsuit under an open rain shell').trim();
@@ -73,7 +73,7 @@ srv.listen(0, async () => {
     const fg = JSON.parse(fs.readFileSync(path.join(out, 'fantasy-casual' + fam.n + '_record.json'), 'utf8')).generation;
     assert(fg.design === 'ofree_family' && fg.free_design === filled && fg.free_prompt === tplP.trim().replace(tpl, filled) && !/^(Place|Outfit): …/m.test(fg.free_prompt), '자유 설계 기록 — 채운 덩어리 · 넘긴 지시문(다른 줄은 조립부 그대로)');
     /* 게임 코스프레 컷(2026-11-15) — 등장인물 많은 게임 1회차는 채운 Outfit 줄을 받아 「Outfit: … (…)」 자리에(게임 이름 · 재단 글 · 이미 쓴 캐릭터 대조), again 이면 계획이 정한 2회차 글, 주인공 하나 게임은 그대로 — 기록 generation.cosplay */
-    { const cc = pl7.cuts.find(c => c.cosplay); assert(cc && cc.ofam === 'game_cosplay', '일곱 장 계획 — 게임 코스프레 한 장');
+    { const cc = pl7.cuts.find(c => c.cosplay); assert(cc && cc.ofam === 'game_cosplay', '여덟 장 계획 — 게임 코스프레 한 장');
       const GCJ = JSON.parse(fs.readFileSync(path.join(R, 'data/game-cosplay.json'), 'utf8')), cutKey = cc.item.replace(/^gc_/, ''), cutEn = GCJ.cuts.find(x => x.key === cutKey).en;
       const pick = { ...cc, cosplay: { game: 'street_fighter_2', character: '', cut: cutKey, round: 1, used: ['Ryu'], again: { character: 'Ryu', cut: cutKey } } }, fixed = { ...cc, cosplay: { game: 'tomb_raider', character: 'Lara Croft', cut: cutKey, round: 1 } };
       fs.writeFileSync(path.join(p7, 'cos.json'), JSON.stringify({ ...pl7, cuts: [pick] })); fs.writeFileSync(path.join(p7, 'cos-fixed.json'), JSON.stringify({ ...pl7, cuts: [fixed] }));

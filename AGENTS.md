@@ -150,15 +150,15 @@
 ## 검사
 
 ```sh
-node tools/casual-plan.cjs <장수> --world <세계>|all [--fresh] [--out 폴더]   # 일상컷 묶음 계획 — 세계 셋끼리 같은 장면 없이, 비어 있는 번호에(--fresh 면 옛 묶음 뒤 번호로 새 일곱 장 — 2026-11-11) 겹치지 않는 장면(정해 둔 세 갈래 — 노출 · 세계 안 · 게임 코스프레(2026-11-15, 상황 노출 자리 — 세 공방 기록 + 계획의 예약 합쳐 남은 인원 무게의 게임 · 덜 쓴 재단, 등장인물 많은 게임도 캐릭터를 계획기가 정한다 — 2026-11-16, 여자 무게 2) + 자유 설계 둘 — 옷 자유 · 갈래 자유 · 네 시대 · 장소 · 의상 · 자세 · 소품), 기록 · 지시문을 생성기 꼴로. --check 기록폴더 로 올리기 전 검사
+node tools/casual-plan.cjs <장수> --world <세계>|all [--fresh] [--out 폴더]   # 일상컷 묶음 계획 — 세계 셋끼리 같은 장면 없이, 비어 있는 번호에(--fresh 면 옛 묶음 뒤 번호로 새 묶음 — 새 판 여덟 장 · 옛 판 일곱 장, 2026-11-30 `tools/casual-size.cjs` · 인물 사건 꼭 한 장) 겹치지 않는 장면(정해 둔 세 갈래 — 노출 · 세계 안 · 게임 코스프레(2026-11-15, 상황 노출 자리 — 세 공방 기록 + 계획의 예약 합쳐 남은 인원 무게의 게임 · 덜 쓴 재단, 등장인물 많은 게임도 캐릭터를 계획기가 정한다 — 2026-11-16, 여자 무게 2) + 자유 설계 둘 — 옷 자유 · 갈래 자유 · 네 시대 · 장소 · 의상 · 자세 · 소품), 기록 · 지시문을 생성기 꼴로. --check 기록폴더 로 올리기 전 검사
 node tools/casual-plan.cjs <장수> --recosplay <계획 파일> [--out 폴더]   # 옛 계획의 아직 안 그린 게임 코스프레 칸만 새 규칙으로(2026-11-16) · --recosplay-list 로 「계획은 있는데 안 그린 pick 칸」 보기
 node tools/casual-index.cjs [--repos 그림저장소,…] [--check] && node tests/casual-index.cjs   # 일상컷 색인 data/casual-index.json(2026-11-17 — 허브 「일상컷 목록」: 컷마다 필수 갈래 · 옷 계열 · 옷 · shade · 게임 코스프레 · 자유 설계 Outfit 줄, 우리 값은 한글). 그림 등록 워크플로가 같은 자리에서 다시 쓰고 같이 커밋한다
-node tests/casual-plan.cjs              # 계획기 — 장수 × 세계 × 씨앗이 규칙을 지키나
-node tests/casual-events.cjs [--against <커밋>]   # 일상컷 사건(2026-11-29) — 표 · 계획기(eventize) · 묶음 규칙 · 기록 · 지시문(EVENT · ACTION · 사건 시선 · 자유 설계 사건 종류) · 인물 사건(2026-11-30 — 훅 · 묶음에 한 장 · 세 세계 서로 다르게), --against 면 그 커밋 조립부와 사건 없는 컷 대조
+node tests/casual-plan.cjs              # 계획기 — 장수 × 세계 × 씨앗이 규칙을 지키나 · 묶음 크기(새 판 여덟 · 옛 판 일곱 그대로 · 다 찬 옛 묶음 안 채움 — 2026-11-30)
+node tests/casual-events.cjs [--against <커밋>]   # 일상컷 사건(2026-11-29) — 표 · 계획기(eventize) · 묶음 규칙 · 기록 · 지시문(EVENT · ACTION · 사건 시선 · 자유 설계 사건 종류) · 인물 사건(2026-11-30 — 훅 · 묶음에 꼭 한 장 · 받을 인물 사건이 모든 장수에게 · 세 세계 서로 다르게), --against 면 그 커밋 조립부와 사건 없는 컷 대조
 node tests/casual-expand.cjs   # 일상컷 확장(2026-11-29 「1~5 다 해줘」 — 네 공방 같은 검사) — 사건 종류 15 · 공통 사건 52 · 틀 20 · 옷 특징 조건 · 새 갈래 여섯 · 얇은 갈래 +5 · 소재 +5 · 핏 +3 · 무늬 축 · 옷 색 열둘
 node tests/image-claim.cjs             # 잠금 도구 — 잡기 · 막기 · 풀기 · 끝(시험 저장소에서)
 node tests/prompt-gpt.cjs              # 구조형(lib/prompt-gpt.js) — GPT 세션 일상컷 지시문, 생성기 지시문의 줄이 다 칸으로 옮겨지나 — 생성기 지시문의 줄이 다 칸으로 옮겨지나, 고정 화풍 · 첨부 그림 · 체형 볼륨
-python3 tools/casual-check.py          # 일상컷 묶음 — 세계마다 일곱 장 중 노출 갈래 한 장 · 세계 안 갈래 한 장 · 게임 코스프레 한 장(옛 묶음은 상황 노출) · 갈래 자유 한 장(서로 다른 컷, 옛 묶음은 상황 · 갈래 자유 없이), --plan 장수 로 남은 칸 · 세계 사이 같은 장면 알림
+python3 tools/casual-check.py          # 일상컷 묶음 — 세계마다 여덟 장(옛 판 일곱 장 — 2026-11-30) 중 노출 갈래 한 장 · 세계 안 갈래 한 장 · 게임 코스프레 한 장(옛 묶음은 상황 노출) · 갈래 자유 한 장(서로 다른 컷, 옛 묶음은 상황 · 갈래 자유 없이), --plan 장수 로 남은 칸 · 세계 사이 같은 장면 알림
 python3 tools/sam-design.py check       # 갑옷색 변주 · 덧색 이력도(2026-11-30) — 어긋나면 python3 tools/sam-design.py palette
 python3 tools/casual-tree.py check && python3 tools/casual-tree-v2.py check
 node tests/words.cjs && node tests/look-spec.cjs && node tests/patch.cjs && node tests/img-shards.cjs

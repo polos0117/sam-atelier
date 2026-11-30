@@ -87,7 +87,7 @@ const ROLES = Object.keys(D.roles), FACTIONS = D.factions.map(f => f.key), GENER
 }
 
 /* 2. 계획기 */
-const KEYS = ['조조', '제갈량', '장비', '손권', '초선', '향총'], FULL = [1, 2, 3, 4, 5, 6, 7];
+const KEYS = ['조조', '제갈량', '장비', '손권', '초선', '향총'], FULL = [1, 2, 3, 4, 5, 6, 7, 8];   /* 2026-11-30 새 판 여덟 장 */
 const plans = [], totals = [], planned = [], seen = [];
 let traitN = 0, reqN = 0, tplN = 0, ofN = 0;
 for (const key of KEYS) {
@@ -100,7 +100,7 @@ for (const key of KEYS) {
     const ev = cuts.filter(c => c.event), fk = cuts.filter(c => c.evkind);
     assert(ev.length <= C.EVENT_N && ev.length + fk.length <= C.EVENT_TOTAL, tag + '사건 컷 수 ' + ev.length + ' + ' + fk.length);
     assert(ev.filter(c => C.requiredType(c)).length <= C.REQ_EVENT_MAX, tag + '필수 갈래 컷 사건');
-    assert(ev.filter(c => (C.evRow(c.event) || {}).types).length <= C.TYPE_EVENT_MAX, tag + '인물 사건(무리 · 장수 · 성정)은 한 장까지');
+    assert.equal(ev.filter(c => (C.evRow(c.event) || {}).types).length, 1, tag + '인물 사건(무리 · 장수 · 성정)은 꼭 한 장(2026-11-30 — 한 장까지 · 꼭)');
     for (const c of ev) {
       const r = C.evRow(c.event), at = tag + c.n + '번 ';
       assert(r, at + '표에 없는 사건 ' + c.event);
@@ -121,11 +121,11 @@ for (const key of KEYS) {
   }
 }
 const avg = totals.reduce((a, b) => a + b, 0) / totals.length;
-assert(avg >= 0.4 * 7 && avg <= 0.6 * 7 && Math.min(...totals) >= 2, '사건 컷은 일곱 장의 반쯤(40 ~ 60%) — ' + totals.join(''));
+assert(avg >= 0.4 * 7 && avg <= 0.6 * 7 && Math.min(...totals) >= 2, '사건 컷 수는 그대로(2026-11-30 여덟 장에도 일곱 장 때의 2.8 ~ 4.2 장 — 인물 사건 한 장이 그 안에) — ' + totals.join(''));
 assert(planned.filter(n => n >= 1).length >= planned.length * 0.8, '계획 장면 사건이 묶음 대부분에 — ' + planned.join(''));
 assert(traitN >= KEYS.length && reqN >= KEYS.length && tplN >= 2, '무리 사건 ' + traitN + ' · 필수 갈래 컷 사건 ' + reqN + ' · 틀 사건 ' + tplN);
 assert(new Set(seen).size >= seen.length * 0.8, '사건이 퍼진다 — 서로 다른 사건 ' + new Set(seen).size + ' / ' + seen.length);
-/* 일곱 장이 아닌 묶음(옛 여섯 장 · 몇 칸만)엔 사건을 안 얹는다 */
+/* 꽉 차지 않은 묶음(옛 여섯 장 · 몇 칸만)엔 사건을 안 얹는다 */
 { const card = C.cardOf('관우'); card.world = 'samguk'; assert(!C.plan(card, [1, 2, 3, 4, 5, 6], [], { seed: 2 }).cuts.some(c => c.event || c.evkind), '여섯 칸 계획엔 사건 없음'); }
 /* 묶음 규칙이 사건 칸을 본다 */
 { const { card, cuts } = plans.find(p => p.cuts.some(c => c.event)), c = cuts.find(x => x.event), alt = cuts.find(x => !x.event && !x.ofree);
@@ -192,8 +192,14 @@ const traitStat = {};
   }
   /* 장수의 무리에 성정 무리가 붙는다 */
   assert(subOf('장비').types.includes('t_wine') && subOf('장비').types.includes('t_strong') && !subOf('관우').types.some(x => /^t_/.test(x)), '장비 — 술 · 괴력, 관우 — 성정 무리 없음');
-  /* 계획기 — 훅 있는 장수 · 세 세계: 인물 사건은 묶음에 한 장까지 · 그 장수에게 맞는 것 · 세 세계가 서로 다르게, 일화 · 성정 사건이 넉넉히 나온다 */
-  const extra = ['관우', '화타', '여포', '감녕', '조식', '전위'].map(key => {
+  /* 모든 장수 × 사는 세계가 받을 수 있는 인물 사건이 하나는 있다(2026-11-30 — 여덟 장 묶음엔 꼭 한 장이라, 없으면 계획기가 멈춘다) */
+  { const none = [];
+    for (const k of GENERALS) { const card = C.cardOf(k); for (const w of card.worlds) { card.world = w; card.g.world = w; if (!C.charEventPossible(card)) none.push(k + ' ' + w); } }
+    assert.deepEqual(none, [], '받을 인물 사건이 없는 장수 — 훅을 더한다'); traitStat.cover = GENERALS.length; }
+  /* 계획기 — 훅 있는 장수 · 세 세계: 인물 사건은 묶음에 꼭 한 장 · 그 장수에게 맞는 것 · 세 세계가 서로 다르게, 일화 · 성정 사건이 넉넉히 나온다 */
+  /* 표본 — 훅 있는 장수 여섯 + 설계표 곳곳의 장수 여덟(성정 무리 없는 장수 · 군웅 · 새 장수 묶음까지, 2026-11-30 인물 사건 꼭 한 장) */
+  const spread = GENERALS.filter((k, i) => i % Math.floor(GENERALS.length / 8) === 5).slice(0, 8);
+  const extra = ['관우', '화타', '여포', '감녕', '조식', '전위', ...spread].filter((k, i, a) => a.indexOf(k) === i && !KEYS.includes(k)).map(key => {
     const card = C.cardOf(key), mine = [], out = [];
     for (const w of card.worlds) { card.world = w; const cuts = C.plan(card, FULL, [], { seed: 4, others: mine.slice() }).cuts; assert.deepEqual(C.check(cuts, card, [], mine), [], key + ' ' + w + ' 묶음 규칙'); out.push({ key, w, cuts }); mine.push(...cuts); }
     return out;
@@ -202,12 +208,12 @@ const traitStat = {};
   let withEv = 0, own = 0, tot = 0;
   for (const { key, w, cuts } of all) {
     const sub = subOf(key), ty = cuts.filter(c => c.event && (C.evRow(c.event) || {}).types);
-    assert(ty.length <= 1, key + ' ' + w + ' 인물 사건 ' + ty.length + ' 장(한 장까지) — ' + ty.map(c => c.event));
+    assert.equal(ty.length, 1, key + ' ' + w + ' 인물 사건 ' + ty.length + ' 장(꼭 한 장 — 2026-11-30) — ' + ty.map(c => c.event));
     for (const c of ty) { const r = C.evRow(c.event); assert(r.types.some(x => sub.types.includes(x)), key + ' ' + w + ' — 훅이 안 맞는 인물 사건 ' + c.event); (perKey[key] = perKey[key] || []).push(c.event); tot++; if (hookOf(r) === 'key' || hookOf(r) === 'trait') own++; }
     if (ty.length) withEv++;
   }
   for (const [k, l] of Object.entries(perKey)) assert.equal(new Set(l).size, l.length, k + ' — 세 세계가 같은 인물 사건 ' + l);
-  assert(withEv >= all.length * 0.7, '인물 사건이 묶음 대부분에 — ' + withEv + ' / ' + all.length);
+  assert.equal(withEv, all.length, '인물 사건이 모든 묶음에 — ' + withEv + ' / ' + all.length);
   assert(own >= tot * 0.3, '훅 있는 장수에게 일화 · 성정 사건이 넉넉히 — ' + own + ' / ' + tot);
   /* 묶음 규칙 — 인물 사건 두 장이면 걸린다(인물 사건 컷 하나 + 다른 사건 컷에 그 장수의 다른 인물 사건) */
   { let hit = null;
@@ -216,7 +222,7 @@ const traitStat = {};
       if (hit) break; }
     assert(hit, '인물 사건 두 장을 지을 후보'); const card = C.cardOf(hit.p.key); card.world = hit.p.w;
     assert(C.check(hit.p.cuts.map(c => c === hit.b ? { ...hit.b, event: hit.r.key, expr: '' } : c), card, []).some(e => /무리 사건 2 장/.test(e)), '인물 사건 두 장 — 묶음 규칙'); }
-  traitStat.sets = withEv + '/' + all.length; traitStat.own = own + '/' + tot; traitStat.traits = TK.length;
+  traitStat.sets = withEv + '/' + all.length; traitStat.cards = new Set(all.map(x => x.key)).size; traitStat.own = own + '/' + tot; traitStat.traits = TK.length;
 }
 
 /* 3. 지시문 — 화풍 꼴마다(줄 꼴 · 2.5 API · 짧은 판 · 칸 꼴 · 자연판). 사건 컷 · 자유 설계 칸 · 보통 컷 */
@@ -275,5 +281,5 @@ if (ai > 0) {
   console.log('  --against ' + sha + ': 사건 없는 지시문 ' + n + ' 개가 글자 하나 안 바뀌었다');
 }
 console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개(무리 ' + EV.filter(r => r.types).length + ' · 필수 갈래 ' + EV.filter(r => r.ofams).length + ') · 틀 ' + TP.length + ' · 종류 ' + kinds.length +
-  ' · 인물 사건(장수 일화 ' + traitStat.key + ' · 성정 ' + traitStat.trait + '(무리 ' + traitStat.traits + ') · 역할 ' + traitStat.role + ' · 세력 ' + traitStat.faction + ' — 묶음 ' + traitStat.sets + ' · 일화 · 성정 ' + traitStat.own + ', 묶음에 한 장까지 · 세 세계 서로 다르게)' +
-  ' · 장수 ' + KEYS.length + ' × 세계 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' — 평균 ' + avg.toFixed(1) + '/7 · 무리 ' + traitN + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ') · 묶음 규칙 · 기록 · --check · 쓴 횟수 · 지시문(화풍 ' + Object.keys(forms).length + ' 꼴 — EVENT · ACTION · 사건 시선 · 분명한 표정 · 주변 반응 · 자유 설계 사건 종류 · 보통 컷 그대로)');
+  ' · 인물 사건(장수 일화 ' + traitStat.key + ' · 성정 ' + traitStat.trait + '(무리 ' + traitStat.traits + ') · 역할 ' + traitStat.role + ' · 세력 ' + traitStat.faction + ' — 묶음 ' + traitStat.sets + ' · 일화 · 성정 ' + traitStat.own + ', 묶음에 꼭 한 장(장수 ' + traitStat.cards + ' 명 표본) · 받을 인물 사건 — 장수 ' + traitStat.cover + ' 명 모두 · 세 세계 서로 다르게)' +
+  ' · 장수 ' + KEYS.length + ' × 세계 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' — 평균 ' + avg.toFixed(1) + '/8 · 무리 ' + traitN + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ') · 묶음 규칙 · 기록 · --check · 쓴 횟수 · 지시문(화풍 ' + Object.keys(forms).length + ' 꼴 — EVENT · ACTION · 사건 시선 · 분명한 표정 · 주변 반응 · 자유 설계 사건 종류 · 보통 컷 그대로)');

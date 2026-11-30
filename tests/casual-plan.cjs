@@ -11,9 +11,9 @@ const P = (() => { const vm = require('node:vm'), ctx = { window: {}, console };
 const keys = P.cards(D), pickKeys = keys.filter((k, i) => i % Math.max(1, Math.floor(keys.length / 6)) === 0).slice(0, 6);
 const TS = (() => { const vm = require('node:vm'), ctx = { window: {}, console }; vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(__dirname, '../lib/prompt-spec.js'), 'utf8'), ctx); return ctx.window.AtelierSpec; })();
 const SJ = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/style.json'), 'utf8')), SR = SJ.styles[C.STYLE], KIT = (SR.versions.find(v => v.v === SR.current) || {}).casualKit, SHORT = !!(SR.versions.find(v => v.v === SR.current) || {}).casualShort, LEG = !!((SR.versions.find(v => v.v === SR.current) || {}).legacy25 || (SR.versions.find(v => v.v === SR.current) || {}).casualLegacy);   /* casualLegacy — 일상컷만 2.5 글 긴 꼴(kr_drawn_rim_dewy 2026-11-11) */   /* 기본 화풍에 일상컷 묶음이 있으면(kr_mmorpg v5~, 2026-11-08 기본) 그 글로 */
-let n = 0; const dn = { fit: 0, set: 0 }, situSeen = new Set(), famSeen = new Set(), cosSeen = new Set(); let situN = 0;
+let n = 0, charSets = 0; const dn = { fit: 0, set: 0 }, situSeen = new Set(), famSeen = new Set(), cosSeen = new Set(); let situN = 0;
 const GCJ = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/game-cosplay.json'), 'utf8')), COSP = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/casual-tree.json'), 'utf8')).cosplay;
-const SIX = [1, 2, 3, 4, 5, 6], SEVEN = [1, 2, 3, 4, 5, 6, 7];   /* 2026-11-11 일곱 장 — 여섯 칸 계획은 옛 묶음 꼴(자유 설계 칸 없이) */
+const SIX = [1, 2, 3, 4, 5, 6], SEVEN = [1, 2, 3, 4, 5, 6, 7], EIGHT = [1, 2, 3, 4, 5, 6, 7, 8];   /* 2026-11-30 새 판 여덟 장(옛 판 일곱 장 — 카드 setN 7 로 본다) · 2026-11-11 일곱 장 — 여섯 칸 계획은 옛 묶음 꼴(자유 설계 칸 없이) */
 const FD = TS.FREE_DESIGN, TREE1 = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/casual-tree.json'), 'utf8'));
 const famEn = k => FD.familyNames[k] || TREE1.outfits.find(o => o.key === k).en, situEn = k => TS.CASUAL.situations.find(x => x.key === k).en;
 /* 무늬(2026-11-29 「1~5 다 해줘」 4 — 옷 꾸밈 무늬 축): 옷 색 줄에 「with <무늬>」(색 글에 with 가 있으면 and) — 공용 모듈 patternText */
@@ -23,9 +23,13 @@ for (const key of pickKeys) {
   const card = C.cardOf(key);
   for (const w of card.worlds) for (const seed of [3]) {
     card.world = w;
-    const res = C.plan(card, SEVEN, [], { seed, recent: ['a retro diner — holds a cup'] });
-    assert.equal(res.cuts.length, 7, key + ' ' + w + ' 일곱 장');
+    const res = C.plan(card, EIGHT, [], { seed, recent: ['a retro diner — holds a cup'] });
+    assert.equal(res.cuts.length, 8, key + ' ' + w + ' 여덟 장');
     assert.deepEqual(C.check(res.cuts, card, []), [], key + ' ' + w + ' 묶음 규칙');
+    /* 인물 사건 꼭 한 장(2026-11-30) · 여덟째는 보통 계획 장면 컷 — 자유 설계 둘 · 장면 컷 여섯 */
+    assert.equal(res.cuts.filter(c => c.event && (C.evRow(c.event) || {}).types).length, 1, key + ' ' + w + ' 인물 사건 한 장');
+    assert.equal(res.cuts.filter(c => !c.ofree).length, 6, key + ' ' + w + ' 장면 컷 여섯');
+    charSets++;
     const real = res.cuts.filter(c => !c.ofree), ex = real.filter(c => C.EXPOSE_TYPES.includes(C.requiredType(c))), inw = real.filter(c => C.requiredType(c) === 'nation');   /* 자유 설계 컷의 장면은 그림자 */
     assert(ex.length && inw.length && (ex.length + inw.length >= 2), key + ' ' + w + ' 정해 둔 두 갈래 — 노출 한 장 · 세계 안 한 장');
     /* 셋째 필수 — 게임 코스프레 꼭 한 장(2026-11-15, 상황 노출 자리) — 목록의 게임 · 재단, 정해 둔 장소, 얼굴 클로즈업 아님, 옷 색 · 데니어 · 상황 없음 */
@@ -122,7 +126,8 @@ assert(famSeen.has('adventure') && famSeen.has('drape'), '새 계열 — ' + [..
 assert(cosSeen.size >= 4, '코스프레 게임이 여럿 — ' + [...cosSeen].join(' · '));   /* 2026-11-15 무게 고르기(인원 많은 게임이 자주) — 예전엔 고루 여덟 이상 */
 { let x = 123; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280, cnt = {}; for (let i = 0; i < 4000; i++) { const k = C.pickCosplay([], rnd).game; cnt[k] = (cnt[k] || 0) + 1; }
   assert((cnt.league_of_legends || 0) > 5 * (cnt.legend_of_zelda || 0) && (cnt.legend_of_zelda || 0) > 0 && (cnt.league_of_legends || 0) > (cnt.street_fighter_2 || 0), '무게 고르기(남은 인원의 제곱근) ' + JSON.stringify(cnt)); }
-{ const cd = C.cardOf('조조'); cd.world = 'samguk'; const cuts = C.plan(cd, SIX, [], { seed: 4 }).cuts.map(c => { const x = { ...c }; delete x.situ; return x; });
+{ const cd = C.cardOf('조조'); cd.world = 'samguk'; cd.setN = C.CASUAL_N_OLD;   /* 여섯 장 — 옛 판 일곱 장 꼴에서 셋째(코스프레)를 보는 크기(2026-11-30 새 판은 일곱 장부터) */
+  const cuts = C.plan(cd, SIX, [], { seed: 4 }).cuts.map(c => { const x = { ...c }; delete x.situ; return x; });
   const cc = cuts.find(c => C.requiredType(c) === 'cosplay'), plain = TREE1.outfits.find(o => o.key === 'everyday').items.find(i => !i.low && P.situsFor(i.en).includes('strap'));
   assert(C.check(cuts.filter(c => c !== cc), cd, []).length >= 0 && C.check(cuts.map(c => c === cc ? { ...c, ofam: 'everyday', item: plain.key, cosplay: undefined } : c), cd, []).some(e => /게임 코스프레 컷이 없다/.test(e)), '게임 코스프레 컷이 없으면 잡는다');
   /* 옛 묶음(상황 필수 시절) — 셋째가 상황 노출 컷이면 코스프레 없이 그대로 맞다 */
@@ -133,7 +138,7 @@ assert(cosSeen.size >= 4, '코스프레 게임이 여럿 — ' + [...cosSeen].jo
   assert.deepEqual(C.check(cuts.slice(0, 5).filter(c => c !== cc), cd, []).filter(e => /상황|코스프레/.test(e)), [], '옛 다섯 장 묶음은 셋째 없이 맞다'); }
 /* 갈래 자유 — 세 갈래 · 상황 넷이 고루 쓰인다. 옛 여섯 장 묶음은 갈래 자유 없이 맞고, 여섯 장을 다 그린 세계는 일곱째(갈래 자유) 하나만 짜인다(2026-11-11) */
 assert(freeSeen.size === 3 && freeSitu.size === 1, '갈래 자유 갈래 ' + [...freeSeen].join(' · ') + ' / 상황 ' + [...freeSitu].join(' · '));
-{ const cd = C.cardOf('손권'); cd.world = 'fantasy';
+{ const cd = C.cardOf('손권'); cd.world = 'fantasy'; cd.setN = C.CASUAL_N_OLD;   /* 옛 판 일곱 장 꼴(2026-11-30 — 새 판은 여덟 장) */
   const six = C.plan(cd, SIX, [], { seed: 6 }).cuts;
   assert(!six.some(c => c.ofree) && !C.check(six, cd, []).length, '여섯 칸 계획 — 옛 꼴(자유 설계 칸 없이) 그대로 통과');
   const old6 = six.map(c => ({ ...c, old: true })), sev = C.plan(cd, [7], old6, { seed: 8, recent: ['x — y'] });
@@ -207,7 +212,7 @@ try {
     const old = card.worlds.flatMap(w => C.oldCuts(rec, { ...card, world: w }, w));
     for (const { w, p } of fresh) {
       card.world = w;
-      assert.equal(p.cuts.length, 7); assert(p.cuts.every(c => c.n > 5), w + ' — 새 번호는 옛 묶음 뒤');
+      assert.equal(p.cuts.length, 8); assert.equal(p.size, 8, w + ' — 계획 파일에 묶음 크기'); assert(p.cuts.every(c => c.n > 5), w + ' — 새 번호는 옛 묶음 뒤');
       const others = [...old, ...fresh.filter(x => x.w !== w).flatMap(x => x.p.cuts)];
       assert.deepEqual(C.check(p.cuts, card, [], others), [], w + ' — 다른 세계 · 옛 묶음과 같은 장면 없음');
     }
@@ -352,15 +357,15 @@ try {
     } finally { fs.rmSync(d, { recursive: true, force: true }); } }
   /* 세계 셋을 한 번에 — 한 번에 짠 세 장은 같은 게임 · 캐릭터를 쓰지 않는다(이번에 짠 것도 쓴 것으로 센다) */
   { const card = C.cardOf('여포'), U = [], got = [];
-    for (const w of card.worlds) { card.world = w; const c = C.plan(card, SEVEN, [], { seed: 11, cosplayUsed: U }).cuts.find(x => x.cosplay); got.push(c.cosplay.game + '/' + c.cosplay.character); U.push({ game: c.cosplay.game, character: c.cosplay.character, cut: c.item.slice(3) }); }
+    for (const w of card.worlds) { card.world = w; const c = C.plan(card, EIGHT, [], { seed: 11, cosplayUsed: U }).cuts.find(x => x.cosplay); got.push(c.cosplay.game + '/' + c.cosplay.character); U.push({ game: c.cosplay.game, character: c.cosplay.character, cut: c.item.slice(3) }); }
     assert.equal(new Set(got).size, 3, '세계 셋의 코스프레가 다르다 ' + got.join(' · ')); }
   /* 옛 계획 다시 짜기(--recosplay) — 아직 안 그린 코스프레 칸의 cosplay(와 재단)만, 다른 칸 · 그린 칸은 그대로, 장소가 받는 재단만, 지시문은 assigned */
   { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'recos-')), card = C.cardOf('조조');
     try {
-      card.world = 'fantasy'; const pl = C.plan(card, SEVEN, [], { seed: 4, cosplayUsed: [] }), cc = pl.cuts.find(c => c.cosplay);
+      card.world = 'fantasy'; const pl = C.plan(card, EIGHT, [], { seed: 4, cosplayUsed: [] }), cc = pl.cuts.find(c => c.cosplay);
       cc.cosplay = { game: 'overwatch', character: '', cut: cc.item.slice(3), round: 1, used: [], again: undefined }; delete cc.cosplay.again;   /* 옛 pick 칸으로 만든다 */
       const f = path.join(d, 'plan', 'plan.json'), recs = path.join(d, 'records'); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.mkdirSync(recs);
-      const doc = { card: '조조', world: 'fantasy', seed: 4, tree: 2, style: C.STYLE, required: pl.required.replace(/cosplay:[^ ]+/, 'cosplay:overwatch/' + cc.cosplay.cut), slots: SEVEN, fresh: false, cuts: pl.cuts };
+      const doc = { card: '조조', world: 'fantasy', seed: 4, tree: 2, style: C.STYLE, required: pl.required.replace(/cosplay:[^ ]+/, 'cosplay:overwatch/' + cc.cosplay.cut), slots: EIGHT, fresh: false, cuts: pl.cuts };
       fs.writeFileSync(f, JSON.stringify(doc, null, 1));
       const before = JSON.parse(fs.readFileSync(f, 'utf8'));
       /* 그 칸을 그렸으면 그대로 */
@@ -417,17 +422,17 @@ try {
   }
   /* 분홍 머리 장수(하후연 — cherry_pink, 기본 화풍 그림이 있어 머리색이 안 바뀐다 · 2026-11-18 머리색 다시 나누기 전엔 엄안) 계획 — 세계 셋 × 씨앗 넷에서 분홍 shade 가 안 나온다 */
   { const cd = C.cardOf('하후연'), seen = new Set(); assert.equal(P.hairHue(D, '하후연', 'samguk'), 'pink');
-    for (const w of cd.worlds) for (const seed of [1, 2, 3, 4]) { cd.world = w; for (const c of C.plan(cd, SEVEN, [], { seed }).cuts) if (c.shade) { seen.add(c.shade); assert.notEqual(hueOf(c.shade), 'pink', '하후연 ' + w + ' ' + c.shade); } }
+    for (const w of cd.worlds) for (const seed of [1, 2, 3, 4]) { cd.world = w; for (const c of C.plan(cd, EIGHT, [], { seed }).cuts) if (c.shade) { seen.add(c.shade); assert.notEqual(hueOf(c.shade), 'pink', '하후연 ' + w + ' ' + c.shade); } }
     assert(seen.size >= 8, '하후연 shade 여러 가지 ' + [...seen]); }
   /* 빈 기록에서 장수 스물넷의 묶음을 이어 짜면(쓴 수를 이어 센다) 덜 쓴 것 먼저라 묶음 안 shade 가 고르게 — 머리색 · 묶음 안 hue 피하기로 조금 벌어진다 */
   { const used = {}, out = []; let k = 0;
     for (const key of keys.slice(0, 24)) { const cd = C.cardOf(key); cd.world = cd.worlds[k++ % cd.worlds.length];
-      const r = C.plan(cd, SEVEN, [], { seed: 11, shadeUsed: used });
+      const r = C.plan(cd, EIGHT, [], { seed: 11, shadeUsed: used });
       for (const c of r.cuts) { if (c.shade) used[c.shade] = (used[c.shade] || 0) + 1; if (c.shade && /swim|bikini/.test(c.ofam + ' ' + c.item) && out.length < 30) out.push(c.shade); } }
     for (const g of G) { const v = g.shades.map(x => used[x.key] || 0); assert(Math.max(...v) - Math.min(...v) <= 3, '쓴 수가 묶음 안에서 고르게(덜 쓴 것 먼저) ' + g.key + ' ' + JSON.stringify(v)); }
     globalThis.__swim = out; }
   /* 옛 장면(색 묶음만, shade 없음) — 조립부가 결정적으로: 같은 입력 같은 색, 머리색 갈래 피함, 기록 장면에 적힌다. 색 묶음도 없으면 그대로(색 줄 없음) */
-  { const cd = C.cardOf('엄안'); cd.world = 'samguk'; const base = C.plan(cd, SEVEN, [], { seed: 3 }).cuts.find(c => c.color && !c.ofree);
+  { const cd = C.cardOf('엄안'); cd.world = 'samguk'; const base = C.plan(cd, EIGHT, [], { seed: 3 }).cuts.find(c => c.color && !c.ofree);
     const { shade: _s, ...oldSc } = base, r1 = C.record(cd, 'samguk', oldSc), r2 = C.record(cd, 'samguk', oldSc), ol = r1.prompt.match(/^Outfit: .*$/m)[0];
     assert.equal(r1.prompt, r2.prompt, '옛 장면 — 같은 입력 같은 지시문'); const sh = P.shadesOf(base.color).find(x => x.key === r1.scene.shade);
     assert(sh && ol.includes(' — in ' + sh.en + ';') && !/such as/.test(ol) && sh.hue !== 'pink', '옛 장면 — 결정 shade ' + r1.scene.shade + ' · ' + ol.slice(0, 120));
@@ -437,7 +442,7 @@ try {
     /* 다른 묶음의 shade(생성기에서 묶음을 바꾼 장면)는 무시하고 결정 규칙 */
     const r4 = C.record(cd, 'samguk', { ...oldSc, shade: 'cherry' }); assert(base.color === 'vivid' || r4.scene.shade !== 'cherry', '묶음 밖 shade 무시');
     /* 색 고정 옷 · 코스프레엔 shade 없음 */
-    const cos = C.plan(cd, SEVEN, [], { seed: 3 }).cuts.find(c => C.requiredType(c) === 'cosplay'), rc = C.record(cd, 'samguk', { ...cos, color: 'pastel', shade: 'mint' });
+    const cos = C.plan(cd, EIGHT, [], { seed: 3 }).cuts.find(c => C.requiredType(c) === 'cosplay'), rc = C.record(cd, 'samguk', { ...cos, color: 'pastel', shade: 'mint' });
     assert(!rc.scene.shade && !/soft pastel mint/.test(rc.prompt), '코스프레 컷엔 shade 없음'); }
   /* 쓴 수 읽기(shadeUsage) — 그린 기록의 scene.shade + 아직 안 그린 계획(같은 컷에 기록이 있으면 계획은 안 센다) */
   { const d = fs.mkdtempSync(path.join(os.tmpdir(), 'shade-'));
@@ -449,5 +454,48 @@ try {
       assert.deepEqual(C.shadeUsage([d]), { mint: 2, teal: 1 }, '그린 기록 + 예약(그린 컷 1 의 계획은 안 센다) ' + JSON.stringify(C.shadeUsage([d])));
     } finally { fs.rmSync(d, { recursive: true, force: true }); } }
 }
-console.log(`PASS 구체 색(shade): 표 · 머리색 갈래 읽기 · 고르게(1000번) · 덜 쓴 것 먼저 · 분홍 머리에 분홍 없음 · 묶음 안 겹침 없음 · 이어 짠 묶음 고르게 · 옛 장면 결정적 · 색 고정 · 코스프레 없음 · 쓴 수 읽기 — 수영복 표본 ${(globalThis.__swim || []).join(' ')}`);
-console.log(`PASS 일상컷 묶음 계획기: ${n} 묶음(장수 ${pickKeys.length} × 세계 셋 × 씨앗 하나)이 일곱 장 · 묶음 규칙 · 정해 둔 세 갈래 + 자유 설계 둘(옷 자유 · 갈래 자유 — 덩어리 · 최근 장면 · 갈래 겹침 없이 · 상황 열기, 옛 여섯 장 그대로 · 일곱째 하나만)(노출 · 세계 안 · 게임 코스프레 — 게임 · 재단 · 장소 · 코스튬 줄, 상황은 일반 컷에 가끔, 새 계열 모험가 · 신화 드레이프) · 게임 코스프레 고르기(덜 쓴 게임 · 안 입은 재단 · 다 찬 게임 빠짐 · 1회차 assigned(여자 무게 2) · 2회차 again · 옛 pick 칸 그대로 · 세 공방 기록 + 예약 읽기 · --recosplay) · 옛 묶음(상황 필수 시절) 그대로 · 네 시대 · 기록 꼴, 있는 두 장 위에 세 장 · 카드 사이 안 쓴 장소 · 자세 추천 · 표정 먼저 · 세계 셋 한 번에 새 묶음(세계 · 옛 묶음 사이 같은 장면 없음) · 무기는 장신구로(부채 · 두루마리는 손에) · 시대 몫(지금 현실 둘) · 세계 안 갈래 장소 일곱 · 표정 후보(어색한 것 빼고 고르게, 문구 단서 두셋)`);
+/* 묶음 크기(2026-11-30 — 새 판 여덟 장 · 옛 판 일곱 장 그대로) — 화풍별 크기, 옛 일곱 장 묶음은 규칙을 그대로 통과(인물 사건 · 여덟째 없이), 다 찬 옛 묶음은 채우지 않는다 */
+const sizeNote = [];
+{
+  const SZ = C.SIZE, S0 = SJ['default'];
+  assert.equal(C.CASUAL_N, 8); assert.equal(C.CASUAL_N_OLD, 7); assert.equal(C.SET_N, SZ.setSize(C.STYLE));
+  assert(SZ.setSize(S0) === 8 && SZ.setSize(SJ.api) === 8 && SZ.setSize('kr_drawn_rim_dewy') === 7 && SZ.setSize('api25') === 7 && SZ.setSize('brand_new_style') === 8, '화풍별 묶음 크기 — 새 판 · 새 화풍 여덟, 옛 판 일곱');
+  /* 옛 판 목록 — 새 판 열쇠는 없고, 오늘 전 화풍은 다 있다 · casual-check.py 와 같다 */
+  assert(Object.values(SJ.edition.styles).every(k => SZ.OLD_STYLES.has(k)) && Object.keys(SJ.edition.styles).every(k => !SZ.OLD_STYLES.has(k)) && Object.keys(SJ.styles).filter(k => !SJ.edition.styles[k]).every(k => SZ.OLD_STYLES.has(k)), '옛 판 목록 — style.json 의 새 판 열쇠 빼고 모두');
+  const py = fs.readFileSync(path.join(__dirname, '../tools/casual-check.py'), 'utf8'), pyOld = new Set(JSON.parse((/^OLD_STYLES = (\[[^\]]*\])/m.exec(py) || [, '[]'])[1].replace(/'/g, '"')));
+  assert.deepEqual([...pyOld].sort(), [...SZ.OLD_STYLES].sort(), 'tools/casual-check.py OLD_STYLES 가 tools/casual-size.cjs 와 같다');
+  assert(/^PER_WORLD = 8\b/m.test(py) && /^PER_WORLD_OLD = 7\b/m.test(py), 'casual-check.py 묶음 크기');
+  /* 옛 일곱 장 묶음(옛 판 꼴로 짠 것)은 새 판 검사에서도 그대로 맞다 — 인물 사건을 빼도 */
+  const cd = C.cardOf('장료'); cd.world = 'mecha'; cd.setN = C.CASUAL_N_OLD;
+  const seven = C.plan(cd, SEVEN, [], { seed: 5 }).cuts; delete cd.setN;
+  assert(seven.some(c => c.ofree && c.ofreeFamily), '옛 판 일곱 장 계획 — 갈래 자유 칸');
+  const noChar = seven.map(c => (C.evRow(c.event) || {}).types ? (({ event, ...x }) => x)(c) : c);
+  assert.deepEqual(C.check(seven, cd, []), [], '옛 일곱 장 묶음 — 새 판 검사 통과');
+  assert.deepEqual(C.check(noChar, cd, []).filter(e => /인물 사건/.test(e)), [], '옛 일곱 장 묶음 — 인물 사건 없어도 맞다');
+  /* 새 판 여덟 장에서 인물 사건을 빼면 잡는다 */
+  const eight = C.plan(cd, EIGHT, [], { seed: 5 }).cuts, ch = eight.find(c => (C.evRow(c.event) || {}).types);
+  assert(ch, '여덟 장 — 인물 사건 컷');
+  assert(C.check(eight.map(c => c === ch ? (({ event, ...x }) => x)(c) : c), cd, []).some(e => /^인물 사건이 없다/.test(e)), '여덟 장에 인물 사건이 없으면 잡는다');
+  /* 다 찬 옛 묶음은 채우지 않는다 — 옛 판 일곱 장 등록(data/img.json)이면 빈 칸 없음, 새 판은 1 ~ 8 */
+  const IMG = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/img.json'), 'utf8')).img;
+  const full = Object.keys(IMG).flatMap(k => ['samguk', 'fantasy', 'mecha'].map(w => ({ k, w }))).find(({ k, w }) => C.registered({ key: k }, w, 'kr_drawn_rim_dewy').length === 7 && !C.registered({ key: k }, w, S0).length);
+  if (full) { const fc = C.cardOf(full.k);
+    assert.deepEqual(C.freeSlots(fc, full.w, null, 'kr_drawn_rim_dewy', []), [], full.k + ' ' + full.w + ' — 옛 판 일곱 장 다 찼다(여덟째를 안 짠다)');
+    assert.deepEqual(C.freeSlots(fc, full.w, null, S0, []), EIGHT, full.k + ' ' + full.w + ' — 새 판은 여덟 장'); sizeNote.push(full.k + ' ' + full.w); }
+  /* 새 판에 일곱 장을 이미 그린 세계(오늘 전의 일곱 장 계획) — 새 판 계획 파일(size 8)이 있을 때만 여덟째 */
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'size-'));
+  try {
+    const seven7 = new Set(SEVEN);
+    assert.equal(SZ.wantOf(S0, seven7, [d], 'samguk'), 7, '새 판 일곱 장 · 계획 파일 없음 — 옛 일곱 장 묶음');
+    assert.equal(SZ.wantOf(S0, new Set([1, 2, 3]), [d], 'samguk'), 8, '새 판 세 장 — 여덟 장까지');
+    assert.equal(SZ.wantOf('kr_drawn_rim_dewy', new Set([1, 2, 3, 4, 5, 6]), [d], 'samguk'), 7, '옛 판 여섯 장 — 일곱째 하나(그 앞 꼴)');
+    fs.writeFileSync(path.join(d, 'samguk-casual-plan.' + S0 + '.json'), JSON.stringify({ card: 'x', world: 'samguk', style: S0, size: 7, cuts: [] }));
+    assert.equal(SZ.wantOf(S0, seven7, [d], 'samguk'), 7, '일곱 장 계획 파일 — 그대로');
+    fs.writeFileSync(path.join(d, 'samguk-casual-plan.json'), JSON.stringify({ card: 'x', world: 'samguk', style: S0, size: 8, cuts: [] }));
+    assert.equal(SZ.wantOf(S0, seven7, [d], 'samguk'), 8, '여덟 장 계획 파일 — 여덟째를 마저');
+    assert.equal(SZ.wantOf(S0, seven7, [d], 'fantasy'), 7, '다른 세계의 계획 파일은 안 본다');
+  } finally { fs.rmSync(d, { recursive: true, force: true }); }
+}
+console.log(`PASS 묶음 크기(2026-11-30): 새 판 여덟 장 · 인물 사건 한 장(${charSets} 묶음) · 옛 판 일곱 장 그대로 통과 · 인물 사건 없는 옛 묶음 맞음 · 여덟 장에 없으면 잡음 · 다 찬 옛 묶음 안 채움(${sizeNote.join(' · ') || '표본 없음'}) · 새 판 일곱 장은 계획 파일 size 8 일 때만 · casual-check.py 목록 같음`);
+console.log(`PASS 구체 색(shade):표 · 머리색 갈래 읽기 · 고르게(1000번) · 덜 쓴 것 먼저 · 분홍 머리에 분홍 없음 · 묶음 안 겹침 없음 · 이어 짠 묶음 고르게 · 옛 장면 결정적 · 색 고정 · 코스프레 없음 · 쓴 수 읽기 — 수영복 표본 ${(globalThis.__swim || []).join(' ')}`);
+console.log(`PASS 일상컷 묶음 계획기: ${n} 묶음(장수 ${pickKeys.length} × 세계 셋 × 씨앗 하나)이 여덟 장(인물 사건 한 장) · 묶음 규칙 · 정해 둔 세 갈래 + 자유 설계 둘(옷 자유 · 갈래 자유 — 덩어리 · 최근 장면 · 갈래 겹침 없이 · 상황 열기, 옛 여섯 장 그대로 · 일곱째 하나만)(노출 · 세계 안 · 게임 코스프레 — 게임 · 재단 · 장소 · 코스튬 줄, 상황은 일반 컷에 가끔, 새 계열 모험가 · 신화 드레이프) · 게임 코스프레 고르기(덜 쓴 게임 · 안 입은 재단 · 다 찬 게임 빠짐 · 1회차 assigned(여자 무게 2) · 2회차 again · 옛 pick 칸 그대로 · 세 공방 기록 + 예약 읽기 · --recosplay) · 옛 묶음(상황 필수 시절) 그대로 · 네 시대 · 기록 꼴, 있는 두 장 위에 세 장 · 카드 사이 안 쓴 장소 · 자세 추천 · 표정 먼저 · 세계 셋 한 번에 새 묶음(세계 · 옛 묶음 사이 같은 장면 없음) · 무기는 장신구로(부채 · 두루마리는 손에) · 시대 몫(지금 현실 둘) · 세계 안 갈래 장소 일곱 · 표정 후보(어색한 것 빼고 고르게, 문구 단서 두셋)`);

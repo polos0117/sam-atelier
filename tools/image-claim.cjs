@@ -19,7 +19,10 @@ const fs = require('node:fs'), path = require('node:path'), cp = require('node:c
 const ROOT = path.join(__dirname, '..');
 const read = f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
 /* 몫 — null 이면 없다(원소 공방과 같게) */
-const DAILY_MAX = null, EXECUTION_MAX = null, CASUAL_N = 7;   /* 2026-11-11 「한 장 더 생성하게 해서 필수갈래 또는 상황 노출을 더 그리게 추가해줘. 그럼 일상컷은 총 7장 되는거야」 — 11-09 「6장으로」 */
+const SIZE = require('./casual-size.cjs');
+/* 일상컷 묶음 크기 — 기본 화풍의 크기(2026-11-30 새 판 여덟 장 「… 최대 생성 이미지수를 한장씩 더 만드는걸로 할까?」, 옛 판 일곱 장 — tools/casual-size.cjs).
+   2026-11-11 「한 장 더 생성하게 해서 필수갈래 또는 상황 노출을 더 그리게 추가해줘. 그럼 일상컷은 총 7장 되는거야」 — 11-09 「6장으로」 */
+const DAILY_MAX = null, EXECUTION_MAX = null, CASUAL_N = SIZE.setSize(read('data/style.json')['default']);
 
 /* ── 공방마다 다른 것: 그림 저장소 이름 · 차례 · 한 캐릭터의 빈 자리 ── */
 const IMG_REPO = require('./img-repos.cjs').STATE, WHAT = '카드';   /* 잠금 자리 — 첫 그림 저장소(닫혀도 자동화 상태는 여기) */
@@ -28,20 +31,23 @@ const P = (() => { const vm = require('node:vm'), ctx = { window: {}, console };
   return ctx.window.AtelierPrompt; })();
 /* 차례는 설계표(게임 표) 차례 — 세력 하나를 끝까지 그린 뒤 다음으로(IMAGE_RULES 5절) */
 function order() { const D = read('data/sam-design.json'); return P.cards(D).map(k => ({ key: k, title: (P.card(D, k) || {}).ko || k })); }
-/* 한 장수의 빈 자리 — 세계 셋마다 세계 그림 + 일상컷 일곱 장(장수 하나 빈 자리 24 — 2026-11-11, 전엔 21)(세계마다 따로 센다, 번호도 세계마다) */
+/* 한 장수의 빈 자리 — 세계 셋마다 세계 그림 + 일상컷 여덟 장(장수 하나 빈 자리 27 — 2026-11-30, 전엔 24 · 21)(세계마다 따로 센다, 번호도 세계마다).
+   새 판에 이미 일곱 장을 그린 세계는 그 세계의 새 판 계획 파일(size 8)이 있을 때만 여덟째가 빈 자리 — 없으면 옛 일곱 장 묶음(계획기 freeSlots 와 같다) */
 function missing(key) {
   const D = read('data/sam-design.json'), st = read('data/style.json')['default'];
   const by = (((((read('data/img.json').img || {})[key] || {}).byStyle || {})[st]) || {}).byForm || {}, out = [];
   for (const w of P.worldsOf(D, key)) {
     const b = by[w] || {};
     if (!b.f) out.push(`${key}_${w}_${st}_f.webp`);
-    out.push(...casualGap(key, st, (b.casual || {}).f || [], CASUAL_N).map(n => `${key}_${w}_${st}_f_casual${n}.webp`));
+    const files = (b.casual || {}).f || [], want = SIZE.wantOf(st, new Set(nums(files)), require('./img-repos.cjs').recordDirs(key), w);
+    out.push(...casualGap(key, st, files, want).map(n => `${key}_${w}_${st}_f_casual${n}.webp`));
   }
   return out;
 }
-/* 일상컷 — 모자란 장수만큼 비어 있는 가장 작은 번호(1·2·4 가 있으면 3·5) */
+/* 일상컷 — 모자란 장수만큼 비어 있는 가장 작은 번호(1·2·4 가 있으면 3·5). 캐릭터만의 컷(90번)은 묶음 밖이라 안 센다(2026-11-30 — 전엔 90번도 한 장으로 셌다) */
+const nums = files => files.map(f => Number((/_casual(\d+)\.webp$/.exec(f) || [])[1])).filter(n => n && n !== 90);
 function casualGap(key, st, files, want) {
-  const taken = new Set(files.map(f => Number((/_casual(\d+)\.webp$/.exec(f) || [])[1])).filter(Boolean)), out = [];
+  const taken = new Set(nums(files)), out = [];
   for (let n = 1; taken.size + out.length < want; n++) if (!taken.has(n)) out.push(n);
   return out;
 }

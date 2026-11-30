@@ -1,5 +1,18 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-30 · claude · 일상컷 인물 사건 필수 · 한 장 더
+- 사용자 「인물 사건은 필수로 나오게 하는게 좋을거 같고, 갈래나 의상 등의 늘은거에 비해 일상컷 수가 적으니 최대 생성 이미지수를 한장씩 더 만드는걸로 할까?」
+- tools/casual-size.cjs(새) — 묶음 크기 한 곳: 새 판 여덟 장(CASUAL_N 8 — 기본 kr_drawn_rim_dewy_r2 · API api25_r2 · 그 뒤 새 화풍), 옛 판 일곱 장(OLD_STYLES — 오늘 전 화풍 26 모두). 새 판에 일곱 장을 이미 그린 세계는 그 세계 계획 파일에 size 8 이 있을 때만 여덟째(wantOf — 없으면 옛 일곱 장 묶음, 채우지 않는다)
+- tools/casual-plan.cjs — CASUAL_N 7 → SET_N(화풍별 8 · 7, 카드 setN 으로 바꿔 볼 수 있다). 여덟째는 보통 계획 장면 컷(필수 셋 · 자유 설계 둘 그대로 — 장면 컷 다섯 → 여섯). 인물 사건 꼭 한 장(TYPE_EVENT_MIN 1 — 새 판 여덟 장 묶음): eventize 가 공통 사건보다 먼저 가장 잘 맞는 컷(일화 > 성정 > 역할 · 세력, 넓히기 포함)에 인물 사건만으로 얹고, 못 얹으면 check 「인물 사건이 없다」 로 그 묶음을 버리고 다시 짠다. 받을 인물 사건이 하나도 없는 장수 · 세계면 바로 멈춘다(charEventPossible — 370명 × 사는 세계 모두 받는다, 보탠 훅 없음). 옛 판 일곱 장 묶음은 앞 꼴 그대로(인물 사건 컷을 맨 앞으로만). 여덟 장 묶음은 겹친 프레이밍을 자유 설계 칸으로 보낸다(장면 컷 여섯이 프레이밍 여섯을 한 번씩). freeSlots · registered 가 화풍을 받고, plan.json 에 size, 다 찬 옛 묶음은 「옛 7 장 묶음 — --slots 8」 로 알린다
+- 묶음 규칙의 수는 그대로 — 장소 묶음 2 · 옷 계열 1(평상복 2) · 시대 2 · 시대 몫(지금 둘 · 환상 둘 · 세계 안 · 역사 하나 — 여섯 칸에 꼭 맞는다) · 상황 1 · 코스프레 1 · 순간 2 · 계획 장면 사건 2 ~ 3 · 사건 컷 4 · 필수 갈래 사건 2 · 인물 사건 1. 프레이밍은 식 그대로(장면 컷 ÷ 6). 공통 사건 평균 0.58 → 0.53 장(같은 열두 명 × 세 세계), 인물 사건 0.94 → 1
+- tools/image-claim.cjs — 빈 자리 일상컷 기본 화풍 크기(여덟 — 장수 하나 27), 새 판 일곱 장 세계는 wantOf, 90번(캐릭터만의 컷)은 안 센다(전엔 한 장으로 셌다)
+- tools/casual-check.py — PER_WORLD 8 · PER_WORLD_OLD 7, 세계 기록의 화풍이 다 옛 판이면 일곱 장, 90번은 묶음 장수에서 뺀다(유봉 · 장완 판타지가 「모자람」 → 「남은 1칸」 — 갈래를 다시 그릴 세계 21 → 19)
+- lib/words.js — api.ofree.note 「일상컷 여덟 장(옛 판은 일곱 장) 중 두 장」, html 일곱(battle · styles · index · promptapi · dex · prompt · api)의 words.js ?v=casual8. tools/prompt-pack.cjs · tools/prompt-snapshot.cjs — 설명 글(조립 그대로)
+- tests/casual-plan.cjs — 여덟 장 · 인물 사건 한 장 · 장면 컷 여섯, 옛 꼴 검사는 setN 7, 묶음 크기(화풍별 · 옛 판 목록이 style.json · casual-check.py 와 같다 · 옛 일곱 장 묶음은 인물 사건 없어도 통과 · 여덟 장에서 빼면 잡는다 · 다 찬 옛 판 묶음 freeSlots 없음 · wantOf 계획 파일). tests/casual-events.cjs — 꼭 한 장(장수 20명 × 세계 60 묶음 모두), 모든 장수 받을 인물 사건. tests/api-draw.cjs 여덟 칸 계획, tests/prompt-snapshot.cjs 일상 표본 24 → 27
+- IMAGE_RULES.md 2절 · docs/IMAGE_AUTOMATION.md · AGENTS.md · .claude/skills/api25/SKILL.md — 여덟 장(옛 판 일곱) · 인물 사건 꼭 한 장 · 빈 자리 27 · 한 장수 42장
+- 세계컷 · GPT 주문 그대로: prompt-snapshot save · diff — world 79,920 · gpt 9,990 열쇠 바뀜 0(일상 표본은 여덟 장 계획이라 바뀜 · 더함)
+- 돌린 검사: casual-plan · casual-events · casual-expand · api-draw · image-claim · prompt-snapshot(+ diff) · prompt-v2 · words · casual-check.py · patch
+
 ## 2026-11-30 · claude · 새 장수 차례에 인물 사건 무리
 - AGENTS.md — 새 장수 묶음 차례 5-1: 성정 무리(event_traits keys)에 장수를 넣는다(인물 사건 32d7d01 뒤)
 

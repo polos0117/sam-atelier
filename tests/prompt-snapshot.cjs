@@ -54,7 +54,7 @@ for (const who of [undrawn, drawn]) {
 const c1 = path.join(tmp, 'c1.json'), c2 = path.join(tmp, 'c2.json'), who = undrawn;
 ok(['save', c1, '--styles', 'default', '--kinds', 'casual', '--casual-cards', who]); ok(['save', c2, '--styles', 'default', '--kinds', 'casual', '--casual-cards', who]);
 const C1 = J(c1);
-assert.equal(C1.count.casual, 24, who + ' 세 세계 × (일곱 장 + 캐릭터만의 컷) — ' + C1.count.casual); n++;
+assert.equal(C1.count.casual, 27, who + ' 세 세계 × (여덟 장 + 캐릭터만의 컷 — 2026-11-30, 전엔 일곱 장 24) — ' + C1.count.casual); n++;
 assert(Object.values(C1.texts).every(t => !/^ERR /.test(t)) && Object.keys(C1.hash).every(k => new RegExp('^' + who + '\\|(samguk|fantasy|mecha)\\|[^|]+\\|v[12]\\|casual\\|seed=\\d+\\|n=\\d+$').test(k)) && Object.keys(C1.hash).some(k => k.endsWith('|n=90')), '일상컷 열쇠 꼴 · 오류 없음 · 90번'); n++;
 assert.match(ok(['diff', c1, c2, '--expect-none']), /바뀜 0/, '일상컷도 두 번 찍으면 같다'); n++;
 assert.equal(run(['save', path.join(tmp, 'x.json'), '--kinds', 'nope']).status, 1, '없는 갈래는 멈춘다'); n++;

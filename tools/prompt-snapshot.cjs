@@ -7,7 +7,7 @@
        world  — <장수>|<세계>|<화풍>|v<1|2>|world|exp=<노출>   장수 × 세 세계 × 살아 있는 화풍(retired 빼고 아홉) × 1안 · 2안(look.alt 가 있으면) × 노출 넷(T.EXPOSURE_KEYS — '' 는 exp=none)
        gpt    — <장수>|<세계>|<화풍>|g|gpt   GPT 칸 채우기 주문(buildWorldFree — 세계컷 5 · 6번). 우리 1안 · 2안 값을 다 빼므로 2안이 바뀌어도 바뀐다 — 잠금은 2안과 같다(새 판 그림).
                 비슷한 등록작 줄(--near, tools/design-near.cjs)은 그림 저장소 기록을 읽어 설계와 무관하게 흔들려 싣지 않는다
-       casual — <장수>|<세계>|<화풍>|v<고른 안>|casual|seed=7|n=<번호>   일상컷 계획기(tools/casual-plan.cjs plan — 쓴 횟수 · 최근 장면 · 코스프레 기록 없이 · 씨앗 고정) 일곱 장 +
+       casual — <장수>|<세계>|<화풍>|v<고른 안>|casual|seed=7|n=<번호>   일상컷 계획기(tools/casual-plan.cjs plan — 쓴 횟수 · 최근 장면 · 코스프레 기록 없이 · 씨앗 고정) 여덟 장(2026-11-30 — CASUAL_N) +
                 캐릭터만의 컷(n=90 — ownCut, 첫 노출 단계). 표본 장수(CASUAL_CARDS — 그린 여섯 · 안 그린 여섯, --casual-cards 로 바꾼다)만 — 계획기가 한 장수 세 세계에 4초쯤이라.
                 고른 안 = 그 세계 기록의 generation.variant(옆 그림 저장소) · 없으면 설계표 look.pick(casual-plan designFor 와 같다)
      drawn — 「<장수>」: { any: 어느 판이든 그림 있음(1안 잠금 — sam-design.py drawn_any), now: 지금 판(style.json edition 열쇠)에 그림 있음(2안 · GPT 주문 잠금 — drawn_new) } — data/img.json
@@ -80,7 +80,7 @@ function save(file, o) {
   console.log(`${file} — ${Object.keys(hash).length} 지시문(${Object.entries(count).map(([k, n]) => k + ' ' + n).join(' · ')}) · 화풍 ${styles.length} · 장수 ${cards.length}${kinds.includes('casual') ? ' · 일상 표본 ' + ccards.length + '명' : ''} · ${((Date.now() - t0) / 1000).toFixed(1)}초`);
   return 0;
 }
-/* 일상컷 — 계획기 plan(쓴 횟수 · 최근 장면 · 코스프레 기록 없이, 씨앗 고정)으로 세계마다 일곱 장 + 캐릭터만의 컷, prompt-pack 과 같은 장면 꼴로 지시문.
+/* 일상컷 — 계획기 plan(쓴 횟수 · 최근 장면 · 코스프레 기록 없이, 씨앗 고정)으로 세계마다 여덟 장(CASUAL_N — 2026-11-30, 전엔 일곱) + 캐릭터만의 컷, prompt-pack 과 같은 장면 꼴로 지시문.
    계획기는 같은 설계표(SAM_DESIGN_FILE)를 읽는다. 계획은 화풍과 무관 — 화풍마다 지시문만 다시 */
 function casual(P, S, styles, ccards, put) {
   const PLAN = require('./casual-plan.cjs'), tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json'));
