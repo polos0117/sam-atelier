@@ -1,6 +1,6 @@
 /* tools/api-draw.cjs — 가짜 그림 서버로 세계 그림(우리 1안 · 2안 — 2026-11-29) · GPT 설계 · 일상컷 · 막힘(한 번 더 → 건너뜀) · 사용량 · stage(webp · 기록 · 덮지 않음 · 닫힌 저장소 · 옆 저장소 같은 이름 · 고른 안 look.pick) · 붙여 보기 이름표. node tests/api-draw.cjs */
 const assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), os = require('node:os'), http = require('node:http'), cp = require('node:child_process'), vm = require('node:vm');
-const R = path.join(__dirname, '..'), TOOL = path.join(R, 'tools/api-draw.cjs'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'api-draw-'));
+const R = path.join(__dirname, '..'), AS = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data/style.json'), 'utf8')).api, TOOL = path.join(R, 'tools/api-draw.cjs'), tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'api-draw-'));
 const DESIGN = path.join(tmp, 'sam-design.json'); fs.copyFileSync(path.join(R, 'data/sam-design.json'), DESIGN);   /* stage 가 고른 안을 적는 설계표 — 사본 */
 const pngOf = (w, h) => cp.execFileSync('python3', ['-c', "import io,base64,sys\nfrom PIL import Image\nb=io.BytesIO();Image.new('RGB',(" + w + "," + h + "),(200,80,80)).save(b,'PNG');sys.stdout.write(base64.b64encode(b.getvalue()).decode())"]).toString();
 /* 가짜 서버는 부른 크기대로 돌려준다 — 일상컷 화면비(2026-11-23 — 1:1 · 3:2 는 계획대로 부른다) */
@@ -19,43 +19,46 @@ srv.listen(0, async () => {
     const out = path.join(tmp, 'out'), img = path.join(tmp, 'img'); fs.mkdirSync(path.join(img, 'img'), { recursive: true });
     let r = await run(['world', '조조', 'samguk', '--out', out, '--n', '2']); assert.equal(r.status, 0, r.stderr + r.stdout);
     const rec = JSON.parse(fs.readFileSync(path.join(out, 'samguk-ours1_record.json'), 'utf8'));
-    assert(rec.style === 'api25' && rec.generation.model === 'gpt-image-2.5-sunburst' && rec.generation.endpoint === 'images/generations' && /tilting sharply upward/.test(rec.prompt) && rec.generation.png_sha256.length === 64, '세계 그림 기록');
+    assert(rec.style === AS && rec.generation.model === 'gpt-image-2.5-sunburst' && rec.generation.endpoint === 'images/generations' && /tilting sharply upward/.test(rec.prompt) && rec.generation.png_sha256.length === 64, '세계 그림 기록');
     /* GPT 설계 — 칸 채우기(2026-11-18): 틀을 지킨 글만 그린다 */
     { const ctx = { window: {}, console }; vm.createContext(ctx); for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-sam.js']) vm.runInContext(fs.readFileSync(path.join(R, f), 'utf8'), ctx);
       const PP = ctx.window.AtelierPrompt, DD = JSON.parse(fs.readFileSync(path.join(R, 'data/sam-design.json'), 'utf8')), SS = JSON.parse(fs.readFileSync(path.join(R, 'data/style.json'), 'utf8'));
-      const tpl = PP.worldFillTemplate(DD, SS, '조조', 'samguk', { style: 'api25' }), list = PP.buildWorldFree(DD, SS, '조조', 'samguk', { style: 'api25' }).match(/word for word \(ours are not on this list\): 1\) ([^;]+?)(?:; 2\)|\.\n)/)[1], fo = PP.worldFillOpts(DD, '조조', 'samguk');
+      const tpl = PP.worldFillTemplate(DD, SS, '조조', 'samguk', { style: AS }), list = PP.buildWorldFree(DD, SS, '조조', 'samguk', { style: AS }).match(/word for word \(ours are not on this list\): 1\) ([^;]+?)(?:; 2\)|\.\n)/)[1], fo = PP.worldFillOpts(DD, '조조', 'samguk');
       const good = 'SUMMARY: a high ponytail; ' + list + '\n' + tpl.replace('[HAIRSTYLE: …]', 'a high ponytail with long side bangs').replace('[COSTUME SILHOUETTE: …]', list).replace('Design idea: …', 'Design idea: plates layered like feathers').replace('Stance and hands: …\n', '').replace('Setting detail: …\n', '').replace('[BUILD: …]', fo.bodies[0]).replace('[HAIR COLOUR: …]', fo.hcols[0]).replace(/\[(IMPRESSION|SKIN TONE|FACE SHAPE|EYE SHAPE|EYE COLOUR|BROWS|NOSE|LIPS|CHEEKS|EYE SPACING|EYE DETAIL): …\]/g, (m0, lab) => Object.values(PP.worldFillFace(DD, '조조', 'samguk')).find(x => x.label === lab).list[0]);
       fs.writeFileSync(path.join(tmp, 'g1.txt'), good); fs.writeFileSync(path.join(tmp, 'g1-bad.txt'), good.replace(/^(STYLE: )/m, '$1Changed. '));
-      assert.equal(JSON.stringify(PP.worldFillErrors(DD, SS, '조조', 'samguk', good, { style: 'api25' })), '[]', '채운 글 통과');
+      assert.equal(JSON.stringify(PP.worldFillErrors(DD, SS, '조조', 'samguk', good, { style: AS })), '[]', '채운 글 통과');
       r = await run(['free', '조조', 'samguk', '--text', path.join(tmp, 'g1-bad.txt'), '--tag', 'gpt1', '--out', out]); assert(r.status !== 0 && /틀을 안 지켰다/.test(r.stderr), '칸 밖이 바뀐 글은 안 그린다 ' + r.stderr);
       r = await run(['free', '조조', 'samguk', '--text', path.join(tmp, 'g1.txt'), '--tag', 'gpt1', '--out', out]); assert.equal(r.status, 0, r.stderr);
       const fr = JSON.parse(fs.readFileSync(path.join(out, 'samguk-gpt1_record.json'), 'utf8'));
       assert(fr.generation.design === 'gpt_free' && fr.generation.variant === 'gpt1' && fr.generation.free_prompt === good.trim() && /^a high ponytail/.test(fr.generation.summary) && fr.prompt.startsWith('Design brief'), 'GPT 설계 기록 — 주문 · 쓴 글 · 요약'); }
     /* 일상컷 — 계획(api25) 두 컷, 하나는 막힘 → 한 번 더 → 건너뜀(종료 3) */
-    const planDir = path.join(tmp, 'plan'); cp.execFileSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), '조조', '--world', 'samguk', '--style', 'api25', '--slots', '1,2', '--records', path.join(tmp, 'norec'), '--usage', 'none', '--out', planDir], { stdio: 'pipe' });
-    const plan = JSON.parse(fs.readFileSync(path.join(planDir, 'plan.json'), 'utf8')); assert.equal(plan.style, 'api25', '계획기 --style');
+    const planDir = path.join(tmp, 'plan'); cp.execFileSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), '조조', '--world', 'samguk', '--style', AS, '--slots', '1,2', '--records', path.join(tmp, 'norec'), '--usage', 'none', '--out', planDir], { stdio: 'pipe' });
+    const plan = JSON.parse(fs.readFileSync(path.join(planDir, 'plan.json'), 'utf8')); assert.equal(plan.style, AS, '계획기 --style');
     block = new Set(); calls = [];
-    const p2 = JSON.parse(fs.readFileSync(path.join(planDir, 'samguk-casual2.api25-ui.json'), 'utf8')).prompt; const p1 = JSON.parse(fs.readFileSync(path.join(planDir, 'samguk-casual1.api25-ui.json'), 'utf8')).prompt, mk = p2.split('\n').find(l => /^Place: /.test(l)); assert(mk && !p1.includes(mk), '막을 줄은 2번에만'); block.add(mk);
+    const p2 = JSON.parse(fs.readFileSync(path.join(planDir, 'samguk-casual2.' + AS + '-ui.json'), 'utf8')).prompt; const p1 = JSON.parse(fs.readFileSync(path.join(planDir, 'samguk-casual1.' + AS + '-ui.json'), 'utf8')).prompt, mk = p2.split('\n').find(l => /^Place: /.test(l)); assert(mk && !p1.includes(mk), '막을 줄은 2번에만'); block.add(mk);
     r = await run(['casual', path.join(planDir, 'plan.json'), '--ref', path.join(out, 'samguk-ours1.png'), '--out', out]);
     const c1rec = fs.existsSync(path.join(out, 'samguk-casual1_record.json')) ? JSON.parse(fs.readFileSync(path.join(out, 'samguk-casual1_record.json'), 'utf8')) : null;
     assert(c1rec && c1rec.generation.endpoint === 'images/edits' && c1rec.generation.ref_sent && c1rec.generation.ref_sent.size[0] === 768 && c1rec.generation.ref_sha256 && !/^LIGHT: natural light/m.test(c1rec.prompt), '일상컷 — 편집 API · 참고 그림 · 11-02 꼴');
     { const pc = plan.cuts.find(c => c.n === 1), want = { '2:3': [1024, 1536], '1:1': [1024, 1024], '3:2': [1536, 1024] }[pc.aspect || '2:3']; assert.deepEqual(c1rec.generation.size, want, '일상컷 크기는 계획 화면비(2026-11-23) — ' + pc.aspect); }
     assert(r.status === 3 && /막혀 건너뛴 자리: samguk-casual2/.test(r.stdout) && calls.filter(c => c.startsWith('/images/edits')).length === 3, '막힌 컷은 한 번 더 뒤 건너뛴다(종료 3)');
-    r = await run(['usage', out]); assert(/막힘 2/.test(r.stdout) && /gpt-image-2.5-sunburst · images\/generations — 3장/.test(r.stdout), '사용량 합계: ' + r.stdout);
+    r = await run(['usage', out]); { const nGen = (JSON.parse(fs.readFileSync(DESIGN, 'utf8')).generals.find(g => g.key === '조조').look.alt ? 4 : 2) + 1;   /* 우리 1안 둘(+ 2안 둘 — 2026-11-29 그린 장수에도 2안) + GPT 하나 */
+      assert(/막힘 2/.test(r.stdout) && new RegExp('gpt-image-2.5-sunburst · images/generations — ' + nGen + '장').test(r.stdout), '사용량 합계: ' + r.stdout); }
+    { const fp = path.join(tmp, 'plan-old.json'); fs.writeFileSync(fp, JSON.stringify(Object.assign({}, plan, { style: 'api25' })));   /* 옛 판 계획을 새 판으로 그리지 않는다(2026-11-29 기본 화풍 2판) */
+      if (AS !== 'api25') { r = await run(['casual', fp, '--ref', path.join(out, 'samguk-ours1.png'), '--out', path.join(tmp, 'old-out')]); assert(r.status !== 0 && /계획의 화풍은 api25/.test(r.stderr), '계획 화풍 ≠ 그리는 화풍이면 멈춘다 ' + r.stderr); } }
     r = await run(['stage', '조조', '--img', img, path.join(out, 'samguk-ours1.png') + '=samguk', path.join(out, 'samguk-casual1.png') + '=samguk-casual1']); assert.equal(r.status, 0, r.stderr);
-    assert(fs.existsSync(path.join(img, 'img', '조조_samguk_api25_f.webp')) && fs.existsSync(path.join(img, 'img', '조조_samguk_api25_f_casual1.webp')), 'stage — webp');
-    const sr = JSON.parse(fs.readFileSync(path.join(img, 'records', '조조', 'samguk-casual1.api25-ui.json'), 'utf8')); assert(sr.ref === '조조_samguk_api25_f.webp' && sr.generation.webp.quality === 90, 'stage — 기록');
+    assert(fs.existsSync(path.join(img, 'img', '조조_samguk_' + AS + '_f.webp')) && fs.existsSync(path.join(img, 'img', '조조_samguk_' + AS + '_f_casual1.webp')), 'stage — webp');
+    const sr = JSON.parse(fs.readFileSync(path.join(img, 'records', '조조', 'samguk-casual1.' + AS + '-ui.json'), 'utf8')); assert(sr.ref === '조조_samguk_' + AS + '_f.webp' && sr.generation.webp.quality === 90, 'stage — 기록');
     { const pc1 = JSON.parse(fs.readFileSync(path.join(planDir, 'plan.json'), 'utf8')).cuts.find(c => c.n === 1); assert.equal(sr.scene.shade, pc1.shade, 'stage — 기록 장면에 계획의 옷 색 shade 가 그대로(2026-11-16 — 다음 계획이 센다)'); }
     r = await run(['stage', '조조', '--img', img, path.join(out, 'samguk-ours2.png') + '=samguk']); assert(r.status !== 0 && /덮지 않는다/.test(r.stderr), 'stage — 있으면 멈춘다');
     /* 그림 저장소 둘(2026-11-12) — 닫힌 저장소(sam-atelier-img)엔 새 그림을 두지 않는다 · 열린 저장소에 둘 때 옆 저장소에 같은 이름이 있으면 멈춘다 */
     { const two = path.join(tmp, 'two'), z0 = path.join(two, 'sam-atelier-img'), z1 = path.join(two, 'sam-atelier-img-3');   /* 2026-11-18 부터 열린 저장소는 셋째 */
       for (const z of [z0, z1]) fs.mkdirSync(path.join(z, 'img'), { recursive: true });
       r = await run(['stage', '조조', '--img', z0, path.join(out, 'samguk-ours2.png') + '=samguk']); assert(r.status !== 0 && /닫힌 그림 저장소/.test(r.stderr) && !fs.readdirSync(path.join(z0, 'img')).length, 'stage — 닫힌 저장소엔 새 그림 없음: ' + r.stderr);
-      fs.writeFileSync(path.join(z0, 'img', '조조_samguk_api25_f.webp'), '');
+      fs.writeFileSync(path.join(z0, 'img', '조조_samguk_' + AS + '_f.webp'), '');
       r = await run(['stage', '조조', '--img', z1, path.join(out, 'samguk-ours2.png') + '=samguk']); assert(r.status !== 0 && /덮지 않는다/.test(r.stderr) && !fs.readdirSync(path.join(z1, 'img')).length, 'stage — 옆 저장소의 같은 이름: ' + r.stderr);
-      r = await run(['stage', '조조', '--img', z1, path.join(out, 'samguk-casual1.png') + '=samguk-casual1']); assert(r.status === 0 && fs.existsSync(path.join(z1, 'img', '조조_samguk_api25_f_casual1.webp')) && fs.existsSync(path.join(z1, 'records', '조조', 'samguk-casual1.api25-ui.json')), 'stage — 열린 저장소에 그림 · 기록: ' + r.stderr); }
+      r = await run(['stage', '조조', '--img', z1, path.join(out, 'samguk-casual1.png') + '=samguk-casual1']); assert(r.status === 0 && fs.existsSync(path.join(z1, 'img', '조조_samguk_' + AS + '_f_casual1.webp')) && fs.existsSync(path.join(z1, 'records', '조조', 'samguk-casual1.' + AS + '-ui.json')), 'stage — 열린 저장소에 그림 · 기록: ' + r.stderr); }
     /* 자유 설계 컷(2026-11-11) — 일곱 장 계획의 갈래 자유 컷 하나: 채운 덩어리를 받아 빈 덩어리 자리에, 틀 줄을 바꾸거나 안 채우면 건너뛴다 */
-    const p7 = path.join(tmp, 'plan7'); cp.execFileSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), '조조', '--world', 'fantasy', '--style', 'api25', '--slots', '1,2,3,4,5,6,7', '--records', path.join(tmp, 'norec'), '--usage', 'none', '--cosplay-usage', 'none', '--seed', '4', '--out', p7], { stdio: 'pipe' });
+    const p7 = path.join(tmp, 'plan7'); cp.execFileSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), '조조', '--world', 'fantasy', '--style', AS, '--slots', '1,2,3,4,5,6,7', '--records', path.join(tmp, 'norec'), '--usage', 'none', '--cosplay-usage', 'none', '--seed', '4', '--out', p7], { stdio: 'pipe' });
     const pl7 = JSON.parse(fs.readFileSync(path.join(p7, 'plan.json'), 'utf8')), fam = pl7.cuts.find(c => c.ofree && c.ofreeFamily);
     assert(fam && pl7.cuts.filter(c => c.ofree).length === 2, '일곱 장 계획 — 자유 설계 두 장(옷 자유 · 갈래 자유)');
     fs.writeFileSync(path.join(p7, 'one.json'), JSON.stringify({ ...pl7, cuts: [fam] }));
@@ -101,7 +104,7 @@ srv.listen(0, async () => {
       assert(body1 !== body2 && rv('alt1').prompt.includes(body2) && rv('ours1').prompt.includes(body1), '2안 지시문엔 2안 체형');
       r = await run(['world', key, 'samguk', '--out', path.join(tmp, 'alt-only'), '--n', '1', '--variant', '2']); assert(r.status === 0 && fs.existsSync(path.join(tmp, 'alt-only', 'samguk-alt1.png')) && !fs.existsSync(path.join(tmp, 'alt-only', 'samguk-ours1.png')), '--variant 2 면 2안만');
       r = await run(['sheet', path.join(o2, 'sheet.jpg'), ...['ours1', 'ours2', 'alt1', 'alt2', 'ours1', 'ours2'].map(n => path.join(o2, 'samguk-' + n + '.png'))]); assert(r.status === 0 && fs.existsSync(path.join(o2, 'sheet.jpg')), '붙여 보기 — 여섯 장(이름표 기본 1~6)');
-      const pd = path.join(tmp, 'plan-alt'); cp.execFileSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), key, '--world', 'samguk', '--style', 'api25', '--slots', '1', '--records', path.join(tmp, 'norec'), '--usage', 'none', '--cosplay-usage', 'none', '--out', pd], { stdio: 'pipe' });
+      const pd = path.join(tmp, 'plan-alt'); cp.execFileSync(process.execPath, [path.join(R, 'tools/casual-plan.cjs'), key, '--world', 'samguk', '--style', AS, '--slots', '1', '--records', path.join(tmp, 'norec'), '--usage', 'none', '--cosplay-usage', 'none', '--out', pd], { stdio: 'pipe' });
       r = await run(['casual', path.join(pd, 'plan.json'), '--ref', path.join(o2, 'samguk-alt1.png'), '--out', o2, '--slots', '1']);
       const cr = fs.existsSync(path.join(o2, 'samguk-casual1_record.json')) ? JSON.parse(fs.readFileSync(path.join(o2, 'samguk-casual1_record.json'), 'utf8')) : null;
       assert(cr && cr.prompt.includes(body2) && !cr.prompt.includes(body1 + ' —'), '2안 그림을 참고로 한 일상컷은 2안 체형 줄: ' + r.stdout);

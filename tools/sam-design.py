@@ -8,11 +8,11 @@
   python3 tools/sam-design.py approve <장수>…        시안(draft)을 확정(hand)으로 — 사용자가 「좋아」 한 장수
   python3 tools/sam-design.py redo <장수> <까닭>      다시 설계 요청 — redo 칸에 까닭. 다음 설계자가 까닭을 읽고 새 시안을 쓴다
   python3 tools/sam-design.py status                 상태별 수 · 다시 설계 요청 목록
-  python3 tools/sam-design.py reface                 외형 문구 늘리기(2026-11-29, core v9) — 그림 없는 시안 장수만: 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다
-  python3 tools/sam-design.py rehair                 머리 다시 나누기(2026-11-14) — 확정 · 기본 화풍 그림 장수는 두고 나머지 세 세계 머리를 47가지에서
-  python3 tools/sam-design.py alt [<장수>…] [--redo]  우리 2안(2026-11-29) — 이름이 없으면 그림이 하나도 없는 장수 모두(2안이 있으면 건너뛴다), 이름을 주면 그 장수(그린 장수를 다시 그릴 때).
+  python3 tools/sam-design.py reface                 외형 문구 늘리기(2026-11-29, core v9) — 그림 없는 시안 장수만(1안을 고치므로 옛 판 그림도 잠근다): 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다
+  python3 tools/sam-design.py rehair                 머리 다시 나누기(2026-11-14) — 확정 · 그림 있는 장수(어느 판이든 — 1안)는 두고 나머지 세 세계 머리를 47가지에서
+  python3 tools/sam-design.py alt [<장수>…] [--redo]  우리 2안(2026-11-29) — 이름이 없으면 지금 판(style.json edition — 기본 화풍 2판) 그림이 없는 장수 모두(옛 판 그림 장수도 — 1안은 그대로, 2안이 있으면 건너뛴다), 이름을 주면 그 장수(지금 판에 그린 장수를 다시 그릴 때).
                                                      look.alt 에 1안과 얼굴 · 헤어 · 머리색 · 체형 · 옷 실루엣이 다 다른 둘째 설계를 짓는다(1안은 그대로)
-  python3 tools/sam-design.py hairdetail [<장수>…] [--redo]  가르마 · 머리 길이(2026-11-29, core v10) — 이름이 없으면 그림이 하나도 없는 장수의 1안 · 2안, 이름을 주면 그 장수(그린 장수를 다시 그릴 때).
+  python3 tools/sam-design.py hairdetail [<장수>…] [--redo]  가르마 · 머리 길이(2026-11-29, core v10) — 이름이 없으면 지금 판 그림이 없는 장수의 1안 · 2안(옛 판 그림 장수는 2안만), 이름을 주면 그 장수(다시 그릴 때 — 옛 판 그림 장수는 2안만).
                                                      길이는 헤어스타일 글에 길이가 없는 스타일에만(LENGTH_OF), 가르마는 앞머리가 가르마를 드러낼 때만(PARTING_OF). 맞는 값은 둔다(--redo 면 다시 고른다)
   python3 tools/sam-design.py pick <장수> <세계> <1|2>  그 세계에서 고른 안 — 2 면 look.pick.<세계> = 2(조립부가 2안으로 짓는다), 1 이면 지운다
   python3 tools/sam-design.py picks [--check]          그림 저장소 기록(generation.variant — ours1 · ours2 · gpt1 · gpt2)에서 세계마다 고른 안을 look.pick 에 맞춘다(GPT 세션 길 뒤)
@@ -374,20 +374,21 @@ def detail_count(gs):
 
 
 def hairdetail(names, redo=False):
-    """가르마 · 머리 길이 채우기 — 이름이 없으면 그림이 하나도 없는 장수의 1안 · 2안, 이름을 주면 그 장수(그린 장수도 — 다시 그릴 때)"""
+    """가르마 · 머리 길이 채우기 — 이름이 없으면 지금 판(NEW_STYLES) 그림이 없는 장수, 이름을 주면 그 장수(지금 판에 그린 장수도 — 다시 그릴 때).
+    1안은 옛 판 그림이 있으면 그대로 두고 2안만(2026-11-29 「2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」)"""
     d = load()
     img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
     V = vocab()
     G = {g['key']: g for g in d['generals']}
     for n in names:
         if n not in G: sys.exit('없는 장수: %s' % n)
-    todo = [G[n] for n in names] if names else [g for g in d['generals'] if not img.get(g['key'])]
+    todo = [G[n] for n in names] if names else [g for g in d['generals'] if not drawn_new(img, g['key'])]
     tk = {g['key'] for g in todo}
     cnt = detail_count([g for g in d['generals'] if g['key'] not in tk])   # 손대지 않는 장수 몫부터 센다 — 덜 쓴 값 먼저
     notes = 0
     for g in sorted(todo, key=lambda g: hkey(g['key'] + '|hair10')):
         for w in WORLDS:
-            for v in (1, 2):
+            for v in ((2,) if drawn_old(img, g['key']) else (1, 2)):   # 옛 판 그림이 있으면 1안은 그대로
                 notes += len(detail_fill(g, w, v, cnt, V, redo))
     errs = []
     for g in todo:
@@ -398,7 +399,7 @@ def hairdetail(names, redo=False):
         print('\n'.join(errs[:40])); sys.exit('가르마 · 길이가 규칙을 어겼다 — 쓰지 않았다(%d)' % len(errs))
     save(d)
     c = detail_count(todo)
-    print('가르마 · 머리 길이 — %d명(%s) · 바뀐 칸 %d · 가르마 %s · 길이 %s' % (len(todo), '그림 없는 장수' if not names else ' · '.join(g['key'] for g in todo), notes,
+    print('가르마 · 머리 길이 — %d명(%s) · 바뀐 칸 %d · 가르마 %s · 길이 %s' % (len(todo), '지금 판 그림 없는 장수(옛 판 그림 %d명은 2안만)' % sum(1 for g in todo if drawn_old(img, g['key'])) if not names else ' · '.join(g['key'] for g in todo), notes,
           ' '.join('%s %d' % x for x in sorted(c['parting'].items())), ' '.join('%s %d' % x for x in sorted(c['hair_length'].items()))))
 
 
@@ -575,21 +576,38 @@ HAIR_ROLE = {
 HAIR_CAP = 30          # 한 머리가 837자리에서 차지하는 수
 NEW_BONUS = 0.0        # 새 머리 몫 맞추기 — 그대로 두는 자리가 옛 머리라 고르게 나누기만으로 다시 고르는 자리의 약 60% 가 새 머리다
 HAIR_BAL, HAIR_BAL_W, HAIR_NOISE = 1.0, 0.6, 1.2   # 전체 고르게 · 세계 안에서도 고르게(한 세계에 기울인 머리만 몰리지 않게) · 흔들기
-DEFAULT_STYLE = 'kr_drawn_rim_dewy'
+STYLE_DOC = json.load(open(os.path.join(ROOT, 'data', 'style.json'), encoding='utf-8'))
+DEFAULT_STYLE = STYLE_DOC['default']   # 기본 화풍 — data/style.json default(2026-11-29 부터 kr_drawn_rim_dewy_r2 — 기본 화풍 2판)
+# 지금 판의 화풍 열쇠(data/style.json edition.styles — 기본 kr_drawn_rim_dewy_r2 · API 길 api25_r2). 설계 도구가 「그린 장수」 로 통째 잠그는 것은 이 판 그림부터
+# (2026-11-29 사용자 「2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」 — 옛 판 그림은 1안만 잠근다: drawn_any)
+NEW_STYLES = list((STYLE_DOC.get('edition') or {}).get('styles') or {}) or [DEFAULT_STYLE]
 
 
-def has_default_world(img, key):
-    b = ((img.get(key) or {}).get('byStyle') or {}).get(DEFAULT_STYLE) or {}
-    return any((x or {}).get('f') for x in (b.get('byForm') or {}).values())
+def drawn_new(img, key):
+    """지금 판(NEW_STYLES)에 그림이 한 장이라도 있나 — 1안 · 2안 모두 잠근다(그 판 그림이 어느 안으로 그렸는지 가리킨다)"""
+    bs = (img.get(key) or {}).get('byStyle') or {}
+    return any(bs.get(st) for st in NEW_STYLES)
+
+
+def drawn_old(img, key):
+    """옛 판(NEW_STYLES 밖) 그림이 있나 — 그 장수의 1안은 그 그림의 설계라 그대로 둔다"""
+    bs = (img.get(key) or {}).get('byStyle') or {}
+    return any(v for st, v in bs.items() if st not in NEW_STYLES) or any(k != 'byStyle' and v for k, v in (img.get(key) or {}).items())
+
+
+def drawn_any(img, key):
+    """어느 판이든 그림이 있나 — 1안을 잠근다(옛 판 그림의 설계는 그대로 — 2026-11-29 「1안은 그대로 두고」)"""
+    return bool(img.get(key))
 
 
 def rehair():
-    """기본 화풍 세계 그림이 없는 시안 · 자동 장수의 세 세계 머리를 47가지에서 다시 고른다"""
+    """그림이 없는 시안 · 자동 장수의 세 세계 머리(1안)를 47가지에서 다시 고른다 — 1안을 고치므로 어느 판이든 그림이 있으면 둔다(drawn_any, 2026-11-29 —
+    그 앞엔 기본 화풍 kr_drawn_rim_dewy 세계 그림이 있는 장수만 뒀다. 그 판 그림이 있는 장수 238명이 곧 그림 있는 장수 전부라 같은 셈)"""
     import math
     d = load()
     img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
     gs = d['generals']
-    keep = [g for g in gs if g.get('designed') == 'hand' or has_default_world(img, g['key'])]
+    keep = [g for g in gs if g.get('designed') == 'hand' or drawn_any(img, g['key'])]
     keep_k = {g['key'] for g in keep}
     cnt = {h: 0 for h in PER_WORLD['hair']}
     cw = {w: {} for w in WORLDS}
@@ -659,10 +677,11 @@ def refine(axis, v, key):
 
 
 def reface():
-    """그림 없는 시안 장수 — 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다(한 번만 — 새 칸이 있으면 건너뛴다)"""
+    """그림 없는 시안 장수 — 비슷한 옛 값을 새 값으로 다듬고 광대 · 눈 간격 · 눈매 디테일을 더한다(한 번만 — 새 칸이 있으면 건너뛴다).
+    1안을 고치므로 어느 판이든 그림이 있으면 건너뛴다(drawn_any — 2026-11-29 「1안은 그대로 두고」, 옛 판 그림의 장수는 2안이 새 규칙을 받는다)"""
     d = load()
     img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
-    todo = [g for g in d['generals'] if g.get('designed') == 'draft' and not img.get(g['key']) and not g['look'].get('reface')]
+    todo = [g for g in d['generals'] if g.get('designed') == 'draft' and not drawn_any(img, g['key']) and not g['look'].get('reface')]
     cnt = {}
     for g in todo:
         k, lk = g['key'], g['look']; f = lk['face']; imp = f.get('impression'); notes = []
@@ -839,14 +858,15 @@ def alt_errors(g, V, SP):
 
 
 def alt(names, redo=False):
-    """2안 짓기 — 이름이 없으면 그림이 하나도 없는 장수 모두(이미 2안이 있으면 건너뛴다), 이름을 주면 그 장수(그린 장수도 — 다시 그릴 때)"""
+    """2안 짓기 — 이름이 없으면 지금 판(NEW_STYLES) 그림이 없는 장수 모두(이미 2안이 있으면 건너뛴다 — 옛 판 그림의 장수도, 2026-11-29 「2안만 설계쪽에 추가」), 이름을 주면 그 장수(지금 판에 그린 장수도 — 다시 그릴 때).
+    1안은 늘 그대로 — 가르마 · 머리 길이도 그림이 하나도 없는 장수의 1안에만"""
     d = load()
     img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
     V, SP = vocab(), spec_lists()
     G = {g['key']: g for g in d['generals']}
     for n in names:
         if n not in G: sys.exit('없는 장수: %s' % n)
-    todo = [G[n] for n in names] if names else [g for g in d['generals'] if not img.get(g['key'])]
+    todo = [G[n] for n in names] if names else [g for g in d['generals'] if not drawn_new(img, g['key'])]
     todo = [g for g in todo if redo or not g['look'].get('alt')]
     for g in todo:
         if redo and 2 in (g['look'].get('pick') or {}).values(): sys.exit('%s 는 2안을 골라 그린 세계가 있다 — 다시 짓지 않는다' % g['key'])
@@ -872,13 +892,13 @@ def alt(names, redo=False):
     for g in sorted(todo, key=lambda g: hkey(g['key'] + '|alt')):
         g['look']['alt'] = alt_look(g, V, SP, cnt)
         for w in WORLDS:   # 가르마 · 머리 길이(2026-11-29) — 2안에, 그림 없는 장수면 1안에도(그린 장수의 1안은 그대로)
-            if not img.get(g['key']): detail_fill(g, w, 1, dcnt, V)
+            if not drawn_any(img, g['key']): detail_fill(g, w, 1, dcnt, V)
             detail_fill(g, w, 2, dcnt, V)
         errs += alt_errors(g, V, SP)
     if errs:
         print('\n'.join(errs[:40])); sys.exit('2안이 규칙을 어겼다 — 쓰지 않았다(%d)' % len(errs))
     save(d)
-    print('2안 — %d명(%s)' % (len(todo), '그림 없는 장수' if not names else ' · '.join(g['key'] for g in todo)))
+    print('2안 — %d명(%s)' % (len(todo), '지금 판 그림 없는 장수(옛 판 그림 %d명 — 1안 그대로)' % sum(1 for g in todo if drawn_any(img, g['key'])) if not names else ' · '.join(g['key'] for g in todo)))
 
 
 def pick_variant(name, world, v):

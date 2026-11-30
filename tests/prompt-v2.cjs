@@ -105,9 +105,9 @@ assert(/^CONCEPT: /.test(P.build(D, S, k0, 'mecha', { style: 'kr_mmorpg' })), 'k
 {
   assert(SX.sections === true && T.SECTIONS && !T.SECTIONS.faceWorld, '칸 꼴 스위치 · 얼굴 · 머리는 세계마다(2026-11-13 풀었다)');
   const SEC13 = ['mmorpg_cg', 'kr_mmorpg', 'kr_promo_hikey', 'kr_promo_hikey_oil', 'glossy_kr_game', 'glossy_kr_semireal', 'game_keyart', 'kv_kmmo_lock', 'kv_kmmo_23d', 'kv_jp_mobile', 'kv_jp_paint', 'kv_anime_gloss', 'kv_cgi_hikey',
-    'semi_smooth', 'semi_oil_classic', 'anime_brush', 'styl3d', 'anime_matte', 'semi_impasto', 'semi_paint_jp', 'illus_23d', 'anime_gloss_jp', 'oil_hikey', 'kr_drawn_rim_dewy'];   /* + 화풍공방 확정 화풍(기본, 2026-11-11) */   /* 뒤 열은 다듬은 기준으로 새로 쓴 화풍(2026-11-10 — 열 가운데 수채 · 과슈 · 레트로 셀 · 수묵 담채는 뺐다 · 옛 화풍 넷을 새로 썼다) */
-  assert.deepEqual(Object.keys(SX.styles).filter(k => P.sectionsOn(SX, k, 'world')), Object.keys(SX.styles).filter(k => SEC13.includes(k)), '칸 꼴 화풍 스물넷(짧은 판이던 열셋 + 새로 쓴 열 + 화풍공방 확정)');
-  for (const k of ['api25', 'kr_mmorpg_26']) assert(!P.sectionsOn(SX, k, 'world') && !P.sectionsOn(SX, k, 'casual'), k + ' 는 칸 꼴이 아니다');
+    'semi_smooth', 'semi_oil_classic', 'anime_brush', 'styl3d', 'anime_matte', 'semi_impasto', 'semi_paint_jp', 'illus_23d', 'anime_gloss_jp', 'oil_hikey', 'kr_drawn_rim_dewy', 'kr_drawn_rim_dewy_r2'];   /* + 화풍공방 확정 화풍(기본, 2026-11-11) · 그 2판(기본, 2026-11-29 — 옛 줄 그대로) */   /* 뒤 열은 다듬은 기준으로 새로 쓴 화풍(2026-11-10 — 열 가운데 수채 · 과슈 · 레트로 셀 · 수묵 담채는 뺐다 · 옛 화풍 넷을 새로 썼다) */
+  assert.deepEqual(Object.keys(SX.styles).filter(k => P.sectionsOn(SX, k, 'world')), Object.keys(SX.styles).filter(k => SEC13.includes(k)), '칸 꼴 화풍 스물다섯(짧은 판이던 열셋 + 새로 쓴 열 + 화풍공방 확정 · 그 2판)');
+  for (const k of ['api25', 'api25_r2', 'kr_mmorpg_26']) assert(!P.sectionsOn(SX, k, 'world') && !P.sectionsOn(SX, k, 'casual'), k + ' 는 칸 꼴이 아니다');
   for (const key of P.cards(D).filter((k, i) => i % 9 === 0)) for (const w of ['samguk', 'fantasy', 'mecha']) assert.equal(P.build(D, SX, key, w, { style: 'api25' }), P.build(D, S, key, w, { style: 'api25' }), key + ' ' + w + ' api25 는 그대로');
   let ns = 0;
   for (const key of P.cards(D).filter((k, i) => i % 7 === 0)) for (const w of ['samguk', 'fantasy', 'mecha']) for (const st of ['mmorpg_cg', 'kv_jp_paint', 'glossy_kr_game', 'kv_kmmo_lock']) {
@@ -141,13 +141,27 @@ assert(/^CONCEPT: /.test(P.build(D, S, k0, 'mecha', { style: 'kr_mmorpg' })), 'k
     const fl = off.split('\n').find(l => l.startsWith('Face —')); assert(fl && /no beard or facial hair\.$/.test(fl) && !/:\s*\.$/.test(fl), key + ' ' + w + ' 얼굴 끈 Face 줄: ' + fl); } }
 /* 내린 화풍(2026-11-11 「등록 안된 화풍들 내리고」) — 지우지 않고 retired 표시만, 기본은 살아 있다 */
 { const live = Object.keys(S.styles).filter(k => !S.styles[k].retired);
-  assert.deepEqual(live.sort(), ['api25', 'kr_drawn_rim_dewy', 'kr_mmorpg', 'kr_promo_hikey', 'kv_kmmo_23d', 'kv_kmmo_lock', 'mmorpg_cg'], '살아 있는 화풍');
+  assert.deepEqual(live.sort(), ['api25', 'api25_r2', 'kr_drawn_rim_dewy', 'kr_drawn_rim_dewy_r2', 'kr_mmorpg', 'kr_promo_hikey', 'kv_kmmo_23d', 'kv_kmmo_lock', 'mmorpg_cg'], '살아 있는 화풍');
   assert(!S.styles[S['default']].retired, '기본 화풍은 내리지 않는다'); Object.keys(S.styles).filter(k => S.styles[k].retired).forEach(k => assert(S.styles[k].retired_why, k + ' 내린 까닭')); }
+/* 기본 화풍 2판(2026-11-29 사용자 「예전처럼 기본 화풍 버전을 올려서 목록을 비워두게」 → 「새로 받는게 좋을 거 같아」) — 새 열쇠는 옛 줄을 이름(「· 2판」)만 빼고 그대로,
+   기본 · API 길(style.json api)이 새 열쇠, 옛 열쇠도 살아 있다. 지시문은 화풍 열쇠만 다르고 글자까지 같다(장수 아홉에 하나 × 세계 셋 × 세계 그림 · 일상컷) */
+{ const E = S.edition; assert(E && E.n === 2 && E.styles[S['default']] && E.styles[S.api] === 'api25', '판 표(edition) — 기본 · API 길');
+  assert.equal(S['default'], 'kr_drawn_rim_dewy_r2'); assert.equal(S.api, 'api25_r2');
+  const tr = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree.json'), 'utf8')), tr2 = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree-v2.json'), 'utf8')), sc = { treeV: 2, era: 'now', place: 'home_living', ofam: 'everyday', item: 'jeans_tee', posture: 'stand', support: 'none', frame: 'full_body', body: 'front_3q', head: 'tilt', camera: 'eye', right: 'free', left: 'free' };
+  let ne = 0;
+  for (const [nk, ok] of Object.entries(E.styles)) { const a = SX.styles[nk], b = SX.styles[ok];
+    assert(!a.retired && !b.retired && a.name === b.name + ' · 2판', nk + ' 이름 — 옛 이름 · 2판');
+    assert.equal(JSON.stringify(Object.assign({}, a, { name: '' })), JSON.stringify(Object.assign({}, b, { name: '' })), nk + ' 는 ' + ok + ' 줄 그대로');
+    for (const key of P.cards(D).filter((k, i) => i % 9 === 0)) for (const w of ['samguk', 'fantasy', 'mecha']) {
+      assert.equal(P.build(D, SX, key, w, { style: nk }), P.build(D, SX, key, w, { style: ok }), key + ' ' + w + ' ' + nk + ' 세계 그림 글자 그대로');
+      assert.equal(P.casualRecord(D, SX, key, sc, { world: w, style: nk, tree: tr, tree2: tr2 }, 3).prompt, P.casualRecord(D, SX, key, sc, { world: w, style: ok, tree: tr, tree2: tr2 }, 3).prompt, key + ' ' + w + ' ' + nk + ' 일상컷 글자 그대로'); ne += 2; } }
+  assert.equal(P.fileName('조조', 'samguk', S['default']), '조조_samguk_kr_drawn_rim_dewy_r2_f.webp', '새 판 파일 이름 — 옛 그림과 안 겹친다');
+  console.log('PASS 기본 화풍 2판: ' + Object.keys(E.styles).join(' · ') + ' — 옛 줄 그대로 · 지시문 ' + ne + '장 글자 그대로'); }
 console.log('PASS 프롬프트 v2: 실루엣 표 · 무리 색 · 기본 화풍 그대로 · 내린 화풍');
 
 /* 짧은 세계 그림(2026-11-08 「화풍글 다 축소판으로 해주고, mmorpg cg를 공방 기본키로」) — 기본 화풍 mmorpg_cg, 모든 줄 꼴 · kv 판이 짧은 꼴.
    꼭 남는 줄: 수염 없음 · 전설 · 세계 경계 · 구도 · 화풍 단락(shortStyle), 600낱말 안 */
-{ assert.equal(SS['default'], 'kr_drawn_rim_dewy'); SS['default'] = 'mmorpg_cg'; let nw = 0;   /* 기본은 2.5 글 판 kr_mmorpg_26(2026-11-10) — 짧은 판 검사는 앞 기본 mmorpg_cg 를 기본으로 둔 사본으로 */
+{ assert.equal(SS['default'], 'kr_drawn_rim_dewy_r2'); SS['default'] = 'mmorpg_cg'; let nw = 0;   /* 기본은 2.5 글 판 kr_mmorpg_26(2026-11-10) — 짧은 판 검사는 앞 기본 mmorpg_cg 를 기본으로 둔 사본으로 */
   for (const key of P.cards(D).filter((k, i) => i % 7 === 0)) for (const w of ['samguk', 'fantasy', 'mecha']) for (const st of ['mmorpg_cg', 'kv_jp_paint', 'glossy_kr_game', 'kr_promo_hikey']) {
     const p = P.build(D, SS, key, w, { style: st });
     assert(p.startsWith('A full-body vertical 2:3 (1024×1536) character card image of ') && p.includes('no beard, moustache or facial hair') && p.includes('\n\nStyle: ' + P.shortStyle(SS, st)) && p.includes(T.WORLD_SHORT.composition) && p.includes(T.WORLD_SHORT.guard[w]), key + ' ' + w + ' ' + st + ' 짧은 세계 그림');
@@ -163,9 +177,9 @@ console.log('PASS 프롬프트 v2: 실루엣 표 · 무리 색 · 기본 화풍 
   for (const key of ['조조', '제갈량', '손상향']) for (const w of P.worldsOf(D, key)) {
     /* 2026-11-18 칸 채우기 — 주문 머리말(헤어스타일 · 실루엣 목록 · 디자인 아이디어 · 자유 칸 · SUMMARY) + 우리 설계 지시문의 칸만 비운 틀. 채운 글은 칸 말고 바뀐 줄이 없어야 통과 */
     const t = P.buildWorldFree(D, SF, key, w, { style: SF.default }), tpl = P.worldFillTemplate(D, SF, key, w, { style: SF.default });
-    const c = P.card(D, key), own = c.general.worlds[w].sil, pool = T.SIL_POOLS[c.general.role][w], listPara = (t.match(/^Must differ — costume silhouette:.*$/m) || [''])[0];
+    const c = P.card(D, key), own = [c.general.worlds[w].sil, ((((c.general.look.alt || {}).worlds || {})[w]) || {}).sil].filter(Boolean), pool = T.SIL_POOLS[c.general.role][w], listPara = (t.match(/^Must differ — costume silhouette:.*$/m) || [''])[0];   /* 우리 것 = 1안 · 2안(2026-11-29 B6 — 그린 장수도 2안이 생겼다) */
     assert(t.startsWith('Design brief — fill-in design for ') && t.endsWith(tpl) && /^Must differ — hairstyle: /m.test(t) && /^Required — design idea: /m.test(t) && /^For each design write, first, one line — SUMMARY:/m.test(t), key + ' ' + w + ' 칸 채우기 주문 꼴');
-    assert(T.SILHOUETTES[w].every(x => listPara.includes(x.en.replace(/[.;:]+$/, '').trim()) === (pool.includes(x.key) && x.key !== own)), key + ' ' + w + ' 실루엣 목록 = 역할 묶음에서 우리 것 빼고');
+    assert(T.SILHOUETTES[w].every(x => listPara.includes(x.en.replace(/[.;:]+$/, '').trim()) === (pool.includes(x.key) && !own.includes(x.key))), key + ' ' + w + ' 실루엣 목록 = 역할 묶음에서 우리 것(1안 · 2안) 빼고');
     assert(tpl.includes('[HAIRSTYLE: …]') && tpl.includes('[COSTUME SILHOUETTE: …]') && /^Design idea: …$/m.test(tpl) && !/^(Hairstyle|Costume silhouette): \[/m.test(tpl), key + ' ' + w + ' 칸이 제자리에');
     const pick = listPara.match(/1\) ([^;]+?)(?:; 2\)|\.$)/)[1];
     const fo = P.worldFillOpts(D, key, w);
@@ -207,7 +221,7 @@ console.log('PASS 프롬프트 v2: 실루엣 표 · 무리 색 · 기본 화풍 
    GPT 설계 주문 · 검사는 1안 · 2안 둘 다와 다르게 — 실루엣 · 체형 · 머리색 목록, 헤어스타일 · 머리 갈래, 다른 세계 우리 설계와의 겹침 */
 { const SF = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/style.json'), 'utf8')), opt = { style: SF.default };
   const alts = D.generals.filter(g => g.look.alt), drawn = JSON.parse(fs.readFileSync(path.join(R, 'data/img.json'), 'utf8')).img;
-  assert(alts.length >= 100 && alts.every(g => !drawn[g.key]) && !D.generals.some(g => Object.values(g.look.pick || {}).includes(2) && !g.look.alt), '2안 — 그림 없는 장수에게(' + alts.length + ')');
+  assert(alts.length === D.generals.length && !D.generals.some(g => Object.values(g.look.pick || {}).includes(2) && !g.look.alt), '2안 — 모든 장수에게(' + alts.length + ' — 2026-11-29 기본 화풍 2판: 옛 판 그림 장수 ' + alts.filter(g => drawn[g.key]).length + '명도, 1안은 그대로)');
   let n2 = 0;
   for (const g of alts) for (const w of ['samguk', 'fantasy', 'mecha']) {
     const c1 = P.card(D, g.key), D1 = P.designWithPick(D, g.key, w, 1), D2 = P.designWithPick(D, g.key, w, 2), c2 = P.card(D2, g.key);
@@ -326,14 +340,15 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
   }
   console.log('PASS 옷 색 shade: ' + nc + ' 꼴 — Outfit 줄에 shade 글 하나 · 옛 장면은 결정적');
 }
-/* 가르마 · 머리 길이(2026-11-29 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고」, core v10) — 그림 없는 장수의 1안 · 2안 세계 실루엣에만.
-   헤어 칸 「<헤어스타일>[, <길이>] with <앞머리>[ and <가르마>]」, 그린 장수는 칸이 없어 글자 그대로. 생성기에서 직접 고른 머리 길이 · 앞머리 · 가르마가 이긴다. GPT 칸 틀은 길이 · 가르마까지 비운다 */
+/* 가르마 · 머리 길이(2026-11-29 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고」, core v10) — 그림 없는 장수의 1안 · 2안 세계 실루엣에만,
+   옛 판 그림이 있는 장수는 2안에만(같은 날 「2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」 — 기본 화풍 2판).
+   헤어 칸 「<헤어스타일>[, <길이>] with <앞머리>[ and <가르마>]」, 그린 장수의 1안은 칸이 없어 글자 그대로. 생성기에서 직접 고른 머리 길이 · 앞머리 · 가르마가 이긴다. GPT 칸 틀은 길이 · 가르마까지 비운다 */
 { const SF = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/style.json'), 'utf8')), opt = { style: SF.default }, drawn = JSON.parse(fs.readFileSync(path.join(R, 'data/img.json'), 'utf8')).img, FD = T.FACE_DESIGN;
   let np = 0, nl = 0;
   for (const g of D.generals) for (const w of ['samguk', 'fantasy', 'mecha']) for (const v of [1, 2]) {
     if (v === 2 && !g.look.alt) continue;
     const DD = P.designWithPick(D, g.key, w, v), s = P.lookOf(P.card(DD, g.key), w).silhouette;
-    if (drawn[g.key]) { assert(!s.parting && !s.hair_length, g.key + ' 그린 장수엔 가르마 · 길이 없음'); continue; }
+    if (drawn[g.key] && v === 1) { assert(!s.parting && !s.hair_length, g.key + ' 그린 장수의 1안엔 가르마 · 길이 없음'); continue; }
     if (!s.parting && !s.hair_length) continue;
     const p = P.build(DD, SF, g.key, w, opt), hd = T.VOCAB_EN.hair[s.hair] + (s.hair_length ? ', ' + FD.hair_length[s.hair_length] : '') + ' with ' + FD.bangs[s.bangs] + (s.parting ? ' and ' + FD.parting[s.parting] : '');
     assert(p.includes(hd), g.key + ' ' + w + ' ' + v + '안 헤어 칸 — ' + hd);
@@ -346,5 +361,6 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
   assert(base.includes(FD.parting[s.parting]) && !own({ parting: 'deep side part' }).includes(' and ' + FD.parting[s.parting]) && !own({ bangs: 'curtain bangs' }).includes(' and ' + FD.parting[s.parting]), '직접 고른 가르마 · 앞머리가 설계 가르마를 뺀다');
   if (s.hair_length) assert(!own({ 'hair length': 'long' }).includes(', ' + FD.hair_length[s.hair_length] + ' with'), '직접 고른 머리 길이가 설계 길이를 뺀다');
   assert(/give its length unless the cut already fixes it, and its parting when the bangs leave the parting visible/.test(P.buildWorldFree(D, SF, g.key, 'samguk', opt)), 'GPT 주문 — 헤어 글에 길이 · 가르마');
-  console.log('PASS 가르마 · 머리 길이: 가르마 ' + np + ' · 길이 ' + nl + '칸 — 헤어 칸 · GPT 칸 틀 · 직접 고른 값이 이김 · 그린 장수 없음');
+  assert(D.generals.every(g => g.look.alt), '모든 장수에 2안(2026-11-29 — 그린 장수도)');
+  console.log('PASS 가르마 · 머리 길이: 가르마 ' + np + ' · 길이 ' + nl + '칸 — 헤어 칸 · GPT 칸 틀 · 직접 고른 값이 이김 · 그린 장수의 1안엔 없음');
 }

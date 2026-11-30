@@ -269,7 +269,8 @@ const hasNew = (era, f) => C.members(doc, era, f).some(m => C.isNew(C.lastAdded(
   await p.click('.tx-tools'); await p.waitForSelector('.tx-sheet'); await p.click('.tx-sheet .tx-close'); await p.waitForFunction(() => !document.querySelector('.tx-sheet')); assert.equal(await layer(), 'camp');
   await p.goBack(); await p.waitForSelector('.tx-city'); assert.equal(await layer(), 'map', '닫기 뒤 뒤로 가기는 지도'); checks += 5;
   /* 막사 → 장수 → 크게 보기 닫기 → 「‹ 지도」(막사) → 뒤로(지도). 도감에서 확인하고 돌아오면 막사 · 지도의 「새 그림」 점이 꺼지고, 더 늦은 등록이면 다시 켜진다 */
-  { const STY = J('data/style.json').default, lastOf = n => C.lastAdded(IMGDOC.img[n], IMGDOC.added);
+  { const SJ = J('data/style.json'), hasArt = st => Object.values(IMGDOC.img).some(e => Object.values((((e.byStyle || {})[st] || {}).byForm) || {}).some(x => x && x.f)),   /* 기본 화풍 2판(2026-11-29)은 처음엔 비어 있다 — 막사 얼굴은 옛 판 그림으로 넘어간다(lib/tianxia.js 화풍 차례) */
+      STY = hasArt(SJ.default) ? SJ.default : ((SJ.edition || {}).styles || {})[SJ.default] || SJ.default, lastOf = n => C.lastAdded(IMGDOC.img[n], IMGDOC.added);
     const inDef = n => design.vocab.worlds.some(w => ((((IMGDOC.img[n] || {}).byStyle || {})[STY] || {}).byForm || {})[w]);
     const cand = design.generals.map(g => g.key).filter(n => lastOf(n) && inDef(n)).sort((a, b) => lastOf(a) < lastOf(b) ? 1 : -1)[0];
     if (cand) { const day = lastOf(cand), f = C.factionOf(doc, 'mx', cand), face = '.tx-face[data-name="' + cand + '"]', dot = '.tx-legend [data-f="' + f + '"]';

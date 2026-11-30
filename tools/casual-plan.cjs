@@ -1041,7 +1041,7 @@ function sceneUsage(dirs, skip) {
   const add = (m, k) => { if (k) m[k] = (m[k] || 0) + 1; };
   for (const dir of dirList(dirs)) for (const k of fs.readdirSync(dir)) {
     if (k === skip || !fs.statSync(path.join(dir, k)).isDirectory()) continue;
-    for (const f of fs.readdirSync(path.join(dir, k)).filter(x => /-casual\d+\.[a-z_]+-ui\.json$/.test(x))) {
+    for (const f of fs.readdirSync(path.join(dir, k)).filter(x => /-casual\d+\.[a-z0-9_]+-ui\.json$/.test(x))) {   /* 화풍 열쇠에 숫자도(api25 · kr_drawn_rim_dewy_r2 — 2026-11-29 전엔 [a-z_] 라 api25 기록을 못 셌다) */
       let sc; try { sc = JSON.parse(fs.readFileSync(path.join(dir, k, f), 'utf8')).scene; } catch (e) { continue; }
       if (sc) { const ek = evKind(sc); if (ek) add(out.evkind, ek); if (sc.event) add(out.event, evFamily(sc.event)); }   /* 사건 · 사건 종류(2026-11-29) — 자유 설계 칸의 종류까지 */
       if (!sc || (sc.ofree && 'ofreeRecent' in sc)) continue;   /* 자유 설계 컷(2026-11-11 꼴)의 장면 값은 그림자 — 그리지 않았다 */

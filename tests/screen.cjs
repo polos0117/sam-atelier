@@ -23,15 +23,19 @@ const P = ctx0.window.AtelierPrompt;
 const part = k => !process.env.ONLY || process.env.ONLY.split(',').includes(k);
 const IMGDOC = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/img.json'), 'utf8')), C = require('../lib/tianxia-core.js');
 /* 도감 「그림 없음」(data-art=0 · 그림 없는 것만) — 고른 화풍(검사에선 기본)의 세계 그림이 하나도 없는 장수. 다른 화풍 그림 · 일상컷만 있어도 없는 것(2026-11-18, 전엔 어느 화풍이든) */
+/* 그림이 드는 도감 검사(일상컷 설명 · 새 그림 · 크게 보기)의 화풍 — 기본 화풍에 그림이 있으면 그것, 아직 비었으면(2026-11-29 기본 화풍 2판 kr_drawn_rim_dewy_r2 — 처음엔 빈 목록)
+   그 판의 옛 열쇠(style.json edition.styles)를 주소 ?style= 로 골라 본다. 도감의 기본 목록 · 고르개 · 「그림 없음」 검사는 그대로 기본 화풍 */
+const hasStyleArt = st => Object.values(IMGDOC.img).some(e => Object.values((((e.byStyle || {})[st] || {}).byForm) || {}).some(f => f && f.f));
+const ART = hasStyleArt(S.default) ? S.default : ((S.edition || {}).styles || {})[S.default] || S.default, STQ0 = ART !== S.default ? 'style=' + ART + '&' : '';
 const noWorldArt = g => !['samguk', 'fantasy', 'mecha'].some(w => ((((((IMGDOC.img[g.key] || {}).byStyle || {})[S.default] || {}).byForm || {})[w]) || {}).f);
 const countDex = f => D.generals.filter(g => C.dexKey(DEXSRC, g) === f).length;   /* 목록 도감의 줄 인원 — 진 탭으로 간 장수(사마의 · 나헌 …)는 빠진다 */
 const DEXSRC = (J2 => ({ dex: J2('data/draft2-factions.json').dex, fix: J2('data/draft2-career-fix.json').fix, career: J2('data/draft2-packs.json').packs.mx.career }))(f => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8')));   /* 목록 도감의 세력 줄 열쇠(진 탭) */
 /* 일상컷 한 줄 fixture — 기본 화풍에 한 세계 일상컷이 넷 넘는 장수, 앞 셋만 색인에(필수 · 코스프레 GPT · 옷 자유), 넷째는 없음 */
 const CN = (() => {
   const IJ = IMGDOC.img;
-  for (const g of D.generals) { const b = ((IJ[g.key] || {}).byStyle || {})[S['default']]; if (!b) continue;
+  for (const g of D.generals) { const b = ((IJ[g.key] || {}).byStyle || {})[ART]; if (!b) continue;
     for (const w of D.vocab.worlds) { const fl = (((b.byForm || {})[w] || {}).casual || {}).f || []; if (fl.length < 4 || !(b.byForm[w] || {}).f) continue;
-      const files = fl.slice(0, 4), n = f => +f.match(/_casual(\d+)\.webp$/)[1], base = f => ({ card: g.key, name: g.key, world: w, worldKo: '', n: n(f), date: '2026-11-17', style: S['default'], path: '', required: null, requiredKo: null, family: null, familyKo: null, item: null, itemKo: null, shade: null, shadeKo: null, cosplay: null, free: null });
+      const files = fl.slice(0, 4), n = f => +f.match(/_casual(\d+)\.webp$/)[1], base = f => ({ card: g.key, name: g.key, world: w, worldKo: '', n: n(f), date: '2026-11-17', style: ART, path: '', required: null, requiredKo: null, family: null, familyKo: null, item: null, itemKo: null, shade: null, shadeKo: null, cosplay: null, free: null });
       const outfit = 'a plum-coloured opaque linen butterfly-tuck bandeau with a deep folded centre neckline and separate short puffed shoulder bands, paired with a copper-brown skort';
       const rows = [Object.assign(base(files[0]), { required: 'swimwear', requiredKo: '노출 갈래(수영복)', family: 'swimwear', familyKo: '수영복', item: 'bikini', itemKo: '비키니', shade: 'orange', shadeKo: '코랄 · 오렌지',
           s: { pl: '수영장', act: '잔을 든다', fr: '허리 위', ex: '차분함', gz: '카메라', ln: '50mm 표준', era: '지금 현실', ar: '2:3' } }),
@@ -173,7 +177,8 @@ function W0(k) { return ctx0.window.W(k); }
     assert.equal(await v.page.inputValue('#dex-style'), S['default'], '처음은 기본 화풍');
     const stys = await v.page.locator('#dex-style option').evaluateAll(es => es.map(e => e.value));
     assert.equal(stys[0], S['default']);
-    const prevSt = ['kv_kmmo_23d', 'kr_mmorpg'].find(k => k !== S['default'] && stys.includes(k));   /* 그림 많은 앞 기본 화풍(촉 장수 그림이 있는 것) */ if (prevSt) { await v.page.selectOption('#dex-style', prevSt); assert.match(v.page.url(), new RegExp('style=' + prevSt)); await v.page.waitForSelector('.dx-row .dx-slots button.dx-slot');
+    const oldEd = ((S.edition || {}).styles || {})[S['default']]; if (oldEd) assert(stys.includes(oldEd), '기본 화풍 2판(2026-11-29) — 옛 판 ' + oldEd + ' 도 고를 수 있다');
+    const prevSt = [oldEd, 'kv_kmmo_23d', 'kr_mmorpg'].find(k => k && k !== S['default'] && stys.includes(k));   /* 그림 많은 앞 기본 화풍(옛 판 — 촉 장수 그림이 있는 것) */ if (prevSt) { await v.page.selectOption('#dex-style', prevSt); assert.match(v.page.url(), new RegExp('style=' + prevSt)); await v.page.waitForSelector('.dx-row .dx-slots button.dx-slot');
       await v.page.selectOption('#dex-style', S['default']); assert.doesNotMatch(v.page.url(), /style=/); }
     await shut();
     /* 군웅 — 무리 하나 · 군웅 전체 · 주소로 바로 */
@@ -187,7 +192,7 @@ function W0(k) { return ctx0.window.W(k); }
        더 보기(44px · aria-expanded · 탭 동안 기억) · 코스프레(GPT 고름) · 자유 설계(영어 Outfit · 장면, 길면 줄였다 펼침) · 옛 줄은 첫 줄만 · 색인에 없는 컷은 없음 · 색인은 한 번만 */
     if (CN) {
       let fetched = 0;
-      v = await open('/dex.html?faction=' + CN.g.faction + '&view=world&q=' + encodeURIComponent(CN.g.key), vp);
+      v = await open('/dex.html?' + STQ0 + 'faction=' + CN.g.faction + '&view=world&q=' + encodeURIComponent(CN.g.key), vp);
       await v.ctx.route(/\/data\/casual-index\.json/, r => { fetched++; return r.fulfill({ contentType: 'application/json', body: JSON.stringify(CN.doc) }); });
       await v.page.reload(); const row = '.dx-row[data-name="' + CN.g.key + '"]'; await v.page.waitForSelector(row);
       await v.page.click(row + ' .dx-who'); await v.page.waitForSelector(row + '[data-open="1"] .dx-casuals button.dx-slot');   /* 줄을 펼쳐야 일상컷 칸이 나온다 */
@@ -338,12 +343,12 @@ function W0(k) { return ctx0.window.W(k); }
     await p.click('.dx-tools'); await p.click('.dx-sheet [data-only="none"]'); await p.waitForFunction(() => !document.querySelector('.dx-row[data-art="1"]')); assert.equal(await p.locator('.dx-row[data-art="1"]').count(), 0);
     await p.click('.dx-sheet [data-only="none"]'); await p.click('.dx-sheet .dx-close');
     assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), '폴드 커버 넘침'); checks += 9;
-    /* 새 그림 — 열어 보면 꺼진다, 새로 고쳐도 꺼진 채, 날짜가 지나면 처음부터 없다. 가장 늦게 등록된(기본 화풍 세계 그림이 있는) 장수로 */
-    const lastOf = g => C.lastAdded(IMGDOC.img[g.key], IMGDOC.added), hasWorld = g => D.vocab.worlds.some(w => (((IMGDOC.img[g.key] || {}).byStyle || {})[S['default']] || { byForm: {} }).byForm[w]);
+    /* 새 그림 — 열어 보면 꺼진다, 새로 고쳐도 꺼진 채, 날짜가 지나면 처음부터 없다. 가장 늦게 등록된(ART — 기본 화풍, 비었으면 그 옛 판 — 세계 그림이 있는) 장수로 */
+    const lastOf = g => C.lastAdded(IMGDOC.img[g.key], IMGDOC.added), hasWorld = g => D.vocab.worlds.some(w => (((IMGDOC.img[g.key] || {}).byStyle || {})[ART] || { byForm: {} }).byForm[w]);
     const cand = D.generals.filter(g => lastOf(g) && hasWorld(g)).sort((a, b) => lastOf(a) < lastOf(b) ? 1 : -1)[0];
     if (cand) { const newName = cand.key, newest = lastOf(cand), facOfNew = cand.faction, row = '.dx-row[data-name="' + newName + '"]';
       const fresh = D.generals.filter(g => g.faction === facOfNew && C.isNew(lastOf(g), newest, '')).length;
-      await p.goto(BASE + '/dex.html?faction=' + facOfNew + '&today=' + newest); await p.waitForSelector(row + '[data-new="1"]');
+      await p.goto(BASE + '/dex.html?' + STQ0 + 'faction=' + facOfNew + '&today=' + newest); await p.waitForSelector(row + '[data-new="1"]');
       assert.equal(await p.locator('.dx-row[data-new="1"]').count(), fresh, '새 그림 줄 수'); assert.match(await p.locator(row).textContent(), /새 그림/);
       assert.equal(await p.locator('.dx-facs [data-f="' + facOfNew + '"]').getAttribute('data-new'), '1', '세력 줄의 새 그림 점');
       /* 새 그림만 */
@@ -356,9 +361,9 @@ function W0(k) { return ctx0.window.W(k); }
       if (fresh > 1) { await p.click('.dx-tools'); await p.click('.dx-sheet .dx-seenall'); await p.waitForFunction(() => !document.querySelector('.dx-row[data-new="1"]'));
         assert.equal(await p.locator('.dx-facs [data-new="1"]').count(), 0, '모두 확인하면 세력 줄의 점도'); await p.click('.dx-sheet .dx-close'); }
       await p.evaluate(() => localStorage.removeItem('samguk_seen_v1'));
-      await p.goto(BASE + '/dex.html?faction=' + facOfNew + '&today=2099-01-01'); await p.waitForSelector('.dx-row'); assert.equal(await p.locator('.dx-row[data-new="1"]').count(), 0, '하루 넘긴 등록은 처음부터 안 켜진다');
+      await p.goto(BASE + '/dex.html?' + STQ0 + 'faction=' + facOfNew + '&today=2099-01-01'); await p.waitForSelector('.dx-row'); assert.equal(await p.locator('.dx-row[data-new="1"]').count(), 0, '하루 넘긴 등록은 처음부터 안 켜진다');
       /* 막사에서 온 길 — ?card= 만 오면 그 장수의 그림이 열리고 확인으로 친다. 뒤로 가기는 팝업만 */
-      await p.goto(BASE + '/dex.html?faction=' + facOfNew + '&card=' + encodeURIComponent(newName) + '&today=' + newest); await p.waitForSelector('.lightbox');
+      await p.goto(BASE + '/dex.html?' + STQ0 + 'faction=' + facOfNew + '&card=' + encodeURIComponent(newName) + '&today=' + newest); await p.waitForSelector('.lightbox');
       await p.goBack(); await p.waitForFunction(() => !document.querySelector('.lightbox')); await p.waitForSelector(row + '[data-new="0"]'); assert.match(p.url(), /dex\.html/);
       assert.doesNotMatch(p.url(), /card=|pic=/, '크게 보기를 닫으면 주소에서 card · pic 을 지운다'); await p.reload(); await p.waitForSelector(row); await p.waitForTimeout(300); assert.equal(await p.locator('.lightbox').count(), 0, '새로 고쳐도 다시 열리지 않는다');
       /* 크게 보기 — 아래 단추 셋이 44px, 떠 있는 동안 뒤 목록이 밀리지 않는다 */
@@ -370,16 +375,16 @@ function W0(k) { return ctx0.window.W(k); }
       await p.click('.dx-tools'); await p.waitForSelector('.dx-sheet'); await p.goBack(); await p.waitForFunction(() => !document.querySelector('.dx-sheet')); assert.match(p.url(), /dex\.html/); assert(await p.locator('.dx-row').count() > 0);
       /* faction 과 card 가 안 맞는 주소 — 그 장수가 든 세력 줄을 연다(닫은 뒤에도 그 줄) */
       { const other = ['wei', 'shu', 'wu'].find(k => k !== facOfNew), grpKey = cand.faction === 'qun' && cand.camp ? cand.camp : cand.faction;
-        await p.goto(BASE + '/dex.html?faction=' + other + '&card=' + encodeURIComponent(newName)); await p.waitForSelector('.lightbox'); assert.equal(await p.locator(row).count(), 1);
+        await p.goto(BASE + '/dex.html?' + STQ0 + 'faction=' + other + '&card=' + encodeURIComponent(newName)); await p.waitForSelector('.lightbox'); assert.equal(await p.locator(row).count(), 1);
         await p.keyboard.press('Escape'); await p.waitForFunction(() => !document.querySelector('.lightbox')); assert.equal(await p.locator('.dx-facs [aria-current="page"]').getAttribute('data-f'), grpKey);
         assert.match(p.url(), new RegExp('faction=' + grpKey)); assert.equal(await p.locator(row).count(), 1); }
       /* 주소로 바로 연 도감의 「‹ 지도」 는 지도로(넘어온 막사가 없다) — 막사에서 넘어온 길은 tests/tianxia-screen.cjs */
       await p.click('.dx-back'); await p.waitForURL(/index\.html$/); await p.goBack(); await p.waitForSelector('.dx-row');
       /* 옛 즐겨찾기 주소 — pic 이 파일 이름이 아니면 첫 그림을 연다 */
-      await p.goto(BASE + '/dex.html?card=' + encodeURIComponent(newName) + '&pic=0'); await p.waitForSelector('.dx-row[data-name="' + newName + '"]'); await p.waitForSelector('.lightbox[role="dialog"]');
+      await p.goto(BASE + '/dex.html?' + STQ0 + 'card=' + encodeURIComponent(newName) + '&pic=0'); await p.waitForSelector('.dx-row[data-name="' + newName + '"]'); await p.waitForSelector('.lightbox[role="dialog"]');
       await p.keyboard.press('Escape'); await p.waitForFunction(() => !document.querySelector('.lightbox')); checks += 9;
-      const pic = D.vocab.worlds.map(w => (((IMGDOC.img[newName].byStyle[S['default']] || {}).byForm || {})[w] || {}).f).find(Boolean);
-      await p.goto(BASE + '/dex.html?faction=' + facOfNew + '&card=' + encodeURIComponent(newName) + '&pic=' + encodeURIComponent(pic)); await p.waitForSelector('.lightbox[role="dialog"]');
+      const pic = D.vocab.worlds.map(w => (((IMGDOC.img[newName].byStyle[ART] || {}).byForm || {})[w] || {}).f).find(Boolean);
+      await p.goto(BASE + '/dex.html?' + STQ0 + 'faction=' + facOfNew + '&card=' + encodeURIComponent(newName) + '&pic=' + encodeURIComponent(pic)); await p.waitForSelector('.lightbox[role="dialog"]');
       assert.match(await p.locator('.lightbox img').getAttribute('src'), new RegExp(encodeURIComponent(pic).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')), '즐겨찾기의 그 그림');
       checks += 10; }
     /* 그림 없는 장수의 ?card= — 줄이 펼쳐진다 */

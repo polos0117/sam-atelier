@@ -2,7 +2,7 @@
 /* GPT 세션에 맡길 설계 주문 — 그림 저장소 free/<장수>/ 에 올려 두면 ChatGPT 세션이 git 에서 읽고 지시문만 써서 같은 자리에 올린다.
    그림은 API 생성 탭(api.html)이 그 글로 그린다(사용자 2026-11-09 「gpt 세션에서도 내 git 읽을 수 있으니까 git에 올려놓고 추론 해달라고 부탁해도 되겠네. 이미지 생성은 api 로 하고」 → 「응 만들어줘」).
 
-   node tools/free-brief.cjs <장수> [--style api25] [--plan <계획 plan.json> …] [--img ../sam-atelier-img] [--force]
+   node tools/free-brief.cjs <장수> [--style api25_r2 — 기본 style.json api] [--plan <계획 plan.json> …] [--img ../sam-atelier-img] [--force]
      세계 그림 — 사는 세계마다 <세계>.<화풍>-brief.txt(GPT 자유 설계 주문, lib/prompt-sam.js buildWorldFree). GPT 가 두 장 — 우리 설계 지시문의 표시한 칸만 채운다(칸 채우기, 2026-11-18 — tools/world-fill-check.cjs 가 본다) — <세계>.<화풍>-gpt1.txt · -gpt2.txt
        (2026-11-29 — 우리 설계는 세계마다 1안 · 2안 둘, GPT 설계는 둘 다와 다르게. 세계 그림 여섯 장 중 5 · 6번)
      일상컷 자유 설계 — --plan 의 옷 자유 · 갈래 자유 컷(ofree)마다 <세계>-casualN.<화풍>-brief.txt(그 컷 지시문 + 「FREE DESIGN 덩어리만 채워라」 — lib/prompt-spec.js FREE_DESIGN.ask,
@@ -24,7 +24,7 @@ const CASUAL_ASK = T.FREE_DESIGN.ask + ' Our outfit catalog is free/outfit-catal
 const WORLD_ASK = "Do not draw. Reply with only the filled prompts (the SUMMARY line, then our prompt with only the marked parts filled), in English, nothing else.";   /* 칸 채우기(2026-11-18) */
 
 function args(a) {
-  const o = { plans: [], style: 'api25', img: require('./img-repos.cjs').statePath(), force: false };
+  const o = { plans: [], style: S.api || 'api25', img: require('./img-repos.cjs').statePath(), force: false };
   for (let i = 0; i < a.length; i++) {
     if (a[i] === '--style') o.style = a[++i]; else if (a[i] === '--plan') o.plans.push(a[++i]); else if (a[i] === '--img') o.img = a[++i]; else if (a[i] === '--force') o.force = true; else o.card = a[i];
   }

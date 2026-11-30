@@ -1,5 +1,16 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-29 · claude · 기본 화풍 새 판 · 그린 사람에게도 2안
+- 사용자 「세계컷도 그렇고 일상컷도 그렇고, 처음 만들었을 때보다, 이미지 생성 룰이나 옵션, 장면, 조건 등이 많아져서 기존 이미지들을 세계컷부터 다시 만들고 싶은데 … 예전처럼 기본 화풍 버전을 올려서 목록을 비워두게 하는게 좋을까?」 → 「처음 이미지 그릴 때보다 설계 규칙도 많이 바꼈지? 그러면 새로 받는게 좋을 거 같아. 2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자. B는 화풍 버전을 올리면 이전 이미지는 화풍 셀렉트에 따라서, 어차피 옮겨가서 비워도 괜찮을거 같아.」
+- data/style.json — 새 열쇠 kr_drawn_rim_dewy_r2(「그린 얼굴 · 2D 붓 칠 · 림 라이트 · 몸 피부 물광 (한국 MMORPG · 화풍공방 확정) · 2판」) · api25_r2(「반실사 회화적 3D — 광택 · 림 라이트 (한국 MMORPG 프로모 · 2.5 API) · 2판」) — 옛 줄을 글자 그대로(이름만). default → kr_drawn_rim_dewy_r2, 꼭대기 api = api25_r2(API 길), edition = {n 2 · 지금 판 열쇠 → 옛 열쇠}. 옛 두 열쇠 · 그림은 그대로(도감 화풍 고르개로 따로). API 길도 판을 올린 까닭: 스킬 api25 가 오늘도 고친 산 길이고, 옛 api25 그림(39명, 마지막 등록 11-12)과 같은 이름엔 stage 가 멈춰 세계컷부터 다시 받을 수 없다
+- tools/sam-design.py — DEFAULT_STYLE 은 style.json default, NEW_STYLES = edition 열쇠. 「그린 장수」 를 둘로: drawn_new(지금 판 그림 — 1안 · 2안 모두 잠금) · drawn_old/drawn_any(옛 판 그림 — 1안만 잠금). alt · hairdetail 은 이름 없이 돌면 지금 판 그림이 없는 장수 모두(옛 판 그림 장수는 2안만), reface · rehair(1안을 고친다)는 어느 판이든 그림이 있으면 건너뛴다(rehair 는 전엔 kr_drawn_rim_dewy 세계 그림만 봤다 — 지금은 같은 238명)
+- data/sam-design.json — `alt` 로 그린 장수 238명에 2안(look.alt — v9 값 · 광대 · 눈 간격 · 눈매 디테일 · 가르마 · 머리 길이, 1안과 다른 칸 모두, check 통과). 2안 132 → 370명(모든 장수 · 세계컷 여섯 장). `hairdetail` 은 바뀐 칸 0(alt 가 이미 채웠다). 1안 · 이미 있던 2안 132 · 나머지 칸은 그대로 — 1안 지시문(세계 그림 · 일상컷) 화풍 26 × 370명 × 세 세계 28,860장 글자 그대로, 새 열쇠 지시문도 옛 열쇠와 글자 그대로(2,220장)
+- tools/api-draw.cjs · tools/free-brief.cjs · lib/studio.js — API 길 기본 화풍을 style.json api 로(api25 를 박아 두지 않는다). api-draw casual 은 계획의 화풍과 그리는 화풍이 다르면 멈춘다(옛 api25 계획을 새 판 이름으로 그리지 않게)
+- tools/casual-plan.cjs — 쓴 횟수(sceneUsage)가 읽는 기록 이름 꼴을 [a-z0-9_] 로(전엔 [a-z_] 라 숫자 든 화풍 열쇠 — api25 · 새 kr_drawn_rim_dewy_r2 — 기록을 못 셌다. 다른 셈(REC_RX)은 이미 숫자를 받았다)
+- lib/words.js · promptapi.html — API 프롬프트 설명에 api25_r2. api.html · battle.html · dex.html · index.html · prompt.html · promptapi.html · styles.html — words.js · studio.js ?v=redraw
+- tests/prompt-v2.cjs — 기본 화풍 2판 묶음(옛 줄 그대로 · 지시문 글자 그대로 · 기본 · api · edition), 살아 있는 화풍 · 칸 꼴 화풍 목록에 새 열쇠, 2안은 모든 장수 · GPT 실루엣 목록은 1안 · 2안 둘 다 뺀 것, 가르마 · 길이는 그린 장수의 1안에만 없다. tests/api-draw.cjs — style.json api 로, 세계 그림 수(2안), 계획 화풍 다름 멈춤. tests/screen.cjs — 기본 판이 비면 그림이 드는 도감 검사(일상컷 설명 · 새 그림 · 크게 보기)를 옛 판(?style=)으로, 옛 판도 고르개에 있다. tests/tianxia-screen.cjs — 막사 새 그림 검사도 같은 셈(이 검사는 바꾸기 전부터 173줄 「그림 없는 막사 · 군주 없는 무리가 없다」 에서 멈춘다 — 그대로). 돌린 검사: sam-design check · prompt-v2 · api-draw · casual-plan · casual-events · screen(dex · prompt) · words · patch · register-images
+- IMAGE_RULES.md 1절(기본 화풍 2판 · 옛 판 · API 길 · 세계컷 먼저 · 새 판 세계컷 고른 뒤 일상컷 · 그린 장수 = 새 판 그림 · 2안 모든 장수) · 7절 · AGENTS.md(표 · 3절) · docs/IMAGE_AUTOMATION.md(0 · 2 · 9절) · .claude/skills/api25/SKILL.md(api25_r2 · 모두 여섯 장)
+
 ## 2026-11-29 · claude · 가르마 · 머리 길이 설계
 - 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → (가르마 칸 — 앞머리가 가르마를 덮을 땐 안 붙임 · 길이는 헤어스타일 글에 길이가 없는 스타일에만 · 안 그린 사람 1안 · 2안에만 · GPT 는 헤어스타일 자유 글에) → 「둘 다 넣어주고 다른 공방도 같이 작업해줘.」
 - lib/prompt-spec.js — FACE_DESIGN.parting(center · off_center · deep_side · none) · hair_length(chin · shoulder · mid_back · waist) · param(parting · hair length) — 글은 core v10 블록이 덮는다(sync --check 같음). WORLD_FREE.fill.hair 에 「그 글에 길이(컷이 정하지 않으면) · 가르마(앞머리가 드러내면)도」 한 마디 — 새 칸은 없다

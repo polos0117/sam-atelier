@@ -3,7 +3,7 @@
    키는 환경 변수 OPENAI_API_KEY 로만 읽는다(어디에도 적지 않는다). Node 는 NODE_USE_ENV_PROXY=1 NODE_EXTRA_CA_CERTS=… 로(클라우드 세션).
    지시문은 생성기 조립부(lib/prompt-sam.js)가 짓는다 — 손으로 고치지 않는다. GPT 설계 글만 밖에서 온다(Claude · GPT 세션 · --text).
 
-   node tools/api-draw.cjs brief  <장수> <세계> [--style api25] [--dir <폴더>]          GPT 자유 설계 주문을 찍는다(Claude 가 읽고 지시문을 쓴다) — --dir 에 다른 세계 GPT 설계 글(<세계>-gpt1.txt …)이 있으면 그것과 겹치지 않게(2026-11-27)
+   node tools/api-draw.cjs brief  <장수> <세계> [--style api25_r2] [--dir <폴더>]          GPT 자유 설계 주문을 찍는다(Claude 가 읽고 지시문을 쓴다) — --dir 에 다른 세계 GPT 설계 글(<세계>-gpt1.txt …)이 있으면 그것과 겹치지 않게(2026-11-27)
    node tools/api-draw.cjs world  <장수> <세계> --out <폴더> [--n 2] [--variant 1|2] [--exposure moderate|low]
                                                                                      우리 설계 — 1안 n 장 → <세계>-ours1.png · -ours2.png, 2안 n 장 → <세계>-alt1.png · -alt2.png
                                                                                      (2026-11-29 「세계컷은 세계별 1안 2장, 2안 2장, gpt1,2 각 1장. 총 6장」 — 설계표 look.alt 가 있으면 둘 다,
@@ -25,7 +25,7 @@
                                                                                      세계 그림이 우리 2안(기록 variant ours2)이면 설계표 look.pick.<세계> = 2, 1안 · GPT 설계면 지운다(2026-11-29)
                                                                                      --img 는 열린 그림 저장소(2026-11-18 부터 ../sam-atelier-img-3, 안 주면 그것 — tools/img-repos.cjs).
                                                                                      닫힌 저장소(sam-atelier-img)엔 새 그림을 두지 않는다 · 같은 이름은 옆의 그림 저장소 모두에서 본다
-   공통: [--style api25] [--model <그림 모델 — 기본 판의 model>] [--quality medium]
+   공통: [--style <화풍 — 기본 data/style.json api(2026-11-29 부터 api25_r2 — 2.5 API 판 2판, 옛 api25 그림은 그 열쇠에 그대로)>] [--model <그림 모델 — 기본 판의 model>] [--quality medium]
    필터: 안전 거절이면 같은 지시문으로 한 번 더, 또 막히면 그 자리를 건너뛰고 끝에 알린다(종료 코드 3). 노출 낮추기는 --exposure 로 다시 부른다(IMAGE_RULES 1절). */
 'use strict';
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), crypto = require('node:crypto'), cp = require('node:child_process');
@@ -48,7 +48,7 @@ const D0 = JSON.parse(fs.readFileSync(DESIGN, 'utf8')), D = D0;
 const SIZES = { '2:3': '1024x1536', '1:1': '1024x1024', '3:2': '1536x1024' }, sizeOf = a => SIZES[a] || SIZE;
 
 function parse(argv) {
-  const o = { _: [], style: 'api25', quality: 'medium', n: 2, free: {}, cosplay: {}, exposure: {}, slots: null };
+  const o = { _: [], style: S.api || 'api25', quality: 'medium', n: 2, free: {}, cosplay: {}, exposure: {}, slots: null };   /* API 길의 화풍 — style.json api(2026-11-29 api25_r2) */
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (!a.startsWith('--')) { o._.push(a); continue; }
@@ -202,6 +202,7 @@ function refVariant(ref, flag) {
 }
 async function cmdCasual(o) {
   const plan = JSON.parse(fs.readFileSync(o._[0], 'utf8')), out = o.out; fs.mkdirSync(out, { recursive: true });
+  if (plan.style && plan.style !== o.style) throw new Error('계획의 화풍은 ' + plan.style + ' 인데 ' + o.style + ' 로 그리려 한다 — --style ' + plan.style + ' 로 부르거나 계획을 casual-plan --style ' + o.style + ' 로 다시 짠다(2026-11-29 API 길 기본이 api25_r2 — 파일 이름 · 기록 열쇠가 어긋나지 않게)');
   const model = o.model || styleModel(o.style), blocked = [];
   const D = P.designWithPick(D0, plan.card, plan.world, refVariant(o.ref, o.variant));   /* 고른 세계 그림의 안(1안 · 2안)으로 — 체형 줄 · 기록 */
   for (const cut of plan.cuts.filter(c => !o.slots || o.slots.includes(c.n))) {
