@@ -2050,6 +2050,10 @@
      "metal": "bronze",
      "accent": "amethyst",
      "why": "촉한 계열 짙은 솔빛 · 청동 장식 · 일화 · 성정의 별 · 천문 · 점 → 자수정"
+    },
+    "pick": {
+     "samguk": 2,
+     "mecha": 2
     }
    },
    "worlds": {
