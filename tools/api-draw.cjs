@@ -23,7 +23,7 @@
    node tools/api-draw.cjs stage  <장수> --img <그림 저장소> <png>=<자리>…                 webp(품질 90) + 기록을 그림 저장소에 둔다(commit 은 하지 않는다)
                                                                                      자리 = <세계> | <세계>-casualN — 그 png 옆의 _record.json 을 기록으로. 같은 이름이 있으면 멈춘다
                                                                                      세계 그림이 우리 2안(기록 variant ours2)이면 설계표 look.pick.<세계> = 2, 1안 · GPT 설계면 지운다(2026-11-29)
-                                                                                     --img 는 열린 그림 저장소(2026-11-18 부터 ../sam-atelier-img-3, 안 주면 그것 — tools/img-repos.cjs).
+                                                                                     --img 는 열린 그림 저장소(2026-11-30 부터 ../sam-atelier-img-4, 안 주면 그것 — tools/img-repos.cjs).
                                                                                      닫힌 저장소(sam-atelier-img)엔 새 그림을 두지 않는다 · 같은 이름은 옆의 그림 저장소 모두에서 본다
    공통: [--style <화풍 — 기본 data/style.json api(2026-11-29 부터 api25_r2 — 2.5 API 판 2판, 옛 api25 그림은 그 열쇠에 그대로)>] [--model <그림 모델 — 기본 판의 model>] [--quality medium]
    필터: 안전 거절이면 같은 지시문으로 한 번 더, 또 막히면 그 자리를 건너뛰고 끝에 알린다(종료 코드 3). 노출 낮추기는 --exposure 로 다시 부른다(IMAGE_RULES 1절). */

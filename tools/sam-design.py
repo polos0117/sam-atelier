@@ -1116,7 +1116,7 @@ def pick_variant(name, world, v):
     save(d); print('%s %s — %s안' % (name, world, v))
 
 
-IMG_REPOS = ['sam-atelier-img', 'sam-atelier-img-2', 'sam-atelier-img-3']   # tools/img-repos.cjs 와 같은 차례
+IMG_REPOS = ['sam-atelier-img', 'sam-atelier-img-2', 'sam-atelier-img-3', 'sam-atelier-img-4']   # tools/img-repos.cjs 와 같은 차례
 
 
 def picks(check=False, repos=None):
@@ -1124,7 +1124,7 @@ def picks(check=False, repos=None):
     ours1 · gpt1 · gpt2 면 1안)를 세계마다 가장 늦게 올린 것으로 look.pick 에. variant 가 없는 옛 기록은 안 센다. GPT 세션 길(기록만 올린다) 뒤에 돌린다 —
     API 길은 tools/api-draw.cjs stage 가 바로 적는다"""
     d = load(); out = []
-    # --repos a,b,c — 그림 저장소 폴더를 직접 준다(등록 워크플로는 img-repo · img-repo-2 · img-repo-3 에 받는다, 2026-11-29 사용자 「워크플로에서 자동으로 고치게해줘」)
+    # --repos a,b,c — 그림 저장소 폴더를 직접 준다(등록 워크플로는 img-repo · img-repo-2 · img-repo-3 · img-repo-4 에 받는다, 2026-11-29 사용자 「워크플로에서 자동으로 고치게해줘」)
     dirs = [os.path.abspath(r) for r in repos if os.path.isdir(r)] if repos else [os.path.join(os.path.dirname(ROOT), r) for r in IMG_REPOS if os.path.isdir(os.path.join(os.path.dirname(ROOT), r))]
     if not dirs: sys.exit('그림 저장소(%s)를 코드 저장소 옆에 받아 둔다' % ' · '.join(IMG_REPOS))
     for g in d['generals']:

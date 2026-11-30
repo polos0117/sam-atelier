@@ -1,5 +1,15 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-30 · claude · 그림 저장소 넷째 sam-atelier-img-4 연결 — 새 그림은 넷째, 셋째는 교체만
+- 사용자 「삼국지 공방만 이미지 저장소 3번 거의 다 차서 4번으로 옮겨줘. 지금 새로 만들어서 세팅은 다 해놨어.」 — 셋째(sam-atelier-img-3)가 약 1 GB. 넷째 저장소엔 README · .nojekyll · 썸네일 워크플로(img-3 와 같은 꼴) · img/thumb · records 뼈대를 올렸다
+- tools/img-repos.cjs · tools/register-images.py(SHARDS · EXTRA_DIRS img-4) · tools/casual-check.py · tools/casual-plan.cjs(COSPLAY_REPOS) · tools/sam-design.py(IMG_REPOS) — 저장소 차례 끝에 sam-atelier-img-4(3 번, 열림). 2 번은 닫힘(교체만)
+- lib/img.js — BASES 넷째 주소, html 여덟의 img.js ?v=4
+- .github/workflows/register-images.yml — 넷째 받기(img-repo-4 · img-4 잇기), 일상컷 색인 · 고른 안 --repos 에 img-repo-4
+- .gitignore — /img-4 · /img-repo-4
+- tools/api-draw.cjs — --img 기본이 넷째(설명 글)
+- IMAGE_RULES.md 3 · 4절(표에 3 번 줄) · AGENTS.md · README.md · docs/IMAGE_AUTOMATION.md · .claude/skills/api25/SKILL.md — 새 그림은 sam-atelier-img-4
+- tests/api-draw.cjs · tests/casual-plan.cjs · tests/register-images.py — 넷째
+
 ## 2026-11-30 · claude · 일상컷 인물 사건 필수 · 한 장 더
 - 사용자 「인물 사건은 필수로 나오게 하는게 좋을거 같고, 갈래나 의상 등의 늘은거에 비해 일상컷 수가 적으니 최대 생성 이미지수를 한장씩 더 만드는걸로 할까?」
 - tools/casual-size.cjs(새) — 묶음 크기 한 곳: 새 판 여덟 장(CASUAL_N 8 — 기본 kr_drawn_rim_dewy_r2 · API api25_r2 · 그 뒤 새 화풍), 옛 판 일곱 장(OLD_STYLES — 오늘 전 화풍 26 모두). 새 판에 일곱 장을 이미 그린 세계는 그 세계 계획 파일에 size 8 이 있을 때만 여덟째(wantOf — 없으면 옛 일곱 장 묶음, 채우지 않는다)
