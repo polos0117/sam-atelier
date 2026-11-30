@@ -1,5 +1,11 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-30 · claude · GPT 설계 — 목록에 하나만 남는 얼굴 칸은 두 설계가 같아도
+- 사용자 「눈 간격때문에 삼국지 공방 gpt 생성 6번 이미지를 안만드네. 규칙 수정 좀 해야할듯」 — 눈 간격은 값이 둘(close · wide)이라 우리 1안 · 2안이 하나를 쓰면 GPT 목록엔 하나만 남는데, 두 GPT 설계가 칸마다 달라야 해서 둘째(6번)를 못 채웠다
+- lib/prompt-sam.js worldFillErrors — 두 설계 얼굴 칸 비교(two_face)는 그 칸 목록이 둘 이상일 때만(pkm prompt-anthro 와 같은 꼴). 원소 · 도시는 이미 평범한 값 · v9 칸을 풀어 두었다
+- prompt.html · promptapi.html — ?v=gptface1
+- lib/prompt-spec.js WORLD_FREE.fill.face — 「… every other face part that lists more than one entry; a part with a single entry takes it in both」
+
 ## 2026-11-30 · claude · core v12 — 길고 가는 눈은 뜬 눈으로
 - 사용자 「이거봐봐 완전 못생겼잖아」(GPT 세션 베이징 사이버펑크 · 제갈량 메카 1안 — 긴 홑꺼풀 눈이 실눈 · 눈 감은 웃음으로) → 「응 고쳐서 다시 그리는데 gpt 세션에서도 그려봐야겠어」
 - lib/prompt-spec.js · lib/look-spec.js — style-atelier core v12 블록(core/sync.cjs): 눈 monolid_long · fox · phoenix 에 「fully open … not squinting」, half_smile 에 「eyes open」, 인상 decadent 의 heavy-lidded → 뜬 눈
