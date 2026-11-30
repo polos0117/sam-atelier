@@ -4,6 +4,11 @@
 GPT 세션이 장수 그림을 채우는 길이다. 사람이 지켜보는 세션도 2 · 3절(계획기 → 지시문 묶음 → 검사)은 똑같이 밟는다.
 삼국지의 한 장수 = **사는 세계마다**(삼국시대 `samguk` · 중세 판타지 `fantasy` · 메카 `mecha`) 세계 그림 한 장 + 그 세계 그림을 붙인 **일상컷 일곱 장**(`IMAGE_RULES.md` 2절 — 2026-11-11, 전엔 여섯 · 다섯).
 
+## 0-0. GPT 세션이 손대면 안 되는 파일
+
+`data/sam-design.json` · `data/style.json`(통째) · `lib/prompt-spec.js` · `lib/look-spec.js`(**세계컷 칸만** — 칸 단위) — 지시문 글 원본과 설계표는 Claude 세션만 고친다(사용자 2026-11-30 「gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」 → 「GPT 막기 먼저 만들어줘」). 지키는 칸은 세계 줄 · 팔레트 · 글자 규칙 · 실루엣 · 의상 디테일 · 설계 어휘(VOCAB_EN · FACE_DESIGN …) · 짧은 판(WORLD_SHORT) · 칸 꼴(SECTIONS) · GPT 칸 채우기 주문(WORLD_FREE) · 표정 · core 블록, look-spec 은 이름 칸 모두. **일상컷 칸(`CASUAL` · `SECTIONS_CASUAL` · `FREE_DESIGN` · `OUTFIT_FREE` · 일상컷 축 · 렌즈 · 화면비 …)은 GPT 세션도 고친다**(사용자 「응 일상컷 문구는 고칠 수 있게 풀어줘」). 고른 안(`look.pick`)도 직접 적지 않는다 — 그림 등록 워크플로가 기록의 `generation.variant` 로 적는다.
+push 전에 `node tools/guard-check.cjs` — 손댄 지키는 파일 · 칸이 있으면 이름을 적고 1 로 끝난다(되돌리는 명령도 적는다). 그대로 push 하면 가드 워크플로(`.github/workflows/guard.yml`)가 그 칸만 커밋 앞 글로 되돌린다. 글이 틀렸으면 고치지 말고 사용자에게 「Claude 세션에 맡겨 달라」 고 한다. 일상컷 코드 · 자료 · 직업컷 · 그림 등록은 그대로 고친다(`AGENTS.md` 7절).
+
 ## 0. 승인 — 묻지 않고 올린다 (사용자 2026-11-02)
 
 사용자가 원소 공방처럼 정했다(「삼국지도 원소처럼 바로 올리게 바꿔줘」): **GPT 세션은 중간에 묻지 않고, AI 검수(QA) 뒤 바로 올린다. 그림의 시각적 품질은 올라간 뒤 사용자가 본다.**

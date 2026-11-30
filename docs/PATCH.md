@@ -1,5 +1,15 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-30 · claude · 설계 확장 스킬 · 1안 대조 도구 · GPT 막기
+- 사용자 「gpt 에 작업을 맡길 때나 지금 같은 반복적인 작업을 할 때, 우리 공방에 skill 을 만들어서 넣어놓으면 더 작업에 수월한게 있을까?」 → 「추천대로 1, 2랑 GPT 막기 먼저 만들어줘」 · 「응 일상컷 문구는 고칠 수 있게 풀어줘」.
+- tools/prompt-snapshot.cjs(새) — 1안 대조 도구: 장수 370 × 세 세계 × 살아 있는 화풍 아홉 × 1안 · 2안 × 노출 넷 + GPT 칸 채우기 주문 + 일상컷 표본 12명(계획기 씨앗 고정 일곱 장 + 캐릭터만의 컷)을 sha256 으로 save, diff 는 그린 상태 · 안 · 갈래로 세고 --drawn(1안 = 어느 판이든 그림 · 2안 · GPT = 지금 판 그림) --variant 1 --expect-none · --except. 전부 약 63초 · 92,502 지시문 · 11 MB, 설계표 사본은 SAM_DESIGN_FILE(prompt-pack · casual-plan 과 같은 변수)
+- .claude/skills/design-expand/SKILL.md(새) — 설계 넓히기 차례(core → 이 공방 표 · 고르는 목록 · 검사기 → 대조 저장 → sam-design.py 명령 · 누가 바뀌나 → 대조 문 → 검사 지도 → 기록 · 올리기)와 오늘 커밋(v8 ~ v11 · 2안 · 2판 · 갑옷색)의 함정 — 볼륨 체형만 · 낱말 한도 930 · kv 판 Hair 줄 · 실루엣 고르게는 1안 · 2안 합쳐
+- tools/guard-check.cjs · .github/workflows/guard.yml(새) — 글 원본 가드(도시 공방 7ff5b50 꼴): 작성자가 Claude · github-actions[bot] 가 아니고 [allow-text] 가 없는 커밋이 data/sam-design.json · data/style.json(통째) · lib/prompt-spec.js · lib/look-spec.js(세계컷 칸 · core 블록)를 바꾸면 그 칸만 커밋 앞 글로 되돌려 github-actions 로 커밋 · push(push · 한 시간마다 · 손으로, 자기 커밋 건너뜀 · 되돌린 커밋은 다시 안 봄 · 엉키면 빨강). 일상컷 칸(CASUAL · SECTIONS_CASUAL · FREE_DESIGN · 축 …) · 일상컷 코드 · 자료 · 그림 등록 · 등록 워크플로의 고른 안은 그대로. 로컬 검사 node tools/guard-check.cjs [<base>]
+- lib/prompt-spec.js — 칸 꼴 정리판의 일상컷 몫 SECTIONS.casual 을 제 칸 SECTIONS_CASUAL 로 떼어 냈다(SECTIONS.casual 은 그 이름을 가리킨다 — 가드가 일상컷 칸으로 연다). 지시문은 92,502 열쇠 모두 글자 그대로(스냅샷 대조). prompt.html · promptapi.html — prompt-spec ?v=guard1
+- tests/prompt-snapshot.cjs · tests/guard.cjs(새) — 두 번 찍으면 같다 · 사본에서 한 장수 눈 색 → 그 장수만 · 그린 장수면 --expect-none 1 · --except 0 · 일상컷 표본 / polos0117 설계표 → 되돌림 · Claude · github-actions(고른 안) → 그대로 · 직업컷 표 · 일상컷 칸 → 그대로 · [allow-text] → 그대로 · 칸 단위 · 엉킴 · 실제 두 파일 칸 나누기
+- AGENTS.md 7 · 8절 · 검사 줄 · docs/IMAGE_AUTOMATION.md 0-0절 — GPT 세션이 손대면 안 되는 파일 · 칸, 고른 안은 등록 워크플로가 적는다. tools/prompt-pack.cjs — INDEX 글의 고른 안 줄도 같은 말로(GPT 세션이 picks 를 돌려 커밋하는 것처럼 읽혔다)
+- 돌린 검사: prompt-snapshot · guard · words · prompt-gpt · patch
+
 ## 2026-11-30 · claude · 갑옷색 다양화 · 무기 · 장비 글자 · 룬 망토
 - 사용자 「삼국지 쪽은 갑옷색 팔레트가 그 장수가 거쳐온 이력에 따라 되어 있는데, 이걸 조금 더 다양화 할 수 있을려나? 다 같은 색 장수들이 많아지면 클론 느낌이 나서 조금씩 차별을 주고 싶은데. 이력에 안맞는 장수들도 있는거 같고」 → 「1안에도 적용해줘. 장료나 문앙 같은 장수인데 …」 · 「룬망토는 삼국지 세계컷에 깃발 등에는 글자 들어갈 수 있듯이 넣어도 될 거 같은데. 무기나 이제 장비 등에 글자 일부정도는」.
 - lib/prompt-spec.js — PALETTE(새): 세력 · 무리 · 새 세력 계열 29 마다 shade 5~6 · 주색 · 금속 자리 · 색 갈래, 금속 열 · 덧색 스물셋(색 갈래). 색 줄 꼴 「<shade>, <나머지>, <금속> trim and a touch of <덧색>」.

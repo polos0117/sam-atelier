@@ -131,6 +131,21 @@
 
 파일을 고쳤으면 `docs/PATCH.md` 맨 위에 한 칸. 날짜 · `claude` 또는 `gpt` · 무엇, 아래 줄에 파일마다 왜. `node tests/patch.cjs` 가 모양을 본다.
 
+### 7. GPT 세션이 손대면 안 되는 파일
+
+지시문의 글 원본 · 설계표는 Claude 세션만 고친다(사용자 2026-11-30 「gpt는 저번에 텍스트 잘못고쳐서 사고친 이력이 있거든」 → 「GPT 막기 먼저 만들어줘」):
+`data/sam-design.json` · `data/style.json` 은 파일 통째로, `lib/prompt-spec.js` · `lib/look-spec.js` 는 **세계컷 칸만**(칸 단위 — 사용자 「응 일상컷 문구는 고칠 수 있게 풀어줘」. 목록은 `tools/guard-check.cjs` PROTECTED · SECTIONED 한 곳).
+- 칸 = 맨 위 이름 칸(prompt-spec `  var NAME =` · look-spec `    NAME:`)과 `core:vN` 블록. 지키는 칸은 이름 칸 모두에서 일상컷 칸(SECTIONED `open`)을 뺀 것 — prompt-spec 은 세계 줄(WORLDS · CONCEPT · TRAITS · FACTION · PALETTE · TEXT_RULE · SIGNATURE · OUTPUT · WORLD_POSES · WORLD_TIMES · RULES · NOTES · FILES) · 실루엣(`*_SILHOUETTES` · SIL_POOLS) · 의상 디테일(OUTFIT_PARTS · OUTFIT_DETAILS) · GPT 칸 채우기 주문(WORLD_FREE) · 짧은 판(WORLD_SHORT) · 세계컷 칸 꼴(SECTIONS) · 표정(EXPRESSION_* — 세계 그림도 쓴다) · FACE_DESIGN · core, look-spec 은 이름 칸 모두(외형 어휘 · 노출).
+- **일상컷 칸은 GPT 세션도 고친다** — `CASUAL` · 칸 꼴 일상컷 몫 `SECTIONS_CASUAL`(2026-11-30 SECTIONS 에서 떼어 냄 — 조립부는 그대로 `SECTIONS.casual` 로 읽는다) · `FREE_DESIGN` · `OUTFIT_FREE` · `CASUAL_FIXED` · 화면비(`ASPECT_*`) · `CROP_EDGE` · `CLOSE_*` · `CASUAL_HAND_WORDS` · `LENS_GUIDES` · 축(`LOCAL_AXES` · `ADVANCED_*` · `ADV_*` · `SCENE_AXIS_GUIDES`) · 내보내기(`root.AtelierSpec`).
+- 작성자가 Claude · github-actions[bot] 가 아닌 커밋이 지키는 파일 · 칸을 바꾸면 가드 워크플로(`.github/workflows/guard.yml` — push · 한 시간마다 · 손으로)가 **그 칸만** 그 커밋 앞 글로 되돌려(같은 커밋의 일상컷 칸 · 그림 등록은 그대로) 「가드: GPT 세션이 바꾼 글 원본을 되돌림 — lib/look-spec.js(VOCAB_EN) (…) [skip actions]」 커밋을 올린다. 자기 커밋은 건너뛰고, 이미 되돌린 커밋(가드 커밋 메시지의 sha)은 다시 안 본다. 뒤 커밋이 같은 칸을 또 고쳐 깔끔히 못 풀면 그 칸은 두고 빨간 표시(Claude 세션이 손으로). 이슈는 열지 않는다.
+- GPT 세션은 push 전에 `node tools/guard-check.cjs`(base 기본 `origin/main`)로 손댄 지키는 칸이 없는지 본다. 글이 틀렸으면 고치지 말고 사용자에게 「Claude 세션에 맡겨 달라」 고 한다. **고른 안(`look.pick`)은 그림 등록 워크플로가 적는다**(github-actions — 가드가 건드리지 않는다).
+- 일상컷 코드 · 자료(`lib/prompt-sam.js` · `lib/prompt-gpt.js` · `tools/casual-plan.cjs` · `data/casual-*.json` · `data/casual-own.json` · `data/game-cosplay.json` · 직업컷 자세 · 일상 갈래 줄)와 그림 등록(`data/img.json`)은 GPT 세션도 고친다.
+- 사용자가 손으로 글 원본을 고칠 때는 커밋 메시지에 `[allow-text]` — 가드가 건너뛴다. 검사 `node tests/guard.cjs`.
+
+### 8. 설계 넓히기 · 1안 대조
+
+새 외형 값 · 설계 칸 · 실루엣 · 의상 디테일 · 갑옷색 · 2안 다시 짓기는 스킬 `.claude/skills/design-expand/SKILL.md` 의 차례대로(2026-11-30). 데이터를 만지기 전후로 `node tools/prompt-snapshot.cjs save <파일>`(약 63초 — 화풍 아홉 × 370명 × 세 세계 × 1안 · 2안 × 노출 + GPT 주문 + 일상 표본 12명) 하고 `diff <앞> <뒤> --drawn --variant 1 --expect-none` 이 통과해야 한다(그린 장수 1안 글자 그대로 — 사용자가 시킨 장수는 `--except`). 검사 `node tests/prompt-snapshot.cjs`.
+
 ## 검사
 
 ```sh
@@ -146,6 +161,8 @@ python3 tools/casual-check.py          # 일상컷 묶음 — 세계마다 일�
 python3 tools/sam-design.py check       # 갑옷색 변주 · 덧색 이력도(2026-11-30) — 어긋나면 python3 tools/sam-design.py palette
 python3 tools/casual-tree.py check && python3 tools/casual-tree-v2.py check
 node tests/words.cjs && node tests/look-spec.cjs && node tests/patch.cjs && node tests/img-shards.cjs
+node tools/guard-check.cjs [<base>] && node tests/guard.cjs   # 글 원본 가드(7절) — base(기본 origin/main)와 견줘 손댄 지키는 파일 · 칸
+node tools/prompt-snapshot.cjs save|diff … && node tests/prompt-snapshot.cjs   # 1안 대조(8절)
 python3 tests/register-images.py && python3 tests/make-thumbs.py
 python3 tests/casual-tree.py && python3 tests/casual-tree-v2.py && node tests/casual-tree.cjs && node tests/casual-tree-v2.cjs
 ESM_DIR=<preact 가 든 node_modules> CHROMIUM_PATH=<chrome> node tests/screen.cjs     # 전장 · 목록 도감 · 화풍 비교 · 생성기, 폰 · PC(+ 도감은 폴드 커버 344×882). ONLY=dex 처럼 바꾼 화면 몫만
