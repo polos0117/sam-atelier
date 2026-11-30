@@ -176,7 +176,22 @@ const traitStat = {};
   }
   const hookOf = r => r.types.some(x => GENERALS.includes(x)) ? 'key' : r.types.some(x => TRAITS[x]) ? 'trait' : r.types.some(x => ROLES.includes(x)) ? 'role' : 'faction';
   for (const r of EVT) traitStat[hookOf(r)] = (traitStat[hookOf(r)] || 0) + 1;
-  assert(EVT.length >= 108 && traitStat.key >= 34 && traitStat.trait >= 40 && traitStat.role >= 16 && traitStat.faction >= 16, '인물 사건 수 ' + JSON.stringify(traitStat));
+  assert(EVT.length >= 345 && traitStat.key >= 160 && traitStat.trait >= 150 && traitStat.role >= 16 && traitStat.faction >= 16, '인물 사건 수 ' + JSON.stringify(traitStat));   /* 2026-11-30 개인 사건 늘리기 — 108 → 345(일화 34 → 162 · 성정 42 → 151) */
+  /* 개인 사건 늘리기(2026-11-30 사용자 「법정,서서,강유,위연,관평같은 장수들에도 고유일화가 빠져있다니 … 개인 사건부터 더 늘려줘」):
+     무리마다 사건 셋 이상, 장수마다 성정 무리 하나 ~ 셋 · 그 장수만의 사건(일화 + 성정) 셋 이상, 이야기가 알려진 장수는 일화(장수 열쇠 훅) */
+  { const per = {}, ownOf = {};
+    for (const k of TK) assert(EVT.filter(r => r.types.includes(k)).length >= 3, '무리 ' + k + ' 의 사건이 셋은 돼야 그 무리 장수가 세 세계에 다른 사건을 받는다');
+    for (const g of GENERALS) {
+      const ts = TK.filter(k => TRAITS[k].keys.includes(g));
+      assert(ts.length >= 1 && ts.length <= 3, g + ' — 성정 무리 ' + ts.length + ' 개(하나 ~ 셋)');
+      per[g] = EVT.filter(r => r.types.includes(g) || r.types.some(x => ts.includes(x))).length; ownOf[g] = EVT.filter(r => r.types.includes(g)).length;
+      assert(per[g] >= 3, g + ' — 그 장수만의 사건(일화 + 성정) ' + per[g] + ' 개(셋 이상)');
+    }
+    for (const g of ['법정', '서서', '강유', '위연', '관평', '장포', '관흥', '관은병', '왕평', '향총', '조조', '주유', '손권', '마초', '황충', '장료', '노식', '채옹'])
+      assert(ownOf[g] >= 1, g + ' — 알려진 이야기가 있는데 일화가 없다');
+    const withOwn = GENERALS.filter(g => ownOf[g]).length;
+    assert(withOwn >= 150, '일화가 있는 장수 ' + withOwn);
+    traitStat.min = Math.min(...Object.values(per)); traitStat.withOwn = withOwn; }
   /* 훅이 맞는 장수에게만 — 그 사건이 되는 컷에서, 맞는 장수는 되고 안 맞는 장수는 안 된다. 하이힐 X 사건은 하이힐 옷 갈래(evening)에서 안 된다 */
   const subOf = key => C.subjectOf(C.cardOf(key));
   const SUBS = GENERALS.map(k => ({ k, sub: subOf(k) }));
@@ -191,7 +206,7 @@ const traitStat = {};
     if (r.places) assert(r.places.every(p => p[0] === '@' || C2.place(t, p)), w + ' 장소');
   }
   /* 장수의 무리에 성정 무리가 붙는다 */
-  assert(subOf('장비').types.includes('t_wine') && subOf('장비').types.includes('t_strong') && !subOf('관우').types.some(x => /^t_/.test(x)), '장비 — 술 · 괴력, 관우 — 성정 무리 없음');
+  assert(subOf('장비').types.includes('t_wine') && subOf('장비').types.includes('t_strong') && subOf('관우').types.includes('t_loyal') && !subOf('관우').types.includes('t_wine'), '장비 — 술 · 괴력, 관우 — 충직(술 무리는 아니다)');
   /* 모든 장수 × 사는 세계가 받을 수 있는 인물 사건이 하나는 있다(2026-11-30 — 여덟 장 묶음엔 꼭 한 장이라, 없으면 계획기가 멈춘다) */
   { const none = [];
     for (const k of GENERALS) { const card = C.cardOf(k); for (const w of card.worlds) { card.world = w; card.g.world = w; if (!C.charEventPossible(card)) none.push(k + ' ' + w); } }
@@ -214,7 +229,7 @@ const traitStat = {};
   }
   for (const [k, l] of Object.entries(perKey)) assert.equal(new Set(l).size, l.length, k + ' — 세 세계가 같은 인물 사건 ' + l);
   assert.equal(withEv, all.length, '인물 사건이 모든 묶음에 — ' + withEv + ' / ' + all.length);
-  assert(own >= tot * 0.3, '훅 있는 장수에게 일화 · 성정 사건이 넉넉히 — ' + own + ' / ' + tot);
+  assert(own >= tot * 0.6, '그 장수만의 사건(일화 · 성정)이 인물 사건 대부분 — ' + own + ' / ' + tot + '(2026-11-30 개인 사건 늘리기 — 전엔 0.3)');
   /* 묶음 규칙 — 인물 사건 두 장이면 걸린다(인물 사건 컷 하나 + 다른 사건 컷에 그 장수의 다른 인물 사건) */
   { let hit = null;
     for (const p of all) { const a = p.cuts.find(c => c.event && (C.evRow(c.event) || {}).types); if (!a) continue;
@@ -281,5 +296,5 @@ if (ai > 0) {
   console.log('  --against ' + sha + ': 사건 없는 지시문 ' + n + ' 개가 글자 하나 안 바뀌었다');
 }
 console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개(무리 ' + EV.filter(r => r.types).length + ' · 필수 갈래 ' + EV.filter(r => r.ofams).length + ') · 틀 ' + TP.length + ' · 종류 ' + kinds.length +
-  ' · 인물 사건(장수 일화 ' + traitStat.key + ' · 성정 ' + traitStat.trait + '(무리 ' + traitStat.traits + ') · 역할 ' + traitStat.role + ' · 세력 ' + traitStat.faction + ' — 묶음 ' + traitStat.sets + ' · 일화 · 성정 ' + traitStat.own + ', 묶음에 꼭 한 장(장수 ' + traitStat.cards + ' 명 표본) · 받을 인물 사건 — 장수 ' + traitStat.cover + ' 명 모두 · 세 세계 서로 다르게)' +
+  ' · 인물 사건(장수 일화 ' + traitStat.key + ' · 성정 ' + traitStat.trait + '(무리 ' + traitStat.traits + ') · 역할 ' + traitStat.role + ' · 세력 ' + traitStat.faction + ' — 묶음 ' + traitStat.sets + ' · 일화 · 성정 ' + traitStat.own + ', 묶음에 꼭 한 장(장수 ' + traitStat.cards + ' 명 표본) · 받을 인물 사건 — 장수 ' + traitStat.cover + ' 명 모두 · 장수마다 그 장수만의 사건 ' + traitStat.min + ' 개 이상 · 일화 있는 장수 ' + traitStat.withOwn + ' · 세 세계 서로 다르게)' +
   ' · 장수 ' + KEYS.length + ' × 세계 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' — 평균 ' + avg.toFixed(1) + '/8 · 무리 ' + traitN + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ') · 묶음 규칙 · 기록 · --check · 쓴 횟수 · 지시문(화풍 ' + Object.keys(forms).length + ' 꼴 — EVENT · ACTION · 사건 시선 · 분명한 표정 · 주변 반응 · 자유 설계 사건 종류 · 보통 컷 그대로)');

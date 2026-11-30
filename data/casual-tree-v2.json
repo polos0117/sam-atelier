@@ -35863,6 +35863,4680 @@
    ]
   },
   {
+   "key": "tr_loyal_umbrella",
+   "kind": "weather",
+   "ko": "소나기에 우산을 다 기울여 주고 혼자 흠뻑",
+   "en": "a sudden downpour has just broken — she is holding the whole umbrella over her companion, whose shoulder is just in the frame, while she herself is soaked from head to toe and smiling as if nothing were wrong",
+   "world": "passers-by hurrying past glance at her dripping sleeves",
+   "exprs": [
+    "calm",
+    "soft_smile",
+    "determined"
+   ],
+   "types": [
+    "t_loyal"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "weather": [
+    "",
+    "rain"
+   ]
+  },
+  {
+   "key": "tr_loyal_wait",
+   "kind": "stillness",
+   "ko": "꽃잎이 어깨에 쌓이도록 약속 자리에서 기다리기",
+   "en": "she has waited at the meeting spot so long that fallen petals have piled up on her shoulders and in her hair — and she has just looked up, brightening, as the one she was waiting for finally steps in at the edge of the frame",
+   "exprs": [
+    "soft_smile",
+    "relieved",
+    "gentle"
+   ],
+   "types": [
+    "t_loyal"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "weather": [
+    "",
+    "spring",
+    "autumn"
+   ]
+  },
+  {
+   "key": "tr_loyal_coat",
+   "kind": "encounter",
+   "ko": "조는 사람에게 겉옷을 덮어 주다 들키기",
+   "en": "her companion has dozed off at the table — she is gently draping her own outer coat over their shoulders, and they have just stirred and opened one eye, catching her at it",
+   "exprs": [
+    "gentle",
+    "flustered",
+    "soft_smile"
+   ],
+   "types": [
+    "t_loyal"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "table",
+    "chair"
+   ]
+  },
+  {
+   "key": "tr_loyal_shadow",
+   "kind": "mishap",
+   "ko": "그림자처럼 뒤따르다 멈춘 등에 코를 쿵",
+   "en": "she has been following so closely behind her companion that when they stop short she bumps straight into their back — she is stepping back rubbing her nose while they turn round laughing, only their shoulder in the frame",
+   "world": "people nearby hide their smiles",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "surprised"
+   ],
+   "types": [
+    "t_loyal"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "tr_temper_table",
+   "kind": "mishap",
+   "ko": "탁자를 쾅 치자 튀어 오른 그릇들",
+   "en": "she has just slammed her palm down on the table in a flash of temper — every bowl and cup on it has leapt into the air, and she is already wincing at her own stinging hand",
+   "world": "the others at the table freeze, chopsticks raised",
+   "exprs": [
+    "flustered",
+    "surprised",
+    "determined"
+   ],
+   "types": [
+    "t_temper"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_temper_lid",
+   "kind": "craft_fail",
+   "ko": "못 기다리고 연 솥뚜껑에 얼굴로 터진 김",
+   "en": "she could not wait a moment longer and has yanked the lid off the bubbling pot — a great cloud of steam has burst up into her face, her fringe puffing out, the lid held at arm's length",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "laughing"
+   ],
+   "types": [
+    "t_temper"
+   ],
+   "needs_any": [
+    "table",
+    "worktable"
+   ]
+  },
+  {
+   "key": "tr_temper_flower",
+   "kind": "encounter",
+   "ko": "버럭 한 뒤 고개를 돌린 채 내미는 꽃 한 송이",
+   "en": "a moment after losing her temper she is already back, red to the ears, holding out a single flower at arm's length as an apology while looking firmly the other way — the other person's hand is just reaching in to take it",
+   "exprs": [
+    "flustered",
+    "soft_smile",
+    "determined"
+   ],
+   "types": [
+    "t_temper"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "tr_careful_kit",
+   "kind": "encounter",
+   "ko": "끊어진 신 끈 — 주머니에서 바로 나온 바늘과 새 끈",
+   "en": "her friend's sandal strap has just snapped — before anyone else can react she has produced a needle, thread and a spare strap from her neatly packed pouch and is already kneeling to mend it",
+   "world": "the friend hops on one foot, amazed",
+   "exprs": [
+    "calm",
+    "focused",
+    "amused"
+   ],
+   "types": [
+    "t_careful"
+   ],
+   "needs": [
+    "floor"
+   ]
+  },
+  {
+   "key": "tr_careful_stones",
+   "kind": "challenge",
+   "ko": "디딤돌을 막대로 하나씩 두드려 보고 건너기",
+   "en": "she is tapping each stepping stone ahead with a long stick before trusting her weight to it, one careful step at a time, while her companions already on the far side wave at her impatiently",
+   "world": "her companions on the far side wave and laugh",
+   "exprs": [
+    "focused",
+    "calm",
+    "serious"
+   ],
+   "types": [
+    "t_careful"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ]
+  },
+  {
+   "key": "tr_careful_list",
+   "kind": "rush",
+   "ko": "다들 나갔는데 문간에서 목록을 끝까지 짚기",
+   "en": "everyone else is already out of the door, but she is standing in the doorway ticking off a long checklist item by item, the scroll unrolling all the way down to her feet",
+   "world": "the others outside tap their feet, waiting",
+   "exprs": [
+    "focused",
+    "serious",
+    "amused"
+   ],
+   "types": [
+    "t_careful"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "tr_careful_tower",
+   "kind": "challenge",
+   "ko": "흔들리는 나무 블록 탑에서 마지막 하나 빼기",
+   "en": "the tall tower of stacked wooden blocks is swaying — she is sliding one last block out with two fingertips, perfectly still, while everyone else at the table holds their breath",
+   "world": "the players around the table hold their breath",
+   "exprs": [
+    "focused",
+    "calm",
+    "determined"
+   ],
+   "types": [
+    "t_careful"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_filial_letter",
+   "kind": "discovery",
+   "ko": "집에서 온 편지에서 쏟아지는 말린 꽃",
+   "en": "she has just unfolded a letter from home and a little shower of pressed flowers tucked inside is spilling over her lap — she is laughing and trying to catch them, the letter pressed to her chest",
+   "exprs": [
+    "nostalgic",
+    "soft_smile",
+    "laughing"
+   ],
+   "types": [
+    "t_filial"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "tr_filial_parcels",
+   "kind": "rush",
+   "ko": "고향 갈 선물 보따리에 앞이 안 보이기",
+   "en": "she is setting off home with so many wrapped gifts for her family piled in her arms that she can barely see over them — one parcel is sliding off the top as she staggers",
+   "world": "a passer-by darts in to catch the falling parcel",
+   "exprs": [
+    "laughing",
+    "flustered",
+    "determined"
+   ],
+   "types": [
+    "t_filial"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "tr_filial_noodle",
+   "kind": "craft_fail",
+   "ko": "어머니 솜씨를 흉내 낸 국수가 한 덩어리로",
+   "en": "she has tried to make her mother's famous noodles from memory, and the whole batch has come out of the pot as one sticky lump dangling from her chopsticks",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "nostalgic"
+   ],
+   "types": [
+    "t_filial"
+   ],
+   "needs_any": [
+    "table",
+    "worktable"
+   ]
+  },
+  {
+   "key": "tr_bold_leap",
+   "kind": "challenge",
+   "ko": "다들 돌아갈 길을 찾는데 한달음에 개울 건너기",
+   "en": "while the others are still looking for a way round, she has taken a running leap across the wide stream and is landing on the far bank with both arms flung out",
+   "world": "the others on the near bank stare",
+   "exprs": [
+    "laughing",
+    "confident",
+    "determined"
+   ],
+   "types": [
+    "t_bold"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "deep_water",
+    "shallow_water"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "tr_bold_allin",
+   "kind": "challenge",
+   "ko": "남은 콩을 한 번에 전부 거는 손",
+   "en": "at the dice table she has just pushed her entire pile of counting beans into the middle in one sweep, and the dice are still tumbling as everyone leans in",
+   "world": "the players around the table lean in, gasping",
+   "exprs": [
+    "confident",
+    "smug",
+    "determined"
+   ],
+   "types": [
+    "t_bold"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_bold_volunteer",
+   "kind": "festival",
+   "ko": "아무도 안 나서는데 번쩍 든 손",
+   "en": "the performer has just asked for a volunteer and the whole crowd has gone quiet — she alone has shot her hand straight up and is already striding forward",
+   "world": "the crowd turns to look at her",
+   "exprs": [
+    "confident",
+    "laughing",
+    "playful"
+   ],
+   "types": [
+    "t_bold"
+   ],
+   "needs_any": [
+    "k_stage",
+    "k_public"
+   ]
+  },
+  {
+   "key": "tr_bold_pepper",
+   "kind": "challenge",
+   "ko": "가장 매운 고추를 한입에 — 눈물 그렁 엄지 척",
+   "en": "on a dare she has just popped the reddest, hottest pepper on the plate into her mouth in one go — her eyes are watering and her cheeks are going red, but she is holding up a triumphant thumb",
+   "world": "her friends across the table cover their mouths",
+   "exprs": [
+    "determined",
+    "laughing",
+    "proud"
+   ],
+   "types": [
+    "t_bold"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_terrain_shortcut",
+   "kind": "discovery",
+   "ko": "지도에 없는 샛길로 먼저 와 있기",
+   "en": "she has just stepped out of a hidden gap in the hedge right at the destination, brushing a leaf off her shoulder — the others are only now trudging round the long way, mouths open",
+   "world": "the others coming round the long way stop and stare",
+   "exprs": [
+    "smug",
+    "amused",
+    "confident"
+   ],
+   "types": [
+    "t_terrain"
+   ],
+   "needs": [
+    "sky"
+   ]
+  },
+  {
+   "key": "tr_terrain_sand",
+   "kind": "work_moment",
+   "ko": "모래에 손가락으로 그린 산과 물길",
+   "en": "she is crouched sketching the whole lie of the land in the sand with one finger — hills, river and paths — and the people gathered round are pointing from her drawing to the real hills behind",
+   "world": "the people around her compare the drawing with the hills",
+   "exprs": [
+    "focused",
+    "confident",
+    "calm"
+   ],
+   "types": [
+    "t_terrain"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ]
+  },
+  {
+   "key": "tr_terrain_moss",
+   "kind": "breakdown",
+   "ko": "갈림길에서 길 잃은 일행 — 이끼를 만져 보고 한쪽을 가리키기",
+   "en": "the whole group has stopped at a fork, lost, each pointing a different way — she has just pressed her palm to the moss on a tree trunk, glanced at the sky, and is pointing firmly in one direction",
+   "world": "the others lower their arms and follow her finger",
+   "exprs": [
+    "confident",
+    "calm",
+    "focused"
+   ],
+   "types": [
+    "t_terrain"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_nature"
+   ]
+  },
+  {
+   "key": "tr_frugal_patch",
+   "kind": "work_moment",
+   "ko": "화려한 잔치에서 해진 소매를 손수 깁기",
+   "en": "at the elegant gathering she is calmly stitching up a worn patch on her own sleeve with needle and thread, while the richly dressed guests around her stare",
+   "world": "the richly dressed guests stare at her needle",
+   "exprs": [
+    "calm",
+    "amused",
+    "serious"
+   ],
+   "types": [
+    "t_frugal"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "tr_frugal_moon",
+   "kind": "stillness",
+   "ko": "등잔을 끄고 창으로 든 달빛에 책 읽기",
+   "en": "she has just blown out the lamp to save the oil and is reading by the moonlight falling through the window, tilting the page up to catch it",
+   "exprs": [
+    "calm",
+    "focused",
+    "soft_smile"
+   ],
+   "types": [
+    "t_frugal"
+   ],
+   "needs_any": [
+    "window"
+   ],
+   "times": [
+    "",
+    "night",
+    "dusk",
+    "lamplight"
+   ]
+  },
+  {
+   "key": "tr_frugal_ricecake",
+   "kind": "encounter",
+   "ko": "값진 선물 상자는 밀어 두고 떡 하나만 받기",
+   "en": "a visitor has just presented her with a lavish jewelled box — she is gently pushing it back across the table with both hands and taking only the single plain rice cake from the side of the tray",
+   "world": "the visitor blinks at the returned box",
+   "exprs": [
+    "calm",
+    "soft_smile",
+    "serious"
+   ],
+   "types": [
+    "t_frugal"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_blunt_portrait",
+   "kind": "encounter",
+   "ko": "거리 화가가 그려 준 초상에 솔직한 한마디",
+   "en": "a street painter has just proudly turned his portrait of her round — she is pointing straight at it and shaking her head, telling him frankly what is wrong, while he clutches his brush in dismay",
+   "world": "the onlookers behind the painter stifle their laughter",
+   "exprs": [
+    "serious",
+    "amused",
+    "candid"
+   ],
+   "types": [
+    "t_blunt"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "tr_blunt_hat",
+   "kind": "festival",
+   "ko": "행렬의 우스꽝스러운 큰 모자를 혼자 가리키며 웃기",
+   "en": "she is the only one in the crowd pointing at the grand procession's ridiculous towering hat and saying out loud what everyone is thinking — the people around her clap their hands over their mouths",
+   "world": "the people around her clap hands over their mouths",
+   "exprs": [
+    "candid",
+    "amused",
+    "laughing"
+   ],
+   "types": [
+    "t_blunt"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "tr_blunt_tea",
+   "kind": "mishap",
+   "ko": "주인이 자랑한 차를 한 모금 — 숨김없이 찡그리기",
+   "en": "she has just taken a sip of the host's proud new tea and her face is screwing up in honest dismay — she is already setting the cup down and pushing it away, while the host's hand freezes mid-pour",
+   "exprs": [
+    "candid",
+    "serious",
+    "flustered"
+   ],
+   "types": [
+    "t_blunt"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_sly_cups",
+   "kind": "prank",
+   "ko": "세 그릇 구슬 놀이 — 들춰 보니 빈 그릇",
+   "en": "she is running the three-cup game at a table, her hands moving too fast to follow — the onlooker has just lifted a cup and found it empty, while she holds the bead up between two fingers behind her back",
+   "world": "the onlookers groan and laugh",
+   "exprs": [
+    "mischievous",
+    "smug",
+    "amused"
+   ],
+   "types": [
+    "t_sly"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_sly_decoy",
+   "kind": "prank",
+   "ko": "다들 엉뚱한 바구니로 몰려간 사이 진짜를 들고 빠지기",
+   "en": "everyone has just rushed toward the basket she pointed at — and she is slipping quietly the other way with the real prize tucked under her arm, glancing back with a sly smile",
+   "world": "the crowd mobs the wrong basket behind her",
+   "exprs": [
+    "mischievous",
+    "smug",
+    "amused"
+   ],
+   "types": [
+    "t_sly"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "tr_sly_note",
+   "kind": "prank",
+   "ko": "지나가는 소매에 쪽지를 넣고 천장 보며 시치미",
+   "en": "she has just slipped a folded note into someone's sleeve as they walked past and is now gazing innocently up at the ceiling, hands folded, while the note's corner peeks out of their cuff",
+   "exprs": [
+    "mischievous",
+    "calm",
+    "amused"
+   ],
+   "types": [
+    "t_sly"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "tr_sly_seeker",
+   "kind": "prank",
+   "ko": "술래 바로 등 뒤에 붙어 서서 같이 돌기",
+   "en": "in the game of hide-and-seek she is standing calmly right behind the seeker, turning whenever they turn so they never see her, one finger raised to her lips toward the friends watching",
+   "world": "the friends watching shake with silent laughter",
+   "exprs": [
+    "mischievous",
+    "amused",
+    "playful"
+   ],
+   "types": [
+    "t_sly"
+   ],
+   "needs": [
+    "sky"
+   ]
+  },
+  {
+   "key": "tr_guard_door",
+   "kind": "challenge",
+   "ko": "몰려드는 인파를 문간에서 두 팔로 막기",
+   "en": "the doors have just opened on the big sale and a crowd is surging in — she has planted herself across the doorway with both arms out, holding the whole rush back so the old lady behind her can get through first",
+   "world": "the crowd presses at the doorway",
+   "exprs": [
+    "determined",
+    "confident",
+    "calm"
+   ],
+   "types": [
+    "t_guard"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "tr_guard_cakes",
+   "kind": "prank",
+   "ko": "마지막 과자 접시를 쳐다보지도 않고 지키기",
+   "en": "she is standing guard over the last plate of cakes, one arm outstretched to block the hands sneaking in from every side of the frame, without even looking at them",
+   "world": "the sneaking hands freeze",
+   "exprs": [
+    "smug",
+    "calm",
+    "amused"
+   ],
+   "types": [
+    "t_guard"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_guard_sandwall",
+   "kind": "challenge",
+   "ko": "밀려오는 물결에서 모래성 지키기",
+   "en": "a big wave is rushing up toward the sandcastle — she has thrown herself down and is scooping up a wall of sand with both arms to hold it back, foam already at her elbows",
+   "world": "her friends cheer her on from the side",
+   "exprs": [
+    "determined",
+    "laughing",
+    "surprised"
+   ],
+   "types": [
+    "t_guard"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ],
+   "needs_any": [
+    "shallow_water",
+    "deep_water"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "tr_guard_dawn",
+   "kind": "stillness",
+   "ko": "밤새 지킨 문 앞에서 새벽을 맞기",
+   "en": "dawn light is breaking and she is still standing perfectly upright at the door she promised to watch all night, dew on her shoulders — the sleepy household has just opened it and found her there",
+   "world": "the sleepy household peeks out",
+   "exprs": [
+    "calm",
+    "determined",
+    "proud"
+   ],
+   "types": [
+    "t_guard"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ],
+   "times": [
+    "",
+    "dawn",
+    "morning"
+   ]
+  },
+  {
+   "key": "tr_heir_portrait",
+   "kind": "prank",
+   "ko": "조상 초상화 앞에서 똑같은 자세 흉내",
+   "en": "she is standing in front of a grand ancestral portrait copying its stern pose exactly, chin up and one hand on her hip, while her friends compare the two and burst out laughing",
+   "world": "her friends compare her with the portrait, laughing",
+   "exprs": [
+    "smug",
+    "playful",
+    "proud"
+   ],
+   "types": [
+    "t_heir"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "wall"
+   ]
+  },
+  {
+   "key": "tr_heir_seal",
+   "kind": "mishap",
+   "ko": "집안 도장을 거창하게 찍었는데 거꾸로",
+   "en": "she has just pressed the heavy family seal onto an important document with great ceremony — and lifted it to find the stamp printed upside down",
+   "world": "the attendant beside her covers a smile",
+   "exprs": [
+    "flustered",
+    "surprised",
+    "laughing"
+   ],
+   "types": [
+    "t_heir"
+   ],
+   "needs_any": [
+    "table",
+    "worktable"
+   ]
+  },
+  {
+   "key": "tr_heir_sleeves",
+   "kind": "mishap",
+   "ko": "물려받은 예복 소매에 손이 안 나와 흔드는 인사",
+   "en": "she is trying to wave in her inherited ceremonial robe, but the sleeves are so long that her hands are lost somewhere inside them, the empty cuffs flapping",
+   "world": "the people she is greeting wave back, grinning",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "playful"
+   ],
+   "types": [
+    "t_heir"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "tr_heir_likeness",
+   "kind": "discovery",
+   "ko": "옛 초상과 나란히 대 보니 꼭 닮은 얼굴",
+   "en": "an old servant has just held up a small painting of her parent at her age beside her face — she is caught mid-blink while everyone in the room gasps at how alike they are",
+   "world": "everyone in the room gasps",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "soft_smile"
+   ],
+   "types": [
+    "t_heir"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "tr_drill_shoes",
+   "kind": "work_moment",
+   "ko": "문간 신발을 자로 잰 듯 한 줄로",
+   "en": "she has just lined up every pair of shoes at the doorway into one perfectly straight row, toes exactly level, and is nudging the last one into place with a fingertip",
+   "world": "the friends coming in hesitate to break the line",
+   "exprs": [
+    "focused",
+    "serious",
+    "proud"
+   ],
+   "types": [
+    "t_drill"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "tr_drill_whistle",
+   "kind": "challenge",
+   "ko": "호루라기 한 번에 반듯해진 줄",
+   "en": "she has given one sharp blast on her whistle and the jostling crowd waiting to board has snapped instantly into a neat straight queue",
+   "world": "the crowd stands to attention, startled",
+   "exprs": [
+    "confident",
+    "serious",
+    "smug"
+   ],
+   "types": [
+    "t_drill"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "tr_drill_blanket",
+   "kind": "work_moment",
+   "ko": "각 잡은 이불을 자로 재 보기",
+   "en": "she has just folded her blanket into a block so sharp and square that she is checking its edge with a ruler, deeply satisfied",
+   "exprs": [
+    "focused",
+    "proud",
+    "serious"
+   ],
+   "types": [
+    "t_drill"
+   ],
+   "needs_any": [
+    "lie"
+   ]
+  },
+  {
+   "key": "tr_vanguard_gate",
+   "kind": "rush",
+   "ko": "문이 열리자마자 맨 앞으로 뛰어들기",
+   "en": "the gates of the fair have only just swung open and she is already the first one through, sprinting ahead with her hair streaming while the crowd is still behind the line",
+   "world": "the crowd behind her is only starting to move",
+   "exprs": [
+    "laughing",
+    "determined",
+    "confident"
+   ],
+   "types": [
+    "t_vanguard"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "tr_vanguard_plunge",
+   "kind": "challenge",
+   "ko": "다들 망설이는 찬물에 제일 먼저",
+   "en": "everyone is hesitating at the edge of the cold water — she has already charged in first with a whoop, spray flying up around her knees",
+   "world": "the others at the edge shriek and laugh",
+   "exprs": [
+    "laughing",
+    "determined",
+    "surprised"
+   ],
+   "types": [
+    "t_vanguard"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "deep_water",
+    "shallow_water"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "tr_vanguard_dish",
+   "kind": "discovery",
+   "ko": "낯선 새 요리에 첫 젓가락",
+   "en": "the strange new dish has just been set down and everyone is eyeing it warily — she has reached in first with her chopsticks and is already chewing, eyebrows rising",
+   "world": "the others at the table watch her face",
+   "exprs": [
+    "curious",
+    "determined",
+    "surprised"
+   ],
+   "types": [
+    "t_vanguard"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_outlaw_pickpocket",
+   "kind": "challenge",
+   "ko": "쳐다보지도 않고 손가락 둘로 잡은 소매치기 손목",
+   "en": "a pickpocket's hand has just slipped toward a stallholder's purse — she has caught the wrist between two fingers without even turning her head, still chatting away",
+   "world": "the stallholder only now notices",
+   "exprs": [
+    "calm",
+    "smug",
+    "amused"
+   ],
+   "types": [
+    "t_outlaw"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "tr_outlaw_kite",
+   "kind": "challenge",
+   "ko": "지붕에 걸린 연을 두 번 디딤에 처마로 뛰어올라 떼기",
+   "en": "a kite has snagged on the rooftop — she has vaulted up onto the eaves in two bounds and is plucking it free, the paper snapping in the wind",
+   "world": "the kite's owner below claps",
+   "exprs": [
+    "confident",
+    "laughing",
+    "playful"
+   ],
+   "types": [
+    "t_outlaw"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "tr_outlaw_toast",
+   "kind": "celebration",
+   "ko": "길가 주막에서 처음 만난 사이와 팔을 엇걸어 건배",
+   "en": "she has only just met a stranger at the roadside inn and they are already crossing arms to drink as sworn friends, cups clinking, both laughing",
+   "world": "the innkeeper laughs and pours more",
+   "exprs": [
+    "laughing",
+    "confident",
+    "playful"
+   ],
+   "types": [
+    "t_outlaw"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_yellow_scarf",
+   "kind": "weather",
+   "ko": "바람에 날아간 노란 두건을 다 같이 쫓기",
+   "en": "a gust has whipped her yellow headscarf off and sent it sailing — she and a whole crowd of yellow-scarved friends are chasing after it with their arms outstretched",
+   "exprs": [
+    "laughing",
+    "surprised",
+    "determined"
+   ],
+   "types": [
+    "t_yellow"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "tr_yellow_harvest",
+   "kind": "seasonal",
+   "ko": "누런 들판 가을걷이 — 머리 위로 든 볏단",
+   "en": "at the harvest she is hoisting an armful of golden grain stalks over her head, her yellow scarf matching the whole field, as the other harvesters cheer",
+   "world": "the other harvesters cheer",
+   "exprs": [
+    "laughing",
+    "proud",
+    "gentle"
+   ],
+   "types": [
+    "t_yellow"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_nature"
+   ],
+   "weather": [
+    "",
+    "autumn"
+   ]
+  },
+  {
+   "key": "tr_yellow_charm",
+   "kind": "prank",
+   "ko": "이마에 붙인 노란 부적에 딸꾹질이 뚝",
+   "en": "she has just stuck a yellow paper charm on her hiccuping friend's forehead — and the hiccups have stopped dead, her friend's eyes crossing up at the paper",
+   "exprs": [
+    "smug",
+    "amused",
+    "mischievous"
+   ],
+   "types": [
+    "t_yellow"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "tr_matron_keys",
+   "kind": "work_moment",
+   "ko": "잠긴 곳간 앞 — 열쇠 꾸러미에서 단번에",
+   "en": "the whole household is stuck at a locked storeroom — she has pulled out her huge ring of keys and picked out the right one in a single try without even looking",
+   "world": "the household gathered behind her sighs with relief",
+   "exprs": [
+    "calm",
+    "confident",
+    "smug"
+   ],
+   "types": [
+    "t_matron"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "tr_matron_seats",
+   "kind": "celebration",
+   "ko": "한 자리를 두고 다투는 손님을 손짓 하나로 정리",
+   "en": "two guests have both reached for the same seat at the banquet — she has stepped between them and with one gentle gesture sent each to a better place, both bowing to her",
+   "world": "the other guests nod in admiration",
+   "exprs": [
+    "calm",
+    "gentle",
+    "confident"
+   ],
+   "types": [
+    "t_matron"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_matron_pour",
+   "kind": "stillness",
+   "ko": "소란 한가운데 흔들림 없이 차 따르기",
+   "en": "the room around her is in an uproar of shouting and rushing — she is pouring tea with a perfectly steady hand, not a drop spilled, and one by one the others are falling quiet to watch her",
+   "world": "the noisy room falls quiet around her",
+   "exprs": [
+    "calm",
+    "serious",
+    "gentle"
+   ],
+   "types": [
+    "t_matron"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_envoy_bow",
+   "kind": "mishap",
+   "ko": "깊이 인사하다 이마끼리 쿵",
+   "en": "she and the visiting envoy have bowed deeply at exactly the same moment and bumped foreheads — both are clutching their brows and starting to laugh",
+   "world": "the attendants on both sides gasp, then grin",
+   "exprs": [
+    "laughing",
+    "flustered",
+    "surprised"
+   ],
+   "types": [
+    "t_envoy"
+   ],
+   "needs": [
+    "floor"
+   ]
+  },
+  {
+   "key": "tr_envoy_gifts",
+   "kind": "celebration",
+   "ko": "서로 풀어 본 선물이 똑같은 것",
+   "en": "she and her counterpart have just unwrapped each other's gifts and found they brought exactly the same thing — she is holding up her box beside theirs, laughing",
+   "world": "the attendants look from one gift to the other",
+   "exprs": [
+    "laughing",
+    "surprised",
+    "amused"
+   ],
+   "types": [
+    "t_envoy"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_envoy_mime",
+   "kind": "challenge",
+   "ko": "말이 안 통하는 나그네에게 몸짓으로 길 알려 주기",
+   "en": "a foreign traveller is asking the way with gestures — she is miming the route back with big sweeping arm movements, and the traveller has just lit up with understanding",
+   "world": "the traveller nods eagerly",
+   "exprs": [
+    "laughing",
+    "playful",
+    "confident"
+   ],
+   "types": [
+    "t_envoy"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "tr_ledger_abacus",
+   "kind": "challenge",
+   "ko": "셈 겨루기 — 주판 마지막 알을 탁",
+   "en": "in the counting race she is flicking the beads of her abacus faster than the eye can follow — and has just snapped the last bead home while her rival is still halfway down the column",
+   "world": "the onlookers gasp",
+   "exprs": [
+    "focused",
+    "confident",
+    "smug"
+   ],
+   "types": [
+    "t_ledger"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_ledger_coin",
+   "kind": "discovery",
+   "ko": "장부에서 빈 한 푼 — 마룻바닥 틈에서 반짝",
+   "en": "she has been hunting all evening for the one coin missing from the accounts — and has just spotted it glinting in a crack between the floorboards, pointing at it in triumph",
+   "exprs": [
+    "relieved",
+    "laughing",
+    "surprised"
+   ],
+   "types": [
+    "t_ledger"
+   ],
+   "needs": [
+    "indoor",
+    "floor"
+   ]
+  },
+  {
+   "key": "tr_ledger_tower",
+   "kind": "mishap",
+   "ko": "선반으로 나르던 장부 탑 윗부분이 미끄러지기",
+   "en": "she is carrying a teetering tower of ledgers up to the shelf and the top half has just started sliding off sideways — she is leaning the other way to save it",
+   "exprs": [
+    "flustered",
+    "determined",
+    "surprised"
+   ],
+   "types": [
+    "t_ledger"
+   ],
+   "needs_any": [
+    "shelf_high",
+    "k_public"
+   ]
+  },
+  {
+   "key": "tr_west_dust",
+   "kind": "weather",
+   "ko": "모래바람 속을 목도리로 얼굴을 감싸고 태연히",
+   "en": "a sudden gust of dust and sand has swept down the road — she has calmly pulled her scarf up over her nose and is striding straight into it, while everyone else turns their back",
+   "world": "everyone else turns away, shielding their eyes",
+   "exprs": [
+    "calm",
+    "confident",
+    "determined"
+   ],
+   "types": [
+    "t_west"
+   ],
+   "needs": [
+    "sky"
+   ]
+  },
+  {
+   "key": "tr_west_lamb",
+   "kind": "celebration",
+   "ko": "통째로 구운 양 다리를 썰어 접시마다 던져 주기",
+   "en": "she is carving a whole roasted leg of lamb at the table with a short knife and tossing slices onto everyone's plates, her fingers shining",
+   "world": "the guests hold up their plates, cheering",
+   "exprs": [
+    "laughing",
+    "proud",
+    "gentle"
+   ],
+   "types": [
+    "t_west"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_west_lasso",
+   "kind": "challenge",
+   "ko": "달아나는 염소 뿔에 올가미를 한 번에",
+   "en": "a runaway goat is bolting across the yard — she has whirled a rope loop overhead and just dropped it neatly over its horns",
+   "world": "the goat's owner stops running and cheers",
+   "exprs": [
+    "confident",
+    "laughing",
+    "focused"
+   ],
+   "types": [
+    "t_west"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "tr_proud_chest",
+   "kind": "mishap",
+   "ko": "도움을 다 마다하고 든 큰 궤짝에 무릎이 휘청",
+   "en": "she has waved away every offer of help and is carrying the enormous chest all by herself, chin high, though her knees are just starting to buckle",
+   "world": "the helpers she refused hover, hands out",
+   "exprs": [
+    "proud",
+    "determined",
+    "flustered"
+   ],
+   "types": [
+    "t_proud"
+   ],
+   "needs": [
+    "floor"
+   ]
+  },
+  {
+   "key": "tr_proud_ribbon",
+   "kind": "festival",
+   "ko": "이등 리본을 받아 굳은 미소로 일등의 등을 보기",
+   "en": "she has just been handed the second-place ribbon and is holding it at arm's length with a frozen smile, staring at the first-place winner's back",
+   "world": "the crowd applauds the winner",
+   "exprs": [
+    "proud",
+    "determined",
+    "flustered"
+   ],
+   "types": [
+    "t_proud"
+   ],
+   "needs_any": [
+    "k_stage",
+    "k_public"
+   ]
+  },
+  {
+   "key": "tr_proud_rematch",
+   "kind": "challenge",
+   "ko": "지자마자 돌을 쓸어 담고 한 판 더",
+   "en": "she has just lost the game of go and is already sweeping the stones back into the bowls and demanding another round, one finger raised, while her opponent laughs",
+   "world": "her opponent leans back laughing",
+   "exprs": [
+    "determined",
+    "proud",
+    "flustered"
+   ],
+   "types": [
+    "t_proud"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_proud_upright",
+   "kind": "festival",
+   "ko": "모두 고개 숙인 길가에 혼자 꼿꼿",
+   "en": "everyone along the road has bowed low as the grand procession passes — she alone is standing straight with her arms folded, and the passing dignitary has just turned to look at her",
+   "world": "the bowing crowd peeks up at her",
+   "exprs": [
+    "proud",
+    "calm",
+    "confident"
+   ],
+   "types": [
+    "t_proud"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "tr_survivor_rope",
+   "kind": "prank",
+   "ko": "지는 쪽 줄을 슬쩍 놓고 이기는 쪽 끝으로",
+   "en": "in the tug-of-war her side is losing — she has quietly let go and is slipping over to grab the rope at the back of the winning team, whistling innocently",
+   "world": "her old teammates shout in outrage",
+   "exprs": [
+    "mischievous",
+    "amused",
+    "smug"
+   ],
+   "types": [
+    "t_survivor"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ]
+  },
+  {
+   "key": "tr_survivor_banners",
+   "kind": "festival",
+   "ko": "두 편 응원기를 양손에 다 들고 있다 들키기",
+   "en": "at the match she is caught waving both teams' banners at once, one in each hand — both sets of supporters have just turned to stare at her",
+   "world": "both sides of supporters turn to stare",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "amused"
+   ],
+   "types": [
+    "t_survivor"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "tr_survivor_landing",
+   "kind": "mishap",
+   "ko": "담 끝에서 미끄러졌는데 고양이처럼 착지",
+   "en": "she has just slipped off the top of the wall — and landed on her feet like a cat, arms out and perfectly balanced, as the onlookers gasp and then start to clap",
+   "world": "the onlookers gasp, then clap",
+   "exprs": [
+    "relieved",
+    "smug",
+    "surprised"
+   ],
+   "types": [
+    "t_survivor"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "edge"
+   ]
+  },
+  {
+   "key": "tr_timid_cat",
+   "kind": "mishap",
+   "ko": "고양이 한 마리에 의자 위로 펄쩍",
+   "en": "a small cat has just strolled in and she has leapt up onto her chair with a squeak, clutching her skirts, while the cat sits down and calmly washes its paw",
+   "world": "her friends double over laughing",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "laughing"
+   ],
+   "types": [
+    "t_timid"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "table",
+    "chair"
+   ]
+  },
+  {
+   "key": "tr_timid_door",
+   "kind": "encounter",
+   "ko": "뒤에서 열린 문에 깜짝 — 쟁반 든 친구였을 뿐",
+   "en": "someone has just pushed open the door behind her and she has jumped a foot in the air, her tea flying up out of the cup — it is only a friend carrying a tray of snacks",
+   "world": "the friend with the tray bursts out laughing",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "relieved"
+   ],
+   "types": [
+    "t_timid"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "tr_timid_menu",
+   "kind": "challenge",
+   "ko": "두 요리 사이에서 끝내 못 고르기",
+   "en": "the server has been waiting for ages and she is still torn between two dishes, holding a menu card in each hand and looking from one to the other in agony",
+   "world": "the server taps a foot, smiling",
+   "exprs": [
+    "pensive",
+    "flustered",
+    "curious"
+   ],
+   "types": [
+    "t_timid"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_stingy_coin",
+   "kind": "discovery",
+   "ko": "굴러가는 동전 하나에 누구보다 빠르게",
+   "en": "a single coin has just rolled out across the floor — she has dived after it faster than anyone and is pinning it under one finger, grinning up at the others",
+   "world": "the others stare at her, astonished",
+   "exprs": [
+    "smug",
+    "laughing",
+    "determined"
+   ],
+   "types": [
+    "t_stingy"
+   ],
+   "needs": [
+    "floor"
+   ]
+  },
+  {
+   "key": "tr_stingy_haggle",
+   "kind": "challenge",
+   "ko": "한 푼까지 깎아 장수가 두 손 들기",
+   "en": "she has haggled the stallholder down so far that he is throwing up his hands in surrender, and she is counting the coins into his palm one by one, very slowly",
+   "world": "the neighbouring stallholders shake their heads, grinning",
+   "exprs": [
+    "smug",
+    "focused",
+    "amused"
+   ],
+   "types": [
+    "t_stingy"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "tr_stingy_pockets",
+   "kind": "prank",
+   "ko": "한턱낼 차례에 주머니를 다 두드리는 연기",
+   "en": "it is her turn to pay and she is patting every pocket with a great show of surprise, while her friends, arms folded, have clearly seen this act before",
+   "world": "her friends exchange knowing looks",
+   "exprs": [
+    "flustered",
+    "mischievous",
+    "amused"
+   ],
+   "types": [
+    "t_stingy"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_hermit_queue",
+   "kind": "discovery",
+   "ko": "물 길러 문을 열자 줄 서 있는 손님들",
+   "en": "she has just opened the door of her little thatched hut to fetch water and found a long line of visitors waiting outside with gifts — she is already easing the door half shut again, startled",
+   "world": "the visitors at the front bow hopefully",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "amused"
+   ],
+   "types": [
+    "t_hermit"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "tr_hermit_birds",
+   "kind": "stillness",
+   "ko": "가만히 차를 마시는데 어깨와 찻잔에 앉은 새",
+   "en": "she has been sitting so still with her tea that a pair of little birds have landed on her shoulder and the rim of her cup — she is holding her breath, eyes sliding sideways toward them",
+   "exprs": [
+    "calm",
+    "soft_smile",
+    "surprised"
+   ],
+   "types": [
+    "t_hermit"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "edge",
+    "chair",
+    "table"
+   ]
+  },
+  {
+   "key": "tr_hermit_snow",
+   "kind": "weather",
+   "ko": "아침에 문을 여니 문턱까지 쌓인 눈",
+   "en": "she has opened her door in the morning to find snow piled right up to the top of the doorway — she is staring at the white wall, then starting to laugh and dig through it with a ladle",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "amused"
+   ],
+   "types": [
+    "t_hermit"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ],
+   "weather": [
+    "",
+    "snow",
+    "night_snow"
+   ]
+  },
+  {
+   "key": "tr_young_tiptoe",
+   "kind": "work_moment",
+   "ko": "어른들 지도판에 끼려고 발끝으로 서기",
+   "en": "at the elders' meeting table she is standing on tiptoe and craning over their shoulders to see the big map everyone is bent over, one hand on someone's arm for balance",
+   "world": "the elders glance back at her, amused",
+   "exprs": [
+    "curious",
+    "determined",
+    "playful"
+   ],
+   "types": [
+    "t_young"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_young_stairs",
+   "kind": "rush",
+   "ko": "계단을 두 칸씩 뛰어올라 위에서 손 흔들기",
+   "en": "she has bounded up the steps two at a time, overtaking everyone, and has just turned at the top to wave down at her panting elders",
+   "world": "her elders below stop to catch their breath",
+   "exprs": [
+    "laughing",
+    "playful",
+    "confident"
+   ],
+   "types": [
+    "t_young"
+   ],
+   "needs_any": [
+    "stairs"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "tr_young_praise",
+   "kind": "celebration",
+   "ko": "처음 받은 칭찬에 귀까지 빨개지기",
+   "en": "a veteran has just clapped her on the shoulder in praise — she is going red to the ears, trying hard to look composed and failing, her hands fidgeting with her sleeve",
+   "world": "the onlookers smile knowingly",
+   "exprs": [
+    "flustered",
+    "proud",
+    "soft_smile"
+   ],
+   "types": [
+    "t_young"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "tr_showoff_juggle",
+   "kind": "challenge",
+   "ko": "귤 다섯 개 저글링 — 셋까지만",
+   "en": "she announced she could juggle five oranges and has managed three — the other two are bouncing off her head and shoulder as the audience bursts out laughing",
+   "world": "the audience bursts out laughing",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "surprised"
+   ],
+   "types": [
+    "t_showoff"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "tr_showoff_fish",
+   "kind": "mishap",
+   "ko": "잡은 물고기 크기를 팔로 키우다 옆 사람 잔을 치기",
+   "en": "telling the story of the fish she caught, she has stretched her arms wider and wider — and has just knocked the cup clean out of the hand of the person beside her",
+   "world": "the listeners burst out laughing",
+   "exprs": [
+    "laughing",
+    "flustered",
+    "playful"
+   ],
+   "types": [
+    "t_showoff"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_showoff_banner",
+   "kind": "festival",
+   "ko": "제 이름을 쓴 커다란 깃발을 들고 입장",
+   "en": "she is marching into the festival grounds holding up a huge banner painted with her own name, chin high, while the crowd parts and stares",
+   "world": "the crowd parts, staring",
+   "exprs": [
+    "proud",
+    "confident",
+    "smug"
+   ],
+   "types": [
+    "t_showoff"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "tr_wine_moon",
+   "kind": "stillness",
+   "ko": "잔에 뜬 보름달을 마실까 말까",
+   "en": "she has lifted her cup to drink and just noticed the full moon floating in the wine — she is holding very still, the cup at her lips, smiling down at it",
+   "exprs": [
+    "soft_smile",
+    "calm",
+    "amused"
+   ],
+   "types": [
+    "t_wine"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "times": [
+    "",
+    "night",
+    "lamplight",
+    "dusk"
+   ]
+  },
+  {
+   "key": "tr_poem_reply",
+   "kind": "discovery",
+   "ko": "벽에 써 둔 반쪽 시 아래 누군가 이어 쓴 끝 구절",
+   "en": "she has just come back to the wall where she brushed a half-finished poem yesterday and found that someone has written the perfect closing lines beneath it in a different hand",
+   "exprs": [
+    "surprised",
+    "curious",
+    "soft_smile"
+   ],
+   "types": [
+    "t_poetry"
+   ],
+   "needs_any": [
+    "wall"
+   ]
+  },
+  {
+   "key": "tr_music_bowls",
+   "kind": "weather",
+   "ko": "처마 빗소리에 맞춰 물그릇을 두드리는 노래",
+   "en": "rain has just begun drumming on the eaves and she is tapping out a tune on a row of bowls filled with different amounts of water, matching the rhythm of the drops",
+   "exprs": [
+    "focused",
+    "playful",
+    "soft_smile"
+   ],
+   "types": [
+    "t_music"
+   ],
+   "needs_any": [
+    "table",
+    "worktable"
+   ],
+   "weather": [
+    "",
+    "rain"
+   ]
+  },
+  {
+   "key": "tr_dance_pull",
+   "kind": "festival",
+   "ko": "쭈뼛대는 친구를 끌어내 두 손 잡고 빙글",
+   "en": "the drum has started and she has pulled a hesitant friend out onto the floor, spinning them round by both hands until their sleeves fly",
+   "world": "the onlookers clap along",
+   "exprs": [
+    "laughing",
+    "playful",
+    "confident"
+   ],
+   "types": [
+    "t_dance"
+   ],
+   "needs": [
+    "floor"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "tr_healer_plum",
+   "kind": "work_moment",
+   "ko": "쓴 약을 먹이자마자 입에 넣어 주는 매실 사탕",
+   "en": "she has just handed a steaming bitter brew to her grimacing patient and is popping a candied plum into their mouth straight after it",
+   "world": "the patient's grimace melts into a grin",
+   "exprs": [
+    "gentle",
+    "amused",
+    "soft_smile"
+   ],
+   "types": [
+    "t_healer"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "tr_brush_sign",
+   "kind": "work_moment",
+   "ko": "빈 간판에 한 획으로 가게 이름",
+   "en": "a shopkeeper has just unrolled a blank signboard before her — she has swept the shop's name across it in one bold stroke, and the gathered neighbours are already applauding",
+   "world": "the neighbours applaud",
+   "exprs": [
+    "confident",
+    "focused",
+    "proud"
+   ],
+   "types": [
+    "t_brush"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "tr_book_shower",
+   "kind": "weather",
+   "ko": "소나기 속 책을 품에 안고 저만 젖기",
+   "en": "a sudden shower has just broken — she is hunched over hugging her books to her chest under her sleeves and running, letting herself get soaked to keep them dry",
+   "world": "others dash for the eaves",
+   "exprs": [
+    "determined",
+    "flustered",
+    "laughing"
+   ],
+   "types": [
+    "t_books"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "weather": [
+    "",
+    "rain"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "tr_river_skip",
+   "kind": "challenge",
+   "ko": "강 저 멀리까지 튀어 가는 물수제비",
+   "en": "she has just skipped a flat stone across the river and it is still bouncing far out, ripples trailing behind it — the friends beside her are counting on their fingers",
+   "world": "the friends beside her count the bounces",
+   "exprs": [
+    "smug",
+    "confident",
+    "laughing"
+   ],
+   "types": [
+    "t_river"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "deep_water",
+    "shallow_water"
+   ]
+  },
+  {
+   "key": "tr_strong_lid",
+   "kind": "work_moment",
+   "ko": "아무도 못 연 뚜껑을 손가락 둘로",
+   "en": "everyone has failed to open the stuck jar lid — she has just twisted it off with two fingers, absently, while still talking",
+   "world": "the others stare at the open jar",
+   "exprs": [
+    "calm",
+    "amused",
+    "smug"
+   ],
+   "types": [
+    "t_strong"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_maker_fan",
+   "kind": "craft_fail",
+   "ko": "손수 만든 바람 장치가 너무 세서 방 안 종이가 다 날아오르기",
+   "en": "she has just set her hand-cranked wooden fan contraption spinning — and the gust is so strong that every sheet of paper in the room is flying up around her",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "proud"
+   ],
+   "types": [
+    "t_maker"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "tr_generous_purse",
+   "kind": "encounter",
+   "ko": "거리 악사의 깔개에 지갑을 통째로 털고 가기",
+   "en": "she has just tipped her whole purse out onto the street musician's mat and is walking on, while the musician stares after her at the heap of coins",
+   "world": "the musician stops playing and stares",
+   "exprs": [
+    "soft_smile",
+    "calm",
+    "gentle"
+   ],
+   "types": [
+    "t_generous"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "tr_wit_pun",
+   "kind": "prank",
+   "ko": "못 들어 줄 말장난에 다들 얼굴을 감싸기",
+   "en": "she has just told a pun so terrible that the whole table is groaning and covering their faces, while she sits back looking extremely pleased with herself",
+   "world": "the whole table groans",
+   "exprs": [
+    "smug",
+    "laughing",
+    "amused"
+   ],
+   "types": [
+    "t_wit"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_veteran_flex",
+   "kind": "challenge",
+   "ko": "흰머리를 가리키는 젊은이에게 걷어붙인 팔뚝",
+   "en": "a youngster has just pointed at the silver streaks in her hair — she is laughing and flexing one arm at them, her sleeve rolled up",
+   "world": "the youngsters gape, then grin",
+   "exprs": [
+    "laughing",
+    "confident",
+    "proud"
+   ],
+   "types": [
+    "t_veteran"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "tr_veteran_tale",
+   "kind": "stillness",
+   "ko": "옛이야기에 숨죽인 젊은이들 — 젓가락도 멈추고",
+   "en": "she is telling a story from her younger days and the whole circle of youngsters around her has gone silent, leaning in, one forgetting to chew",
+   "world": "the listeners lean in, spellbound",
+   "exprs": [
+    "calm",
+    "nostalgic",
+    "proud"
+   ],
+   "types": [
+    "t_veteran"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "tr_prodigy_elders",
+   "kind": "challenge",
+   "ko": "어른 학자들이 못 푼 물음에 막내가 답하기",
+   "en": "she has just answered the question that stumped the whole room of grey-haired scholars, and every one of them has turned to stare at her, the youngest there by far",
+   "world": "the scholars turn to stare",
+   "exprs": [
+    "calm",
+    "proud",
+    "confident"
+   ],
+   "types": [
+    "t_prodigy"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "tr_prodigy_beans",
+   "kind": "discovery",
+   "ko": "항아리 콩 수를 한눈에 맞히기",
+   "en": "she has just glanced at the jar of beans and named the exact number — the stallholder who spent all morning counting them drops his tally stick in astonishment",
+   "world": "the stallholder drops his tally",
+   "exprs": [
+    "smug",
+    "confident",
+    "amused"
+   ],
+   "types": [
+    "t_prodigy"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "tr_beauty_fish",
+   "kind": "discovery",
+   "ko": "연못을 들여다보자 물 위로 몰려든 물고기",
+   "en": "she has leaned over the pond to look in and every fish in it has darted up to the surface to gaze at her, mouths open",
+   "world": "the people beside her gape at the fish",
+   "exprs": [
+    "surprised",
+    "amused",
+    "soft_smile"
+   ],
+   "types": [
+    "t_beauty"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "deep_water",
+    "shallow_water"
+   ]
+  },
+  {
+   "key": "tr_beauty_armful",
+   "kind": "romance",
+   "ko": "만두 하나 사러 나갔다 선물을 한 아름 안고 돌아오기",
+   "en": "she only stepped out to buy one bun and is walking back with her arms piled full of flowers, fruit and little gifts that admirers keep pressing on her",
+   "world": "another admirer hurries after her with a gift",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "soft_smile"
+   ],
+   "types": [
+    "t_beauty"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "tr_south_elephant",
+   "kind": "mishap",
+   "ko": "코끼리를 씻기다 코로 뿜은 물벼락",
+   "en": "she is scrubbing an elephant in the river with a long brush and it has just sprayed a great arc of water over her from its trunk — she is ducking and laughing, drenched",
+   "world": "the people on the bank laugh",
+   "exprs": [
+    "laughing",
+    "playful",
+    "surprised"
+   ],
+   "types": [
+    "t_south"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "deep_water",
+    "shallow_water"
+   ]
+  },
+  {
+   "key": "tr_north_ice",
+   "kind": "challenge",
+   "ko": "언 연못을 쿵 밟아 보고 미끄러지듯 건너기",
+   "en": "she has just stamped on the frozen pond to test it and is gliding across on her boots with her arms out, while the others cling to the bank",
+   "world": "the others cling to the bank",
+   "exprs": [
+    "laughing",
+    "confident",
+    "playful"
+   ],
+   "types": [
+    "t_north"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "weather": [
+    "",
+    "snow",
+    "night_snow"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "tr_mystic_coins",
+   "kind": "discovery",
+   "ko": "점치려 던진 동전 셋이 모두 모로 서기",
+   "en": "she has just tossed three coins to read a fortune and all three have landed standing on their edges — she and the client are leaning in, staring",
+   "world": "the client leans in, wide-eyed",
+   "exprs": [
+    "surprised",
+    "curious",
+    "amused"
+   ],
+   "types": [
+    "t_mystic"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_speed_catch",
+   "kind": "challenge",
+   "ko": "떨어지는 잔을 한 뼘 안에서 낚아채기",
+   "en": "a cup has just slipped off the edge of the table — she has snatched it out of the air before it fell a hand's breadth, not a drop spilled",
+   "world": "the others are still reaching out too late",
+   "exprs": [
+    "calm",
+    "smug",
+    "confident"
+   ],
+   "types": [
+    "t_speed"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "tr_speed_errand",
+   "kind": "rush",
+   "ko": "누가 갈지 정하는 사이에 이미 다녀오기",
+   "en": "the friends at the gate are still arguing over who should run back for the forgotten parcel — and she is already back with it under her arm, not even out of breath",
+   "world": "her friends stop arguing mid-word",
+   "exprs": [
+    "laughing",
+    "confident",
+    "smug"
+   ],
+   "types": [
+    "t_speed"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "tr_lavish_gold",
+   "kind": "celebration",
+   "ko": "디저트에 금박을 한 쟁반 뿌리자 모두의 얼굴에 반짝",
+   "en": "she has just showered a whole tray of gold-leaf flakes over the dessert for her guests, and a glittering puff has drifted onto everyone's faces",
+   "world": "the guests blink through the glitter, laughing",
+   "exprs": [
+    "laughing",
+    "proud",
+    "playful"
+   ],
+   "types": [
+    "t_lavish"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_machao_cloak",
+   "kind": "rush",
+   "ko": "술래잡기 — 달아나던 친구가 벗어 던진 붉은 망토만 손에",
+   "en": "she is chasing her friend round the garden in a game of tag, and the friend has just flung off their red cloak to escape — she has skidded to a stop holding the empty cloak while the friend's waving hand vanishes past the edge of the frame",
+   "world": "the onlookers whoop with laughter",
+   "exprs": [
+    "laughing",
+    "determined",
+    "surprised"
+   ],
+   "types": [
+    "마초"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "g_huangzhong_tassel",
+   "kind": "challenge",
+   "ko": "쏜 화살이 맞수 모자의 붉은 술만 똑 떼어 가기",
+   "en": "at the archery range she has just shot the red tassel clean off the top of her rival's hat without touching a hair — the rival is clutching the hat in shock while the tassel quivers pinned to the post behind",
+   "world": "the onlookers gasp and then cheer",
+   "exprs": [
+    "smug",
+    "confident",
+    "calm"
+   ],
+   "types": [
+    "황충"
+   ],
+   "needs": [
+    "sky"
+   ]
+  },
+  {
+   "key": "g_fazheng_debts",
+   "kind": "work_moment",
+   "ko": "받은 만두 하나도 「갚을 은혜」 수첩에 적기",
+   "en": "a friend has just handed her a single steamed bun — she is solemnly writing it down in a small booklet marked 'kindnesses to repay', while a second booklet marked with a scowling face lies closed beside it",
+   "world": "the friend peers over her shoulder, baffled",
+   "exprs": [
+    "serious",
+    "amused",
+    "focused"
+   ],
+   "types": [
+    "법정"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_xushu_letter",
+   "kind": "rush",
+   "ko": "어머니 글씨의 편지에 붓을 놓고 바로 일어서기",
+   "en": "a letter in her mother's handwriting has just been put into her hands — she has dropped her brush mid-stroke and is already snatching up her coat to go, the half-written page left behind on the desk",
+   "world": "the people around the desk stare after her",
+   "exprs": [
+    "surprised",
+    "determined",
+    "wistful"
+   ],
+   "types": [
+    "서서"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "g_xushu_sealed",
+   "kind": "challenge",
+   "ko": "상대 편이 애원해도 입을 꾹 다문 수수께끼 답",
+   "en": "at the quiz game the rival team is begging her for the answer — she has pressed her lips tightly shut and is shaking her head, hands clasped behind her back, though she clearly knows it",
+   "world": "the rival team groans",
+   "exprs": [
+    "amused",
+    "calm",
+    "serious"
+   ],
+   "types": [
+    "서서"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_jiangwei_herbs",
+   "kind": "discovery",
+   "ko": "집에서 온 「돌아올 귀」 약초 — 답장에 꽂는 「먼 뜻」 한 가지",
+   "en": "a parcel from home has just been opened and it holds a bundle of the herb named 'come home' — she is smiling ruefully and tucking a sprig of the herb named 'far ambition' into her reply letter instead",
+   "exprs": [
+    "wistful",
+    "soft_smile",
+    "determined"
+   ],
+   "types": [
+    "강유"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "g_jiangwei_ninth",
+   "kind": "challenge",
+   "ko": "무너진 돌탑을 아홉 번째 다시 쌓기",
+   "en": "she is stubbornly re-stacking the toppled tower of stones for the ninth time, counting on her fingers, while her friends have long given up and sit watching her",
+   "world": "her friends sit back, half admiring and half exasperated",
+   "exprs": [
+    "determined",
+    "focused",
+    "serious"
+   ],
+   "types": [
+    "강유"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ]
+  },
+  {
+   "key": "g_weiyan_cowlick",
+   "kind": "mishap",
+   "ko": "아무리 빗어도 뒤통수에서 솟는 고집 센 머리 한 가닥",
+   "en": "the hairdresser has just found the one stubborn lock at the back of her head that refuses to lie flat — it springs straight back up after every stroke of the comb, and she is glaring at it in the mirror",
+   "world": "the hairdresser's comb hovers, defeated",
+   "exprs": [
+    "flustered",
+    "determined",
+    "laughing"
+   ],
+   "types": [
+    "위연"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "g_weiyan_ridge",
+   "kind": "discovery",
+   "ko": "돌아가는 길 대신 고개를 곧장 넘는 길을 가리키기",
+   "en": "at the trail board she is jabbing a finger at a dizzying straight route over the ridge, while the rest of the group points at the long, safe path round the valley",
+   "world": "the group argues behind her",
+   "exprs": [
+    "confident",
+    "determined",
+    "proud"
+   ],
+   "types": [
+    "위연"
+   ],
+   "needs": [
+    "sky"
+   ]
+  },
+  {
+   "key": "g_madai_behind",
+   "kind": "prank",
+   "ko": "「누가 나를 막으랴」 세 번째 외침에 바로 뒤에서 어깨 톡",
+   "en": "her friend on the steps has just shouted 'who dares stop me?' for the third time — and she has popped up right behind them and tapped them on the shoulder",
+   "world": "the crowd bursts out laughing",
+   "exprs": [
+    "mischievous",
+    "calm",
+    "amused"
+   ],
+   "types": [
+    "마대"
+   ],
+   "needs_any": [
+    "k_stage",
+    "k_public"
+   ]
+  },
+  {
+   "key": "g_guanping_carry",
+   "kind": "rush",
+   "ko": "앞서 가는 어버이의 짐 · 겉옷 · 찻잔 · 우산을 한꺼번에",
+   "en": "she is hurrying after her parent, whose green sleeve is just in the frame, carrying their huge bag, their coat, their tea and their umbrella all at once without dropping a thing",
+   "world": "passers-by step aside for the overloaded procession",
+   "exprs": [
+    "determined",
+    "focused",
+    "soft_smile"
+   ],
+   "types": [
+    "관평"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "g_zhangbao_roar",
+   "kind": "mishap",
+   "ko": "어버이처럼 호통쳐 까마귀를 쫓으려다 나온 삑 소리",
+   "en": "she has tried to copy her parent's famous roar to scare the crows off the field — and only a squeak has come out, while the crows sit on the fence completely unmoved",
+   "world": "the farmhands behind her double over",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "surprised"
+   ],
+   "types": [
+    "장포"
+   ],
+   "needs": [
+    "sky"
+   ]
+  },
+  {
+   "key": "g_zhangbao_guanxing_skewer",
+   "kind": "challenge",
+   "ko": "마지막 꼬치 하나를 같이 잡고 밀고 당기다 터진 웃음",
+   "en": "she and her best friend have grabbed the last skewer at the stall at the same instant and are tugging it back and forth, glaring nose to nose — and both have just burst out laughing",
+   "world": "the stallholder grins and reaches for more",
+   "exprs": [
+    "laughing",
+    "determined",
+    "playful"
+   ],
+   "types": [
+    "장포",
+    "관흥"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "g_guanxing_name",
+   "kind": "encounter",
+   "ko": "집안 이름을 듣자 복숭아를 한 아름 안겨 주는 장수",
+   "en": "the stallholder has just heard her family name and is pushing a whole armful of free peaches at her — she is trying politely to refuse, flustered, as more keep coming",
+   "world": "the other shoppers turn to look",
+   "exprs": [
+    "flustered",
+    "proud",
+    "laughing"
+   ],
+   "types": [
+    "관흥"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "g_guanyinping_gift",
+   "kind": "romance",
+   "ko": "무릎 꿇고 내민 청혼 예물 상자를 손가락 하나로 닫기",
+   "en": "a messenger has just knelt to present a suitor's lavish betrothal gift — she has flicked the lid shut with one finger without even looking and turned her back on it",
+   "world": "the messenger's jaw drops",
+   "exprs": [
+    "proud",
+    "calm",
+    "amused"
+   ],
+   "types": [
+    "관은병"
+   ],
+   "needs": [
+    "floor"
+   ]
+  },
+  {
+   "key": "g_wangping_pictures",
+   "kind": "work_moment",
+   "ko": "글 대신 그림으로 그린 작전에 모두 한눈에 알아듣기",
+   "en": "instead of writing the plan out, she has drawn it all as pictures — little hills, arrows and a water jug — and everyone crowding round is nodding, understanding it at once",
+   "world": "the crowd around her nods, pointing at the pictures",
+   "exprs": [
+    "confident",
+    "focused",
+    "proud"
+   ],
+   "types": [
+    "왕평"
+   ],
+   "needs_any": [
+    "table",
+    "worktable"
+   ]
+  },
+  {
+   "key": "g_wangping_stream",
+   "kind": "discovery",
+   "ko": "혼자 물가에 편 돗자리 — 언덕 위 일행이 빈 잔 들고 내려오기",
+   "en": "at the picnic she alone spread her mat right beside the stream, and now everyone who chose the dry hilltop is trudging down to her with empty cups",
+   "world": "the thirsty picnickers queue by her mat",
+   "exprs": [
+    "smug",
+    "amused",
+    "gentle"
+   ],
+   "types": [
+    "왕평"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_nature"
+   ]
+  },
+  {
+   "key": "g_xiangchong_tents",
+   "kind": "weather",
+   "ko": "돌풍에 다 쓰러진 천막 사이 혼자 반듯한 천막",
+   "en": "a gust has just flattened every tent in the camp except hers, and she is standing beside it as it stands neat and taut with its pegs in a perfect line — the others are crawling out from under their canvas",
+   "world": "the others crawl out from the collapsed canvas",
+   "exprs": [
+    "calm",
+    "smug",
+    "proud"
+   ],
+   "types": [
+    "향총"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ]
+  },
+  {
+   "key": "g_wangfu_bucket",
+   "kind": "mishap",
+   "ko": "「밑이 금 갔다」 말리는데 부은 물이 사방으로",
+   "en": "she is pointing urgently at the crack in the bucket's bottom just as her companion pours the water in — too late, it is already spraying out over everyone's feet",
+   "world": "everyone hops back from the spray",
+   "exprs": [
+    "flustered",
+    "surprised",
+    "laughing"
+   ],
+   "types": [
+    "왕보"
+   ],
+   "needs": [
+    "floor"
+   ]
+  },
+  {
+   "key": "g_liaohua_back",
+   "kind": "prank",
+   "ko": "눈물의 배웅이 끝나기도 전에 웃으며 돌아온 문간",
+   "en": "everyone at the farewell is still dabbing at tears over her leaving — and she has just strolled back in through the door with a grin, dusting off her travelling cloak",
+   "world": "the tearful friends freeze mid-sob",
+   "exprs": [
+    "laughing",
+    "mischievous",
+    "proud"
+   ],
+   "types": [
+    "요화"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "g_yanyan_bow",
+   "kind": "challenge",
+   "ko": "끝까지 안 지는 팔씨름 — 상대가 손을 풀고 공손히 잔을 내밀기",
+   "en": "in the arm-wrestling she refuses to give in, her arm trembling an inch above the table — and her opponent has just let go, bowed respectfully and is offering her a cup instead",
+   "world": "the crowd around the table murmurs",
+   "exprs": [
+    "proud",
+    "surprised",
+    "determined"
+   ],
+   "types": [
+    "엄안"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_zhangyi_hike",
+   "kind": "encounter",
+   "ko": "투덜대며 따라온 산길 — 마지막 계단에서 손 내미는 사람",
+   "en": "she has grumbled all the way up the mountain path that this hike was a bad idea — yet she is the one at the top holding out a hand to pull the others up the last step",
+   "world": "the others grab her hand, grinning",
+   "exprs": [
+    "serious",
+    "gentle",
+    "soft_smile"
+   ],
+   "types": [
+    "장익"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ]
+  },
+  {
+   "key": "g_chenshi_notes",
+   "kind": "work_moment",
+   "ko": "잔치 일을 하나하나 적자 다들 자세를 바로잡기",
+   "en": "she is writing down everything happening at the party in a little booklet — and everyone has just noticed and is straightening up and posing stiffly, wanting to be recorded well",
+   "world": "the guests straighten their collars",
+   "exprs": [
+    "focused",
+    "amused",
+    "serious"
+   ],
+   "types": [
+    "진식"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_guansuo_two",
+   "kind": "romance",
+   "ko": "문을 여니 꽃을 든 두 사람이 서로 노려보기",
+   "en": "she has opened her door to find two different admirers on the step holding out flowers at the same moment and glaring at each other — she is slowly backing inside",
+   "world": "the two admirers glare at each other",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "surprised"
+   ],
+   "types": [
+    "관색"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "g_baosanniang_draw",
+   "kind": "challenge",
+   "ko": "백 합을 겨룬 막대 겨루기 — 둘 다 풀밭에 벌러덩",
+   "en": "the friendly sparring match with long sticks has just ended in a draw after a hundred passes — she and her rival are both flat on their backs on the grass, panting and laughing",
+   "world": "the onlookers applaud",
+   "exprs": [
+    "laughing",
+    "proud",
+    "relieved"
+   ],
+   "types": [
+    "포삼랑"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "g_zhugezhan_compare",
+   "kind": "encounter",
+   "ko": "첫 그림을 걸자 어버이의 그림과 대어 보는 손님들",
+   "en": "she has just hung up her first painting and every visitor is comparing it out loud with the one by her famous parent hanging beside it — she is smiling stiffly, brush clenched in her fist",
+   "world": "the visitors look from one painting to the other",
+   "exprs": [
+    "flustered",
+    "determined",
+    "proud"
+   ],
+   "types": [
+    "제갈첨"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "wall"
+   ]
+  },
+  {
+   "key": "g_qiaozhou_lens",
+   "kind": "discovery",
+   "ko": "수정 돋보기를 대자 갑자기 커진 글자에 깜짝",
+   "en": "she has just raised her polished crystal reading lens to the tiny print and the whole page has leapt up enormous — she is jerking back, laughing, the lens still at her eye",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "curious"
+   ],
+   "types": [
+    "초주"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_zhoucang_pace",
+   "kind": "rush",
+   "ko": "무거운 장대를 메고 걸어서 말과 나란히 달리기",
+   "en": "she is running alongside the trotting horse on foot, easily keeping pace with a heavy pole across her shoulder, chatting up at the rider",
+   "world": "the rider laughs down at her",
+   "exprs": [
+    "laughing",
+    "confident",
+    "determined"
+   ],
+   "types": [
+    "주창"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "g_jianyong_sprawl",
+   "kind": "prank",
+   "ko": "다들 꼿꼿한 자리에서 혼자 옆으로 누워 던진 농담",
+   "en": "at the formal meeting everyone is kneeling stiffly upright — she is sprawled comfortably on her side across the cushions, head propped on one hand, and her joke has just made the stern host burst out laughing",
+   "world": "the stiff guests try not to laugh",
+   "exprs": [
+    "laughing",
+    "amused",
+    "playful"
+   ],
+   "types": [
+    "간옹"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "g_ladygan_jade",
+   "kind": "encounter",
+   "ko": "옥 인형 옆에 앉자 「인형보다 희다」 감탄하는 사람들",
+   "en": "her companion has set a polished white jade figurine beside her and everyone is marvelling that her skin is even fairer — she is laughing and hiding the figurine under her sleeve",
+   "world": "the admirers lean in, marvelling",
+   "exprs": [
+    "laughing",
+    "flustered",
+    "soft_smile"
+   ],
+   "types": [
+    "감부인"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_mizhu_traveller",
+   "kind": "discovery",
+   "ko": "수레에 태워 준 나그네가 돌아보며 가리킨 집 쪽 연기",
+   "en": "she is helping a mysterious traveller down from her cart, and the traveller has just pointed back toward her house with a warning finger — a thin wisp of smoke is rising from her kitchen chimney",
+   "exprs": [
+    "surprised",
+    "curious",
+    "determined"
+   ],
+   "types": [
+    "미축"
+   ],
+   "needs": [
+    "sky"
+   ]
+  },
+  {
+   "key": "g_liyan_baskets",
+   "kind": "mishap",
+   "ko": "「제때 온다」 장담한 도시락 — 바구니 반만 들고 변명",
+   "en": "she promised the picnic food would arrive on time and is hurrying in with only half the baskets, sweating and already making excuses with both hands",
+   "world": "the hungry picnickers fold their arms",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "determined"
+   ],
+   "types": [
+    "이엄"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "g_maliang_snow",
+   "kind": "weather",
+   "ko": "하얀 눈썹에 내린 눈송이 — 어디까지가 눈인지",
+   "en": "a snowflake has just landed on her famous snow-white eyebrows, and the friend beside her is squinting close, unable to tell which is snow and which is brow",
+   "world": "the friend squints, laughing",
+   "exprs": [
+    "amused",
+    "laughing",
+    "soft_smile"
+   ],
+   "types": [
+    "마량"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "weather": [
+    "",
+    "snow",
+    "night_snow"
+   ]
+  },
+  {
+   "key": "g_masu_textbook",
+   "kind": "challenge",
+   "ko": "책대로 둔 완벽한 첫수 — 엉뚱한 한 수에 다 무너지고 책장 넘기기",
+   "en": "at the board game she has made a perfect textbook opening straight from her strategy book — and her opponent's single odd move has just wiped out her whole side; she is flipping through the book in disbelief",
+   "world": "her opponent hides a grin",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "determined"
+   ],
+   "types": [
+    "마속"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_dongyun_plate",
+   "kind": "work_moment",
+   "ko": "세 번째 과자로 가는 손 — 고개도 안 들고 접시를 밀어 두기",
+   "en": "the young lord beside her has just reached for a third sweet — she has silently slid the plate out of reach without looking up from her work, and the lord's hand closes on nothing",
+   "world": "the attendants hide their smiles",
+   "exprs": [
+    "serious",
+    "calm",
+    "amused"
+   ],
+   "types": [
+    "동윤"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_yueying_dog",
+   "kind": "prank",
+   "ko": "손수 만든 나무 개가 문간에서 벌떡 짖기",
+   "en": "the wooden guard dog she built has just sprung up on its hinges by the gate and barked at the visitor — the visitor has leapt back, and she is laughing in the doorway",
+   "world": "the visitor stumbles back, startled",
+   "exprs": [
+    "laughing",
+    "proud",
+    "mischievous"
+   ],
+   "types": [
+    "황월영"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "g_liushan_happy",
+   "kind": "celebration",
+   "ko": "「고향 생각 안 나?」 — 입에 과자 가득 웃는 얼굴",
+   "en": "a friend has just asked whether she misses home — and she is beaming with her cheeks full of cake and both hands full of sweets, the music playing on, clearly not missing it one bit",
+   "world": "the friend shakes her head, laughing",
+   "exprs": [
+    "laughing",
+    "playful",
+    "soft_smile"
+   ],
+   "types": [
+    "유선"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_liuba_silent",
+   "kind": "stillness",
+   "ko": "떠들썩한 손님 앞에서 말 한마디 없이 책장만 넘기기",
+   "en": "the boisterous guest has been talking at her for ages — she is reading in total silence, turning one page without so much as a glance, while the guest's waving hands fill the edge of the frame",
+   "exprs": [
+    "serious",
+    "calm",
+    "amused"
+   ],
+   "types": [
+    "유파"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "g_yangyi_tears",
+   "kind": "encounter",
+   "ko": "맞수와 말다툼하다 눈물이 터져도 끝까지 따지기",
+   "en": "her old rival has just jabbed a finger at her across the table — and she has burst into furious tears while still arguing through them, as the friend between them pushes them gently apart",
+   "world": "the friend in the middle holds them both apart",
+   "exprs": [
+    "flustered",
+    "determined",
+    "serious"
+   ],
+   "types": [
+    "양의"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_caocao_plums",
+   "kind": "rush",
+   "ko": "「고개 너머 매실 숲」 한마디에 입에 침이 고인 일행",
+   "en": "the thirsty walkers are flagging on the dusty road — she has just pointed ahead and announced a grove of sour plums over the hill, and everyone behind her is puckering their lips and hurrying on with fresh energy",
+   "world": "the walkers behind her pucker their lips and speed up",
+   "exprs": [
+    "confident",
+    "amused",
+    "smug"
+   ],
+   "types": [
+    "조조"
+   ],
+   "needs": [
+    "sky"
+   ]
+  },
+  {
+   "key": "g_caocao_speak",
+   "kind": "encounter",
+   "ko": "제 흉을 보던 참에 문간에 딱 나타나기",
+   "en": "her friends were just gossiping about her — and she has stepped in through the doorway at that exact moment, one eyebrow raised, as they freeze mid-word",
+   "world": "the gossiping friends freeze mid-word",
+   "exprs": [
+    "amused",
+    "smug",
+    "confident"
+   ],
+   "types": [
+    "조조"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "g_xiahoudun_needle",
+   "kind": "challenge",
+   "ko": "안대 낀 한쪽 눈으로 바늘귀에 단번에",
+   "en": "she is squinting fiercely with her one uncovered eye to thread a fine needle — and the thread has just slipped through on the very first try",
+   "world": "the friend who bet against her groans",
+   "exprs": [
+    "focused",
+    "determined",
+    "proud"
+   ],
+   "types": [
+    "하후돈"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "g_xiahoumao_maze",
+   "kind": "breakdown",
+   "ko": "병법서를 다 외웠다더니 거꾸로 든 책 들고 미로에 갇히기",
+   "en": "she boasted she had memorised every book of strategy — and now she is hopelessly lost in the hedge maze, frowning at a book held upside down, while the others wave from the exit",
+   "world": "the others wave from the exit",
+   "exprs": [
+    "flustered",
+    "determined",
+    "surprised"
+   ],
+   "types": [
+    "하후무"
+   ],
+   "needs": [
+    "sky"
+   ]
+  },
+  {
+   "key": "g_xiahouen_scabbard",
+   "kind": "mishap",
+   "ko": "자랑하던 긴 칼집에 손을 뻗었는데 텅",
+   "en": "she is proudly showing off her long scabbard to friends and has just reached back for the treasured sword — her hand is closing on empty air",
+   "world": "her friends peer at the empty scabbard",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "laughing"
+   ],
+   "types": [
+    "하후은"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "g_xiahoujie_drum",
+   "kind": "mishap",
+   "ko": "바로 뒤에서 울린 북소리에 의자에서 펄쩍",
+   "en": "a drum has just boomed right behind her and she has leapt clean off the bench, a cotton earplug popping out of one ear",
+   "world": "the drummer stops mid-beat, apologetic",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "laughing"
+   ],
+   "types": [
+    "하후걸"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table",
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "g_caozhang_window",
+   "kind": "rush",
+   "ko": "스승이 책을 쌓자마자 창문 넘어 연무장으로",
+   "en": "her tutor has just set a stack of books before her — she has pushed them aside and is already halfway out of the window toward the practice yard, one leg over the sill",
+   "world": "the tutor's hand reaches after her too late",
+   "exprs": [
+    "laughing",
+    "determined",
+    "playful"
+   ],
+   "types": [
+    "조창"
+   ],
+   "needs_any": [
+    "window"
+   ]
+  },
+  {
+   "key": "g_caohong_saddle",
+   "kind": "rush",
+   "ko": "하나뿐인 말에 동행을 태우고 엉덩이를 찰싹",
+   "en": "there is only one horse — she has hoisted her companion up into the saddle and is slapping its rump to send them off, staying behind on foot with a grin",
+   "exprs": [
+    "determined",
+    "laughing",
+    "proud"
+   ],
+   "types": [
+    "조홍"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "worlds": [
+    "samguk",
+    "fantasy"
+   ]
+  },
+  {
+   "key": "g_zhangliao_hush",
+   "kind": "encounter",
+   "ko": "울던 아이가 그 이름 한마디에 뚝",
+   "en": "a toddler has been wailing in the market and its parent has just whispered her name — the child has stopped instantly mid-sob and is staring at her, while she gives an awkward little wave",
+   "world": "the parent sighs with relief",
+   "exprs": [
+    "flustered",
+    "amused",
+    "soft_smile"
+   ],
+   "types": [
+    "장료"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "g_yuejin_front",
+   "kind": "rush",
+   "ko": "빽빽한 인파 팔꿈치 밑을 빠져나가 맨 앞으로",
+   "en": "the crowd at the parade is packed tight — she has squeezed her small frame under everyone's elbows and popped up first in line at the very front",
+   "world": "the people behind look down in surprise",
+   "exprs": [
+    "laughing",
+    "determined",
+    "proud"
+   ],
+   "types": [
+    "악진"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "g_pangde_bedroll",
+   "kind": "challenge",
+   "ko": "이길 때까지 안 간다 — 이부자리를 메고 대국 자리에",
+   "en": "she has marched into the all-night board-game contest with her own bedroll on her back and planted it beside the table, announcing she will not leave until she wins",
+   "world": "her opponent gulps",
+   "exprs": [
+    "determined",
+    "proud",
+    "serious"
+   ],
+   "types": [
+    "방덕"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_guojia_fingers",
+   "kind": "challenge",
+   "ko": "이길 까닭을 손가락으로 세다 모자라 남의 손까지",
+   "en": "she is counting off every reason her side will win — and has just run out of fingers and grabbed her friend's hand to keep counting",
+   "world": "the friend lets her, laughing",
+   "exprs": [
+    "confident",
+    "amused",
+    "playful"
+   ],
+   "types": [
+    "곽가"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_chengyu_sun",
+   "kind": "stillness",
+   "ko": "산마루에서 두 손바닥 사이에 받쳐 든 아침 해",
+   "en": "on the hilltop at sunrise she has lifted both palms so that the rising sun sits right between them, as if she were holding it up, while her friend lines up the moment",
+   "exprs": [
+    "calm",
+    "proud",
+    "soft_smile"
+   ],
+   "types": [
+    "정욱"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "times": [
+    "",
+    "dawn",
+    "morning"
+   ]
+  },
+  {
+   "key": "g_zhonghui_cool",
+   "kind": "encounter",
+   "ko": "다들 땀 흘리는 자리에서 혼자 보송 — 까닭을 묻자 미소",
+   "en": "in the stuffy audience hall her companion is sweating buckets and mopping their brow — she is perfectly cool and dry, and has just been asked why, answering with a smug little smile",
+   "world": "the companion stares at her, dripping",
+   "exprs": [
+    "smug",
+    "calm",
+    "amused"
+   ],
+   "types": [
+    "종회"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "g_caopi_bray",
+   "kind": "celebration",
+   "ko": "「그 사람이 좋아했으니」 다 같이 당나귀 울음 한 번",
+   "en": "at her friend's farewell party she has asked everyone to give one loud donkey bray in their honour, because the friend always loved it — the whole hall is braying, and she is leading with her head thrown back",
+   "world": "the whole hall brays along",
+   "exprs": [
+    "laughing",
+    "proud",
+    "playful"
+   ],
+   "types": [
+    "조비"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "g_caorui_fawn",
+   "kind": "discovery",
+   "ko": "사냥 소풍에서 다가온 새끼 사슴에게 활 대신 풀 한 줌",
+   "en": "a little fawn has wandered up to the picnic in the woods — she has lowered her bow and is offering it a handful of grass instead, while an elder's hand points at it from the edge of the frame",
+   "exprs": [
+    "gentle",
+    "soft_smile",
+    "calm"
+   ],
+   "types": [
+    "조예"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_nature"
+   ]
+  },
+  {
+   "key": "g_caofang_jesters",
+   "kind": "prank",
+   "ko": "딱딱한 의식에서 빠져나와 광대들과 저글링",
+   "en": "she has slipped away from the stiff ceremony to juggle with the jesters, her oversized robe hitched up — and the ceremony officials are peering round the pillar in horror",
+   "world": "the officials peer round the pillar, aghast",
+   "exprs": [
+    "playful",
+    "laughing",
+    "mischievous"
+   ],
+   "types": [
+    "조방"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "wall"
+   ]
+  },
+  {
+   "key": "g_yangxiu_pastry",
+   "kind": "prank",
+   "ko": "「한 사람 한 입」 으로 읽은 과자 상자를 다 나눠 주기",
+   "en": "the host has written a few characters on the lid of a box of pastries that seem to say 'one bite each' — she has opened it and is handing a pastry to everyone in the room just as the host walks back in, staring",
+   "world": "the host stops in the doorway, staring",
+   "exprs": [
+    "smug",
+    "laughing",
+    "amused"
+   ],
+   "types": [
+    "양수"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_xunyou_fool",
+   "kind": "challenge",
+   "ko": "내내 허둥대던 손이 마지막에 내려놓은 완벽한 패",
+   "en": "she has been fumbling and dropping her cards all game like a bumbling fool — and has just laid down a flawless winning hand, smiling mildly",
+   "world": "the other players stare at the cards",
+   "exprs": [
+    "calm",
+    "amused",
+    "smug"
+   ],
+   "types": [
+    "순유"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_cuiyan_standin",
+   "kind": "encounter",
+   "ko": "너무 당당해 손님이 주인으로 알고 절하기",
+   "en": "the visiting envoy has just bowed deeply to her, mistaking her for the host because she looks so grand — while the real host, standing behind her holding the tea tray, winks",
+   "world": "the real host winks over her shoulder",
+   "exprs": [
+    "calm",
+    "amused",
+    "proud"
+   ],
+   "types": [
+    "최염"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "g_xiahouxuan_reeds",
+   "kind": "encounter",
+   "ko": "평범한 벗 옆에 앉자 「갈대에 기댄 옥나무」 수군거림",
+   "en": "she has sat down on the bench beside a very ordinary friend, and the people passing are murmuring that it looks like a jade tree beside reeds — her friend is sinking lower and lower, laughing",
+   "world": "passers-by murmur and point",
+   "exprs": [
+    "soft_smile",
+    "flustered",
+    "amused"
+   ],
+   "types": [
+    "하후현"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "g_huaxin_carriage",
+   "kind": "encounter",
+   "ko": "밖으로 지나가는 화려한 수레에 책을 놓고 창밖으로",
+   "en": "a grand carriage is rolling past outside — she has dropped her book and is craning out of the window after it, while the friend sharing her mat sighs and reaches for the scissors",
+   "world": "the friend beside her reaches for the scissors",
+   "exprs": [
+    "curious",
+    "flustered",
+    "amused"
+   ],
+   "types": [
+    "화흠"
+   ],
+   "needs_any": [
+    "window"
+   ]
+  },
+  {
+   "key": "g_simazhao_secret",
+   "kind": "mishap",
+   "ko": "귓속말로 숨긴 계획 — 지나가는 사람마다 안다는 끄덕임",
+   "en": "she has just whispered her secret plan into a friend's ear — and every passer-by in the street has turned at once to nod at her knowingly",
+   "world": "the passers-by nod knowingly",
+   "exprs": [
+    "flustered",
+    "surprised",
+    "laughing"
+   ],
+   "types": [
+    "사마소"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "g_duyu_bamboo",
+   "kind": "challenge",
+   "ko": "윗마디만 쪼갰는데 끝까지 저절로 갈라지는 대나무",
+   "en": "she has split the top joint of the long bamboo with one stroke, and the blade is just sliding all the way down the stalk by itself, the halves springing apart",
+   "world": "the onlookers gasp",
+   "exprs": [
+    "confident",
+    "focused",
+    "proud"
+   ],
+   "types": [
+    "두예"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ]
+  },
+  {
+   "key": "g_simayan_goats",
+   "kind": "discovery",
+   "ko": "양 수레가 가는 대로 — 대나무 잎 뿌려 둔 문간에서 딱 멈추기",
+   "en": "she has let the goat cart wander wherever the goats like — and they have just stopped dead at a doorway where someone has scattered fresh bamboo leaves, and she is laughing",
+   "world": "someone peeks out from behind the door",
+   "exprs": [
+    "laughing",
+    "amused",
+    "surprised"
+   ],
+   "types": [
+    "사마염"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "g_zhongyao_quilt",
+   "kind": "discovery",
+   "ko": "자면서도 이불에 글씨를 쓰다 구멍 난 이불",
+   "en": "she has woken with her fingertip still tracing characters on the quilt — and has just noticed she has rubbed a hole right through it",
+   "exprs": [
+    "surprised",
+    "flustered",
+    "laughing"
+   ],
+   "types": [
+    "종요"
+   ],
+   "needs_any": [
+    "lie"
+   ]
+  },
+  {
+   "key": "g_wangjun_shavings",
+   "kind": "work_moment",
+   "ko": "강가에서 깎은 대팻밥이 떠내려가 건너편에서 건져 보는 사람들",
+   "en": "she is planing timber by the river and a whole drift of wood shavings is floating away downstream, where people on the far bank are fishing them out and staring upriver",
+   "world": "the people downstream fish out the shavings",
+   "exprs": [
+    "focused",
+    "amused",
+    "proud"
+   ],
+   "types": [
+    "왕준"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "deep_water",
+    "shallow_water"
+   ]
+  },
+  {
+   "key": "g_sunce_grin",
+   "kind": "encounter",
+   "ko": "한 시간 버티던 문지기가 그 웃음 한 번에 문을 활짝",
+   "en": "she has flashed her famous grin at the grumpy gatekeeper and he has instantly swung the gate wide open, bowing, while the people who argued with him for an hour gape",
+   "world": "the people who argued for an hour gape",
+   "exprs": [
+    "laughing",
+    "confident",
+    "playful"
+   ],
+   "types": [
+    "손책"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "g_sunquan_splash",
+   "kind": "prank",
+   "ko": "잔치에서 졸던 벗들 얼굴에 찬물 한 바가지",
+   "en": "at the feast she is going round splashing cold water on the faces of friends who have dozed off, laughing — one has just sat bolt upright, dripping and spluttering",
+   "world": "the guests still awake howl with laughter",
+   "exprs": [
+    "laughing",
+    "mischievous",
+    "playful"
+   ],
+   "types": [
+    "손권"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_zhouyu_glance",
+   "kind": "work_moment",
+   "ko": "틀린 음 하나에 바로 돌아보는 고개",
+   "en": "a musician in the band has just hit one wrong note — her head has whipped round to look straight at them, one eyebrow raised, and the musician is turning crimson",
+   "world": "the other players hide their smiles",
+   "exprs": [
+    "calm",
+    "amused",
+    "serious"
+   ],
+   "types": [
+    "주유"
+   ],
+   "needs_any": [
+    "k_stage",
+    "k_public"
+   ]
+  },
+  {
+   "key": "g_zhouyu_snore",
+   "kind": "prank",
+   "ko": "옛 동무가 책상 위 편지를 몰래 집는 동안 코 고는 척",
+   "en": "her old schoolmate sharing the room is creeping off with a letter he found on her desk — she is lying with her eyes shut pretending to snore, one eye cracked open after him",
+   "exprs": [
+    "mischievous",
+    "smug",
+    "amused"
+   ],
+   "types": [
+    "주유"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "lie"
+   ]
+  },
+  {
+   "key": "g_lusu_rub",
+   "kind": "discovery",
+   "ko": "못하던 벗이 경전을 술술 — 눈을 비비고 다시 보기",
+   "en": "she has sat down to chat with an old friend who used to be a hopeless student — and has stopped mid-sentence, rubbing her eyes and staring, as the friend calmly quotes the classics at her",
+   "world": "the friend sips tea, unbothered",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "curious"
+   ],
+   "types": [
+    "노숙"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_luxun_token",
+   "kind": "challenge",
+   "ko": "비웃던 노장들이 말 하나 놓는 손에 입을 다물기",
+   "en": "the older players around the table have been jeering at her plan all evening — she has calmly sipped her tea and, at last, set down a single token on the map that makes every one of them go silent",
+   "world": "the older players fall silent around the table",
+   "exprs": [
+    "calm",
+    "confident",
+    "focused"
+   ],
+   "types": [
+    "육손"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_taishici_noon",
+   "kind": "rush",
+   "ko": "「한낮까지 돌아온다」 — 해시계 그림자가 닿는 순간 문 안으로",
+   "en": "she promised to be back by noon — and has burst in through the gate just as the sundial's shadow touches the noon mark, pointing at it, out of breath and grinning",
+   "world": "the people waiting at the gate cheer",
+   "exprs": [
+    "laughing",
+    "proud",
+    "relieved"
+   ],
+   "types": [
+    "태사자"
+   ],
+   "needs": [
+    "sky"
+   ]
+  },
+  {
+   "key": "g_huanggai_lanterns",
+   "kind": "festival",
+   "ko": "한 자루 불씨로 강가 등불을 줄줄이 켜 나가기",
+   "en": "she is racing along the riverbank lighting a long row of floating lanterns one after another with a single taper, the whole line catching light behind her",
+   "world": "the people on the bank cheer each new light",
+   "exprs": [
+    "laughing",
+    "determined",
+    "proud"
+   ],
+   "types": [
+    "황개"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "deep_water",
+    "shallow_water"
+   ],
+   "times": [
+    "",
+    "dusk",
+    "night"
+   ]
+  },
+  {
+   "key": "g_zumao_scarf",
+   "kind": "rush",
+   "ko": "술래가 쫓는 친구와 바꿔 쓴 붉은 두건 — 반대로 내달리기",
+   "en": "the friend everyone is chasing in the game has swapped headscarves with her — she has just pulled the bright red scarf down over her brow and is dashing off the other way, drawing the whole chase after her",
+   "world": "the chasers swerve after her",
+   "exprs": [
+    "laughing",
+    "determined",
+    "mischievous"
+   ],
+   "types": [
+    "조무"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "g_chengpu_mellow",
+   "kind": "celebration",
+   "ko": "저녁 내내 흉보던 새내기와 어느새 잔을 맞대고 웃기",
+   "en": "she has been grumbling about the brilliant young newcomer all evening — and has just caught herself laughing with them, cup in hand and cheeks pink, wondering when she started to like them",
+   "world": "the newcomer raises a cup to her",
+   "exprs": [
+    "laughing",
+    "soft_smile",
+    "surprised"
+   ],
+   "types": [
+    "정보"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_zhoutai_marks",
+   "kind": "stillness",
+   "ko": "팔의 옛 흉터 하나하나에 이야기 — 숨죽인 사람들",
+   "en": "her friends have asked about the old marks on her forearms — she has rolled up a sleeve and is pointing to each in turn with a story, while the listeners lean in, wide-eyed",
+   "world": "the listeners lean in, wide-eyed",
+   "exprs": [
+    "calm",
+    "proud",
+    "nostalgic"
+   ],
+   "types": [
+    "주태"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "g_xusheng_screens",
+   "kind": "prank",
+   "ko": "하룻밤에 세운 갈대 병풍 성벽 — 새벽 배들이 멈칫",
+   "en": "overnight she has put up a whole wall of painted reed panels along the riverbank, and the boats arriving at dawn are stopping in confusion at the 'fortress' — she is peeking out from behind it, grinning",
+   "world": "the boatmen squint at the painted wall",
+   "exprs": [
+    "mischievous",
+    "smug",
+    "amused"
+   ],
+   "types": [
+    "서성"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "deep_water",
+    "shallow_water"
+   ],
+   "times": [
+    "",
+    "dawn",
+    "morning"
+   ]
+  },
+  {
+   "key": "g_dingfeng_snowball",
+   "kind": "challenge",
+   "ko": "무거운 외투를 벗어 던지고 눈밭을 가로질러 돌격",
+   "en": "the snowball fight has just begun — she has flung off her heavy coat to move faster and is charging straight across the snow with an armful of snowballs",
+   "world": "the other side shrieks and scatters",
+   "exprs": [
+    "laughing",
+    "determined",
+    "confident"
+   ],
+   "types": [
+    "정봉"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "weather": [
+    "",
+    "snow",
+    "night_snow"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "g_lingtong_hand",
+   "kind": "celebration",
+   "ko": "오래 다투던 맞수의 내민 손을 마침내 맞잡기",
+   "en": "after years of feuding she has finally grasped the hand her old rival is holding out — the whole room has erupted in cheers, and she is trying hard not to smile",
+   "world": "the room erupts in cheers",
+   "exprs": [
+    "proud",
+    "flustered",
+    "soft_smile"
+   ],
+   "types": [
+    "능통"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "g_zhangzhao_bricks",
+   "kind": "prank",
+   "ko": "밖에서 문을 막자 안에서도 벽돌을 쌓아 버티기",
+   "en": "her friend outside has bricked up her door in a sulk — and she has calmly bricked it up from the inside as well, setting the last brick with her arms folded, peering out through the final gap",
+   "exprs": [
+    "serious",
+    "smug",
+    "amused"
+   ],
+   "types": [
+    "장소"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "g_zhugejin_donkey",
+   "kind": "celebration",
+   "ko": "제 이름표를 단 당나귀가 들어오자 긴 얼굴을 소매로 가리고 웃기",
+   "en": "at the banquet someone has led in a donkey wearing a name tag with her name on it — she is laughing helplessly, hiding her long face behind her sleeve, while the guests roar",
+   "world": "the guests roar with laughter",
+   "exprs": [
+    "laughing",
+    "flustered",
+    "amused"
+   ],
+   "types": [
+    "제갈근"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "g_zhugeke_donkey",
+   "kind": "prank",
+   "ko": "놀림 이름표에 두 글자를 보태 당나귀를 선물로 받아 내기",
+   "en": "she has just reached up and added two words to the joke tag on the donkey's neck, turning the teasing into a gift for her own family — the whole hall cheers as the donkey's rope is handed to her",
+   "world": "the whole hall cheers",
+   "exprs": [
+    "smug",
+    "laughing",
+    "proud"
+   ],
+   "types": [
+    "제갈각"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "g_quancong_rice",
+   "kind": "encounter",
+   "ko": "팔러 간 쌀 수레를 다 나눠 주고 빈 수레로 돌아오기",
+   "en": "her family sent her to market to sell a cartload of rice — and she is trundling home with an empty cart and a grin, while a crowd of grateful scholars waves after her",
+   "world": "the grateful scholars wave after her",
+   "exprs": [
+    "laughing",
+    "soft_smile",
+    "proud"
+   ],
+   "types": [
+    "전종"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "g_zhoufang_lock",
+   "kind": "encounter",
+   "ko": "못 믿는 벗 앞에서 머리 한 줌을 잘라 내밀기",
+   "en": "to prove she means it she has just snipped off a lock of her hair and is holding it out to her doubtful friend, who is staring at it, finally convinced",
+   "world": "the doubtful friend's mouth falls open",
+   "exprs": [
+    "determined",
+    "serious",
+    "calm"
+   ],
+   "types": [
+    "주방"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "g_sunshangxiang_maids",
+   "kind": "prank",
+   "ko": "들어선 약혼자 앞에 칼을 찬 시녀들이 줄지어 차렷",
+   "en": "her nervous fiancé has just stepped into her room and found every one of her maids standing at attention with a polished blade at her side — she is lounging on the couch, laughing at his face",
+   "world": "the maids stand stiffly at attention",
+   "exprs": [
+    "laughing",
+    "smug",
+    "amused"
+   ],
+   "types": [
+    "손상향"
+   ],
+   "needs": [
+    "indoor"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "g_ladywu_join",
+   "kind": "romance",
+   "ko": "사윗감을 보자마자 두 사람 손을 맞잡아 주기",
+   "en": "she has taken one look at the visiting suitor and beamed, grabbing his hand and her daughter's and joining them together, while the plotting relatives behind her gasp",
+   "world": "the plotting relatives gasp",
+   "exprs": [
+    "laughing",
+    "gentle",
+    "proud"
+   ],
+   "types": [
+    "오국태"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "g_gongsunzan_white",
+   "kind": "festival",
+   "ko": "온통 흰 옷 · 흰 말 행렬에 눈이 부신 심사위원",
+   "en": "she has arrived at the parade with her whole company dressed in white and riding white horses, herself in gleaming white at the front — the judges at the roadside are squinting in the glare",
+   "world": "the judges shade their eyes",
+   "exprs": [
+    "proud",
+    "confident",
+    "smug"
+   ],
+   "types": [
+    "공손찬"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ],
+   "worlds": [
+    "samguk",
+    "fantasy"
+   ]
+  },
+  {
+   "key": "g_hansui_blots",
+   "kind": "encounter",
+   "ko": "줄마다 먹으로 지운 편지를 건네자 의심스레 비춰 보는 벗",
+   "en": "she has just handed her friend a letter full of blotted-out lines — and the friend is holding it up to the light, eyes narrowing in suspicion, while she spreads her hands innocently",
+   "exprs": [
+    "amused",
+    "flustered",
+    "calm"
+   ],
+   "types": [
+    "한수"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_caiyong_log",
+   "kind": "discovery",
+   "ko": "아궁이에서 건진 타닥이는 장작 — 소리만 듣고 거문고감",
+   "en": "she has just pulled a crackling log back out of the kitchen stove and is blowing out its charred end — tapping it, she has heard that it will make a perfect zither, while the cook stares",
+   "world": "the cook stares, ladle raised",
+   "exprs": [
+    "surprised",
+    "curious",
+    "proud"
+   ],
+   "types": [
+    "채옹"
+   ],
+   "needs_any": [
+    "table",
+    "worktable"
+   ]
+  },
+  {
+   "key": "g_zhangyan_swallow",
+   "kind": "challenge",
+   "ko": "제비처럼 지붕에서 지붕으로",
+   "en": "she is leaping lightly from one rooftop to the next like a swallow, her dark cloak flaring out behind her, while the people in the street below crane their necks",
+   "world": "the people below crane their necks",
+   "exprs": [
+    "confident",
+    "playful",
+    "laughing"
+   ],
+   "types": [
+    "장연"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "g_luzhi_pupils",
+   "kind": "encounter",
+   "ko": "옛 제자 둘이 한꺼번에 찾아와 먼저 절하려 밀치기",
+   "en": "two of her former pupils have turned up at her door at the same moment with gifts and are elbowing each other to be the first to bow — she is laughing and patting both their heads",
+   "exprs": [
+    "laughing",
+    "gentle",
+    "proud"
+   ],
+   "types": [
+    "노식"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "g_wutugu_float",
+   "kind": "discovery",
+   "ko": "기름 먹인 등갑을 입고 들어간 강에서 코르크처럼 둥둥",
+   "en": "wearing her shiny lacquered rattan armour she has waded out into the river — and is bobbing on the surface like a gourd, laughing, while the others beside her sink to their chins",
+   "world": "the others in the water gape at her floating",
+   "exprs": [
+    "laughing",
+    "surprised",
+    "playful"
+   ],
+   "types": [
+    "올돌골"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "deep_water",
+    "shallow_water"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "g_simahui_good",
+   "kind": "encounter",
+   "ko": "타고 기운 떡에도 「좋지, 좋아」",
+   "en": "her neighbour has just shown her a lopsided, burnt cake — and she is beaming and saying 'good, good!' while the neighbour's friends behind exchange looks",
+   "world": "the neighbour's friends exchange looks",
+   "exprs": [
+    "soft_smile",
+    "gentle",
+    "amused"
+   ],
+   "types": [
+    "사마휘"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_huangchengyan_stones",
+   "kind": "breakdown",
+   "ko": "돌무더기 미로를 맴도는 나그네에게 대지팡이로 손짓",
+   "en": "a lost traveller has been wandering in circles among the standing stones — she has appeared at the edge, leaning on her bamboo staff, and is beckoning them out the right way",
+   "world": "the traveller hurries toward her, relieved",
+   "exprs": [
+    "calm",
+    "amused",
+    "gentle"
+   ],
+   "types": [
+    "황승언"
+   ],
+   "needs": [
+    "sky"
+   ]
+  },
+  {
+   "key": "g_guanlu_tray",
+   "kind": "prank",
+   "ko": "바둑에 빠진 두 노인에게 술상을 보내 놓고 나무 뒤에서 엿보기",
+   "en": "she has sent a young friend with a tray of wine and dried meat to two old players lost in their game under the tree — and is peeking out from behind the trunk as they eat without looking up from the board",
+   "exprs": [
+    "mischievous",
+    "curious",
+    "amused"
+   ],
+   "types": [
+    "관로"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_nature",
+    "k_street"
+   ]
+  },
+  {
+   "key": "g_hucheer_halberds",
+   "kind": "prank",
+   "ko": "조는 장사의 쇠창 두 자루를 양옆에 끼고 살금살금",
+   "en": "while the big strong guard is dozing at the feast, she is tiptoeing away with their two enormous iron halberds, one under each arm, grinning back over her shoulder",
+   "world": "the other guests stifle their laughter",
+   "exprs": [
+    "mischievous",
+    "smug",
+    "playful"
+   ],
+   "types": [
+    "호거아"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "g_taoqian_keys",
+   "kind": "encounter",
+   "ko": "세 번째로 내미는 집 열쇠 꾸러미 — 세 번째로 사양하는 손님",
+   "en": "for the third time she is pressing the big ring of house keys into her young guest's hands — and for the third time the guest is pushing them back, both bowing lower and lower",
+   "world": "the household watches the bowing contest",
+   "exprs": [
+    "gentle",
+    "laughing",
+    "determined"
+   ],
+   "types": [
+    "도겸"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "g_dongcheng_belt",
+   "kind": "discovery",
+   "ko": "받은 허리띠 안감을 뜯자 꿰매어 둔 작은 쪽지",
+   "en": "she has just unpicked the lining of the belt she was given and found a tiny folded note sewn inside — she is reading it with widening eyes, glancing round to see if anyone is watching",
+   "exprs": [
+    "surprised",
+    "serious",
+    "curious"
+   ],
+   "types": [
+    "동승"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "g_hejin_cleaver",
+   "kind": "work_moment",
+   "ko": "고급 잔치에서 소매를 걷고 큰 칼로 고기를 척척",
+   "en": "at the fancy banquet the hosts' carver is struggling with the roast — she has rolled up her silk sleeves, taken the cleaver and is jointing it in a few swift, practised strokes, to the guests' astonishment",
+   "world": "the guests gape at her knife work",
+   "exprs": [
+    "confident",
+    "laughing",
+    "proud"
+   ],
+   "types": [
+    "하진"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_xuyou_nickname",
+   "kind": "mishap",
+   "ko": "모두 앞에서 주인의 어릴 적 별명을 부르며 등을 탁",
+   "en": "in front of everyone she has just called the host by their embarrassing childhood nickname and slapped them on the back — the whole room has gone dead silent",
+   "world": "the whole room goes dead silent",
+   "exprs": [
+    "smug",
+    "laughing",
+    "confident"
+   ],
+   "types": [
+    "허유"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "g_chenlin_essay",
+   "kind": "work_moment",
+   "ko": "머리 아프다던 벗이 새 글을 읽자 벌떡 일어나기",
+   "en": "her friend has been groaning with a headache all morning — she has handed them her fiery new essay, and they have just sat bolt upright, headache forgotten, eyes blazing",
+   "exprs": [
+    "smug",
+    "proud",
+    "amused"
+   ],
+   "types": [
+    "진림"
+   ],
+   "needs_any": [
+    "chair",
+    "edge",
+    "table"
+   ]
+  },
+  {
+   "key": "g_liuqi_ladder",
+   "kind": "prank",
+   "ko": "다락에 벗을 모셔 두고 사다리를 걷어 올리기",
+   "en": "she has invited her clever friend up to the attic to talk — and has just pulled the ladder up behind them, sitting down on the trapdoor with a pleading smile",
+   "world": "the friend looks from the missing ladder to her",
+   "exprs": [
+    "flustered",
+    "mischievous",
+    "soft_smile"
+   ],
+   "types": [
+    "유기"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "g_miheng_drum",
+   "kind": "challenge",
+   "ko": "베옷 차림으로 두드린 북에 자리를 고쳐 앉는 거만한 손님들",
+   "en": "called up in plain hemp to play the drum at the banquet, she is beating out a rhythm so fierce and mocking that every pompous guest is shifting uncomfortably in their seat",
+   "world": "the pompous guests squirm in their seats",
+   "exprs": [
+    "determined",
+    "smug",
+    "focused"
+   ],
+   "types": [
+    "예형"
+   ],
+   "needs_any": [
+    "k_stage",
+    "k_public"
+   ]
+  },
+  {
+   "key": "g_sunqian_satchel",
+   "kind": "work_moment",
+   "ko": "숨을 몰아쉬며 들어와 편지를 하나하나 제 주인에게",
+   "en": "she has arrived at a run with her messenger's satchel and is handing out letter after letter to everyone in the room, each one to the right person without checking a single name",
+   "world": "the people in the room take their letters, impressed",
+   "exprs": [
+    "laughing",
+    "confident",
+    "focused"
+   ],
+   "types": [
+    "손건"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "g_xiahouba_cousin",
+   "kind": "encounter",
+   "ko": "낯선 고을에서 몇 해 만에 알아본 사촌의 포옹",
+   "en": "alone and lost in a strange town, she has just been recognised by a cousin she has not seen in years, who is throwing both arms round her in the middle of the street",
+   "world": "passers-by smile at the reunion",
+   "exprs": [
+    "surprised",
+    "relieved",
+    "laughing"
+   ],
+   "types": [
+    "하후패"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "g_dengzhi_lastslice",
+   "kind": "celebration",
+   "ko": "「영원히 똑같이 나누자」 건배에 「마지막 한 조각에서 싸울걸」",
+   "en": "the host has just made a grand pledge to share the cake equally forever — and she has frankly pointed out that they will fight over the last slice, making the host burst out laughing",
+   "world": "the host bursts out laughing",
+   "exprs": [
+    "candid",
+    "amused",
+    "laughing"
+   ],
+   "types": [
+    "등지"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_xiahoushang_ribbons",
+   "kind": "work_moment",
+   "ko": "길 없는 산비탈에 붉은 리본을 매며 앞장서기",
+   "en": "she is leading the group up a pathless mountainside and tying a red ribbon to every branch she passes, so the long line of walkers behind can follow her exactly",
+   "world": "the walkers behind follow the ribbons",
+   "exprs": [
+    "focused",
+    "determined",
+    "confident"
+   ],
+   "types": [
+    "하후상"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_nature"
+   ]
+  },
+  {
+   "key": "g_caoren_rescue",
+   "kind": "rush",
+   "ko": "인파에 휩쓸린 벗을 혼자 다시 뛰어들어 끌어내기",
+   "en": "she has dashed back alone into the jostling crowd to pull out a friend who was swept away, and is towing them out by the wrist while the others at the edge gape",
+   "world": "the others at the edge gape",
+   "exprs": [
+    "determined",
+    "calm",
+    "relieved"
+   ],
+   "types": [
+    "조인"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "g_xuhuang_still",
+   "kind": "work_moment",
+   "ko": "다들 간식 상으로 몰려가도 꼼짝 않는 제 줄",
+   "en": "the whole troupe has broken ranks to rush at the snack table — only her line stands perfectly still in formation, eyes front, and she is giving them one tiny approving nod",
+   "world": "the rest of the troupe mobs the snack table",
+   "exprs": [
+    "serious",
+    "proud",
+    "calm"
+   ],
+   "types": [
+    "서황"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "g_qianzhao_spring",
+   "kind": "discovery",
+   "ko": "다림줄이 가리킨 곳을 파자 솟아오른 샘물",
+   "en": "she has dug down exactly where her plumb line pointed and a spring has just burst up into the dry yard — everyone who laughed at her is running for buckets",
+   "world": "the doubters run for buckets",
+   "exprs": [
+    "proud",
+    "surprised",
+    "laughing"
+   ],
+   "types": [
+    "견초"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ]
+  },
+  {
+   "key": "g_ladybian_calm",
+   "kind": "encounter",
+   "ko": "헛소문에 흩어지려는 사람들을 계단 위에서 손 하나로 붙잡기",
+   "en": "a false rumour has sent the crowd at the gate into a panic, everyone grabbing their bags to flee — she has stepped up onto the steps and with one raised hand is calmly calling them back",
+   "world": "the panicking crowd stops and turns to her",
+   "exprs": [
+    "calm",
+    "determined",
+    "serious"
+   ],
+   "types": [
+    "변씨"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "g_simawang_tube",
+   "kind": "prank",
+   "ko": "먼 산을 보려 든 놋쇠 망원통 끝에 커다란 벗의 눈",
+   "en": "she has raised her brass far-seeing tube toward the distant hills — and found her friend's enormous eye staring back at her from the other end",
+   "world": "the friend at the far end grins",
+   "exprs": [
+    "surprised",
+    "laughing",
+    "flustered"
+   ],
+   "types": [
+    "사마망"
+   ],
+   "needs": [
+    "sky"
+   ]
+  },
+  {
+   "key": "g_sunshao_names",
+   "kind": "encounter",
+   "ko": "들어서는 낯선 이를 이름 · 고향까지 불러 맞이하기",
+   "en": "a stranger has just walked into the inn and before they can say a word she has greeted them by name, rank and home town, snapping her little notebook shut",
+   "world": "the stranger stops dead, astonished",
+   "exprs": [
+    "smug",
+    "calm",
+    "amused"
+   ],
+   "types": [
+    "손소"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "g_bulianshi_slips",
+   "kind": "festival",
+   "ko": "상을 주려 하자 남의 이름표를 부채처럼 펼쳐 내밀기",
+   "en": "the judge is trying to hand her the prize — and she is holding out a fan of little name slips instead, recommending everyone else, while the judge throws up their hands",
+   "world": "the people named on the slips look at each other",
+   "exprs": [
+    "gentle",
+    "soft_smile",
+    "laughing"
+   ],
+   "types": [
+    "보연사"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "g_puyangxing_dam",
+   "kind": "craft_fail",
+   "ko": "「끄떡없다」던 돌 둑 한가운데로 터지는 개울물",
+   "en": "she promised her little dam of stones across the stream would hold — and the water is just bursting through the middle while she is still standing on it with her chalk line",
+   "world": "her friends on the bank shriek with laughter",
+   "exprs": [
+    "flustered",
+    "surprised",
+    "laughing"
+   ],
+   "types": [
+    "복양흥"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "deep_water",
+    "shallow_water"
+   ],
+   "not_outfit": [
+    "heels"
+   ]
+  },
+  {
+   "key": "g_dongbai_ribbon",
+   "kind": "festival",
+   "ko": "계단 위에서 받은 너무 긴 보랏빛 인끈이 바닥까지",
+   "en": "she has climbed the steps to receive her grand seal ribbon at the ceremony and is standing proudly at the top, nose in the air, the over-long purple ribbon trailing all the way down the steps behind her",
+   "world": "the onlookers stifle their smiles",
+   "exprs": [
+    "proud",
+    "smug",
+    "playful"
+   ],
+   "types": [
+    "동백"
+   ],
+   "needs_any": [
+    "stairs"
+   ]
+  },
+  {
+   "key": "g_kebineng_heaps",
+   "kind": "celebration",
+   "ko": "상품 더미를 그 자리에서 똑같이 나누기",
+   "en": "she is dividing the whole prize pile into perfectly equal heaps right there on the ground, one for each companion, keeping no bigger share for herself",
+   "world": "her companions cheer and reach for their heaps",
+   "exprs": [
+    "gentle",
+    "proud",
+    "focused"
+   ],
+   "types": [
+    "가비능"
+   ],
+   "needs": [
+    "sky",
+    "floor"
+   ]
+  },
+  {
+   "key": "g_yongkai_calendars",
+   "kind": "seasonal",
+   "ko": "「축제가 언제냐」 묻자 달력 셋을 들고 어깨 으쓱",
+   "en": "she is holding up three different calendars side by side, each with a different day circled, and shrugging at the friend who asked when the festival is",
+   "world": "the friend stares at the three calendars",
+   "exprs": [
+    "amused",
+    "laughing",
+    "mischievous"
+   ],
+   "types": [
+    "옹개"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_yufuluo_stool",
+   "kind": "stillness",
+   "ko": "북적이는 장터 한가운데 접이 걸상을 펴고 앉아 쉬기",
+   "en": "she has unfolded her camp stool right in the middle of the busy market and sat down to rest, completely at home, while the crowd flows around her on both sides",
+   "world": "the crowd parts around her",
+   "exprs": [
+    "calm",
+    "amused",
+    "soft_smile"
+   ],
+   "types": [
+    "어부라"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "needs_any": [
+    "k_street",
+    "k_public"
+   ]
+  },
+  {
+   "key": "g_yuji_rain",
+   "kind": "weather",
+   "ko": "비를 빌자 손을 들어 올린 순간 떨어지는 첫 빗방울",
+   "en": "the parched crowd has begged her for rain — she has just lifted one hand and the first fat drops are falling on everyone's upturned faces",
+   "world": "the crowd gasps and holds out its hands",
+   "exprs": [
+    "calm",
+    "amused",
+    "confident"
+   ],
+   "types": [
+    "우길"
+   ],
+   "needs": [
+    "sky"
+   ],
+   "weather": [
+    "",
+    "rain"
+   ]
+  },
+  {
+   "key": "g_haomeng_accent",
+   "kind": "prank",
+   "ko": "가면을 썼는데 고향 말씨 한마디에 다들 가리키기",
+   "en": "at the masked festival she has a scarf pulled up over her face and is sure no one knows her — but she has just said one word in her thick home-town accent, and everyone around has turned to point at her",
+   "world": "everyone around turns to point",
+   "exprs": [
+    "flustered",
+    "laughing",
+    "surprised"
+   ],
+   "types": [
+    "학맹"
+   ],
+   "needs_any": [
+    "k_public",
+    "k_street"
+   ]
+  },
+  {
+   "key": "g_guyong_enter",
+   "kind": "stillness",
+   "ko": "들어서자마자 떠들던 잔치가 허리를 펴고 잔을 감추기",
+   "en": "the party has been wild all evening — she has just stepped into the room and everyone is suddenly sitting up straight and hiding their cups behind their backs",
+   "world": "the guests hide their cups",
+   "exprs": [
+    "calm",
+    "serious",
+    "amused"
+   ],
+   "types": [
+    "고옹"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "g_lvfan_ledger",
+   "kind": "work_moment",
+   "ko": "용돈 더 달라는 어린 주인 앞에서 장부를 짚고 고개 젓기",
+   "en": "the young lord has come begging for extra spending money — she has opened her ledger, run a finger down the column and is shaking her head firmly",
+   "world": "the young lord pouts",
+   "exprs": [
+    "serious",
+    "amused",
+    "calm"
+   ],
+   "types": [
+    "여범"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_xinxianying_advice",
+   "kind": "encounter",
+   "ko": "먼 길 떠나는 조카 짐에 조심할 것 목록을 꽂아 주기",
+   "en": "her young nephew is about to set off on a long journey — she is tucking a list of careful advice into his pack and tapping each line in turn, while he rolls his eyes fondly",
+   "world": "the nephew rolls his eyes, smiling",
+   "exprs": [
+    "gentle",
+    "serious",
+    "soft_smile"
+   ],
+   "types": [
+    "신헌영"
+   ],
+   "needs_any": [
+    "doorway",
+    "stairs"
+   ]
+  },
+  {
+   "key": "g_yangfu_rites",
+   "kind": "encounter",
+   "ko": "사냥 신발로 온 벗 앞에서 예법 책의 그 쪽을 짚어 보이기",
+   "en": "her friend has turned up to the formal dinner in muddy hunting boots — she is holding open her little book of etiquette at exactly the right page and tapping it, while the friend tries to hide their feet",
+   "world": "the other guests glance down at the boots",
+   "exprs": [
+    "serious",
+    "amused",
+    "candid"
+   ],
+   "types": [
+    "양부"
+   ],
+   "needs": [
+    "indoor"
+   ]
+  },
+  {
+   "key": "g_xuezong_stroke",
+   "kind": "challenge",
+   "ko": "사신의 글자 수수께끼에 손가락 한 획을 더해 뒤집기",
+   "en": "the visiting envoy has just made a clever jab by drawing a character on the table in spilled tea — she has added one quick stroke with her fingertip, turning the joke round on him, and the whole room cheers",
+   "world": "the whole room cheers",
+   "exprs": [
+    "smug",
+    "laughing",
+    "confident"
+   ],
+   "types": [
+    "설종"
+   ],
+   "needs_any": [
+    "table"
+   ]
+  },
+  {
+   "key": "g_yuanshao_thorns",
+   "kind": "prank",
+   "ko": "몰래 빠져나가다 가시덤불에 걸려 — 「저기 있다!」에 튀어나오기",
+   "en": "she has got stuck in a thorny hedge sneaking out of the party with her friend — and the friend has just shouted 'there she is!', so she has burst out of the bush in a panic, leaves in her hair",
+   "world": "the friend doubles over laughing",
+   "exprs": [
+    "flustered",
+    "surprised",
+    "laughing"
+   ],
+   "types": [
+    "원소"
+   ],
+   "needs": [
+    "sky"
+   ]
+  },
+  {
    "key": "r_strategist_map",
    "kind": "mishap",
    "ko": "돌풍에 날아오르는 큰 지도를 발로 누르기",
@@ -36060,7 +40734,8 @@
     "순우경",
     "설종",
     "간옹",
-    "좌자"
+    "좌자",
+    "손권"
    ]
   },
   "t_poetry": {
@@ -36141,7 +40816,10 @@
     "우번",
     "유표",
     "신헌영",
-    "육손"
+    "육손",
+    "관우",
+    "강유",
+    "사섭"
    ]
   },
   "t_horse": {
@@ -36160,7 +40838,9 @@
     "마등",
     "성의",
     "양봉",
-    "서영"
+    "서영",
+    "공손범",
+    "후성"
    ]
   },
   "t_archer": {
@@ -36209,7 +40889,9 @@
     "왕쌍",
     "조창",
     "화웅",
-    "기령"
+    "기령",
+    "무안국",
+    "관해"
    ]
   },
   "t_maker": {
@@ -36233,7 +40915,17 @@
     "유우",
     "낙통",
     "보연사",
-    "장로"
+    "장로",
+    "유비",
+    "양호",
+    "전종",
+    "손등",
+    "유장",
+    "유훈",
+    "도겸",
+    "장막",
+    "유대",
+    "주흔"
    ]
   },
   "t_wit": {
@@ -36258,7 +40950,9 @@
     "엄안",
     "정보",
     "요화",
-    "여대"
+    "여대",
+    "황개",
+    "주치"
    ]
   },
   "t_prodigy": {
@@ -36280,7 +40974,11 @@
     "소교",
     "견씨",
     "추씨",
-    "마초"
+    "마초",
+    "관색",
+    "하후현",
+    "주유",
+    "원상"
    ]
   },
   "t_south": {
@@ -36295,7 +40993,13 @@
     "사마가",
     "고정",
     "옹개",
-    "사섭"
+    "사섭",
+    "이회",
+    "마충",
+    "보즐",
+    "여대",
+    "사일",
+    "사휘"
    ]
   },
   "t_north": {
@@ -36316,7 +41020,10 @@
    "keys": [
     "좌자",
     "우길",
-    "관로"
+    "관로",
+    "장각",
+    "장로",
+    "장보"
    ]
   },
   "t_speed": {
@@ -36326,7 +41033,10 @@
     "장료",
     "능조",
     "감녕",
-    "손책"
+    "손책",
+    "장연",
+    "호거아",
+    "유반"
    ]
   },
   "t_lavish": {
@@ -36337,7 +41047,595 @@
     "조상",
     "하제",
     "미축",
-    "손호"
+    "손호",
+    "조예",
+    "사마염",
+    "여범",
+    "반장"
+   ]
+  },
+  "t_proud": {
+   "ko": "자존심 · 오만",
+   "keys": [
+    "관우",
+    "방통",
+    "위연",
+    "관흥",
+    "관은병",
+    "유봉",
+    "엄안",
+    "이엄",
+    "마속",
+    "유심",
+    "유파",
+    "우금",
+    "종회",
+    "양수",
+    "최염",
+    "조휴",
+    "사마소",
+    "제갈탄",
+    "손상향",
+    "제갈각",
+    "주환",
+    "손침",
+    "여포",
+    "원소",
+    "공손찬",
+    "진궁",
+    "봉기",
+    "안량",
+    "화웅",
+    "맹획",
+    "고정",
+    "왕윤",
+    "국의",
+    "한현",
+    "허유",
+    "예형",
+    "여령기",
+    "사휘",
+    "공손도"
+   ]
+  },
+  "t_loyal": {
+   "ko": "끝까지 곁을 지키는 충직",
+   "keys": [
+    "관우",
+    "조운",
+    "마대",
+    "관평",
+    "왕보",
+    "조루",
+    "장익",
+    "주창",
+    "황권",
+    "나헌",
+    "부첨",
+    "진도",
+    "하후돈",
+    "조홍",
+    "주령",
+    "전위",
+    "허저",
+    "방덕",
+    "문빙",
+    "가규",
+    "양부",
+    "태사자",
+    "황개",
+    "조무",
+    "정보",
+    "주태",
+    "주치",
+    "관정",
+    "공손범",
+    "신평",
+    "저수",
+    "심배",
+    "문추",
+    "황보숭",
+    "고순",
+    "동승",
+    "성공영",
+    "장초",
+    "장홍",
+    "장임",
+    "조성"
+   ]
+  },
+  "t_temper": {
+   "ko": "불같은 성미",
+   "keys": [
+    "장비",
+    "장포",
+    "양의",
+    "하후돈",
+    "조휴",
+    "문흠",
+    "손익",
+    "능통",
+    "손호",
+    "원담",
+    "곽사",
+    "조표",
+    "학맹"
+   ]
+  },
+  "t_west": {
+   "ko": "서량 · 서쪽 변경",
+   "keys": [
+    "마초",
+    "마대",
+    "방덕",
+    "장수",
+    "동탁",
+    "마등",
+    "한수",
+    "이각",
+    "곽사",
+    "서영",
+    "장제",
+    "번조",
+    "염행",
+    "성공영",
+    "마휴",
+    "마철",
+    "양추",
+    "성의"
+   ]
+  },
+  "t_careful": {
+   "ko": "신중 · 빈틈없는 계산",
+   "keys": [
+    "제갈량",
+    "왕평",
+    "향총",
+    "왕보",
+    "장익",
+    "장완",
+    "황권",
+    "서황",
+    "장합",
+    "순욱",
+    "순유",
+    "가후",
+    "사마의",
+    "유엽",
+    "왕원희",
+    "신헌영",
+    "이전",
+    "학소",
+    "곽회",
+    "진태",
+    "사마사",
+    "왕기",
+    "위관",
+    "사마망",
+    "육손",
+    "육항",
+    "고옹",
+    "보즐",
+    "손소",
+    "시적",
+    "장승",
+    "유표",
+    "전풍",
+    "저수",
+    "주준",
+    "진란",
+    "염포",
+    "양앙",
+    "포신",
+    "냉포",
+    "괴량",
+    "괴월",
+    "장양"
+   ]
+  },
+  "t_hermit": {
+   "ko": "은자 · 초야",
+   "keys": [
+    "제갈량",
+    "관녕",
+    "사마휘",
+    "황승언"
+   ]
+  },
+  "t_sly": {
+   "ko": "꾀 · 속임수",
+   "keys": [
+    "방통",
+    "법정",
+    "황호",
+    "조조",
+    "순유",
+    "가후",
+    "정욱",
+    "사마의",
+    "종회",
+    "장춘화",
+    "가충",
+    "동소",
+    "주방",
+    "손노반",
+    "손준",
+    "한수",
+    "봉기",
+    "곽도",
+    "타사대왕",
+    "이유",
+    "왕윤",
+    "교유",
+    "양송",
+    "진규",
+    "진등",
+    "순심",
+    "유언",
+    "허유",
+    "괴량",
+    "공손강"
+   ]
+  },
+  "t_terrain": {
+   "ko": "지형 · 지도 읽기",
+   "keys": [
+    "법정",
+    "왕평",
+    "하후상",
+    "견초",
+    "장합",
+    "등애",
+    "진태",
+    "장송"
+   ]
+  },
+  "t_filial": {
+   "ko": "효심 · 집안 사랑",
+   "keys": [
+    "서서",
+    "강유",
+    "관평",
+    "조앙",
+    "문호",
+    "육적",
+    "태사자",
+    "제갈근",
+    "여령기"
+   ]
+  },
+  "t_outlaw": {
+   "ko": "협객 · 산적 출신",
+   "keys": [
+    "서서",
+    "주창",
+    "오반",
+    "장패",
+    "감녕",
+    "장연",
+    "엄여",
+    "뇌박",
+    "진란",
+    "공도",
+    "엄백호",
+    "한섬",
+    "장막"
+   ]
+  },
+  "t_bold": {
+   "ko": "과감한 승부수",
+   "keys": [
+    "강유",
+    "위연",
+    "포삼랑",
+    "제갈상",
+    "하후패",
+    "하후상",
+    "방덕",
+    "곽가",
+    "정욱",
+    "등애",
+    "조모",
+    "왕이",
+    "문앙",
+    "관구검",
+    "두예",
+    "제갈탄",
+    "왕준",
+    "손견",
+    "손책",
+    "손권",
+    "정봉",
+    "손상향",
+    "동습",
+    "축융",
+    "왕광"
+   ]
+  },
+  "t_vanguard": {
+   "ko": "늘 앞장서는 선봉",
+   "keys": [
+    "위연",
+    "사마가",
+    "장억",
+    "하후돈",
+    "하후연",
+    "장료",
+    "왕쌍",
+    "악진",
+    "문앙",
+    "손견",
+    "정봉",
+    "엄강",
+    "안량",
+    "문추",
+    "기령",
+    "유섭"
+   ]
+  },
+  "t_young": {
+   "ko": "막내 · 젊은 기세",
+   "keys": [
+    "장포",
+    "관흥",
+    "관은병",
+    "관색",
+    "제갈상",
+    "조방",
+    "조모",
+    "조환",
+    "손익",
+    "능통",
+    "손환",
+    "손량",
+    "화만",
+    "마철"
+   ]
+  },
+  "t_guard": {
+   "ko": "철벽 수비 · 문지기",
+   "keys": [
+    "향총",
+    "나헌",
+    "부첨",
+    "마충",
+    "조인",
+    "차주",
+    "전위",
+    "허저",
+    "전예",
+    "문빙",
+    "학소",
+    "장패",
+    "문호",
+    "곽회",
+    "사마망",
+    "주태",
+    "서성",
+    "손소",
+    "진무",
+    "주연",
+    "전해",
+    "고간",
+    "심배",
+    "황조",
+    "양강",
+    "장위",
+    "양임",
+    "양앙",
+    "번능",
+    "장임",
+    "냉포",
+    "방희"
+   ]
+  },
+  "t_heir": {
+   "ko": "명문가 자제 · 부모의 그늘",
+   "keys": [
+    "유봉",
+    "제갈첨",
+    "유선",
+    "하후패",
+    "유심",
+    "하후무",
+    "조앙",
+    "조비",
+    "조예",
+    "조휴",
+    "조진",
+    "조상",
+    "사마사",
+    "사마소",
+    "사마염",
+    "손등",
+    "동백",
+    "원소",
+    "원술",
+    "원담",
+    "원희",
+    "원상",
+    "유요",
+    "유기",
+    "유종"
+   ]
+  },
+  "t_yellow": {
+   "ko": "황건 · 누런 두건",
+   "keys": [
+    "요화",
+    "주창",
+    "장각",
+    "관해",
+    "장보",
+    "장량",
+    "유벽",
+    "공도"
+   ]
+  },
+  "t_ledger": {
+   "ko": "살림 · 장부",
+   "keys": [
+    "진식",
+    "이엄",
+    "장완",
+    "양의",
+    "진군",
+    "장기",
+    "유복",
+    "여범",
+    "괴월"
+   ]
+  },
+  "t_envoy": {
+   "ko": "사신 · 외교",
+   "keys": [
+    "종예",
+    "이적",
+    "손건",
+    "마량",
+    "비의",
+    "등지",
+    "이회",
+    "장기",
+    "노숙",
+    "제갈근",
+    "한윤",
+    "한숭"
+   ]
+  },
+  "t_blunt": {
+   "ko": "곧은 말 · 직언",
+   "keys": [
+    "초주",
+    "동윤",
+    "최염",
+    "모개",
+    "만총",
+    "가규",
+    "양부",
+    "신비",
+    "장소",
+    "우번",
+    "육개",
+    "진궁",
+    "전풍",
+    "노식",
+    "염상",
+    "장홍",
+    "예형",
+    "한숭",
+    "조성"
+   ]
+  },
+  "t_matron": {
+   "ko": "집안의 안주인 · 내조",
+   "keys": [
+    "미부인",
+    "감부인",
+    "장춘화",
+    "왕원희",
+    "변씨",
+    "오국태",
+    "보연사"
+   ]
+  },
+  "t_showoff": {
+   "ko": "허세 · 큰소리",
+   "keys": [
+    "마속",
+    "하후무",
+    "하후은",
+    "왕랑",
+    "복양흥",
+    "원술",
+    "유섭",
+    "반봉",
+    "엄백호",
+    "한섬",
+    "하진",
+    "형도영",
+    "공손연"
+   ]
+  },
+  "t_frugal": {
+   "ko": "검소 · 청렴",
+   "keys": [
+    "동윤",
+    "등지",
+    "유파",
+    "모개",
+    "전예",
+    "장흠",
+    "고옹",
+    "여대",
+    "낙통",
+    "관녕",
+    "유우"
+   ]
+  },
+  "t_drill": {
+   "ko": "규율 · 훈련",
+   "keys": [
+    "오의",
+    "진도",
+    "조인",
+    "서황",
+    "주령",
+    "우금",
+    "만총",
+    "조진",
+    "왕기",
+    "여건",
+    "전종",
+    "주환",
+    "주연",
+    "황보숭",
+    "주준",
+    "장훈",
+    "고순",
+    "장선"
+   ]
+  },
+  "t_survivor": {
+   "ko": "처세 · 줄타기",
+   "keys": [
+    "맹달",
+    "미방",
+    "부사인",
+    "가후",
+    "화흠",
+    "장수",
+    "가충",
+    "당자",
+    "고간",
+    "고람",
+    "옹개",
+    "양추",
+    "채모",
+    "송헌",
+    "위속"
+   ]
+  },
+  "t_timid": {
+   "ko": "소심 · 걱정 많음",
+   "keys": [
+    "미방",
+    "하후걸",
+    "조환",
+    "유장",
+    "한복",
+    "유기",
+    "유종",
+    "후성"
+   ]
+  },
+  "t_stingy": {
+   "ko": "욕심 · 인색",
+   "keys": [
+    "조홍",
+    "반장",
+    "이각",
+    "양송"
    ]
   }
  },

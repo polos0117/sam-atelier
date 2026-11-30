@@ -1,5 +1,15 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-30 · claude · 일상컷 개인 사건 늘리기
+- 사용자 「법정,서서,강유,위연,관평같은 장수들에도 고유일화가 빠져있다니, 너무 많이 빠져 있었네. 개인 사건부터 더 늘려줘.」 — 370명 중 219명이 일화 · 성정 사건 0, 일화(장수 열쇠 훅)는 33명뿐이었다
+- data/casual-tree-v2.json — 인물 사건 237 더함(108 → 345): 장수 일화 128(일화 있는 장수 33 → 154 — 촉 39 · 위 27 · 오 21 · 군웅 17 · 둘째 훑기 24), 성정 사건 109(새 무리 26 × 셋 ~ 넷 85 · 옛 무리를 셋까지 채운 24). 종류는 고르게(만남 30 · 승부 40 · 장난 28 · 발견 24 · 일하다 생긴 일 21 · 실수 20 · 서두름 16 …). 전쟁 폭력 · 죽음 · 실제 정치 · 종교 의식 없이, 원인과 반응이 한 장면에, 오늘의 물건 낱말 없이(세 세계 모두에서 고를 수 있게)
+- data/casual-tree-v2.json event_traits — 22 → 48 무리(t_loyal · t_temper · t_careful · t_filial · t_bold · t_terrain · t_frugal · t_blunt · t_sly · t_guard · t_heir · t_drill · t_vanguard · t_outlaw · t_yellow · t_matron · t_envoy · t_ledger · t_west · t_proud · t_survivor · t_timid · t_stingy · t_hermit · t_young · t_showoff), 장수마다 무리 하나 ~ 셋(설계표 lore · traits · 알려진 성정) — 그 장수만의 사건(일화 + 성정) 최소 0 → 3 · 평균 1.07 → 6.55
+- tests/casual-events.cjs 2b — 무리마다 사건 셋 이상 · 장수마다 무리 하나 ~ 셋 · 그 장수만의 사건 셋 이상 · 알려진 장수(법정 · 서서 · 강유 · 위연 · 관평 …) 일화 · 일화 있는 장수 150 이상 · 인물 사건 수 바닥 · 표본의 그 장수만의 사건 몫 0.3 → 0.6(관우 「성정 무리 없음」 단정은 충직으로)
+- AGENTS.md 5-1 — 새 장수는 성정 무리 하나 ~ 셋에, 알려진 이야기가 있으면 일화 사건도. IMAGE_RULES.md 인물 사건 — 개인 사건 늘리기
+- 계획 표본(12명 × 세 세계 × 씨앗 둘 — 법정 · 서서 · 강유 · 위연 · 관평 · 조조 · 손권 · 여포 · 초선 · 왕평 · 장포 · 요화): 인물 사건이 일화 4 · 성정 12 · 역할 22 · 세력 34 → 일화 15 · 성정 53 · 역할 1 · 세력 3(그 장수만의 것 22% → 94%). 묶음의 인물 사건 수는 그대로(한 장)
+- 세계컷 · GPT 주문 그대로: prompt-snapshot save · diff --expect-none — world 79,920 · gpt 9,990 바뀜 0
+- 돌린 검사: casual-events · casual-expand · casual-plan · casual-tree-v2.py check · prompt-snapshot(+ diff) · patch
+
 ## 2026-11-30 · claude · 그림 저장소 넷째 sam-atelier-img-4 연결 — 새 그림은 넷째, 셋째는 교체만
 - 사용자 「삼국지 공방만 이미지 저장소 3번 거의 다 차서 4번으로 옮겨줘. 지금 새로 만들어서 세팅은 다 해놨어.」 — 셋째(sam-atelier-img-3)가 약 1 GB. 넷째 저장소엔 README · .nojekyll · 썸네일 워크플로(img-3 와 같은 꼴) · img/thumb · records 뼈대를 올렸다
 - tools/img-repos.cjs · tools/register-images.py(SHARDS · EXTRA_DIRS img-4) · tools/casual-check.py · tools/casual-plan.cjs(COSPLAY_REPOS) · tools/sam-design.py(IMG_REPOS) — 저장소 차례 끝에 sam-atelier-img-4(3 번, 열림). 2 번은 닫힘(교체만)
