@@ -16,6 +16,8 @@ const GCJ = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/game-cospla
 const SIX = [1, 2, 3, 4, 5, 6], SEVEN = [1, 2, 3, 4, 5, 6, 7];   /* 2026-11-11 일곱 장 — 여섯 칸 계획은 옛 묶음 꼴(자유 설계 칸 없이) */
 const FD = TS.FREE_DESIGN, TREE1 = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/casual-tree.json'), 'utf8'));
 const famEn = k => FD.familyNames[k] || TREE1.outfits.find(o => o.key === k).en, situEn = k => TS.CASUAL.situations.find(x => x.key === k).en;
+/* 무늬(2026-11-29 「1~5 다 해줘」 4 — 옷 꾸밈 무늬 축): 옷 색 줄에 「with <무늬>」(색 글에 with 가 있으면 and) — 공용 모듈 patternText */
+const T2X = C2T.make(JSON.parse(fs.readFileSync(path.join(__dirname, '../data/casual-tree-v2.json'), 'utf8')), TREE1), patOf = (c, en) => { const p = C2T.patternText(T2X, c, c.color); return p ? (/ with /.test(en) ? ' and ' : ' with ') + p : ''; };
 const freeSeen = new Set(), freeSitu = new Set();
 for (const key of pickKeys) {
   const card = C.cardOf(key);
@@ -91,7 +93,7 @@ for (const key of pickKeys) {
       if (P.colorFixed(C.outfitEn(c))) assert(!c.color && !c.shade && !/the outfit colour reads clearly/.test(ol), key + ' 색이 박힌 옷엔 색 줄 · shade 없음');
       else {   /* 구체 색(2026-11-16) — 계획에 그 묶음 안 shade, 지시문엔 그 shade 글 하나(「such as」 예시 나열 없이) */
         const SH = CL && (CL.shades || []).find(x => x.key === c.shade);
-        assert(SH && ol.includes(' — in ' + SH.en + '; the outfit colour reads clearly') && !/such as/.test(ol) && !ol.includes(CL.en), key + ' ' + w + ' 옷 색 줄 — shade ' + c.shade + ' — ' + ol.slice(0, 100));
+        assert(SH && ol.includes(' — in ' + SH.en + patOf(c, SH.en) + '; the outfit colour reads clearly') && !/such as/.test(ol) && !ol.includes(CL.en), key + ' ' + w + ' 옷 색 줄 — shade ' + c.shade + ' — ' + ol.slice(0, 100));
         assert.equal(rec.scene.shade, c.shade, key + ' 기록 장면에 shade');
       }
       /* 데니어(2026-11-08) — 닿는 옷에만, 고르면 Outfit 줄에 그 데니어, 노출 축은 그대로 */
@@ -391,8 +393,8 @@ try {
    지시문엔 그 shade 글 하나. shade 없는 옛 장면은 조립부가 hash(카드|세계|번호)로 정한다(같은 입력 같은 색). 색 고정 옷 · 코스프레엔 없음. 옛 계획 · 기록 통과 */
 {
   const G = TS.CASUAL.colors, all = G.flatMap(g => g.shades), hueOf = k => all.find(x => x.key === k).hue;
-  /* 표 — 묶음 여덟 · 열쇠 겹침 없음 · hue 는 정한 갈래 · 글엔 「such as」 없음 */
-  assert.equal(G.length, 8); assert.equal(new Set(all.map(x => x.key)).size, all.length, 'shade 열쇠 겹침 없음');
+  /* 표 — 묶음 열둘 · 열쇠 겹침 없음 · hue 는 정한 갈래 · 글엔 「such as」 없음 */
+  assert.equal(G.length, 12);   /* 열둘 — 2026-11-29 메탈릭 · 네온 · 더스티 · 딥 다크 */ assert.equal(new Set(all.map(x => x.key)).size, all.length, 'shade 열쇠 겹침 없음');
   for (const x of all) assert(TS.CASUAL.hues.includes(x.hue) && x.en && x.ko && !/such as|\bor\b/.test(x.en), 'shade ' + x.key);
   /* 머리색 → hue(정규식, 위에서부터) */
   assert.equal(P.hueOf('cherry-blossom pink hair'), 'pink'); assert.equal(P.hueOf('black hair fading to crimson at the tips'), 'red'); assert.equal(P.hueOf('silver-white hair'), 'white'); assert.equal(P.hueOf('ink-black hair with a deep green sheen'), 'green'); assert.equal(P.hueOf('mystery hair'), '');
@@ -429,7 +431,7 @@ try {
     const { shade: _s, ...oldSc } = base, r1 = C.record(cd, 'samguk', oldSc), r2 = C.record(cd, 'samguk', oldSc), ol = r1.prompt.match(/^Outfit: .*$/m)[0];
     assert.equal(r1.prompt, r2.prompt, '옛 장면 — 같은 입력 같은 지시문'); const sh = P.shadesOf(base.color).find(x => x.key === r1.scene.shade);
     assert(sh && ol.includes(' — in ' + sh.en + ';') && !/such as/.test(ol) && sh.hue !== 'pink', '옛 장면 — 결정 shade ' + r1.scene.shade + ' · ' + ol.slice(0, 120));
-    assert.equal(P.shadeAuto(base.color, P.shadeSeed('엄안', 'samguk', base.n), 'pink').key, r1.scene.shade, 'hash(카드|세계|번호)');
+    assert.equal(P.shadeAuto(base.color, P.shadeSeed('엄안', 'samguk', base.n), P.hairHue(D, '엄안', 'samguk')).key, r1.scene.shade, 'hash(카드|세계|번호)');   /* 머리 hue 는 그 장수 것(2026-11-29 — 색 묶음 열둘이 되며 이 장면이 딥 다크로, 붉은 머리를 피해 옥스블러드 대신) */
     const ns = new Set([1, 2, 3, 4, 5, 6, 7, 8].map(n => C.record(cd, 'samguk', { ...oldSc, n }).scene.shade)); assert(ns.size >= 2, '번호마다 갈린다');
     const { color: _c, ...noColor } = oldSc, r3 = C.record(cd, 'samguk', noColor); assert(!r3.scene.shade && !/the outfit colour reads clearly/.test(r3.prompt), '색 묶음도 없으면 색 줄 없음');
     /* 다른 묶음의 shade(생성기에서 묶음을 바꾼 장면)는 무시하고 결정 규칙 */

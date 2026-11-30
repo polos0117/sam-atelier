@@ -138,6 +138,7 @@ node tools/casual-plan.cjs <장수> --recosplay <계획 파일> [--out 폴더]  
 node tools/casual-index.cjs [--repos 그림저장소,…] [--check] && node tests/casual-index.cjs   # 일상컷 색인 data/casual-index.json(2026-11-17 — 허브 「일상컷 목록」: 컷마다 필수 갈래 · 옷 계열 · 옷 · shade · 게임 코스프레 · 자유 설계 Outfit 줄, 우리 값은 한글). 그림 등록 워크플로가 같은 자리에서 다시 쓰고 같이 커밋한다
 node tests/casual-plan.cjs              # 계획기 — 장수 × 세계 × 씨앗이 규칙을 지키나
 node tests/casual-events.cjs [--against <커밋>]   # 일상컷 사건(2026-11-29) — 표 · 계획기(eventize) · 묶음 규칙 · 기록 · 지시문(EVENT · ACTION · 사건 시선 · 자유 설계 사건 종류), --against 면 그 커밋 조립부와 사건 없는 컷 대조
+node tests/casual-expand.cjs   # 일상컷 확장(2026-11-29 「1~5 다 해줘」 — 네 공방 같은 검사) — 사건 종류 15 · 공통 사건 52 · 틀 20 · 옷 특징 조건 · 새 갈래 여섯 · 얇은 갈래 +5 · 소재 +5 · 핏 +3 · 무늬 축 · 옷 색 열둘
 node tests/image-claim.cjs             # 잠금 도구 — 잡기 · 막기 · 풀기 · 끝(시험 저장소에서)
 node tests/prompt-gpt.cjs              # 구조형(lib/prompt-gpt.js) — GPT 세션 일상컷 지시문, 생성기 지시문의 줄이 다 칸으로 옮겨지나 — 생성기 지시문의 줄이 다 칸으로 옮겨지나, 고정 화풍 · 첨부 그림 · 체형 볼륨
 python3 tools/casual-check.py          # 일상컷 묶음 — 세계마다 일곱 장 중 노출 갈래 한 장 · 세계 안 갈래 한 장 · 게임 코스프레 한 장(옛 묶음은 상황 노출) · 갈래 자유 한 장(서로 다른 컷, 옛 묶음은 상황 · 갈래 자유 없이), --plan 장수 로 남은 칸 · 세계 사이 같은 장면 알림

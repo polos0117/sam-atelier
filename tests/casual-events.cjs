@@ -25,7 +25,7 @@ const ROLES = Object.keys(D.roles), FACTIONS = D.factions.map(f => f.key), GENER
 {
   const HAN = /[가-힣]/, places = C2.allPlaces(t).map(p => p.key), groups = new Set(C2.allPlaces(t).map(p => p.group)), feats = Object.keys(tree2.has);
   const exprs = Object.keys(tree2.expressions), weathers = [''].concat(tree2.weather.map(w => w.key)), times = [''].concat(T.CASUAL.times.map(x => x.key)), frames = Object.keys(tree2.frames), eras = tree.eras.map(e => e.key);
-  assert.equal(kinds.length, 9, '종류 아홉(포켓몬공방과 같다)');
+  assert.equal(kinds.length, 15, '사건 종류 열다섯 — 아홉 + 2026-11-29 여섯(설렘 · 장난 · 손재주 실패 · 고장 · 계절 행사 · 일하다 생긴 일, 네 공방 같다)');
   assert.equal(new Set(kinds).size, kinds.length, '종류 열쇠가 겹친다'); assert.equal(new Set(EV.map(r => r.key)).size, EV.length, '사건 열쇠가 겹친다');
   for (const k of KD) assert(k.ko && HAN.test(k.ko) && k.en && !HAN.test(k.en), '종류 ' + k.key + ' 이름');
   const rowOk = (r, w) => {
@@ -43,12 +43,14 @@ const ROLES = Object.keys(D.roles), FACTIONS = D.factions.map(f => f.key), GENER
     for (const x of r.types || []) assert(ROLES.includes(x) || FACTIONS.includes(x) || GENERALS.includes(x), w + ' 무리 ' + x);
     assert((r.weather || ['']).includes('') && (r.times || ['']).includes(''), w + ' 날씨 · 시간대 조건엔 빈 값이 있어야 한다(계획기가 안 맞으면 비운다)');
   };
+  /* 옷 특징 조건(outfit — 2026-11-29 돌 틈에 낀 굽 = heels · 다이빙 = swimsuit)이 있는 사건은 그 특징이 기본인 옷 갈래로 본다 */
+  const famFor = r => (r.ofams || [])[0] || (r.outfit ? Object.keys(tree2.outfit_features.defaults).find(f => [].concat(r.outfit).every(x => tree2.outfit_features.defaults[f].includes(x))) : '') || '';
   for (const r of EV) {
     const w = '사건 ' + r.key;
     rowOk(r, w);
     assert(r.ko && HAN.test(r.ko) && r.en && !HAN.test(r.en) && !/[.]$/.test(r.en) && (!r.world || (!HAN.test(r.world) && !/[.]$/.test(r.world))), w + ' 글(영어 칸에 한글 · 끝 마침표 없음)');
     /* 넓은 컷에서 그 장소의 시대로 고를 곳이 하나는 있다 */
-    const sub = { types: r.types || [] }, can = C2.allPlaces(t).filter(p => tree2.places[p.key]).some(p => (p.eras || ['now']).some(era => C2.eventOk(t, { place: p.key, era, frame: 'environmental', ofam: (r.ofams || [''])[0], weather: '', time: '' }, r, sub)));
+    const sub = { types: r.types || [] }, can = C2.allPlaces(t).filter(p => tree2.places[p.key]).some(p => (p.eras || ['now']).some(era => C2.eventOk(t, { place: p.key, era, frame: 'environmental', ofam: famFor(r), weather: '', time: '' }, r, sub)));
     assert(can, w + ' — 고를 장소가 없다');
   }
   for (const k of kinds) assert(EV.filter(r => r.kind === k).length >= 3, '종류 ' + k + ' 의 사건이 셋은 돼야 돌려 쓴다');
@@ -168,6 +170,10 @@ for (const { key, w, cuts } of plans) {
     const make = c => { const { n, ...sc } = c; return P.buildCasual(D, S, key, sc, { world: w, style: st, tree, tree2, n }); };
     for (const c of cuts) {
       const p = make(c), at = key + ' ' + w + ' ' + c.n + '번 ' + st + ' ';
+      /* 무늬(2026-11-29 「1~5 다 해줘」 4) — 옷 색 줄(「 — in … ; the outfit colour」)에 「with <무늬>」 */
+      { const o = c.ostyle && tree2.outfit_style.axes.pattern.options.find(y => y.key === c.ostyle.pattern), m = p.match(/ — in ([^;\n]*); the outfit colour reads clearly/);
+        if (m && o && o.en && c.color !== 'pattern') assert(m[1].endsWith(' with ' + o.en) || m[1].endsWith(' and ' + o.en), at + '옷 색 줄에 무늬 — ' + m[1]);
+        if (m && o && !o.en) assert(!tree2.outfit_style.axes.pattern.options.some(y => y.en && m[1].endsWith(y.en)), at + '민무늬엔 무늬 글 없음'); }
       if (c.event) {
         const r = C.evRow(c.event);
         forms[st] = (forms[st] || 0) + 1;
