@@ -17,6 +17,8 @@
   python3 tools/sam-design.py reshape                세계컷 확장(2026-11-29, core v11) — 그림이 하나도 없는 장수의 1안만: 비슷한 옛 체형 · 헤어 일부를 새 값으로(요약 · 까닭에 이름이 나온 값은 그대로,
                                                      요약의 체형 이름은 같이 바꾼다) · 의상 디테일 둘(outfit_detail). 한 번만(look.reshape 가 있으면 건너뛴다)
   python3 tools/sam-design.py pick <장수> <세계> <1|2>  그 세계에서 고른 안 — 2 면 look.pick.<세계> = 2(조립부가 2안으로 짓는다), 1 이면 지운다
+  python3 tools/sam-design.py palette [--redo]          갑옷색 다양화(2026-11-30) — 군웅록 덧색(palette_accent)을 지금 이력(고침 표 · extra.career · 정사 palette_career)으로 다시 짓고,
+                                                     장수마다 1안 look.palette_personal · 2안 look.alt.palette_personal(세력 계열 shade · 금속 · 덧색 하나)을 채운다(--redo 면 모두 다시). 새 장수 · alt 뒤에도
   python3 tools/sam-design.py picks [--check]          그림 저장소 기록(generation.variant — ours1 · ours2 · gpt1 · gpt2)에서 세계마다 고른 안을 look.pick 에 맞춘다(GPT 세션 길 뒤)
 
 설계 상태(사용자 2026-11-02 「손 설계가 마음에 안 들면 다시 설계」 · 「가로 진행」 — 시안 상태로도 그린다):
@@ -555,6 +557,7 @@ def check():
     SP = spec_lists()
     for g in d.get('generals', []):   # 우리 2안(2026-11-29) — 1안과 다 다르게 · 어휘 · 설계 규칙 · 고른 안
         errs += alt_errors(g, V, SP)
+    errs += palette_errors(d)   # 갑옷색 다양화(2026-11-30) — 덧색 이력 · 변주 어휘 · 짝 겹침 · 머리색
     if errs:
         print('\n'.join(errs[:60]))
         print('틀림 %d' % len(errs))
@@ -826,7 +829,7 @@ ALT_SKIN = ['fair', 'porcelain', 'warm_beige', 'olive', 'golden_tan', 'honey_tan
 ALT_FACE = ('impression', 'skin_tone', 'eye_color', 'brows', 'nose', 'lips', 'mark')   # 공통 얼굴 — 꼭 다르게
 ALT_OPT = ('eye_spacing', 'eye_detail', 'cheeks')                                      # 1안이 비었으면 비워도 된다 — 1안 값이 있으면 다르게(비우기도 다름)
 ALT_WORLD = ('face_shape', 'eyes', 'eye_size', 'eye_tilt')                             # 세계마다 꼭 다르게
-ALT_KEYS = {'face', 'silhouette', 'worlds', 'why', 'by', 'date'}
+ALT_KEYS = {'face', 'silhouette', 'worlds', 'why', 'by', 'date', 'palette_personal'}   # 갑옷색 변주(2026-11-30)
 
 
 # ── 의상 디테일(2026-11-29) ────────────────────────────────────────────────────────
@@ -1005,7 +1008,7 @@ def alt_errors(g, V, SP):
     return errs
 
 
-WORD_CAP = 900   # 기본 화풍(칸 꼴) 세계 그림 낱말 한도 — tests/prompt-v2.cjs 와 같다
+WORD_CAP = 930   # 기본 화풍(칸 꼴) 세계 그림 낱말 한도 — tests/prompt-v2.cjs 와 같다(2026-11-30 갑옷색 변주 · 장비 글자 규칙이 판타지에 스무 낱말쯤 더해 900 → 930)
 
 
 def prompt_words(d, keys):
@@ -1152,6 +1155,327 @@ def picks(check=False, repos=None):
     print('고른 안 맞추기%s — %s' % (' (대조만)' if check else '', ' · '.join(out) or '바뀐 것 없음'))
 
 
+# ── 갑옷색 다양화(2026-11-30) ─────────────────────────────────────────────────────────
+# 사용자 「삼국지 쪽은 갑옷색 팔레트가 그 장수가 거쳐온 이력에 따라 되어 있는데, 이걸 조금 더 다양화 할 수 있을려나? 다 같은 색 장수들이 많아지면 클론 느낌이 나서
+# 조금씩 차별을 주고 싶은데. 이력에 안맞는 장수들도 있는거 같고」 → (제안) → 「1안에도 적용해줘. 장료나 문앙 같은 장수인데 이거는 아마 팔렛트 조합을 바꾸기 전이여서 그랬던거 같네.」
+#  1. 군웅록 덧색(palette_accent)을 지금 이력으로 다시 — 이력 = 옛 게임 군웅록(draft2-packs mx career) · 고침 표(draft2-career-fix) · 새 장수 extra.career ·
+#     이력이 없던 장수의 정사 이력(palette_career — 이 칸은 그림 색에만, 새 판 · 지도는 읽지 않는다). 주색과 다른 세력 가운데 가장 늦은 둘, 그 세력 색에서 주색에 없는 두 가지.
+#     초선 · 손책 · 전예 · 관우는 덧색 없음(사용자 2026-11-12 · 11-13).
+#  2. 장수마다 변주(look.palette_personal · 2안 look.alt.palette_personal = {family, shade, metal, accent, why}) — lib/prompt-spec.js PALETTE.
+#     주색 자리는 세력 계열 shade(세력 안 고르게), 금속 자리는 metal, 덧색 하나는 일화 · 성정 · 칭호 · 물건 글에서(CUES — 없으면 역할 · 능력치), 머리색 · 세력 색 갈래와 다르게.
+#     세력(무리) 안에서 (shade, metal, accent) 짝은 1안 · 2안을 통틀어 겹치지 않고, 2안은 세 칸 모두 1안과 다르다. 손으로 정한 장수 몫 색(초선 — palette 에 why 가 없다)은 그대로.
+NO_ACCENT = {'관우', '초선', '손책', '전예'}
+FAMILY_OF_FACTION = {'조위': 'wei', '촉한': 'shu', '동오': 'wu'}
+# 이력이 없던 장수(게임 표 밖 · 위촉오)의 정사 이력 — 확인되는 사람만(출처 삼국지 본전 · 배송지 주). 연의 · 전승 인물과 섬긴 데가 분명하지 않은 사람은 비운다
+HISTORY = {
+ '향총': (['촉한'], '先主時為牙門將 — 촉한만(卷41 向朗傳 附)'), '제갈상': (['촉한'], '부자가 면죽에서 함께 죽었다 — 촉한만(卷35 諸葛亮傳 附)'),
+ '황호': (['촉한'], '후주의 환관 — 촉한만(卷39 董允傳)'), '초주': (['촉한', '진'], '촉의 권학종사 → 항복을 권한 공으로 진왕(사마소)이 양성정후 · 진 산기상시(卷42 譙周傳)'),
+ '하후무': (['조위'], '조조의 사위 · 안서장군 — 조위만(卷9 夏侯惇傳 附)'), '하후상': (['조위'], '조비의 벗 · 정남장군 — 조위만(卷9)'),
+ '차주': (['조위'], '조조가 둔 서주자사 — 조위만(卷32 先主傳)'), '주령': (['원소', '조위'], '본디 원소의 장수, 조조를 도우러 왔다가 남았다(卷17 徐晃傳 附)'),
+ '왕쌍': (['조위'], '위 장수, 위연에게 베였다(卷33 後主傳 · 卷35)'), '조방': (['조위'], '위 황제 — 조위만'), '조모': (['조위'], '위 황제 — 조위만'),
+ '양수': (['조위'], '조조의 승상 주부 — 조위만(卷19 陳思王傳 注)'), '변씨': (['조위'], '조조의 아내 · 무선황후 — 조위만(卷5)'),
+ '최염': (['원소', '조위'], '원소의 기도위 → 조조의 별가종사(卷12 崔琰傳)'), '모개': (['조위'], '형주로 가다 노양으로 돌아 조조의 치중종사(卷12 毛玠傳) — 조위만'),
+ '조상': (['조위'], '조진의 아들 · 대장군 — 조위만(卷9)'), '손익': (['동오'], '손견의 아들 — 동오만(卷51)'), '육적': (['동오'], '원술의 귤은 손님일 때 — 섬긴 데는 동오만(卷57)'),
+ '손소': (['한조정', '유요', '동오'], '북해상 공융의 공조 → 강동의 유요를 따랐다 → 손권의 첫 승상(卷47 吳主傳 注 吳錄)'),
+ '보연사': (['동오'], '손권의 부인 — 동오만(卷50)'), '손노반': (['동오'], '손권의 딸 — 동오만(卷50)'), '손휴': (['동오'], '오 황제 — 동오만(卷48)'),
+ '손량': (['동오'], '오 황제 — 동오만(卷48)'), '복양흥': (['동오'], '아버지가 강동으로 피난 온 뒤 오에서만(卷64)'), '시적': (['동오'], '주연의 아들 — 동오만(卷56)'),
+ '장기': (['조위'], '조조가 사공일 때 부른 관리 · 옹주자사 — 조위만(卷15 張既傳)'), '양부': (['조위'], '조조가 세운 양주자사 위강의 별가 — 조위만(卷25 楊阜傳)'),
+}
+HISTORY_UNSURE = {'관은병': '전승 인물(화관색전) — 정사 이력 없음', '포삼랑': '전승 인물(화관색전) — 정사 이력 없음', '하후은': '연의 인물 — 정사 이력 없음',
+                  '하후걸': '연의 인물 — 정사 이력 없음', '설종': '교주로 피난해 유희에게 배웠다 — 사섭 밑 벼슬은 확인 안 됨', '사마가': '무릉 오랑캐의 우두머리 — 촉의 동맹이지 신하가 아니다'}
+# 머리색 → 색 갈래(덧색이 머리색과 같은 갈래면 안 된다)
+HAIR_HUE = {
+ 'antique_gold': {'yellow'}, 'ash_gray': {'grey'}, 'bright_red': {'red'}, 'bronze': {'brown', 'orange'}, 'crimson': {'red'}, 'cyan': {'teal', 'blue'},
+ 'flame_orange': {'orange', 'red'}, 'golden_blonde': {'yellow'}, 'grass_green': {'green'}, 'lemon_yellow': {'yellow'}, 'navy': {'blue'}, 'ocean_blue': {'blue', 'teal'},
+ 'royal_blue': {'blue'}, 'royal_purple': {'purple'}, 'silver_white': {'white', 'grey'}, 'sunset_pink': {'pink', 'orange'}, 'teal': {'teal'}, 'violet': {'purple'},
+ 'wine_red': {'red', 'purple'}, 'jet_black': {'black'}, 'blue_black': {'black', 'blue'}, 'ink_blue': {'blue', 'black'}, 'ink_green': {'black', 'green'},
+ 'jade_green': {'green', 'teal'}, 'chestnut': {'brown'}, 'dark_brown': {'brown'}, 'dark_auburn': {'red', 'brown'}, 'plum_black': {'purple', 'black'},
+ 'copper': {'orange', 'brown', 'red'}, 'platinum_blonde': {'white', 'yellow'}, 'strawberry_blonde': {'pink', 'yellow', 'orange'}, 'honey_brown': {'brown', 'yellow'},
+ 'caramel': {'brown', 'orange'}, 'burgundy': {'red', 'purple'}, 'cherry_pink': {'pink'}, 'rose_gold': {'pink'}, 'magenta': {'pink', 'purple'}, 'lavender': {'purple'},
+ 'smoky_lilac': {'purple', 'grey'}, 'indigo': {'blue', 'purple'}, 'sky_blue': {'blue'}, 'mint': {'green', 'teal'}, 'emerald_green': {'green'},
+ 'ombre_crimson': {'black', 'red'}, 'ombre_azure': {'white', 'blue'}, 'vivid_purple': {'purple'}, 'scarlet': {'red'}, 'tangerine': {'orange'}, 'sunflower': {'yellow'},
+ 'lime': {'green', 'yellow'}, 'turquoise': {'teal'}, 'electric_blue': {'blue'}, 'cobalt': {'blue'}, 'fuchsia': {'pink', 'purple'}, 'hot_pink': {'pink'},
+ 'coral_pink': {'pink', 'orange'}, 'amethyst': {'purple'}, 'peach': {'pink', 'orange', 'yellow'}, 'snow_white': {'white'}, 'ombre_pink': {'white', 'pink'},
+ 'ombre_violet': {'purple'},
+}
+# 덧색 단서 — (이름, 영문 글 정규식(성정 · 칭호 · 물건), 한글 글 정규식(일화 · 요약), 덧색 차례). 위에서부터 걸린 차례로 후보가 된다
+CUES = [
+ ('향 · 향로', r'\b(incense|fragran\w*|perfum\w*|scent\w*)\b', r'향기|향을|향로|향이', ['wisteria', 'plum_wine', 'amber']),
+ ('불꽃 · 화공', r'\b(fire|fiery|flames?|blaze|burning|burnt|embers?|torch\w*|incendiar\w*)\b', r'불꽃|불길|불을|불태|불씨|화공|화계', ['ember_orange', 'vermilion', 'amber']),
+ ('피 · 잔혹', r'\b(blood\w*|cruel\w*|ruthless|tyran\w*|savage\w*|massacre\w*|butcher\w*)\b', r'폭정|잔혹|학살|피[를로가]', ['deep_crimson', 'rust_brown']),
+ ('복숭아 · 도원', r'\bpeach\w*', r'도원|복숭아|복사', ['peach_pink', 'rose_pink']),
+ ('꽃', r'\b(blossom\w*|flowers?|flowered|petals?|peon\w*|orchids?|lotus|plum)\b', r'꽃|매화|연꽃', ['rose_pink', 'peach_pink', 'wisteria']),
+ ('술', r'\b(wine|drunk\w*|drink\w*|liquor|cups?|goblet)\b', r'술을|술잔|술에|술자리|취해|음주', ['plum_wine', 'amber']),
+ ('도술 · 신선', r'\b(taoist|immortal\w*|sorcer\w*|magic\w*|mystic\w*|elixir|talisman\w*|spirits?|occult|shaman\w*)\b', r'도술|신선|선인|요술|방술|부적|도사', ['amethyst', 'wisteria', 'peacock_teal']),
+ ('별 · 천문 · 점', r'\b(stars?|astrolog\w*|omens?|divin\w*|prophe\w*|fortune)\b', r'천문|별[을이자]|점괘|점을|관상|예언', ['amethyst', 'lapis', 'ice_blue']),
+ ('달 · 밤', r'\b(moon\w*|night\w*|nocturn\w*)\b', r'달빛|달밤|밤[에을]', ['pearl_white', 'ice_blue', 'lapis']),
+ ('눈 · 얼음 · 냉정', r'\b(snow\w*|frost\w*|ice|icy|cold|winter|chill\w*)\b', r'눈보라|얼음|서리|냉정|차갑|차가', ['ice_blue', 'snow_white']),
+ ('물 · 강 · 수군', r'\b(rivers?|naval|water\w*|seas?|waves?|boats?|fleet|lakes?|fish\w*|tides?|ships?)\b', r'수군|장강|강물|바다|배를|물길|어부|호수|뱃', ['turquoise', 'peacock_teal', 'sky_blue']),
+ ('음악 · 춤', r'\b(music\w*|zither|lute|flute|songs?|sing\w*|qin|pipa|danc\w*|melod\w*)\b', r'거문고|피리|노래|음악|춤', ['wisteria', 'lapis', 'rose_pink']),
+ ('글 · 학문', r'\b(scholar\w*|poe\w*|calligraph\w*|ink\w*|scrolls?|books?|brush\w*|classics|essays?|histor\w*|learning)\b', r'시를|시인|문장|글씨|경전|학문|서예|책[을이]|붓', ['ink_black', 'lapis', 'jade_green']),
+ ('옥 · 인덕', r'\b(jade|benevol\w*|virtu\w*|kind\w*|gentle|humane|mercy|merciful|humil\w*)\b', r'인덕|덕을|어진|옥[을이]', ['jade_green', 'pearl_white']),
+ ('대나무 · 은거 · 약초', r'\b(bamboo|hermit\w*|reclus\w*|seclu\w*|herbs?|herbal|medic\w*|heal\w*|doctor|physician|forest)\b', r'은거|대나무|약초|의술|숲|산에', ['bamboo_green', 'jade_green', 'pearl_white']),
+ ('독 · 계략', r'\b(poison\w*|schem\w*|cunning|sly|trick\w*|plot\w*|deceit\w*|treacher\w*|serpent\w*|snake)\b', r'독[을이]|계략|모략|간계|속여|배신', ['serpent_green', 'plum_wine', 'ink_black']),
+ ('호랑이 · 사자', r'\b(tigers?|tigress|lions?|leopards?)\b', r'호랑이|범[을이]|사자', ['amber', 'ember_orange']),
+ ('늑대 · 이리', r'\b(wol(f|ves))\b', r'늑대|이리|백랑', ['ash_grey', 'ice_blue']),
+ ('봉황 · 새 · 깃', r'\b(phoenix|feathers?|plumes?|plumed|cranes?|birds?|swallows?|sparrows?|eagles?|hawks?|falcon)\b', r'봉황|봉추|깃털|학[을이]|새[를가]|매[를가]', ['vermilion', 'snow_white', 'sky_blue']),
+ ('용', r'\bdragons?\b', r'용[을이의]|와룡|잠룡', ['jade_green', 'peacock_teal']),
+ ('금 · 재물', r'\b(gold\w*|wealth\w*|rich\w*|treasur\w*|coins?|merchant\w*|silk trade)\b', r'재물|황금|부자|돈[을이]|상인', ['saffron', 'amber']),
+ ('보랏빛', r'\b(purple|violet|amethyst|mauve)\b', r'보라|자색|자주', ['amethyst', 'plum_wine']),
+ ('붉은빛', r'\b(red|scarlet|crimson|vermilion|cinnabar)\b', r'붉은|빨간', ['vermilion', 'deep_crimson']),
+ ('푸른빛', r'\b(blue|azure|sapphire|lapis|sky)\b', r'푸른|파란|하늘', ['lapis', 'sky_blue']),
+ ('푸른 잎빛', r'\b(green|emerald|leaf|leaves|willow)\b', r'녹색|푸르른|버들', ['jade_green', 'bamboo_green']),
+ ('흰빛', r'\b(white|pure|pearl\w*|ivory|silver)\b', r'흰|백의|백마|은빛', ['pearl_white', 'snow_white']),
+ ('검은빛 · 옻칠', r'\b(black|lacquer\w*|ebony|onyx)\b', r'검은|옻칠', ['ink_black', 'ash_grey']),
+ ('흙 · 농사 · 짚신', r'\b(farm\w*|fields?|grain|harvest\w*|earth\w*|sandals?|straw|soil|plough\w*)\b', r'농사|둔전|밭|짚신|돗자리', ['rust_brown', 'saffron']),
+ ('변방 · 말 · 사막', r'\b(desert|frontier|nomad\w*|steppe|horse\w*|cavalry|rider\w*|saddle)\b', r'변방|사막|기병|말을|말[이에]', ['rust_brown', 'amber', 'ash_grey']),
+ ('눈물 · 슬픔', r'\b(tears?|sorrow\w*|grief|griev\w*|melanchol\w*|lonel\w*|exile\w*|mourn\w*)\b', r'눈물|슬픔|외로|울었', ['ice_blue', 'wisteria', 'ash_grey']),
+ ('충의 · 맹세', r'\b(loyal\w*|devot\w*|faith\w*|oaths?|duty|unbending|honou?r\w*)\b', r'충[성의절]|의리|맹세|절개', ['vermilion', 'lapis']),
+ ('제왕 · 황실', r'\b(emperor|empress|imperial|royal|crowns?|thrones?|kings?|queens?|regal|dynast\w*)\b', r'황제|황후|천자|왕[이을으]|제위', ['saffron', 'amethyst', 'vermilion']),
+ ('쇠 · 방패', r'\b(iron|shields?|steel|fortress\w*|walls?|gates?|guard\w*|defen\w*)\b', r'철|방패|성문|지켜|막[고아]', ['ash_grey', 'ink_black', 'rust_brown']),
+ ('용맹 · 기세', r'\b(fierce\w*|courag\w*|brave\w*|valou?r|wild\w*|reckless\w*|berserk\w*|battle\w*|charg\w*)\b', r'용맹|돌격|맹장|싸움', ['deep_crimson', 'ember_orange', 'rust_brown']),
+ ('지모', r'\b(strateg\w*|brilliant|wise|wisdom|clever\w*|cunning|calculat\w*|tactic\w*)\b', r'책략|지략|계책|모사', ['lapis', 'amethyst', 'peacock_teal']),
+ ('문서 · 예법', r'\b(administr\w*|officials?|court\w*|statesm\w*|seals?|rites?|laws?|ledgers?|records?|ribbon)\b', r'인장|예법|법[을이]|문서|장부', ['jade_green', 'ink_black', 'lapis']),
+]
+# 단서가 하나도 안 걸리면 — 역할 · 가장 높은 능력치(통솔 · 무력 · 지력 · 정치)
+STAT_CUE = {'lead': ('통솔', ['saffron', 'vermilion', 'amber']), 'war': ('무력', ['deep_crimson', 'ember_orange', 'rust_brown']),
+            'int': ('지력', ['lapis', 'amethyst', 'peacock_teal']), 'pol': ('정치', ['jade_green', 'pearl_white', 'ink_black'])}
+ROLE_CUE = {'lord': ['saffron', 'amethyst', 'vermilion'], 'general': ['deep_crimson', 'ember_orange', 'ash_grey'],
+            'strategist': ['lapis', 'amethyst', 'ink_black'], 'official': ['jade_green', 'pearl_white', 'wisteria']}
+
+
+def pal_words(t):
+    return [x.strip() for x in re.split(r',\s*|\s+and\s+', (t or '').strip()) if x.strip()]
+
+
+def pal_spec():
+    js = "global.window=global;require('./lib/prompt-spec.js');console.log(JSON.stringify(window.AtelierSpec.PALETTE))"
+    return json.loads(subprocess.check_output(['node', '-e', js], cwd=ROOT))
+
+
+def pal_sources(d):
+    """세력 열쇠(조위 · 원소 · 진 …) → 색 글, 영문 이름 — 위촉오는 세력 색, 군웅의 무리는 무리 색(draft2-factions dex), 새 세력은 career_palettes.new"""
+    facs = {f['key']: f for f in d['factions']}
+    camps = {c['key']: c for c in facs['qun'].get('camps') or []}
+    dex = json.load(open(os.path.join(ROOT, 'data', 'draft2-factions.json'), encoding='utf-8')).get('dex') or {}
+    src = {}
+    for ko, fk in FAMILY_OF_FACTION.items(): src[ko] = (facs[fk]['palette']['en'], fk)
+    for ck, ko in dex.items():
+        if ck in camps and (camps[ck].get('palette') or {}).get('en') and ko not in src: src[ko] = (camps[ck]['palette']['en'], ck)
+    for ko, p in ((d.get('career_palettes') or {}).get('new') or {}).items():
+        if ko not in src: src[ko] = (p['en'], {'진': 'jin', '장수': 'zhangxiu'}.get(ko, ko))
+    return src
+
+
+def pal_careers(d):
+    """장수 → 이력(옛 게임 군웅록 · 고침 표 · 새 장수 extra.career · 정사 palette_career)"""
+    packs = json.load(open(os.path.join(ROOT, 'data', 'draft2-packs.json'), encoding='utf-8'))
+    car = ((packs.get('packs') or {}).get('mx') or {}).get('career') or {}
+    fix = (json.load(open(os.path.join(ROOT, 'data', 'draft2-career-fix.json'), encoding='utf-8')).get('fix') or {})
+    out = {}
+    for g in d['generals']:
+        k = g['key']
+        c = fix[k]['to'] if k in fix else car.get(k) or ((g.get('extra') or {}).get('career')) or ((g.get('palette_career') or {}).get('list')) or []
+        out[k] = list(c)
+    return out
+
+
+def pal_main(d, g, PS):
+    """장수의 주색 글 · 세력 계열 열쇠(손으로 정한 장수 몫 색이면 계열 없음)"""
+    facs = {f['key']: f for f in d['factions']}
+    f = facs[g['faction']]
+    camp = next((c for c in f.get('camps') or [] if c['key'] == g.get('camp')), None) if g.get('camp') else None
+    own = g.get('palette') or {}
+    base = own.get('en') or ((camp or {}).get('palette') or {}).get('en') or f['palette']['en']
+    if own.get('en') and not own.get('why'): return base, None   # 손으로 정한 색(초선 연핑크) — 변주 없음
+    fam = next((k for k, F in PS['families'].items() if F['base'] == base), None)
+    return base, fam
+
+
+def pal_accent(d, g, careers, src, PS):
+    """군웅록 덧색 — 주색과 다른 세력 가운데 가장 늦은 둘 · 그 세력 색에서 주색에 없는 두 가지"""
+    if g['key'] in NO_ACCENT: return None
+    base, fam = pal_main(d, g, PS)
+    mw = {w.lower() for w in pal_words(base)}
+    seen = []
+    for ko in careers.get(g['key']) or []:
+        if ko in seen or ko not in src: continue
+        t, fk = src[ko]
+        if t == base or fk == fam: continue
+        seen.append(ko)
+    seen = seen[-2:]
+    if not seen: return None
+    names = (d.get('career_palettes') or {}).get('en_name') or {}
+    parts = []
+    for ko in seen:
+        cols = [w for w in pal_words(src[ko][0]) if w.lower() not in mw][:2]
+        parts.append('%s (%s)' % (' and '.join(cols), names.get(ko, ko)))
+    return {'from': seen, 'en': ', '.join(parts)}
+
+
+def pal_hair_hues(lk, alt):
+    out = set()
+    for w in WORLDS:
+        s = (eff_alt if alt else eff)(lk, w)[1]
+        out |= HAIR_HUE.get(s.get('hair_color'), set())
+    return out
+
+
+def pal_accent_hues(g, src, PS):
+    """군웅록 덧색 세력의 주색 갈래 — 장수 몫 덧색이 그 색과 겹치지 않게(장료 동탁 · 여포 빨강 + 짙은 진홍 같은 것)"""
+    out = set()
+    for ko in (g.get('palette_accent') or {}).get('from') or []:
+        F = PS['families'].get((src.get(ko) or ('', ''))[1])
+        if F: out.add(F['hue'][0])
+    return out
+
+
+def pal_cues(g):
+    """덧색 후보 — [(덧색, 까닭)] 걸린 차례"""
+    en_t = ' '.join(str((g.get(x) or {}).get('en') or '') for x in ('traits', 'title', 'hold'))
+    ko_t = ' '.join([g.get('lore') or '', ((g.get('summary') or {}).get('ko') or '').split(' — ')[0]])   # 요약은 머리(별명)만 — 뒤쪽은 머리 · 눈 색 낱말이라 단서가 아니다
+    out = []
+    for name, rx_en, rx_ko, acs in CUES:
+        if re.search(rx_en, en_t, re.I) or re.search(rx_ko, ko_t):
+            out += [(a, '일화 · 성정의 %s' % name) for a in acs]
+    st = g.get('stats') or {}
+    top = max(('lead', 'war', 'int', 'pol'), key=lambda s: (st.get(s) or 0))
+    out += [(a, '%s %s — 가장 높은 능력치' % (STAT_CUE[top][0], st.get(top))) for a in STAT_CUE[top][1]]
+    out += [(a, '역할의 기본') for a in ROLE_CUE.get(g.get('role'), [])]
+    seen, res = set(), []
+    for a, why in out:
+        if a not in seen: seen.add(a); res.append((a, why))
+    return res
+
+
+def pal_metal_ok(PS, F, mkey, rest, accent_en):
+    m = next(x for x in PS['metals'] if x['key'] == mkey)
+    last = m['en'].split()[-1]
+    words = ' '.join(rest + [accent_en or '']).lower()
+    return last not in words and (not F.get('metals') or mkey in F['metals'])
+
+
+def palette_cmd(redo=False):
+    """palette — 군웅록 덧색을 지금 이력으로 다시 짓고, 장수마다 1안 · 2안 갑옷색 변주(palette_personal)를 채운다(--redo 면 모두 다시). 결정적 · 세력 안 고르게"""
+    d = load(); PS = pal_spec(); src = pal_sources(d)
+    G = {g['key']: g for g in d['generals']}
+    for k, (lst, note) in HISTORY.items():   # 정사 이력(이력이 없던 장수만)
+        if k in G: G[k]['palette_career'] = {'list': lst, 'career_src': 'history', 'note': note}
+    careers = pal_careers(d)
+    for g in d['generals']:
+        a = pal_accent(d, g, careers, src, PS)
+        if a: g['palette_accent'] = a
+        else: g.pop('palette_accent', None)
+    A = {x['key']: x for x in PS['accents']}
+    fams = {}
+    for g in d['generals']:
+        base, fam = pal_main(d, g, PS)
+        if fam: fams.setdefault(fam, []).append(g)
+        else:
+            g['look'].pop('palette_personal', None)
+            (g['look'].get('alt') or {}).pop('palette_personal', None)
+    for fam, gs in fams.items():
+        F = PS['families'][fam]
+        base = F['base']; rest = [w for i, w in enumerate(pal_words(base)) if i not in (F['main'], F['metal'])]
+        n = len(gs); cap = max(2, -(-n // 8))
+        triples, use = set(), {1: {'shade': {}, 'metal': {}, 'accent': {}}, 2: {'shade': {}, 'metal': {}, 'accent': {}}}
+        def slot(g, v): return g['look'] if v == 1 else g['look'].get('alt')
+        for g in gs:   # 이미 있는 것(--redo 가 아니면 그대로)
+            for v in (1, 2):
+                s = slot(g, v)
+                if s is None: continue
+                if redo: s.pop('palette_personal', None); continue
+                pp = s.get('palette_personal')
+                if pp:
+                    triples.add((pp['shade'], pp['metal'], pp['accent']))
+                    for ax in ('shade', 'metal', 'accent'): use[v][ax][pp[ax]] = use[v][ax].get(pp[ax], 0) + 1
+        for v in (1, 2):
+            for g in sorted(gs, key=lambda g: hkey(g['key'] + '|pal|%d' % v)):
+                s = slot(g, v)
+                if s is None or s.get('palette_personal'): continue
+                p1 = g['look'].get('palette_personal') if v == 2 else None
+                bad = set(F['hue']) | pal_hair_hues(g['look'], v == 2) | pal_accent_hues(g, src, PS)
+                acc_text = ((g.get('palette_accent') or {}).get('en') or '').lower()
+                cands = [(a, why) for a, why in pal_cues(g) if A[a]['hue'] not in bad and A[a]['en'] not in acc_text and (not p1 or a != p1['accent'])]
+                if p1: cands.sort(key=lambda x: A[x[0]]['hue'] == A[p1['accent']]['hue'])   # 2안은 1안과 다른 갈래 먼저(같은 단서 차례는 지킨다)
+                if not cands:
+                    cands = [(a['key'], '머리색 · 세력 색과 다른 갈래') for a in PS['accents'] if a['hue'] not in bad and (not p1 or a['key'] != p1['accent'])]
+                ua = use[v]['accent']
+                pick_a = next(((a, why) for a, why in cands if ua.get(a, 0) < cap), None) or min(cands, key=lambda x: (ua.get(x[0], 0), hkey(g['key'] + x[0])))
+                shades = [x['key'] for x in F['shades'] if not p1 or x['key'] != p1['shade']]
+                metals = [x['key'] for x in PS['metals'] if pal_metal_ok(PS, F, x['key'], rest, acc_text) and (not p1 or x['key'] != p1['metal'])]
+                us, um = use[v]['shade'], use[v]['metal']
+                best = None
+                for sh in shades:
+                    for mt in metals:
+                        if (sh, mt, pick_a[0]) in triples: continue
+                        r = (us.get(sh, 0), um.get(mt, 0), hkey('%s|pal|%d|%s|%s' % (g['key'], v, sh, mt)))
+                        if best is None or r < best[0]: best = (r, sh, mt)
+                _, sh, mt = best
+                triples.add((sh, mt, pick_a[0]))
+                for ax, val in (('shade', sh), ('metal', mt), ('accent', pick_a[0])): use[v][ax][val] = use[v][ax].get(val, 0) + 1
+                ko = lambda lst, k: next(x['ko'] for x in lst if x['key'] == k)
+                s['palette_personal'] = {'family': fam, 'shade': sh, 'metal': mt, 'accent': pick_a[0],
+                                         'why': '%s 계열 %s · %s 장식 · %s → %s' % (F['ko'], ko(F['shades'], sh), ko(PS['metals'], mt), pick_a[1], A[pick_a[0]]['ko'])}
+    errs = palette_errors(d, PS)
+    if errs:
+        print('\n'.join(errs[:40])); sys.exit('갑옷색 규칙을 어겼다 — 쓰지 않았다(%d)' % len(errs))
+    save(d)
+    print('갑옷색 — 덧색 %d명 · 변주 1안 %d · 2안 %d · 정사 이력 %d명(여럿 거친 %d) · 비운 사람 %s' % (
+        sum(1 for g in d['generals'] if g.get('palette_accent')), sum(1 for g in d['generals'] if g['look'].get('palette_personal')),
+        sum(1 for g in d['generals'] if (g['look'].get('alt') or {}).get('palette_personal')), len(HISTORY), sum(1 for v in HISTORY.values() if len(v[0]) > 1),
+        ' · '.join(HISTORY_UNSURE)))
+
+
+def palette_errors(d, PS=None):
+    """갑옷색 규칙 — 어휘 · 계열 · 덧색 갈래(세력 색 · 머리색) · 세력 안 짝 겹침 · 2안은 세 칸 다르게 · shade 고르게 · 덧색이 이력과 맞나"""
+    PS = PS or pal_spec(); errs = []
+    A = {x['key']: x for x in PS['accents']}; M = {x['key'] for x in PS['metals']}
+    src = pal_sources(d); careers = pal_careers(d)
+    triples, spread = {}, {}
+    for k, F in PS['families'].items():
+        ws = pal_words(F['base'])
+        if len(ws) != 4 or not (0 <= F['main'] < 4) or F['metal'] >= 4: errs.append('갑옷색 계열 %s 의 base 낱말 넷 · main · metal 자리' % k)
+        if not (4 <= len(F['shades']) <= 6): errs.append('갑옷색 계열 %s shade 는 4 ~ 6' % k)
+        for x in F.get('metals') or []:
+            if x not in M: errs.append('갑옷색 계열 %s 금속 %s 가 표에 없다' % (k, x))
+    for g in d['generals']:
+        k = g['key']
+        want = pal_accent(d, g, careers, src, PS)
+        if (want or None) != (g.get('palette_accent') or None): errs.append('%s 군웅록 덧색이 이력과 다르다(%s ≠ %s) — palette 를 돌린다' % (k, (g.get('palette_accent') or {}).get('from'), (want or {}).get('from')))
+        pc = g.get('palette_career')
+        if pc is not None:
+            if pc.get('career_src') != 'history' or not pc.get('note') or not pc.get('list') or any(x not in src for x in pc['list']): errs.append('%s palette_career 는 {list(세력 열쇠), career_src: history, note}' % k)
+        base, fam = pal_main(d, g, PS)
+        for v, slot in ((1, g['look']), (2, g['look'].get('alt'))):
+            if slot is None: continue
+            pp = slot.get('palette_personal')
+            if fam is None:
+                if pp: errs.append('%s %d안 — 손으로 정한 색에는 변주가 없다' % (k, v))
+                continue
+            if not pp: errs.append('%s %d안 갑옷색 변주(palette_personal)가 없다 — palette 를 돌린다' % (k, v)); continue
+            F = PS['families'].get(pp.get('family'))
+            if pp.get('family') != fam or not F: errs.append('%s %d안 계열 %s ≠ %s' % (k, v, pp.get('family'), fam)); continue
+            if pp.get('shade') not in {x['key'] for x in F['shades']}: errs.append('%s %d안 shade %s 가 %s 계열에 없다' % (k, v, pp.get('shade'), fam))
+            if pp.get('metal') not in M or (F.get('metals') and pp['metal'] not in F['metals']): errs.append('%s %d안 금속 %s' % (k, v, pp.get('metal')))
+            if pp.get('accent') not in A: errs.append('%s %d안 덧색 %s 가 표에 없다' % (k, v, pp.get('accent'))); continue
+            if not pp.get('why'): errs.append('%s %d안 갑옷색 까닭(why)' % (k, v))
+            hue = A[pp['accent']]['hue']
+            if hue in F['hue']: errs.append('%s %d안 덧색 %s 가 세력 색 갈래(%s)와 같다' % (k, v, pp['accent'], hue))
+            if hue in pal_hair_hues(g['look'], v == 2): errs.append('%s %d안 덧색 %s 가 머리색 갈래(%s)와 같다' % (k, v, pp['accent'], hue))
+            if hue in pal_accent_hues(g, src, PS): errs.append('%s %d안 덧색 %s 가 군웅록 덧색의 갈래(%s)와 같다' % (k, v, pp['accent'], hue))
+            t = (pp['shade'], pp['metal'], pp['accent'])
+            if t in triples.setdefault(fam, {}): errs.append('%s %d안 갑옷색 짝 %s 가 %s 와 같다(%s)' % (k, v, '/'.join(t), triples[fam][t], fam))
+            triples[fam][t] = '%s %d안' % (k, v)
+            spread.setdefault((fam, v), {}).setdefault(pp['shade'], 0); spread[(fam, v)][pp['shade']] += 1
+        p1, p2 = g['look'].get('palette_personal'), (g['look'].get('alt') or {}).get('palette_personal')
+        if p1 and p2 and any(p1[x] == p2[x] for x in ('shade', 'metal', 'accent')): errs.append('%s 2안 갑옷색이 1안과 같은 칸이 있다' % k)
+    for (fam, v), c in spread.items():
+        allc = [c.get(x['key'], 0) for x in PS['families'][fam]['shades']]
+        if sum(allc) >= len(allc) and max(allc) - min(allc) > 2: errs.append('%s %d안 shade 가 고르지 않다 %s' % (fam, v, c))
+    return errs
+
+
 def status():
     d = load(); gs = d['generals']
     for st in STATES:
@@ -1173,6 +1497,8 @@ if __name__ == '__main__':
         hairdetail([x for x in sys.argv[2:] if x != '--redo'], '--redo' in sys.argv[2:])
     elif cmd == 'pick':
         pick_variant(*sys.argv[2:5])
+    elif cmd == 'palette':
+        palette_cmd('--redo' in sys.argv[2:])
     elif cmd == 'picks':
         ra = sys.argv[sys.argv.index('--repos') + 1].split(',') if '--repos' in sys.argv else None
         picks('--check' in sys.argv[2:], ra)

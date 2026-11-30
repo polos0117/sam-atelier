@@ -55,14 +55,30 @@ assert.equal(S.styles.kr_mmorpg.current, 'v4', 'kr_mmorpg 는 옛 그림(v1~v4) 
 { const qun = D.factions.find(f => f.key === 'qun');
   for (const cp of qun.camps) { const g = D.generals.find(x => x.camp === cp.key); if (!g) continue;
     const want = g.palette ? g.palette.en : cp.palette ? cp.palette.en : qun.palette.en;   /* 그 밖의 제후는 군웅록 대표 세력 색(장수 palette, 2026-11-12) */
-    for (const w of ['samguk', 'mecha']) assert(P.build(D, S, g.key, w, { style: S['default'] }).includes(want), g.key + ' ' + w + ' 무리 색');
+    /* 장수마다 변주(2026-11-30) — 주색 · 금속 자리만 바뀌고 무리 색의 나머지 낱말은 그대로 */
+    const F = T.PALETTE.families[(g.look.palette_personal || {}).family], keep = F ? want.split(/,\s*|\s+and\s+/).filter((x, i) => i !== F.main && i !== F.metal) : [want];
+    for (const w of ['samguk', 'mecha']) { const p = P.build(D, S, g.key, w, { style: S['default'] }); assert(keep.every(x => p.includes(x)), g.key + ' ' + w + ' 무리 색'); }
     if (cp.mecha) assert(P.build(D, S, g.key, 'mecha', { style: S['default'] }).includes(cp.mecha.design), g.key + ' 무리 메카 설계'); } }
-/* 군웅록 덧색(2026-11-12) — 거쳐 온 세력 색이 주색 뒤에, 관우는 조위 덧색 없음 */
+/* 군웅록 덧색(2026-11-12) — 거쳐 온 세력 색이 주색 뒤에, 관우는 조위 덧색 없음. 2026-11-30 지금 이력으로 다시(장료 동탁 · 여포 — 고침 표) */
 { const by = k => P.build(D, S, k, 'samguk', { style: S['default'] });
   assert(/with small accents of [^.]*\(the Sima Jin\)/.test(by('사마의')), '사마의 진 덧색');
   assert(/accents of [^.]*\(Dong Zhuo\), [^.]*\(Zhang Xiu\)/.test(by('가후')), '가후 동탁 · 장수 덧색');
+  assert(/accents of [^.]*\(Dong Zhuo\), [^.]*\(Lü Bu\)/.test(by('장료')), '장료 동탁 · 여포 덧색(고침 표 이력)');
   assert(!/with small accents/.test(by('관우')), '관우 덧색 없음');
   assert(!/with small accents/.test(by('제갈량')), '한 세력만 거친 장수는 그대로'); }
+/* 갑옷색 변주(2026-11-30 「다 같은 색 장수들이 많아지면 클론 느낌이 나서」 → 「1안에도 적용해줘」) — 1안 · 2안 색 줄이 세력 계열 shade · 금속 · 덧색 하나로 다르고,
+   세력의 나머지 낱말은 그대로, 세력 안 두 장수가 같은 색 줄이 아니다. 손으로 정한 색(초선)은 그대로 */
+{ const PL = T.PALETTE, seen = {}; let n = 0;
+  for (const g of D.generals) for (const v of [1, 2]) {
+    const pp = v === 1 ? g.look.palette_personal : (g.look.alt || {}).palette_personal, pal = P.paletteOf(P.designWithPick(D, g.key, 'samguk', v), g.key, 'samguk');
+    if (!pp) { assert(g.palette && !g.palette.why && pal.startsWith(g.palette.en), g.key + ' 변주 없는 장수는 손으로 정한 색만'); continue; }
+    const F = PL.families[pp.family], sh = F.shades.find(x => x.key === pp.shade), mt = PL.metals.find(x => x.key === pp.metal), ac = PL.accents.find(x => x.key === pp.accent);
+    assert(pal.startsWith(sh.en + ', ') && pal.includes(', ' + mt.en + ' trim and a touch of ' + ac.en) && !/\./.test(pal), g.key + ' ' + v + '안 색 줄 꼴 — ' + pal);
+    const fk = pp.family + '|' + pal.replace(/, with small accents.*$/, ''); assert(!seen[fk], g.key + ' ' + v + '안 색 줄이 ' + seen[fk] + ' 와 같다'); seen[fk] = g.key + ' ' + v + '안'; n++;
+    const p = P.build(P.designWithPick(D, g.key, 'samguk', v), S, g.key, 'samguk', { style: S['default'] }); assert(p.includes(pal + '.'), g.key + ' ' + v + '안 지시문 색 줄'); }
+  const SC = JSON.parse(fs.readFileSync(path.join(R, 'data/style.json'), 'utf8')), b1 = P.build(D, SC, '조조', 'samguk', { style: SC['default'] }), b2 = P.build(P.designWithPick(D, '조조', 'samguk', 2), SC, '조조', 'samguk', { style: SC['default'] });
+  assert(/\nColours: [^\n]*black lacquer, ivory white/.test(b1) && /\nColours: [^\n]*black lacquer, ivory white/.test(b2) && b1.match(/\nColours: [^\n]*/)[0] !== b2.match(/\nColours: [^\n]*/)[0], '조조 1안 · 2안 — 위 색은 그대로, 줄은 다르다(칸 꼴 Colours 줄)');
+  console.log('PASS 갑옷색 변주: ' + n + '줄 — 세력 계열 shade · 금속 · 덧색, 세력 안 겹침 없음 · 초선 그대로'); }
 /* 기본 화풍은 그대로 */
 const k0 = P.cards(D)[0];
 assert(/^CONCEPT: /.test(P.build(D, S, k0, 'mecha', { style: 'kr_mmorpg' })), 'kr_mmorpg 는 영어 지시문 그대로');
@@ -124,7 +140,7 @@ assert(/^CONCEPT: /.test(P.build(D, S, k0, 'mecha', { style: 'kr_mmorpg' })), 'k
     assert(w !== 'fantasy' || !/^Signature item: /m.test(p) || /^Signature item: [^\n]*engraved runes[^\n]*magical glow/m.test(p), key + ' 판타지 무기 룬 · 빛');
     assert(w !== 'mecha' || !/^Signature item: /m.test(p) || /^Signature item: [^\n]*energy edge/m.test(p), key + ' 메카 무기 에너지 날');
     assert(w !== 'mecha' || /\nColours: [^\n]* Faction frame: /.test(p), key + ' 메카 세력 설계');
-    assert(!/\{\w+\}|undefined|\.\.|  |never elongated|horse-like|^(?:CONCEPT|FACE —|WORLD —|OUTPUT|ANATOMY|BODY):/m.test(p) && p.split(/\s+/).length < 900, key + ' ' + w + ' ' + st + ' 빈 칸 · 옛 금지 나열 · 줄 꼴 머리말 없음');
+    assert(!/\{\w+\}|undefined|\.\.|  |never elongated|horse-like|^(?:CONCEPT|FACE —|WORLD —|OUTPUT|ANATOMY|BODY):/m.test(p) && p.split(/\s+/).length < 930, key + ' ' + w + ' ' + st + ' 빈 칸 · 옛 금지 나열 · 줄 꼴 머리말 없음');
     ns++; }
   /* 얼굴 · 머리는 세계마다 설계표 값(2026-11-13 「응 풀어줘」 — 그 앞엔 세 세계 같게) */
   { const f = w => P.build(D, SX, '문앙', w, { style: 'mmorpg_cg' }).split('\n').filter(l => /^(Age|Face|Body and hair):/.test(l) || l.startsWith('Face —')).join('|');
@@ -170,10 +186,10 @@ console.log('PASS 프롬프트 v2: 실루엣 표 · 무리 색 · 기본 화풍 
   for (const key of P.cards(D).filter((k, i) => i % 7 === 0)) for (const w of ['samguk', 'fantasy', 'mecha']) for (const st of ['mmorpg_cg', 'kv_jp_paint', 'glossy_kr_game', 'kr_promo_hikey']) {
     const p = P.build(D, SS, key, w, { style: st });
     assert(p.startsWith('A full-body vertical 2:3 (1024×1536) character card image of ') && p.includes('no beard, moustache or facial hair') && p.includes('\n\nStyle: ' + P.shortStyle(SS, st)) && p.includes(T.WORLD_SHORT.composition) && p.includes(T.WORLD_SHORT.guard[w]), key + ' ' + w + ' ' + st + ' 짧은 세계 그림');
-    /* 무기의 세계 꼴은 설명까지(2026-11-09 「응 그것도 같이 고쳐줘」 — 룬 · 마법 빛 · 에너지 날이 잘려 나갔다). 판타지 무기 설명이 60낱말쯤 늘어 낱말 한도를 700 → 780 */
+    /* 무기의 세계 꼴은 설명까지(2026-11-09 「응 그것도 같이 고쳐줘」 — 룬 · 마법 빛 · 에너지 날이 잘려 나갔다). 판타지 무기 설명이 60낱말쯤 늘어 낱말 한도를 700 → 780(2026-11-30 갑옷색 변주 · 장비 글자 규칙으로 → 810) */
     assert(w !== 'fantasy' || !/^She holds /m.test(p) || /^She holds [^\n]*engraved runes[^\n]*magical glow/m.test(p), key + ' ' + w + ' ' + st + ' 판타지 무기 룬 · 빛');
     assert(w !== 'mecha' || !/^She holds /m.test(p) || /^She holds [^\n]*energy edge/m.test(p), key + ' ' + w + ' ' + st + ' 메카 무기 에너지 날');
-    assert(p.split(/\s+/).length < 780 && !/\{\w+\}|undefined/.test(p), key + ' ' + w + ' ' + st + ' 짧고 빈 칸 없음'); nw++; }
+    assert(p.split(/\s+/).length < 810 && !/\{\w+\}|undefined/.test(p), key + ' ' + w + ' ' + st + ' 짧고 빈 칸 없음'); nw++; }
   assert(/Her legend: [^\n]*purple beard/.test(P.build(D, SS, '손권', 'samguk', {})), '손권 — 전설 줄(수염은 머리색으로)');
   assert(/EXPOSURE \(bold\): her mecha frame is cut open by design in only these places/.test(P.build(D, SS, '장료', 'mecha', {})), '메카 두 곳 노출 줄');
   /* GPT 임의 설계 주문(2026-11-09 「2장은 우리쪽 설계, 2장은 gpt 임의 설계로」) — 정해 둔 것(누구 · 세계 · 화풍 · 크기 · 노출 · 얼굴 비율 · 구도)만, 설계표 얼굴 · 옷은 없다 */
@@ -377,7 +393,7 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
   for (const k of ['athletic_hourglass', 'soft_plush', 'long_legged_curvy', 'muscular_curvy', 'wasp_waist', 'top_heavy_slim']) assert(T.VOCAB_EN.body[k], '체형 ' + k);
   for (const k of ['high_ponytail', 'braided_pigtails', 'french_braid', 'bubble_ponytail', 'bun_tails', 'butterfly_layers', 'blunt_long', 'crimped_waves', 'bob_tails', 'wavy_bob', 'half_up_buns', 'side_shaved_braid'])
     assert(T.VOCAB_EN.hair[k] && T.WORLD_FREE.hairFamilies.some(f => f.keys.includes(k)), '헤어 ' + k + ' — 어휘 · 머리 갈래');
-  for (const [w, n] of [['samguk', 22], ['fantasy', 22], ['mecha', 26]]) { assert.equal(T.SILHOUETTES[w].length, n, w + ' 실루엣 갈래');
+  for (const [w, n] of [['samguk', 22], ['fantasy', 23], ['mecha', 26]]) { assert.equal(T.SILHOUETTES[w].length, n, w + ' 실루엣 갈래');
     for (const r of Object.keys(T.SIL_POOLS)) assert(T.SIL_POOLS[r][w].length >= 9, r + ' ' + w + ' 묶음 아홉 이상');
     const parts = T.OUTFIT_PARTS[w].map(p => p.key); assert(parts.length === 8 && T.OUTFIT_PARTS[w].every(p => p.ko && p.en), w + ' 디테일 부위 여덟');
     for (const p of parts) { const c = OD[w].filter(d => d.part === p).length; assert(c >= 5 && c <= 8, w + ' ' + p + ' 디테일 ' + c); }
@@ -394,7 +410,7 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
     maxW = Math.max(maxW, p1.split(/\s+/).length, p2.split(/\s+/).length); n1 += !!d1; n2++;
     if (d2.some(k => row(k).bare)) { nb++; assert(P.detailText(D2, g.key, w, Object.assign({ look: { exposure: 'low' } }, opt)).split('; ').length === 1, g.key + ' ' + w + ' 노출을 낮추면 살이 드러나는 디테일은 빠진다'); }
   }
-  assert(maxW < 900, '기본 화풍 1안 · 2안 지시문 낱말 한도 900 — ' + maxW);
+  assert(maxW < 930, '기본 화풍 1안 · 2안 지시문 낱말 한도 930(2026-11-30 갑옷색 변주 · 장비 글자 규칙으로 900 → 930) — ' + maxW);
   assert(n1 === D.generals.filter(g => !drawn[g.key]).length * 3 && nb > 0, '그림 없는 장수 1안 디테일 ' + n1 + ' · 살 디테일 ' + nb);
   /* 생성기에서 고른 실루엣이 부딪치면 그 디테일은 빠진다 · 기록 · 긴 꼴(api25_r2) · kv */
   { const g = D.generals.find(x => !drawn[x.key]), w = 'samguk', dd = g.worlds[w].outfit_detail, clash = T.SILHOUETTES[w].find(x => dd.some(k => (OD[w].find(d => d.key === k).not_with || []).includes(x.key)));
