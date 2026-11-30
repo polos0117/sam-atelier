@@ -1,5 +1,10 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-30 · claude · core v12 — 길고 가는 눈은 뜬 눈으로
+- 사용자 「이거봐봐 완전 못생겼잖아」(GPT 세션 베이징 사이버펑크 · 제갈량 메카 1안 — 긴 홑꺼풀 눈이 실눈 · 눈 감은 웃음으로) → 「응 고쳐서 다시 그리는데 gpt 세션에서도 그려봐야겠어」
+- lib/prompt-spec.js · lib/look-spec.js — style-atelier core v12 블록(core/sync.cjs): 눈 monolid_long · fox · phoenix 에 「fully open … not squinting」, half_smile 에 「eyes open」, 인상 decadent 의 heavy-lidded → 뜬 눈
+- prompt.html · promptapi.html — prompt-spec.js · look-spec.js ?v=core12
+
 ## 2026-11-30 · claude · 눈 감은 웃음 사건 컷에서도 빼기
 - 사용자 「소리내어 웃는 · 눈 감김 이 표정 다시 들어갔네? 표정 기괴해서 뺐던거 같은데.」 — 일상컷 후보에선 11-03 에 뺐지만 사건 컷이 사건 줄의 exprs 에서 그대로 골라 다시 나왔다
 - tools/casual-plan.cjs — EXPR_EVENT_SKIP 에 laughing(눈 감은 웃음). 눈 뜬 웃음 laughing_open 은 그대로
