@@ -704,7 +704,7 @@ function evCosplayOk(r, c) {
   return !(pr && COS_EV_SKIP.test(pr.en || ''));
 }
 const EV_KINDS = (tree2.event_kinds || []).map(k => k.key);
-const EXPR_EVENT_SKIP = ['bored', 'sleepy', 'exhausted', 'mildly_annoyed', 'unimpressed', 'cold_smile', 'provocative', 'lip_bite', 'heavy_lidded'];   /* 일상컷에 어색한 표정(2026-11-03 — 지루함 · 졸림 · 지침 · 짜증 · 시큰둥) */
+const EXPR_EVENT_SKIP = ['bored', 'sleepy', 'exhausted', 'mildly_annoyed', 'unimpressed', 'cold_smile', 'provocative', 'lip_bite', 'heavy_lidded', 'laughing'];   /* laughing (2026-11-30 사용자 「소리내어 웃는 · 눈 감김 이 표정 다시 들어갔네? 표정 기괴해서 뺐던거 같은데」 — 눈을 질끈 감은 웃음은 사건 컷에서도 뺀다) */   /* 일상컷에 어색한 표정(2026-11-03 — 지루함 · 졸림 · 지침 · 짜증 · 시큰둥) */
 const EV_MODERN = tree2.event_modern ? new RegExp(tree2.event_modern, 'i') : null;
 const EV_GEAR = new Set((((tree2.once_groups || {}).gear_care) || {}).uses || []);
 const evRow = k => k ? C2.eventRowOf(T2, k) : null;
