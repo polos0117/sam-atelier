@@ -515,6 +515,8 @@ function check(cuts, card, base = [], others = []) {
   over('옷 색(shade)', c => c.shade, 1, ALL, base);
   for (const c of cuts) if (c.situ && requiredType(c)) errs.push(`칸 ${c.n || '?'}: 상황 노출은 노출 · 세계 안 · 게임 코스프레 갈래 컷과 다른 컷에`);
   for (const c of cuts) if (c.situ && SITU_NO_FRAME.includes(c.frame)) errs.push(`칸 ${c.n || '?'}: 상황 노출은 얼굴 클로즈업에 두지 않는다`);
+  /* 상황 노출 컷의 순간(2026-11-30 「상황 노출 컷에도 작은 사건 넣어줘」) — 상황과 겹치거나 부딪히는 순간(표 not_situ — 젖음 · 눈 · 비 · 바람 · 옷 · 신발)은 없이 */
+  for (const c of cuts) if (c.situ && c.moment && momentNotSitu(c.moment)) errs.push(`칸 ${c.n || '?'}: 순간 ${c.moment} 는 상황 노출 컷에 안 얹는다(표 not_situ)`);
   /* 셋째 필수 — 게임 코스프레 한 장(2026-11-15, 여섯 장 이상 묶음). 옛 묶음(상황 필수 시절)은 그 앞 셋째로 그대로 맞다 — 상황 노출 컷(노출 · 세계 안 갈래가 아닌 컷)이나,
      상황 컷이 막혀 빠진 묶음 · 일곱째 하나만 더 짠 옛 묶음은 갈래 자유 컷의 상황(2026-11-11 — 서성 메카 일곱 장이 이 꼴). 새 묶음은 계획기가 코스프레 칸을 늘 짠다(plan wants) */
   const hasCos = all.some(c => requiredType(c) === 'cosplay'), legacySitu = all.some(c => c.situ && !requiredType(c)),
@@ -544,21 +546,23 @@ function check(cuts, card, base = [], others = []) {
     const ok = outfitKey(c); if (ok && others.some(o => outfitKey(o) === ok)) errs.push(`칸 ${c.n || '?'}: 옷 ${ok} 는 다른 세계 · 다른 묶음이 입은 옷`);
     if (c.ofam === 'bath' && others.some(o => o.ofam === 'bath')) errs.push(`칸 ${c.n || '?'}: 목욕 차림은 한 장수의 세계 셋 통틀어 한 장까지(2026-11-09)`);
   }
-  /* 사건(2026-11-29) — 표에 있는 사건 · 넓은 컷 · 그 장소 · 시대 · 날씨 · 시간대 · 장수에 되는 것(공용 모듈 eventOk) · 「세계 안」 컷은 그 세계에 맞게 · 표정은 사건의 exprs,
-     자유 설계 · 상황 노출 · 게임 코스프레 컷엔 없음, 사건 종류는 자유 설계 칸에만, 한 묶음 안 종류 · 사건 안 겹침, 계획 장면 사건 EVENT_N · 필수 갈래 REQ_EVENT_MAX · 무리 사건 TYPE_EVENT_MAX 장까지 */
+  /* 사건(2026-11-29) — 표에 있는 사건 · 그 사건의 프레이밍(frames — 2026-11-30 가까운 사건은 가슴 위 · 허리 위도) · 그 장소 · 시대 · 날씨 · 시간대 · 장수에 되는 것(공용 모듈 eventOk) · 「세계 안」 컷은 그 세계에 맞게 · 표정은 사건의 exprs,
+     자유 설계 · 상황 노출 컷엔 없음(게임 코스프레 컷은 2026-11-30 부터 받는다 — 옷을 덮거나 바꾸는 사건 · 다른 게임 물건 소품 빼고), 사건 종류는 자유 설계 칸에만, 한 묶음 안 종류 · 사건 안 겹침,
+     계획 장면 사건 EVENT_N · 필수 갈래(게임 코스프레 포함) REQ_EVENT_MAX · 무리 사건 TYPE_EVENT_MAX · 가까운 프레이밍 사건 CLOSE_EVENT_MAX 장까지 */
   { const sub = subjectOf(card), world = (card && card.world) || '';
     for (const c of cuts) {
       if (c.evkind && (!c.ofree || !EV_KINDS.includes(c.evkind) || c.event)) errs.push(`칸 ${c.n || '?'}: 사건 종류 ${c.evkind} 는 자유 설계 칸에만(표 event_kinds)`);
       if (!c.event) continue;
       const r = evRow(c.event);
       if (!r) { errs.push(`칸 ${c.n || '?'}: 사건 ${c.event} 가 표에 없다`); continue; }
-      if (c.ofree || c.situ || c.cosplay || c.ofam === COS_FAM || c.moment) errs.push(`칸 ${c.n || '?'}: 사건은 자유 설계 · 상황 노출 · 게임 코스프레 · 순간 컷과 다른 컷에`);
+      if (c.ofree || c.situ || c.moment) errs.push(`칸 ${c.n || '?'}: 사건은 자유 설계 · 상황 노출 · 순간 컷과 다른 컷에`);
+      if (!evCosplayOk(r, c)) errs.push(`칸 ${c.n || '?'}: 사건 ${c.event} 는 게임 코스프레 컷에 안 얹는다(옷을 덮거나 바꾸는 사건 · 다른 게임 물건 — 표 not_cosplay · cosplay_event_prop_skip)`);
       if (!C2.eventOk(T2, c, r, sub)) errs.push(`칸 ${c.n || '?'}: 사건 ${c.event} 는 이 장소 · 구도 · 시대 · 옷 · 날씨 · 시간대 · 장수에 안 된다`);
       if (!evWorldOk(r, c, world)) errs.push(`칸 ${c.n || '?'}: 사건 ${c.event} 는 ${world} 세계 안 컷에 안 맞는다(표 worlds · event_modern)`);
       if (c.expr && !evExprs(r).includes(c.expr)) errs.push(`칸 ${c.n || '?'}: 표정 ${c.expr} 는 사건 ${c.event} 의 표정(exprs)이 아니다`);
     }
     const lim = (name, f, most) => { const n = ALL.filter(f).length; if (n > Math.max(most, base.filter(f).length)) errs.push(`${name} ${n} 장(${most} 장까지)`); };
-    lim('계획 장면 사건', c => !!c.event, EVENT_N); lim('필수 갈래 컷 사건', c => !!c.event && CT.isRequired(tree, c), REQ_EVENT_MAX); lim('그 장수의 무리 사건', c => !!(evRow(c.event) || {}).types, TYPE_EVENT_MAX);
+    lim('계획 장면 사건', c => !!c.event, EVENT_N); lim('필수 갈래 컷 사건', c => !!c.event && reqLike(c), REQ_EVENT_MAX); lim('가까운 프레이밍 사건', isCloseEvent, CLOSE_EVENT_MAX); lim('그 장수의 무리 사건', c => !!(evRow(c.event) || {}).types, TYPE_EVENT_MAX);
     /* 인물 사건은 꼭 한 장(2026-11-30 사용자 「인물 사건은 필수로 나오게 하는게 좋을거 같고」) — 새 판 여덟 장 묶음만. 옛 판 · 일곱 장 묶음(이미 그린 · 짠 것)은 없어도 맞다 */
     if (nOf(card) >= CASUAL_N && ALL.length >= nOf(card) && (tree2.events || []).length && !ALL.some(c => (evRow(c.event) || {}).types)) errs.push('인물 사건이 없다 — 여덟 장 묶음엔 그 장수의 인물 사건(일화 · 성정 · 역할 · 세력) 한 장');
     over('사건 종류', c => evKind(c), 1, ALL, base); over('사건', c => c.event && evFamily(c.event), 1, ALL, base); }
@@ -654,16 +658,18 @@ const situAtPlace = (k, c) => C2.situOk(T2, c, by(T.CASUAL.situations, k));   /*
    조건은 표 ambience(시간대는 하늘 · 창이 있는 곳, 등불은 실내, 밤 고정 장소는 밤 시간대만, 날씨는 하늘 · 창이 있는 곳 …)와 모듈 C2.ambience 가 쥔다.
    묶음 안에서 덜 쓴 값부터. 장면 고르기와 따로 된 난수라 옛 씨앗의 장면(장소 · 옷 · 자세)은 그대로다 */
 const AMBIENT = ['time', 'weather', 'hair', 'light', 'spot', 'depth', 'view'];
-/* 순간(2026-11-18 사용자 D) — 노출과 상관없는 작은 사건 하나(표 moments). 일반 컷 가운데 몇 장에(자유 설계 · 상황 노출 · 게임 코스프레 컷은 빼고 — 한 컷에 작은 사건은 하나),
-   전체 기록 + 묶음에서 덜 쓴 것. 장면(장소 · 프레이밍 · 시간대 · 날씨)이 다 정해진 뒤 */
-const MOMENT_RATE = 0.4, MOMENT_MAX = 2;
+/* 순간(2026-11-18 사용자 D) — 노출과 상관없는 작은 사건 하나(표 moments). 일반 컷 가운데 몇 장에(자유 설계 · 게임 코스프레 · 사건 컷은 빼고 — 한 컷에 작은 사건은 하나),
+   전체 기록 + 묶음에서 덜 쓴 것. 장면(장소 · 프레이밍 · 시간대 · 날씨)이 다 정해진 뒤.
+   상황 노출 컷도 받는다(2026-11-30 사용자 「상황 노출 컷에도 작은 사건 넣어줘」 — 조금 더 자주 SITU_MOMENT_RATE, 묶음 한도 MOMENT_MAX 는 같이) — 상황과 겹치거나 부딪히는 순간(표 not_situ)은 빼고. 상황 컷에 사건은 그대로 없다 */
+const MOMENT_RATE = 0.4, MOMENT_MAX = 2, SITU_MOMENT_RATE = 0.5;
+const momentNotSitu = k => !!(by(tree2.moments || [], k) || {}).not_situ;
 function momentize(cuts, old = [], ra = Math.random, usage = null) {
   const U0 = usage ? usageOf(usage) : null, g = (U0 && U0.moment) || {}, here = {};
   [...old, ...cuts].forEach(c => { if (c.moment) here[c.moment] = (here[c.moment] || 0) + 1; });
   let n = cuts.filter(c => c.moment).length;
-  for (const c of cuts) {
-    if (n >= MOMENT_MAX || c.moment || c.event || c.ofree || c.sfree || c.situ || c.cosplay || ra() >= MOMENT_RATE) continue;   /* 사건 컷(2026-11-29)엔 순간을 겹치지 않는다 */
-    const list = C2.moments(T2, c); if (!list.length) continue;
+  for (const c of [...cuts].sort((a, b) => !!b.situ - !!a.situ)) {   /* 상황 노출 컷 먼저(2026-11-30) — 뒤 칸이면 앞 컷들이 한도를 먼저 채웠다 */
+    if (n >= MOMENT_MAX || c.moment || c.event || c.ofree || c.sfree || c.cosplay || ra() >= (c.situ ? SITU_MOMENT_RATE : MOMENT_RATE)) continue;   /* 사건 컷(2026-11-29)엔 순간을 겹치지 않는다 */
+    const list = C2.moments(T2, c).filter(k => !c.situ || !momentNotSitu(k)); if (!list.length) continue;
     const sc = k => 3 * (here[k] || 0) + (g[k] || 0), min = Math.min(...list.map(sc)), pool = list.filter(k => sc(k) - min < 1);
     c.moment = pool[Math.floor(ra() * pool.length)]; here[c.moment] = (here[c.moment] || 0) + 1; n++;
   }
@@ -675,13 +681,28 @@ function momentize(cuts, old = [], ra = Math.random, usage = null) {
    자유 설계 칸(ofree)엔 사건 종류 하나(evkind — 맡은 쪽이 그 장수에게서 나오는 사건을 짓는다), 묶음의 사건 컷은 EVENT_TOTAL 장까지(일곱 장의 반쯤).
    한 묶음 안에서 종류가 안 겹치고, 그림 저장소 기록(다른 장수)이 덜 쓴 사건 · 종류부터, 같은 장수의 다른 세계 · 같은 배치가 쓴 사건은 다른 후보가 있으면 안 고른다.
    필수 갈래 컷 먼저(REQ_EVENT_MAX 장까지 — 그 옷 갈래 사건 ofams 가 조금 먼저), 그 장수의 역할 · 세력 · 장수 · 성정 사건(types — 인물 사건)은 TYPE_EVENT_MAX 장까지 · 먼저(장수 일화 > 성정 · 재주 > 역할 · 세력 조금씩 — 같은 장수의 다른 세계 · 묶음과 돌려 쓴다).
-   게임 코스프레 · 무대 의상 · 상황 노출 · 그 장수의 물건 · 무기 손질 · 아이들 장소 · 동물 돌봄 장소 컷은 뺀다.
-   사건은 넓은 컷(EVENT_FRAMES)에서만 — 이미 넓은 컷부터, 아니면 프레이밍을 넓힌다(공용 모듈 set → repair, 묶음 규칙 check 가 새로 걸리는 것이 없을 때만 — 프레이밍 · 몸 방향 한도 그대로).
+   무대 의상 · 상황 노출 · 그 장수의 물건 · 무기 손질 · 아이들 장소 · 동물 돌봄 장소 컷은 뺀다(게임 코스프레 컷은 2026-11-30 부터 받는다 — 필수 갈래처럼, 옷을 덮거나 바꾸는 사건은 빼고).
+   넓은 사건(줄의 frames 가 넓은 셋뿐)은 넓은 컷(EVENT_FRAMES)에서만 — 좁은 컷은 먼저 그 프레이밍을 받는 가까운 사건(2026-11-30 거리 섞기 — 묶음에 한 장), 아니면 이미 넓은 컷부터, 아니면 프레이밍을 넓힌다(공용 모듈 set → repair, 묶음 규칙 check 가 새로 걸리는 것이 없을 때만 — 프레이밍 · 몸 방향 한도 그대로).
    「세계 안」 시대 컷은 그 세계에 맞는 사건만(표 worlds · event_modern — 삼국시대 · 판타지에 휴대폰 · 기계 · 풍선 같은 오늘의 물건 없이). 표정은 사건의 exprs 에서(어색한 표정 빼고 · 묶음이 안 쓴 것, 없으면 빈 칸).
    사건 컷의 몸 칸(자세 · 손 · 시선)은 그대로 남지만 지시문엔 안 실린다 — 몸은 사건이 정한다. 날씨 · 시간대(ambient)가 사건과 안 맞으면 그 뒤에 비운다(eventAmbient) */
 /* 인물 사건은 묶음에 한 장(2026-11-30 — 전엔 두 장까지), 새 판 여덟 장 묶음엔 꼭 한 장(TYPE_EVENT_MIN — 같은 날 「인물 사건은 필수로 나오게」). 사건 수(EVENT_MIN ~ EVENT_N · EVENT_TOTAL)는 그대로 — 인물 사건 한 장이 그 안에 든다 */
 const EVENT_MIN = 2, EVENT_N = 3, EVENT_TOTAL = 4, REQ_EVENT_MAX = 2, TYPE_EVENT_MAX = 1, TYPE_EVENT_MIN = 1,
-      EVENT_FRAMES = C2.EVENT_FRAMES || ['environmental', 'full_body', 'three_quarter'];
+      EVENT_FRAMES = C2.EVENT_FRAMES || ['environmental', 'full_body', 'three_quarter'],
+      /* 사건 컷 거리 섞기(2026-11-30 사용자 「액션이라고 해서 몸 전체가 나오는 구도만 쓰는것도 좀 심심할거 같기한게」 → 「1~3번 추천대로 해줘」) — 사건 줄마다 frames(가까이 읽히는 사건은 가슴 위 · 허리 위도,
+         얼굴만으로 읽히면 얼굴 클로즈업도). 좁은 컷은 넓히지 않고 그 프레이밍을 받는 사건을 받는다 — 묶음에 가까운 사건 CLOSE_EVENT_MAX 장까지, 인물 사건 다음에 먼저 하나(사건 컷이 둘 이상이면 가까운 것 · 넓은 것이 섞인다) */
+      CLOSE_EVENT_FRAMES = ['face_close', 'chest_up', 'waist_up'], CLOSE_EVENT_MAX = 1;
+/* 필수 갈래처럼 세는 컷 — 필수 둘(노출 · 세계 안) + 게임 코스프레(2026-11-30 「코스프레컷도 다른 필수컷처럼」 — 셋이 REQ_EVENT_MAX 두 장을 같이 쓴다, 먼저 받는 차례도 같다) */
+const reqLike = c => CT.isRequired(tree, c) || requiredType(c) === 'cosplay';
+const isCosplayCut = c => !!c && (requiredType(c) === 'cosplay' || !!c.cosplay);
+const isCloseEvent = c => !!(c && c.event && CLOSE_EVENT_FRAMES.includes(c.frame));
+/* 게임 코스프레 컷의 사건(2026-11-30) — 옷을 덮거나 바꾸거나 벗기거나 망치는 사건 · 무기 · 모자 · 갑옷(표 not_cosplay)과, 다른 게임 물건으로 읽힐 소품의 틀 사건(표 cosplay_event_prop_skip)은 뺀다 */
+const COS_EV_SKIP = tree2.cosplay_event_prop_skip ? new RegExp(tree2.cosplay_event_prop_skip, 'i') : null;
+function evCosplayOk(r, c) {
+  if (!r || !isCosplayCut(c)) return true;
+  if (r.not_cosplay) return false;
+  const pr = r.prop && COS_EV_SKIP ? C2.prop(T2, r.prop) : null;
+  return !(pr && COS_EV_SKIP.test(pr.en || ''));
+}
 const EV_KINDS = (tree2.event_kinds || []).map(k => k.key);
 const EXPR_EVENT_SKIP = ['bored', 'sleepy', 'exhausted', 'mildly_annoyed', 'unimpressed', 'cold_smile', 'provocative', 'lip_bite', 'heavy_lidded'];   /* 일상컷에 어색한 표정(2026-11-03 — 지루함 · 졸림 · 지침 · 짜증 · 시큰둥) */
 const EV_MODERN = tree2.event_modern ? new RegExp(tree2.event_modern, 'i') : null;
@@ -702,7 +723,7 @@ function evWorldOk(r, c, world) {
   return world === 'mecha' || !EV_MODERN || !EV_MODERN.test([r.en, r.world].join(' '));
 }
 const evExprs = r => (r.exprs || []).filter(e => (tree2.expressions || {})[e] && !EXPR_EVENT_SKIP.includes(e));
-const evElig = c => !c.ofree && !c.old && !c.own && !c.situ && !c.cosplay && c.ofam !== COS_FAM && c.ofam !== 'costume' && !kidsAt(c.place) && !C2.companionAt(T2, c.place) && !sigProp(c) && !EV_GEAR.has(c.use);
+const evElig = c => !c.ofree && !c.old && !c.own && !c.situ && c.ofam !== 'costume' && !kidsAt(c.place) && !C2.companionAt(T2, c.place) && !sigProp(c) && !EV_GEAR.has(c.use);   /* 게임 코스프레 컷도 받는다(2026-11-30 「코스프레컷도 다른 필수컷처럼」) */
 /* 그 장수 · 세계가 받을 수 있는 인물 사건이 하나라도 있나(2026-11-30 — 없으면 여덟 장 묶음을 못 짜니 계획기가 바로 멈춘다). 그 세계에서 고를 수 있는 장소 × 시대의 넓은 컷 가운데
    (아이들 · 동물 돌봄 장소 빼고) 그 장수의 훅이 맞는 사건이 되는 곳 — 역할 · 세력 사건이 모든 장수에게 있어 없을 일은 없다(tests/casual-events.cjs 가 모두 본다) */
 const charMemo = new Map();
@@ -732,20 +753,25 @@ function eventize(cuts, old = [], others = [], card = null, ra = Math.random, us
   const near = new Set(others.filter(c => c.event).map(c => evFamily(c.event))), nearKind = {};
   others.forEach(c => { const k = evKind(c); if (k) nearKind[k] = (nearKind[k] || 0) + 1; });
   let need = EVENT_MIN + Math.floor(ra() * (EVENT_N - EVENT_MIN + 1)) - old.filter(c => c.event).length;
-  let reqEv = old.filter(c => c.event && CT.isRequired(tree, c)).length, typeEv = old.filter(c => (evRow(c.event) || {}).types).length;
+  let reqEv = old.filter(c => c.event && reqLike(c)).length, typeEv = old.filter(c => (evRow(c.event) || {}).types).length, closeEv = old.filter(isCloseEvent).length;
   const base = new Set(check(cuts, card, old, others)), noNew = list => check(list, card, old, others).every(e => base.has(e));
-  const rank = c => (CT.isRequired(tree, c) ? 0 : 10) + (EVENT_FRAMES.includes(c.frame) ? EVENT_FRAMES.indexOf(c.frame) : EVENT_FRAMES.length);   /* 필수 갈래 컷 먼저, 그다음 넓은 컷 */
+  const rank = c => (reqLike(c) ? 0 : 10) + (EVENT_FRAMES.includes(c.frame) ? EVENT_FRAMES.indexOf(c.frame) : EVENT_FRAMES.length);   /* 필수 갈래 컷(게임 코스프레 포함) 먼저, 그다음 넓은 컷 */
   const order = cuts.map((c, i) => ({ i, r: ra() })).filter(x => evElig(cuts[x.i])).sort((a, b) => (rank(cuts[a.i]) - rank(cuts[b.i])) || (a.r - b.r)).map(x => x.i);
   /* 인물 사건이 그 컷에 얼마나 잘 맞나(2026-11-30) — 일화 > 성정 · 재주 > 역할 · 세력, 같은 장수의 다른 세계 · 묶음이 쓴 것 빼고. 0 이면 못 받는다 */
-  const ownAt = c => { const cc = { ...c, frame: EVENT_FRAMES.includes(c.frame) ? c.frame : EVENT_FRAMES[0], weather: '', time: '' }; let b = 0;
-    for (const r of tree2.events) if (r.types && !near.has(r.key) && !hereEv.has(r.key) && !hereKinds.has(r.kind) && evWorldOk(r, cc, world) && C2.eventOk(T2, cc, r, sub)) b = Math.max(b, 0.1 + evOwn(r, card && card.key));
-    return CT.isRequired(tree, c) && reqEv >= REQ_EVENT_MAX ? 0 : b; };
+  /* 좁은 컷은 그 프레이밍(가까운 사건 — 2026-11-30)과 넓힌 프레이밍 둘 다 본다 */
+  const ownAt = c => { const fs = [...new Set([...(CLOSE_EVENT_FRAMES.includes(c.frame) && closeEv < CLOSE_EVENT_MAX ? [c.frame] : []), EVENT_FRAMES.includes(c.frame) ? c.frame : EVENT_FRAMES[0]])]; let b = 0;
+    for (const f of fs) { const cc = { ...c, frame: f, weather: '', time: '' };
+      for (const r of tree2.events) if (r.types && !near.has(r.key) && !hereEv.has(r.key) && !hereKinds.has(r.kind) && evWorldOk(r, cc, world) && evCosplayOk(r, cc) && C2.eventOk(T2, cc, r, sub)) b = Math.max(b, 0.1 + evOwn(r, card && card.key)); }
+    return reqLike(c) && reqEv >= REQ_EVENT_MAX ? 0 : b; };
   const rp = list => list[Math.floor(ra() * list.length)];
-  /* 컷 하나에 사건 하나 — only 를 주면 그 사건만(인물 사건 자리). 넓히기가 막히거나 고를 사건이 없으면 false */
-  const placeAt = (i, only = null) => {
+  /* 컷 하나에 사건 하나 — only 를 주면 그 사건만(인물 사건 자리), onlyClose 면 좁은 컷의 그 프레이밍에서만(넓히지 않고). 넓히기가 막히거나 고를 사건이 없으면 false.
+     프레이밍 차례 — 좁은 컷은 그 프레이밍부터(그 프레이밍을 받는 가까운 사건 — 묶음에 CLOSE_EVENT_MAX 장까지), 그다음 지금 프레이밍(넓은 컷이면) · 남은 넓은 프레이밍(넓히기) */
+  const placeAt = (i, only = null, onlyClose = false) => {
     const c = cuts[i];
-    if (c.event || (CT.isRequired(tree, c) && reqEv >= REQ_EVENT_MAX)) return false;
-    const frames = [...(EVENT_FRAMES.includes(c.frame) ? [c.frame] : []), ...EVENT_FRAMES.filter(f => f !== c.frame)];
+    if (c.event || (reqLike(c) && reqEv >= REQ_EVENT_MAX)) return false;
+    const closeHere = CLOSE_EVENT_FRAMES.includes(c.frame) && closeEv < CLOSE_EVENT_MAX;
+    if (onlyClose && !closeHere) return false;
+    const frames = [...(closeHere ? [c.frame] : []), ...(onlyClose ? [] : [...(EVENT_FRAMES.includes(c.frame) ? [c.frame] : []), ...EVENT_FRAMES.filter(f => f !== c.frame)])];
     for (let q = 0; q < frames.length; q++) {
       const f = frames[q];
       let cand = c;
@@ -755,7 +781,7 @@ function eventize(cuts, old = [], others = [], card = null, ra = Math.random, us
         cand.aspect = aspectOf(cand);
         if (!noNew(cuts.map((x, j) => j === i ? cand : x))) continue;
       }
-      let list = C2.eventCands(T2, { ...cand, weather: '', time: '' }, ra, sub).filter(r => evWorldOk(r, cand, world) && !hereKinds.has(r.kind) && !hereEv.has(evFamily(r.key)) && !(r.types && typeEv >= TYPE_EVENT_MAX) && (!only || only(r)));
+      let list = C2.eventCands(T2, { ...cand, weather: '', time: '' }, ra, sub).filter(r => evWorldOk(r, cand, world) && !hereKinds.has(r.kind) && !hereEv.has(evFamily(r.key)) && !(r.types && typeEv >= TYPE_EVENT_MAX) && evCosplayOk(r, cand) && (!only || only(r)));
       if (!list.length) continue;
       const fresh = list.filter(r => !near.has(evFamily(r.key)));
       if (only) { if (!fresh.length) continue; list = fresh; }   /* 인물 사건 — 같은 장수의 다른 세계 · 묶음이 쓴 것은 안 고른다 */
@@ -763,7 +789,7 @@ function eventize(cuts, old = [], others = [], card = null, ra = Math.random, us
       const sc = r => 2 * uEv(evFamily(r.key)) + uKd(r.kind) + 0.5 * (nearKind[r.kind] || 0) - (r.ofams ? 0.5 : 0) - (r.types && !typeEv ? 1 + evOwn(r, card && card.key) : 0);   /* 그 옷 갈래 사건 · 그 장수의 인물 사건은 조금 먼저(일화 · 성정이 조금 더) */
       const lo = Math.min(...list.map(sc)), pool = list.filter(r => sc(r) - lo < 0.35), r = pool[Math.floor(ra() * pool.length)];
       cuts[i] = cand; cand.event = r.key;
-      hereKinds.add(r.kind); hereEv.add(evFamily(r.key)); need--; if (CT.isRequired(tree, cand)) reqEv++; if (r.types) typeEv++;
+      hereKinds.add(r.kind); hereEv.add(evFamily(r.key)); need--; if (reqLike(cand)) reqEv++; if (r.types) typeEv++; if (isCloseEvent(cand)) closeEv++;
       const used = new Set([...old, ...cuts].filter(y => y !== cand).map(y => y.expr).filter(Boolean)), ex = evExprs(r).filter(e => !used.has(e));
       cand.expr = ex.length ? ex[Math.floor(ra() * ex.length)] : '';   /* 사건에 맞는 표정을 묶음이 다 썼으면 비운다 — 사건 글이 표정을 정한다 */
       return true;
@@ -780,6 +806,9 @@ function eventize(cuts, old = [], others = [], card = null, ra = Math.random, us
     const own = order.map(i => ownAt(cuts[i])), top = Math.max(...own);
     if (top > 0) order.unshift(...order.splice(own.indexOf(top), 1));
   }
+  /* 거리 섞기(2026-11-30) — 가까운 사건이 아직 없으면 좁은 컷 하나에 먼저(넓히지 않고, 위 차례대로), 그다음 나머지를 넓은 컷에. 되는 좁은 컷이 없으면 넓은 것만 */
+  /* 얼굴 클로즈업은 맨 뒤 — 받는 사건이 몇 안 돼(얼굴만으로 읽히는 줄) 먼저 보면 같은 사건이 장수마다 되풀이됐다 */
+  if (need > 0 && closeEv < CLOSE_EVENT_MAX) for (const i of [...order].sort((a, b) => (cuts[a].frame === 'face_close') - (cuts[b].frame === 'face_close'))) { if (closeEv >= CLOSE_EVENT_MAX || need <= 0) break; placeAt(i, null, true); }
   for (const i of order) {
     if (need <= 0) break;
     placeAt(i);
@@ -1281,5 +1310,5 @@ function main(argv) {
   }
   return 0;
 }
-module.exports = { CASUAL_N_OLD, SET_N, SIZE, nOf, charEventPossible, TYPE_EVENT_MIN, eventize, eventAmbient, evRow, evKind, evFamily, evWorldOk, evElig, subjectOf, EVENT_MIN, EVENT_N, EVENT_TOTAL, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT_SKIP, refVariant, designFor, aspectOf, cosplayReposOk, recosplay, recosplayList, planCosplay, recordKeyOf, CHAR_WEIGHT, cosplayUsage, cosplayRow, cosplayTally, pickCosplay, cosplayAgain, withAgain, againScene, cosCutOk, SITU_RATE, cosplayPaths, cosplayDirs, COSPLAY_REPOS, GC, COS_FAM, refFree, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, shadeize, shadeUsage, SHADE_KEYS, denierize, situate, freeOutfit, recentize, recentScenes, sceneEn, blockScene, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES };
+module.exports = { CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, reqLike, isCosplayCut, isCloseEvent, evCosplayOk, SITU_MOMENT_RATE, MOMENT_MAX, momentNotSitu, momentize, CASUAL_N_OLD, SET_N, SIZE, nOf, charEventPossible, TYPE_EVENT_MIN, eventize, eventAmbient, evRow, evKind, evFamily, evWorldOk, evElig, subjectOf, EVENT_MIN, EVENT_N, EVENT_TOTAL, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT_SKIP, refVariant, designFor, aspectOf, cosplayReposOk, recosplay, recosplayList, planCosplay, recordKeyOf, CHAR_WEIGHT, cosplayUsage, cosplayRow, cosplayTally, pickCosplay, cosplayAgain, withAgain, againScene, cosCutOk, SITU_RATE, cosplayPaths, cosplayDirs, COSPLAY_REPOS, GC, COS_FAM, refFree, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, shadeize, shadeUsage, SHADE_KEYS, denierize, situate, freeOutfit, recentize, recentScenes, sceneEn, blockScene, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

@@ -1,5 +1,16 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-30 · claude · 사건 컷 거리 섞기 · 코스프레 컷 사건
+- data/casual-tree-v2.json — 사용자 「액션이라고 해서 몸 전체가 나오는 구도만 쓰는것도 좀 심심할거 같기한게」 → 「코스프레컷도 다른 필수컷처럼 전신 장면까지같이 포함시켜주고, 1~3번 추천대로 해줘.」. 사건 474 · 틀 20 모두 frames — 가까운 228(46% — 가슴 위부터 73 · 허리 위부터 148 · 얼굴만으로 읽히는 일곱은 얼굴 클로즈업도, 손 클로즈업 없음) · 넓은 266(넓은 셋을 적었다). not_cosplay 38(옷을 덮거나 바꾸거나 벗거나 망치는 사건 · 무기 · 모자 · 활 · 갑옷), cosplay_event_prop_skip(가면 · 무기 · 활 · 지팡이 · 마법서 · 게임기 · 모자 · 안경 · 갑옷 …), 순간 not_situ 13(젖음 · 눈 · 비 · 바람 · 옷 · 신발 · 무중력 머리), note_event_frames
+- tools/casual-plan.cjs — eventize: 좁은 컷은 넓히지 않고 그 프레이밍을 받는 사건(CLOSE_EVENT_FRAMES · 묶음에 CLOSE_EVENT_MAX 한 장 — 인물 사건 다음에 먼저, 얼굴 클로즈업은 맨 뒤), 넓은 사건은 전처럼 넓힌다. 게임 코스프레 컷도 사건(evElig 에서 뺌 · reqLike — 필수 둘과 REQ_EVENT_MAX 두 장을 같이 · 먼저 받는 차례도 같이, evCosplayOk). momentize: 상황 노출 컷도 순간(먼저 · 0.5 · 묶음 두 장 한도 그대로 · not_situ 빼고, 사건은 그대로 없음). check: 가까운 프레이밍 사건 두 장 · 코스프레 컷의 not_cosplay 사건 · 상황 컷의 not_situ 순간을 막고, 「사건은 … 게임 코스프레 … 컷과 다른 컷에」 에서 코스프레를 뺐다
+- lib/prompt-spec.js · lib/prompt-sam.js — 가까운 컷 사건의 ACTION 줄은 다리 · 무게 말 없이(CASUAL.eventActionClose). 사용자 「응 자유칸 주문에도 넣어줘」: 자유 설계 사건 종류 주문 뒤에 거리 줄 FREE_DESIGN.eventDistance(스무 낱말). 다른 줄 · 코스프레 줄 · 상황 줄은 그대로. prompt.html · promptapi.html ?v=frames1
+- tools/api-draw.cjs — 자유 설계 틀 검사가 거리 줄 없는 옛 채운 덩어리도 받는다(있으면 글자 그대로)
+- tests/casual-events.cjs 1 · 2 · 2c — frames 꼴 · 가까운 30 ~ 50% · not_cosplay · not_situ, 계획의 사건 프레이밍이 그 줄 frames 안, 가까운 사건 한 장까지 · 섞임, 코스프레 컷 사건(뺀 줄 없음 · 코스프레 줄 그대로 · EVENT 줄), 가까운 컷 ACTION, 상황 컷 순간(부딪힘 없음 · 옷 줄 그대로), 자유 설계 거리 줄, 묶음 규칙 셋, 옛 꼴 묶음 그대로
+- 견본(장수 12 × 세 세계, 씨앗 11): 사건 컷 83 중 가까운 34, 사건 둘 이상 36묶음 중 섞임 34(94%), 가까운 둘 이상 0, 인물 사건 묶음마다 한 장, 코스프레 컷 사건 20/36(가까운 6), 상황 컷 순간 13/36. 그린 묶음 30(img-3 · img-4) --check 결과가 앞 커밋과 같다
+- 세계컷 · GPT 주문 그대로(prompt-snapshot diff --expect-none — world 79,920 · gpt 9,990 바뀜 0), 사건 없는 일상컷 지시문 4,032 글자 그대로(casual-events --against HEAD)
+- IMAGE_RULES.md 2절 「사건 컷 거리 섞기 · 코스프레 컷 사건」 · 사건 컷 줄 바로잡기, AGENTS.md casual-events 줄, .claude/skills/api25 자유 설계 사건 거리
+- 돌린 검사: casual-events(+ --against HEAD) · casual-expand · casual-plan · casual-tree-v2 · prompt-gpt · prompt-v2 · api-draw · prompt-snapshot(+ diff) · patch
+
 ## 2026-11-30 · claude · 일상컷 개인 사건 늘리기
 - 사용자 「법정,서서,강유,위연,관평같은 장수들에도 고유일화가 빠져있다니, 너무 많이 빠져 있었네. 개인 사건부터 더 늘려줘.」 — 370명 중 219명이 일화 · 성정 사건 0, 일화(장수 열쇠 훅)는 33명뿐이었다
 - data/casual-tree-v2.json — 인물 사건 237 더함(108 → 345): 장수 일화 128(일화 있는 장수 33 → 154 — 촉 39 · 위 27 · 오 21 · 군웅 17 · 둘째 훑기 24), 성정 사건 109(새 무리 26 × 셋 ~ 넷 85 · 옛 무리를 셋까지 채운 24). 종류는 고르게(만남 30 · 승부 40 · 장난 28 · 발견 24 · 일하다 생긴 일 21 · 실수 20 · 서두름 16 …). 전쟁 폭력 · 죽음 · 실제 정치 · 종교 의식 없이, 원인과 반응이 한 장면에, 오늘의 물건 낱말 없이(세 세계 모두에서 고를 수 있게)

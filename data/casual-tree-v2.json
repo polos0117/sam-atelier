@@ -28472,7 +28472,8 @@
     "k_water",
     "water"
    ],
-   "face": true
+   "face": true,
+   "not_situ": true
   },
   {
    "key": "wet_fringe",
@@ -28488,7 +28489,8 @@
     "k_water",
     "water"
    ],
-   "face": true
+   "face": true,
+   "not_situ": true
   },
   {
    "key": "sand_legs",
@@ -28569,7 +28571,8 @@
    "needs": [
     "sky"
    ],
-   "face": true
+   "face": true,
+   "not_situ": true
   },
   {
    "key": "frost_breath",
@@ -28589,7 +28592,8 @@
    "needs": [
     "sky"
    ],
-   "face": true
+   "face": true,
+   "not_situ": true
   },
   {
    "key": "petals_hair",
@@ -28642,7 +28646,8 @@
    ],
    "needs": [
     "sky"
-   ]
+   ],
+   "not_situ": true
   },
   {
    "key": "confetti",
@@ -28805,7 +28810,8 @@
    ],
    "needs_any": [
     "k_nature"
-   ]
+   ],
+   "not_situ": true
   },
   {
    "key": "sunscreen_streak",
@@ -28860,7 +28866,8 @@
     "nation_orbit_cupola",
     "nation_orbit_berth",
     "nation_orbit_elevator_top"
-   ]
+   ],
+   "not_situ": true
   },
   {
    "key": "zg_items",
@@ -28996,7 +29003,8 @@
     "nation_bamboo_tops",
     "nation_sect_gate",
     "nation_cliff_pavilion"
-   ]
+   ],
+   "not_situ": true
   },
   {
    "key": "water_ripple",
@@ -29024,7 +29032,8 @@
    ],
    "places": [
     "nation_rain_bridge"
-   ]
+   ],
+   "not_situ": true
   },
   {
    "key": "cranes",
@@ -29060,7 +29069,8 @@
     "nation_sect_gate",
     "nation_rain_bridge",
     "nation_lotus_lake"
-   ]
+   ],
+   "not_situ": true
   },
   {
    "key": "mech_eyes",
@@ -29166,7 +29176,8 @@
     "k_water"
    ],
    "outfit": "allure",
-   "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」"
+   "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」",
+   "not_situ": true
   },
   {
    "key": "heels_kicked",
@@ -29181,7 +29192,8 @@
     "floor"
    ],
    "outfit": "heels",
-   "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」"
+   "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」",
+   "not_situ": true
   },
   {
    "key": "robe_pool",
@@ -29195,7 +29207,8 @@
     "k_private"
    ],
    "outfit": "undies",
-   "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」"
+   "note": "2026-11-27 사용자 「뭔가 도발적이고 뇌쇄적인 포즈나 의상등이 없을까」 → 「1~4다 넣어주고, 순간중에 스타킹, 신발 등을 신고 벋는 다거나, 속옷이 있는채로 윗옷을 입거나 벋는 다거나 그런것도 있을테고. 별개로 소품이나 동작중에 악기가 없는거 같아.」",
+   "not_situ": true
   }
  ],
  "outfit_style": {
@@ -31133,6 +31146,11 @@
    "weather": [
     "",
     "rain"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31151,7 +31169,13 @@
    ],
    "not_has": [
     "zero_g"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "first_snow",
@@ -31171,6 +31195,13 @@
     "",
     "snow",
     "night_snow"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31202,6 +31233,11 @@
    ],
    "not_has": [
     "indoor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31219,6 +31255,11 @@
    ],
    "needs_any": [
     "deep_water"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31237,6 +31278,12 @@
    "weather": [
     "",
     "rain"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31259,6 +31306,11 @@
    "weather": [
     "",
     "spring"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31273,6 +31325,11 @@
    "needs_any": [
     "table",
     "worktable"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31296,6 +31353,11 @@
    "eras": [
     "now",
     "heritage"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31333,6 +31395,11 @@
     "",
     "summer",
     "spring"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31364,6 +31431,13 @@
     "neon",
     "fluorescent",
     "day_indoor"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31382,6 +31456,12 @@
    "needs_any": [
     "k_work",
     "worktable"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31415,6 +31495,11 @@
     "overcast",
     "dawn",
     "day_indoor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31430,6 +31515,11 @@
    "needs_any": [
     "stairs",
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31445,7 +31535,15 @@
    "needs": [
     "indoor",
     "worktable"
-   ]
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "spot_wave",
@@ -31461,6 +31559,11 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31479,6 +31582,11 @@
     "tram_stop",
     "travel_airport",
     "travel_ferry"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31495,6 +31603,13 @@
     "k_public",
     "k_private",
     "k_street"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31513,6 +31628,11 @@
    "needs_any": [
     "k_street",
     "k_nature"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31531,6 +31651,11 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31557,6 +31682,12 @@
     "dusk",
     "neon",
     "lamplight"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31581,6 +31712,13 @@
     "now",
     "heritage",
     "fantasy"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31610,6 +31748,12 @@
     "dusk",
     "neon",
     "lamplight"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31626,6 +31770,11 @@
    "needs_any": [
     "k_public",
     "k_stage"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31646,6 +31795,13 @@
     "now",
     "heritage",
     "fantasy"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31668,6 +31824,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31689,6 +31850,11 @@
    "eras": [
     "now",
     "heritage"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31709,6 +31875,11 @@
    ],
    "outfit": [
     "swimsuit"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31730,6 +31901,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31751,6 +31927,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31771,6 +31952,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31791,6 +31977,11 @@
     "night",
     "neon",
     "lamplight"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31810,6 +32001,11 @@
    "needs_any": [
     "k_water",
     "k_nature"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31829,6 +32025,12 @@
    "worlds": [
     "fantasy",
     "mecha"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31852,6 +32054,11 @@
     "dusk",
     "neon",
     "lamplight"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31870,6 +32077,13 @@
    "worlds": [
     "fantasy",
     "mecha"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31889,7 +32103,13 @@
    ],
    "not_outfit": [
     "heels"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "last_ride",
@@ -31910,6 +32130,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31924,6 +32149,11 @@
    ],
    "needs": [
     "shelf_high"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31950,6 +32180,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31972,6 +32207,13 @@
     "now",
     "heritage",
     "fantasy"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -31992,6 +32234,13 @@
     "now",
     "heritage",
     "fantasy"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32012,6 +32261,12 @@
     "now",
     "heritage",
     "fantasy"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32033,6 +32288,11 @@
    "eras": [
     "now",
     "heritage"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32054,6 +32314,11 @@
    ],
    "eras": [
     "now"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32071,6 +32336,12 @@
    ],
    "eras": [
     "now"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32093,6 +32364,11 @@
     "now",
     "heritage",
     "fantasy"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32118,6 +32394,11 @@
    "eras": [
     "now",
     "heritage"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32139,6 +32420,11 @@
    ],
    "needs_any": [
     "k_water"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32168,6 +32454,12 @@
     "golden",
     "forenoon",
     "overcast"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32189,6 +32481,11 @@
    ],
    "needs_any": [
     "k_water"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32207,6 +32504,11 @@
    ],
    "needs": [
     "deep_water"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32227,6 +32529,13 @@
    ],
    "not_has": [
     "aboard"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32256,6 +32565,11 @@
    "eras": [
     "now",
     "heritage"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32278,6 +32592,12 @@
     "k_water",
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32303,6 +32623,11 @@
    "eras": [
     "now",
     "heritage"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32321,6 +32646,13 @@
    "eras": [
     "now",
     "heritage"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32346,6 +32678,11 @@
    "eras": [
     "now",
     "heritage"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32369,7 +32706,13 @@
    "eras": [
     "now",
     "heritage"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "pillow_burst",
@@ -32388,6 +32731,12 @@
     "indoor",
     "lie",
     "k_private"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32406,6 +32755,12 @@
     "indoor",
     "lie",
     "k_private"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32425,6 +32780,12 @@
     "indoor",
     "lie",
     "k_private"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32446,6 +32807,11 @@
    "needs_any": [
     "k_private",
     "doorway"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32468,6 +32834,13 @@
    "weather": [
     "",
     "rain"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32487,6 +32860,12 @@
     "indoor",
     "lie",
     "k_private"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32512,7 +32891,14 @@
    "eras": [
     "now",
     "heritage"
-   ]
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "surprise_flowers",
@@ -32532,6 +32918,13 @@
    ],
    "needs_any": [
     "k_private"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32551,6 +32944,13 @@
    "needs_any": [
     "k_stage",
     "k_public"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32574,6 +32974,11 @@
     "now",
     "heritage",
     "fantasy"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32594,7 +32999,13 @@
    "needs_any": [
     "k_stage",
     "k_public"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "fan_drawing",
@@ -32612,6 +33023,13 @@
    "needs_any": [
     "k_public",
     "k_stage"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32633,6 +33051,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32655,6 +33079,11 @@
     "now",
     "heritage",
     "fantasy"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32676,6 +33105,11 @@
    "eras": [
     "now",
     "heritage"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32697,6 +33131,11 @@
    "eras": [
     "now",
     "heritage"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32719,6 +33158,12 @@
    "eras": [
     "now",
     "heritage"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32742,6 +33187,11 @@
    "eras": [
     "now",
     "heritage"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32765,6 +33215,11 @@
     "k_street",
     "k_public",
     "k_work"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32783,6 +33238,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32805,6 +33266,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32823,6 +33289,11 @@
    ],
    "needs": [
     "sky"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32845,6 +33316,11 @@
    "weather": [
     "",
     "rain"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32863,6 +33339,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32880,6 +33362,11 @@
    ],
    "needs_any": [
     "stairs"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32899,6 +33386,12 @@
     "table",
     "worktable",
     "k_work"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32918,6 +33411,12 @@
    "needs_any": [
     "k_public",
     "k_work"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32937,6 +33436,12 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32955,6 +33460,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -32977,7 +33488,13 @@
    "weather": [
     "",
     "rain"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "f_wei_plum",
@@ -33000,6 +33517,11 @@
     "k_nature",
     "k_street",
     "run_path"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33020,6 +33542,11 @@
     "k_public",
     "k_private",
     "doorway"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33045,6 +33572,11 @@
     "dusk",
     "neon",
     "lamplight"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33072,6 +33604,13 @@
    "weather": [
     "",
     "spring"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33089,6 +33628,11 @@
    ],
    "needs": [
     "floor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33107,6 +33651,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33130,6 +33680,11 @@
     "deep_water",
     "water",
     "k_water"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33149,6 +33704,11 @@
    "needs_any": [
     "k_public",
     "k_stage"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33172,6 +33732,12 @@
     "deep_water",
     "water",
     "k_water"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33191,7 +33757,13 @@
    "needs_any": [
     "k_public",
     "k_street"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "f_qun_crossroads",
@@ -33213,6 +33785,11 @@
     "k_nature",
     "k_street",
     "run_path"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33231,6 +33808,11 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33250,6 +33832,11 @@
    "needs_any": [
     "stairs",
     "doorway"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33272,6 +33859,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33292,6 +33884,11 @@
     "k_public",
     "k_street",
     "k_stage"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33317,6 +33914,12 @@
     "dusk",
     "neon",
     "lamplight"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33335,6 +33938,11 @@
    "weather": [
     "",
     "fog"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33361,6 +33969,13 @@
     "golden",
     "forenoon",
     "overcast"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33388,6 +34003,11 @@
    ],
    "not_has": [
     "zero_g"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33407,6 +34027,14 @@
    ],
    "not_has": [
     "zero_g"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33428,7 +34056,13 @@
    ],
    "not_has": [
     "aboard"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "mop_skid",
@@ -33449,6 +34083,11 @@
    ],
    "not_has": [
     "zero_g"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33468,6 +34107,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33484,6 +34128,13 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33507,6 +34158,12 @@
    ],
    "not_has": [
     "k_kids"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33526,6 +34183,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33543,6 +34205,12 @@
    ],
    "not_has": [
     "zero_g"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33558,6 +34226,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33577,6 +34251,12 @@
     "k_nature",
     "k_street",
     "k_private"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33596,6 +34276,12 @@
     "k_private",
     "worktable",
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33612,6 +34298,11 @@
     "k_public",
     "k_street",
     "doorway"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33634,6 +34325,11 @@
    "weather": [
     "",
     "rain"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33654,6 +34350,12 @@
     "doorway",
     "k_private",
     "k_public"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33674,7 +34376,13 @@
     "k_public",
     "k_nature",
     "k_street"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "book_doze",
@@ -33691,6 +34399,13 @@
    "needs_any": [
     "table",
     "worktable"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33714,6 +34429,11 @@
     "",
     "dawn",
     "morning"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33732,6 +34452,13 @@
    "weather": [
     "",
     "rain"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33749,6 +34476,13 @@
    ],
    "needs_any": [
     "shelf_high"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33765,6 +34499,13 @@
     "k_private",
     "table",
     "worktable"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33782,6 +34523,13 @@
     "k_street",
     "k_nature",
     "k_private"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33803,7 +34551,15 @@
     "dusk",
     "neon",
     "lamplight"
-   ]
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "note_slide",
@@ -33817,6 +34573,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33836,6 +34598,13 @@
     "table",
     "worktable",
     "rail_waist"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33851,6 +34620,13 @@
    "needs_any": [
     "wall",
     "doorway"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33873,6 +34649,11 @@
    "weather": [
     "",
     "summer"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33892,6 +34673,11 @@
     "k_private",
     "stairs",
     "doorway"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33911,6 +34697,11 @@
     "",
     "snow",
     "night_snow"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33931,6 +34722,12 @@
    ],
    "not_has": [
     "zero_g"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33947,6 +34744,11 @@
     "chair",
     "floor",
     "lie"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33968,6 +34770,13 @@
    ],
    "not_has": [
     "zero_g"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -33985,6 +34794,12 @@
    ],
    "needs_any": [
     "worktable"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34002,6 +34817,14 @@
     "table",
     "k_private",
     "k_nature"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34020,6 +34843,11 @@
    "needs_any": [
     "k_street",
     "k_nature"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34034,6 +34862,13 @@
    ],
    "needs_any": [
     "doorway"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34054,6 +34889,11 @@
    ],
    "outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34075,6 +34915,11 @@
    ],
    "not_has": [
     "aboard"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34092,6 +34937,11 @@
    ],
    "needs_any": [
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34114,6 +34964,13 @@
    "weather": [
     "",
     "spring"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34137,6 +34994,12 @@
    "weather": [
     "",
     "autumn"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34160,6 +35023,13 @@
     "",
     "snow",
     "night_snow"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34189,6 +35059,12 @@
     "dusk",
     "neon",
     "lamplight"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34213,6 +35089,11 @@
    "weather": [
     "",
     "autumn"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34233,6 +35114,11 @@
     "k_nature",
     "k_public",
     "k_water"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34247,6 +35133,12 @@
    ],
    "needs_any": [
     "k_work"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34264,6 +35156,12 @@
    ],
    "not_has": [
     "zero_g"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34288,6 +35186,12 @@
     "dusk",
     "neon",
     "lamplight"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34302,6 +35206,13 @@
    ],
    "needs_any": [
     "k_work"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34316,6 +35227,12 @@
    ],
    "needs_any": [
     "k_work"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34342,6 +35259,12 @@
    "worlds": [
     "samguk",
     "fantasy"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34360,6 +35283,11 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34379,6 +35307,12 @@
    "needs_any": [
     "table",
     "worktable"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34398,6 +35332,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34421,6 +35360,12 @@
     "k_nature",
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34443,6 +35388,11 @@
    ],
    "not_has": [
     "aboard"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34465,6 +35415,12 @@
    ],
    "needs_any": [
     "k_private"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34487,6 +35443,11 @@
    "needs_any": [
     "k_public",
     "k_private"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34505,6 +35466,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34527,6 +35494,11 @@
    "needs_any": [
     "k_public",
     "k_private"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34545,6 +35517,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34563,6 +35541,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34588,6 +35572,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34606,6 +35595,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34625,6 +35620,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34647,6 +35647,12 @@
    "needs_any": [
     "table",
     "chair"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34674,6 +35680,12 @@
    "worlds": [
     "samguk",
     "fantasy"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34698,7 +35710,13 @@
    ],
    "not_outfit": [
     "heels"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_dianwei_banner",
@@ -34720,6 +35738,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34751,6 +35774,11 @@
     "",
     "rain",
     "autumn"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34777,6 +35805,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34796,6 +35829,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34814,6 +35852,13 @@
    "needs_any": [
     "table",
     "worktable"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34832,6 +35877,11 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34850,6 +35900,11 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34872,6 +35927,11 @@
    "needs_any": [
     "k_nature",
     "k_private"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34895,6 +35955,12 @@
    "needs_any": [
     "k_nature",
     "k_street"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34913,6 +35979,11 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34935,6 +36006,12 @@
    "needs_any": [
     "table",
     "worktable"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34964,6 +36041,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -34983,6 +36065,13 @@
    "needs_any": [
     "table",
     "rail_waist"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35006,6 +36095,12 @@
    "needs_any": [
     "k_nature",
     "k_private"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35029,6 +36124,11 @@
     "table",
     "chair",
     "edge"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35047,6 +36147,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35067,6 +36173,12 @@
     "k_public",
     "k_stage",
     "k_street"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35089,6 +36201,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35111,6 +36228,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35128,6 +36250,12 @@
    ],
    "needs_any": [
     "wall"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35145,6 +36273,12 @@
    ],
    "needs": [
     "sky"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35168,6 +36302,11 @@
     "k_street",
     "k_public",
     "k_nature"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35192,6 +36331,11 @@
     "k_street",
     "k_public",
     "k_nature"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35210,6 +36354,13 @@
    "needs_any": [
     "table",
     "worktable"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35228,6 +36379,13 @@
    ],
    "needs_any": [
     "wall"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35256,6 +36414,11 @@
     "night",
     "lamplight",
     "neon"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35281,6 +36444,11 @@
    "worlds": [
     "samguk",
     "fantasy"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35303,6 +36471,11 @@
    "eras": [
     "now",
     "heritage"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35321,6 +36494,12 @@
    "places": [
     "nation_tackroom",
     "nation_workshop"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35343,7 +36522,13 @@
    "needs_any": [
     "k_street",
     "k_public"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "tr_fletch_gust",
@@ -35360,7 +36545,14 @@
    ],
    "needs": [
     "sky"
-   ]
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "tr_persimmon_shot",
@@ -35386,7 +36578,13 @@
    "weather": [
     "",
     "autumn"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "tr_net_full",
@@ -35405,6 +36603,12 @@
    "needs": [
     "sky",
     "deep_water"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35424,6 +36628,11 @@
    "needs": [
     "sky",
     "deep_water"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35451,6 +36660,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35473,6 +36687,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35491,6 +36710,12 @@
    "needs_any": [
     "table",
     "worktable"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35514,6 +36739,11 @@
     "k_nature",
     "k_private",
     "k_work"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35533,6 +36763,12 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35556,6 +36792,11 @@
    "worlds": [
     "samguk",
     "fantasy"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35575,6 +36816,12 @@
    "needs_any": [
     "k_public",
     "k_stage"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35604,6 +36851,12 @@
     "night",
     "lamplight",
     "neon"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35630,6 +36883,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35648,6 +36906,13 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35666,6 +36931,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35693,6 +36963,12 @@
     "",
     "rain",
     "summer"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35713,6 +36989,11 @@
    ],
    "needs_any": [
     "k_nature"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35736,6 +37017,11 @@
     "",
     "snow",
     "night_snow"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35762,6 +37048,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35777,6 +37068,13 @@
    ],
    "types": [
     "t_mystic"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35799,6 +37097,11 @@
    "weather": [
     "",
     "fog"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35825,6 +37128,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35843,6 +37151,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35860,6 +37174,13 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35882,7 +37203,13 @@
    "weather": [
     "",
     "rain"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "tr_loyal_wait",
@@ -35904,6 +37231,12 @@
     "",
     "spring",
     "autumn"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35925,7 +37258,14 @@
    "needs_any": [
     "table",
     "chair"
-   ]
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "tr_loyal_shadow",
@@ -35944,6 +37284,13 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35962,6 +37309,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35980,6 +37333,13 @@
    "needs_any": [
     "table",
     "worktable"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -35998,6 +37358,13 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36016,6 +37383,11 @@
    ],
    "needs": [
     "floor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36035,6 +37407,11 @@
    "needs": [
     "sky",
     "floor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36054,6 +37431,11 @@
    "needs_any": [
     "doorway",
     "stairs"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36072,6 +37454,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36091,6 +37479,12 @@
     "chair",
     "edge",
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36110,6 +37504,11 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36128,6 +37527,13 @@
    "needs_any": [
     "table",
     "worktable"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36153,6 +37559,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36171,6 +37582,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36190,6 +37607,11 @@
    "needs_any": [
     "k_stage",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36208,6 +37630,14 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36226,6 +37656,11 @@
    ],
    "needs": [
     "sky"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36245,6 +37680,11 @@
    "needs": [
     "sky",
     "floor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36266,6 +37706,11 @@
    ],
    "needs_any": [
     "k_nature"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36286,6 +37731,12 @@
     "chair",
     "edge",
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36309,6 +37760,13 @@
     "night",
     "dusk",
     "lamplight"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36327,6 +37785,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36349,6 +37813,12 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36371,6 +37841,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36388,6 +37863,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36406,6 +37887,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36425,6 +37912,11 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36443,6 +37935,12 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36461,6 +37959,11 @@
    ],
    "needs": [
     "sky"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36480,6 +37983,11 @@
    "needs_any": [
     "doorway",
     "stairs"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36498,6 +38006,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36524,6 +38038,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36548,6 +38067,11 @@
     "",
     "dawn",
     "morning"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36569,6 +38093,11 @@
    ],
    "needs_any": [
     "wall"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36588,6 +38117,12 @@
    "needs_any": [
     "table",
     "worktable"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36608,7 +38143,14 @@
     "chair",
     "edge",
     "table"
-   ]
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "tr_heir_likeness",
@@ -36626,6 +38168,13 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36645,6 +38194,11 @@
    "needs_any": [
     "doorway",
     "stairs"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36664,6 +38218,11 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36681,6 +38240,12 @@
    ],
    "needs_any": [
     "lie"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36706,6 +38271,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36731,6 +38301,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36749,6 +38324,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36771,6 +38352,12 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36793,6 +38380,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36811,6 +38403,13 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36831,7 +38430,13 @@
    ],
    "not_outfit": [
     "heels"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "tr_yellow_harvest",
@@ -36856,7 +38461,13 @@
    "weather": [
     "",
     "autumn"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "tr_yellow_charm",
@@ -36875,6 +38486,13 @@
     "chair",
     "edge",
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36894,6 +38512,12 @@
    "needs_any": [
     "doorway",
     "stairs"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36912,6 +38536,11 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36933,6 +38562,11 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36951,6 +38585,13 @@
    ],
    "needs": [
     "floor"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36969,6 +38610,13 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -36991,6 +38639,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37009,6 +38662,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37027,6 +38686,11 @@
    "needs": [
     "indoor",
     "floor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37045,6 +38709,12 @@
    "needs_any": [
     "shelf_high",
     "k_public"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37063,7 +38733,13 @@
    ],
    "needs": [
     "sky"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "tr_west_lamb",
@@ -37081,6 +38757,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37103,6 +38785,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37121,6 +38808,11 @@
    ],
    "needs": [
     "floor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37140,6 +38832,12 @@
    "needs_any": [
     "k_stage",
     "k_public"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37158,6 +38856,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37180,6 +38884,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37199,6 +38908,11 @@
    "needs": [
     "sky",
     "floor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37218,6 +38932,12 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37239,6 +38959,11 @@
    ],
    "needs_any": [
     "edge"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37261,6 +38986,11 @@
    "needs_any": [
     "table",
     "chair"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37280,6 +39010,11 @@
    "needs_any": [
     "doorway",
     "stairs"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37298,6 +39033,13 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37316,6 +39058,11 @@
    ],
    "needs": [
     "floor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37338,6 +39085,12 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37356,6 +39109,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37375,6 +39134,11 @@
    "needs_any": [
     "doorway",
     "stairs"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37397,6 +39161,13 @@
     "edge",
     "chair",
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37420,6 +39191,12 @@
     "",
     "snow",
     "night_snow"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37438,6 +39215,11 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37459,6 +39241,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37478,6 +39265,13 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37497,6 +39291,12 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37515,6 +39315,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37537,6 +39343,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37560,6 +39371,13 @@
     "night",
     "lamplight",
     "dusk"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37577,6 +39395,12 @@
    ],
    "needs_any": [
     "wall"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37599,6 +39423,12 @@
    "weather": [
     "",
     "rain"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37621,6 +39451,11 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37641,6 +39476,12 @@
     "chair",
     "edge",
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37660,6 +39501,12 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37685,7 +39532,13 @@
    ],
    "not_outfit": [
     "heels"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "tr_river_skip",
@@ -37707,6 +39560,11 @@
    "needs_any": [
     "deep_water",
     "shallow_water"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37725,6 +39583,13 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37742,6 +39607,11 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37764,6 +39634,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37782,6 +39657,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37801,6 +39682,13 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37821,6 +39709,11 @@
     "chair",
     "edge",
     "table"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37839,6 +39732,11 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37861,6 +39759,12 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37883,6 +39787,11 @@
    "needs_any": [
     "deep_water",
     "shallow_water"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37905,6 +39814,12 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37927,7 +39842,13 @@
    "needs_any": [
     "deep_water",
     "shallow_water"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "tr_north_ice",
@@ -37953,6 +39874,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37971,6 +39897,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -37989,6 +39921,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38008,6 +39946,11 @@
    "needs_any": [
     "doorway",
     "stairs"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38026,6 +39969,13 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38048,6 +39998,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38066,7 +40021,13 @@
    ],
    "needs": [
     "sky"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_fazheng_debts",
@@ -38084,6 +40045,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38104,7 +40071,14 @@
     "chair",
     "edge",
     "table"
-   ]
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_xushu_sealed",
@@ -38122,6 +40096,13 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38141,6 +40122,12 @@
     "chair",
     "edge",
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38160,6 +40147,12 @@
    "needs": [
     "sky",
     "floor"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38183,6 +40176,13 @@
     "chair",
     "edge",
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38201,6 +40201,12 @@
    ],
    "needs": [
     "sky"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38220,6 +40226,11 @@
    "needs_any": [
     "k_stage",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38239,6 +40250,11 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38257,6 +40273,11 @@
    ],
    "needs": [
     "sky"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38280,6 +40301,13 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38302,6 +40330,12 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38320,6 +40354,11 @@
    ],
    "needs": [
     "floor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38339,6 +40378,12 @@
    "needs_any": [
     "table",
     "worktable"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38360,6 +40405,11 @@
    ],
    "needs_any": [
     "k_nature"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38379,6 +40429,11 @@
    "needs": [
     "sky",
     "floor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38397,6 +40452,11 @@
    ],
    "needs": [
     "floor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38416,7 +40476,13 @@
    "needs_any": [
     "doorway",
     "stairs"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_yanyan_bow",
@@ -38434,6 +40500,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38453,6 +40525,11 @@
    "needs": [
     "sky",
     "floor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38471,6 +40548,11 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38490,6 +40572,11 @@
    "needs_any": [
     "doorway",
     "stairs"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38512,6 +40599,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38533,6 +40625,11 @@
    ],
    "needs_any": [
     "wall"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38550,6 +40647,13 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38571,6 +40675,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38594,6 +40703,11 @@
     "chair",
     "edge",
     "table"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38612,6 +40726,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38629,6 +40749,11 @@
    ],
    "needs": [
     "sky"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38648,6 +40773,11 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38671,6 +40801,14 @@
     "",
     "snow",
     "night_snow"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38689,6 +40827,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38707,6 +40851,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38726,6 +40876,11 @@
    "needs_any": [
     "doorway",
     "stairs"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38744,6 +40899,13 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38766,6 +40928,12 @@
     "chair",
     "edge",
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38784,6 +40952,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38802,6 +40976,11 @@
    ],
    "needs": [
     "sky"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38821,6 +41000,11 @@
    "needs_any": [
     "doorway",
     "stairs"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38841,6 +41025,14 @@
     "chair",
     "edge",
     "table"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38859,6 +41051,11 @@
    ],
    "needs": [
     "sky"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38878,7 +41075,14 @@
    "needs_any": [
     "k_public",
     "k_street"
-   ]
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_xiahoujie_drum",
@@ -38900,6 +41104,11 @@
     "table",
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38918,6 +41127,11 @@
    ],
    "needs_any": [
     "window"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38939,6 +41153,11 @@
    "worlds": [
     "samguk",
     "fantasy"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38961,6 +41180,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -38983,6 +41207,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39001,6 +41230,11 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39019,6 +41253,13 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39041,6 +41282,12 @@
     "",
     "dawn",
     "morning"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39059,6 +41306,12 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39077,6 +41330,11 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39097,7 +41355,13 @@
    ],
    "needs_any": [
     "k_nature"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_caofang_jesters",
@@ -39118,7 +41382,13 @@
    ],
    "needs_any": [
     "wall"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_yangxiu_pastry",
@@ -39136,6 +41406,11 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39154,6 +41429,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39172,6 +41453,11 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39191,6 +41477,11 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39209,6 +41500,11 @@
    ],
    "needs_any": [
     "window"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39231,6 +41527,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39250,7 +41551,13 @@
    "needs": [
     "sky",
     "floor"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_simayan_goats",
@@ -39272,6 +41579,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39289,6 +41601,12 @@
    ],
    "needs_any": [
     "lie"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39311,6 +41629,11 @@
    "needs_any": [
     "deep_water",
     "shallow_water"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39330,6 +41653,11 @@
    "needs_any": [
     "doorway",
     "stairs"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39348,6 +41676,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39367,6 +41701,11 @@
    "needs_any": [
     "k_stage",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39387,6 +41726,11 @@
    ],
    "needs_any": [
     "lie"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39405,6 +41749,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39423,6 +41773,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39441,6 +41797,11 @@
    ],
    "needs": [
     "sky"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39468,6 +41829,11 @@
     "",
     "dusk",
     "night"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39489,7 +41855,13 @@
    ],
    "not_outfit": [
     "heels"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_chengpu_mellow",
@@ -39507,6 +41879,13 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39527,6 +41906,13 @@
     "chair",
     "edge",
     "table"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39554,6 +41940,11 @@
     "",
     "dawn",
     "morning"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39580,7 +41971,13 @@
    ],
    "not_outfit": [
     "heels"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_lingtong_hand",
@@ -39598,6 +41995,11 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39616,6 +42018,12 @@
    "needs_any": [
     "doorway",
     "stairs"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39634,6 +42042,11 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39652,6 +42065,11 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39674,6 +42092,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39693,6 +42116,13 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39716,6 +42146,11 @@
     "chair",
     "edge",
     "table"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39734,6 +42169,11 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39760,7 +42200,13 @@
    "worlds": [
     "samguk",
     "fantasy"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_hansui_blots",
@@ -39777,6 +42223,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39796,6 +42248,12 @@
    "needs_any": [
     "table",
     "worktable"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39821,7 +42279,13 @@
    ],
    "not_outfit": [
     "heels"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_luzhi_pupils",
@@ -39839,6 +42303,12 @@
    "needs_any": [
     "doorway",
     "stairs"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39864,7 +42334,13 @@
    ],
    "not_outfit": [
     "heels"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_simahui_good",
@@ -39882,6 +42358,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39900,6 +42382,11 @@
    ],
    "needs": [
     "sky"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39921,6 +42408,11 @@
    "needs_any": [
     "k_nature",
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39939,7 +42431,13 @@
    ],
    "needs": [
     "indoor"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_taoqian_keys",
@@ -39959,6 +42457,12 @@
     "chair",
     "edge",
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39976,6 +42480,13 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -39994,6 +42505,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40012,6 +42529,11 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40031,6 +42553,12 @@
     "chair",
     "edge",
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40049,6 +42577,11 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40068,7 +42601,13 @@
    "needs_any": [
     "k_stage",
     "k_public"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_sunqian_satchel",
@@ -40087,6 +42626,11 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40109,6 +42653,12 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40127,6 +42677,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40148,6 +42704,11 @@
    ],
    "needs_any": [
     "k_nature"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40170,6 +42731,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40189,6 +42755,11 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40208,6 +42779,11 @@
    "needs": [
     "sky",
     "floor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40227,6 +42803,11 @@
    "needs_any": [
     "doorway",
     "stairs"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40245,6 +42826,13 @@
    ],
    "needs": [
     "sky"
+   ],
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40263,6 +42851,12 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40282,6 +42876,12 @@
    "needs_any": [
     "k_public",
     "k_street"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40307,6 +42907,11 @@
    ],
    "not_outfit": [
     "heels"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40325,6 +42930,11 @@
    ],
    "needs_any": [
     "stairs"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40344,6 +42954,11 @@
    "needs": [
     "sky",
     "floor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40362,6 +42977,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40384,6 +43005,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40406,6 +43032,11 @@
    "weather": [
     "",
     "rain"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40425,7 +43056,13 @@
    "needs_any": [
     "k_public",
     "k_street"
-   ]
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ],
+   "not_cosplay": true
   },
   {
    "key": "g_guyong_enter",
@@ -40443,6 +43080,11 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40461,6 +43103,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40480,6 +43128,12 @@
    "needs_any": [
     "doorway",
     "stairs"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40498,6 +43152,11 @@
    ],
    "needs": [
     "indoor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40516,6 +43175,12 @@
    ],
    "needs_any": [
     "table"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40534,6 +43199,11 @@
    ],
    "needs": [
     "sky"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40551,6 +43221,11 @@
    ],
    "needs": [
     "sky"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40570,6 +43245,14 @@
     "table",
     "worktable",
     "k_work"
+   ],
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40589,6 +43272,12 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40608,6 +43297,11 @@
    "needs_any": [
     "k_street",
     "k_public"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40637,6 +43331,11 @@
     "",
     "spring",
     "summer"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40668,6 +43367,12 @@
    "worlds": [
     "samguk",
     "fantasy"
+   ],
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40690,6 +43395,11 @@
    ],
    "not_has": [
     "indoor"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   },
   {
@@ -40718,6 +43428,11 @@
     "night",
     "dusk",
     "lamplight"
+   ],
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
    ]
   }
  ],
@@ -41640,6 +44355,8 @@
   }
  },
  "event_prop_skip": "^(the|her)\\s|—|\\(|\\bof her own\\b|\\bon a tripod\\b|\\bgaming PC\\b",
+ "note_event_frames": "사건의 거리(frames · not_cosplay, 2026-11-30 사용자 「액션이라고 해서 몸 전체가 나오는 구도만 쓰는것도 좀 심심할거 같기한게」 → 「코스프레컷도 다른 필수컷처럼 전신 장면까지같이 포함시켜주고, 1~3번 추천대로 해줘.」) — 사건 줄 · 틀마다 frames: 원인과 반응이 표정 · 손 · 얼굴 가까운 작은 소품으로 읽히는 가까운 사건은 가슴 위 · 허리 위도(허리까지 보여야 하면 허리 위부터, 얼굴만으로 읽히면 얼굴 클로즈업도 — 손 클로즈업 detail 은 없음), 원인과 결과에 자리가 드는 넓은 사건은 넓은 셋(three_quarter · full_body · environmental). 계획기(tools/casual-plan.cjs eventize)는 좁은 컷을 넓히지 않고 그 프레이밍을 받는 사건을 준다(묶음에 한 장까지). not_cosplay: 게임 코스프레 컷엔 안 얹는 사건(옷을 덮거나 · 바꾸거나 · 벗거나 · 망치는 것, 다른 게임 물건으로 읽힐 무기 · 모자 · 갑옷 · 활). cosplay_event_prop_skip: 게임 코스프레 컷의 틀 사건에 안 끼우는 소품(가면 · 무기 · 활 · 지팡이 · 마법서 · 게임기 · 모자 · 안경 · 갑옷 …). 순간의 not_situ: 상황 노출 컷엔 안 얹는 순간(젖음 · 눈 · 비 · 바람 · 옷 · 신발 · 무중력 머리 — 상황과 겹치거나 부딪힌다)",
+ "cosplay_event_prop_skip": "\\b(?:mask|sword|bow|wand|spellbook|potion|game console|game controller|gaming PC|weapon|shoulder plate|bracer|breastplate|helmet|headband|hat|cap|sunglasses|goggles|glasses|game of her world|ball of her world)\\b",
  "event_modern": "\\b(phones?|smartphones?|laptop|headphones|cameras?|screens?|plastic|zip|zipper|toast|smoke alarm|doorbell|sprinklers?|subway|train|taxi|bus|cars?|jackpot|machines?|tickets?|arcade|bowling|sunscreen|inflatable|beach ball|balloons?|fog machine|spotlight|confetti|fireworks?|ice cream|cone|paper bag|shopping bag|champagne|sparkling wine|cork|glass|clock|electric|neon|popcorn|cotton candy|ice pop|water gun|controller|console|guitar|saxophone|microphone|suitcase|skateboard|surfboard|snowboard|golf|basketball|baseball|soccer|volleyball|tennis|badminton|table-tennis|helmet|goggles|iced coffee|cocktail)\\b",
  "note_event_templates": "사건 틀(event_templates, 2026-11-29 사용자 「사건 컷 종류랑 비율을 더 늘려도 좋겠는데 … 따로 설계문 없이 늘린 방법도 있으려나?」 → 「필수 갈래별 사건 · 틀 × 소품 자동 조립」) — 틀 하나에 소품 표(props)의 소품을 끼워 사건을 만든다. 사건 열쇠는 「<틀>.<소품>」(예: slip_catch.cup). {prop} = 소품 한국어 이름(ko), {her} = 「her <소품 영어 이름 — a · an · the 를 뗀 것>」, {her_gift} = 소품 영어 이름 그대로(a cup). 그 장소에 있는 소품만(props.places · eras), rx 가 있으면 소품 영어 이름이 그 꼴인 것만(가벼운 것 · 담는 것 · 먹을 것 · 배워 쓰는 도구), not_rx 면 그 꼴은 빼고(무거운 것), event_prop_skip 꼴(손에 쥐는 물건이 아닌 것 — 「the …」 · 「her …」 · 긴 설명)은 모든 틀에서 뺀다. 조건은 사건과 같다. ofams(사건 표) — 그 의상 계열 컷에만(필수 갈래 수영복 · 란제리풍 · 롤플레이에 어울리는 사건, 노출을 일으키는 사건은 넣지 않는다). types 는 note_events. · 2026-11-29 확장: 틀 열둘 → 스물(얼굴 숨기기 · 몰래 맛보기 · 부서짐 · 손재주 실패 · 수줍게 건네기 · 계절 선물 포장 · 일하다 보여 주기 · 갑자기 안 됨), 옛 틀 조이기 — 높이 걸린 것은 걸릴 만한 가벼운 것만(rx), 질주 · 되찾기엔 쏟아지는 것 · 무거운 것 없이(not_rx)",
  "event_templates": [
@@ -41653,7 +44370,12 @@
     "flustered",
     "determined"
    ],
-   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violin|guzheng|pipa|go board|freshly washed sheet|storage box|bowl of|mixing bowl|zinc bucket|pool float|air mattress|inflatable|telescope)\\b"
+   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violin|guzheng|pipa|go board|freshly washed sheet|storage box|bowl of|mixing bowl|zinc bucket|pool float|air mattress|inflatable|telescope)\\b",
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "bumped_flying",
@@ -41669,7 +44391,12 @@
     "k_public",
     "k_street"
    ],
-   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violin|guzheng|pipa|go board|freshly washed sheet|storage box|bowl of|mixing bowl|zinc bucket|pool float|air mattress|inflatable|telescope)\\b"
+   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violin|guzheng|pipa|go board|freshly washed sheet|storage box|bowl of|mixing bowl|zinc bucket|pool float|air mattress|inflatable|telescope)\\b",
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "gust_chase",
@@ -41684,7 +44411,12 @@
    "needs": [
     "sky"
    ],
-   "rx": "\\b(hat|cap|paper|map|ticket|scarf|flyer|letter|fan|napkin|umbrella|parasol|ribbon|balloon|card|note|sheet|kite|towel|sketch|programme|program|menu|leaflet|veil|shawl|handkerchief|bag)\\b"
+   "rx": "\\b(hat|cap|paper|map|ticket|scarf|flyer|letter|fan|napkin|umbrella|parasol|ribbon|balloon|card|note|sheet|kite|towel|sketch|programme|program|menu|leaflet|veil|shawl|handkerchief|bag)\\b",
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "hidden_inside",
@@ -41696,7 +44428,14 @@
     "curious",
     "amused"
    ],
-   "rx": "\\b(bag|box|book|basket|jar|case|pouch|tin|wallet|envelope|backpack|suitcase|chest|purse|notebook|album)\\b"
+   "rx": "\\b(bag|box|book|basket|jar|case|pouch|tin|wallet|envelope|backpack|suitcase|chest|purse|notebook|album)\\b",
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "armful_slide",
@@ -41708,7 +44447,12 @@
     "laughing",
     "determined"
    ],
-   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violin|guzheng|pipa|go board|freshly washed sheet|storage box|bowl of|mixing bowl|zinc bucket|pool float|air mattress|inflatable|telescope)\\b"
+   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violin|guzheng|pipa|go board|freshly washed sheet|storage box|bowl of|mixing bowl|zinc bucket|pool float|air mattress|inflatable|telescope)\\b",
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "water_drop",
@@ -41728,7 +44472,12 @@
    "not_has": [
     "aboard"
    ],
-   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violin|guzheng|pipa|go board|freshly washed sheet|storage box|bowl of|mixing bowl|zinc bucket|pool float|air mattress|inflatable|telescope)\\b"
+   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violin|guzheng|pipa|go board|freshly washed sheet|storage box|bowl of|mixing bowl|zinc bucket|pool float|air mattress|inflatable|telescope)\\b",
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "stuck_high",
@@ -41744,7 +44493,12 @@
     "shelf_high",
     "k_nature"
    ],
-   "rx": "\\b(hat|cap|kite|ball|balloon|frisbee|scarf|ribbon|bag|book|shoe|paper|card|umbrella|toy|plush|towel|letter|map|ticket|flyer|sheet|fan|glove|mitten|sock|sweater|shirt|shuttlecock|badge|charm)\\b"
+   "rx": "\\b(hat|cap|kite|ball|balloon|frisbee|scarf|ribbon|bag|book|shoe|paper|card|umbrella|toy|plush|towel|letter|map|ticket|flyer|sheet|fan|glove|mitten|sock|sweater|shirt|shuttlecock|badge|charm)\\b",
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "bird_steal",
@@ -41759,7 +44513,13 @@
    "needs": [
     "sky"
    ],
-   "rx": "\\b(bread|snack|sandwich|ice cream|cone|cookie|fruit|berries|berry|bun|crepe|hot dog|popcorn|donut|cake|skewer|taiyaki|pretzel|churro|chips|onigiri|dumpling|burger|pastry|candy|cotton candy|apple)\\b"
+   "rx": "\\b(bread|snack|sandwich|ice cream|cone|cookie|fruit|berries|berry|bun|crepe|hot dog|popcorn|donut|cake|skewer|taiyaki|pretzel|churro|chips|onigiri|dumpling|burger|pastry|candy|cotton candy|apple)\\b",
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "first_try",
@@ -41771,7 +44531,12 @@
     "determined",
     "curious"
    ],
-   "rx": "\\b(camera|fishing rod|microphone|guitar|ukulele|violin|flute|saxophone|tambourine|telescope|binoculars|archery bow|tennis racket|badminton|table-tennis|baseball bat|baseball glove|golf club|skateboard|roller skates|ice skates|snowboard|surfboard|paddle|kite|bubble wand|embroidery hoop|sketchbook|hair dryer|nail polish|lipstick|wand|spellbook|compass|magnifying glass|jeweler's loupe|screwdriver|water gun|game controller|handheld game console|yarn|whisk|food mold|grooming brush|excavation brush|pruning shears|trowel|sparkler|fan)\\b"
+   "rx": "\\b(camera|fishing rod|microphone|guitar|ukulele|violin|flute|saxophone|tambourine|telescope|binoculars|archery bow|tennis racket|badminton|table-tennis|baseball bat|baseball glove|golf club|skateboard|roller skates|ice skates|snowboard|surfboard|paddle|kite|bubble wand|embroidery hoop|sketchbook|hair dryer|nail polish|lipstick|wand|spellbook|compass|magnifying glass|jeweler's loupe|screwdriver|water gun|game controller|handheld game console|yarn|whisk|food mold|grooming brush|excavation brush|pruning shears|trowel|sparkler|fan)\\b",
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "gift_given",
@@ -41788,7 +44553,14 @@
     "k_private",
     "k_street"
    ],
-   "not_rx": "\\b(bowl|lunchbox|hay fork|tongs|cleaning cloth|sponge|bucket|feed|care tray|clipboard|cue sheet|floor marker|entrant kit|screwdriver|hose)\\b"
+   "not_rx": "\\b(bowl|lunchbox|hay fork|tongs|cleaning cloth|sponge|bucket|feed|care tray|clipboard|cue sheet|floor marker|entrant kit|screwdriver|hose)\\b",
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "lost_found",
@@ -41800,7 +44572,13 @@
     "laughing",
     "surprised"
    ],
-   "not_rx": "\\b(guzheng|pipa|go board|freshly washed sheet|storage box|bowl of|mixing bowl|zinc bucket|pool float|air mattress|inflatable|telescope|surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|saddle|hose|skateboard|reflector)\\b"
+   "not_rx": "\\b(guzheng|pipa|go board|freshly washed sheet|storage box|bowl of|mixing bowl|zinc bucket|pool float|air mattress|inflatable|telescope|surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|saddle|hose|skateboard|reflector)\\b",
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "race_late",
@@ -41817,7 +44595,12 @@
     "k_public",
     "stairs"
    ],
-   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violi|noodles|batter|tart|cake|soup|tray|cocktail|ice cream|cone|popcorn|cotton candy|juice)\\b"
+   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violi|noodles|batter|tart|cake|soup|tray|cocktail|ice cream|cone|popcorn|cotton candy|juice)\\b",
+   "frames": [
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "hide_behind",
@@ -41829,7 +44612,14 @@
     "playful",
     "flustered"
    ],
-   "rx": "\\b(book|fan|menu|notebook|map|sketchbook|bouquet|hat|umbrella|parasol|mask|letter|sheet|card|paper|towel|scarf|flyer|programme|program|leaflet|sign|board|tray|album|newspaper|magazine)\\b"
+   "rx": "\\b(book|fan|menu|notebook|map|sketchbook|bouquet|hat|umbrella|parasol|mask|letter|sheet|card|paper|towel|scarf|flyer|programme|program|leaflet|sign|board|tray|album|newspaper|magazine)\\b",
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "sneak_taste",
@@ -41841,7 +44631,15 @@
     "playful",
     "flustered"
    ],
-   "rx": "\\b(bread|snack|sandwich|ice cream|cone|cookie|fruit|berries|berry|bun|crepe|hot dog|popcorn|donut|cake|skewer|taiyaki|pretzel|churro|chips|onigiri|dumpling|burger|pastry|candy|cotton candy|apple|tart|treat|dessert|pie|mochi|rice cake|sweet|peach|orange|grapes|biscuit|waffle|pancake)\\b"
+   "rx": "\\b(bread|snack|sandwich|ice cream|cone|cookie|fruit|berries|berry|bun|crepe|hot dog|popcorn|donut|cake|skewer|taiyaki|pretzel|churro|chips|onigiri|dumpling|burger|pastry|candy|cotton candy|apple|tart|treat|dessert|pie|mochi|rice cake|sweet|peach|orange|grapes|biscuit|waffle|pancake)\\b",
+   "frames": [
+    "face_close",
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "broke_apart",
@@ -41853,7 +44651,14 @@
     "flustered",
     "mildly_annoyed"
    ],
-   "not_rx": "\\b(ball|balloon|towel|blanket|scarf|fruit|berry|berries|bread|cake|letter|map|paper|sheet|card|coin|flower|bouquet|stems|ice cream|cone|treat|pouch|yarn|ribbon|cloth|sponge|feed|hat|cap|kite|socks?|tart|snack|juice|noodles|batter|soup|candy|cotton candy|popcorn)\\b"
+   "not_rx": "\\b(ball|balloon|towel|blanket|scarf|fruit|berry|berries|bread|cake|letter|map|paper|sheet|card|coin|flower|bouquet|stems|ice cream|cone|treat|pouch|yarn|ribbon|cloth|sponge|feed|hat|cap|kite|socks?|tart|snack|juice|noodles|batter|soup|candy|cotton candy|popcorn)\\b",
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "craft_mess",
@@ -41869,7 +44674,13 @@
     "table",
     "worktable"
    ],
-   "rx": "\\b(whisk|batter|food mold|yarn|embroidery hoop|sketchbook|brush|paint|scissors|glue|clay|ladle|pan|dough|icing|piping|needle|thread|nail polish|lipstick|screwdriver|watering can|teapot|sewing|knitting|calligraphy|ink)\\b"
+   "rx": "\\b(whisk|batter|food mold|yarn|embroidery hoop|sketchbook|brush|paint|scissors|glue|clay|ladle|pan|dough|icing|piping|needle|thread|nail polish|lipstick|screwdriver|watering can|teapot|sewing|knitting|calligraphy|ink)\\b",
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "shy_offer",
@@ -41887,7 +44698,14 @@
     "k_street",
     "k_nature"
    ],
-   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violi|noodles|batter|tart|cake|soup|tray|cocktail|ice cream|cone|popcorn|cotton candy|juice|archery|racket|baseball bat|golf|hockey|spear|sword|staff|pole|umbrella|parasol|fishing rod|kite|surfboard|snowboard|skis?|skates|bow and|crossbow|lance|halberd|fan on a pole|banner|flag)\\b"
+   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violi|noodles|batter|tart|cake|soup|tray|cocktail|ice cream|cone|popcorn|cotton candy|juice|archery|racket|baseball bat|golf|hockey|spear|sword|staff|pole|umbrella|parasol|fishing rod|kite|surfboard|snowboard|skis?|skates|bow and|crossbow|lance|halberd|fan on a pole|banner|flag)\\b",
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "gift_wrap",
@@ -41903,7 +44721,14 @@
     "table",
     "worktable"
    ],
-   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violi|noodles|batter|tart|cake|soup|tray|cocktail|ice cream|cone|popcorn|cotton candy|juice|archery|racket|baseball bat|golf|hockey|spear|sword|staff|pole|umbrella|parasol|fishing rod|kite|surfboard|snowboard|skis?|skates|bow and|crossbow|lance|halberd|fan on a pole|banner|flag)\\b"
+   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violi|noodles|batter|tart|cake|soup|tray|cocktail|ice cream|cone|popcorn|cotton candy|juice|archery|racket|baseball bat|golf|hockey|spear|sword|staff|pole|umbrella|parasol|fishing rod|kite|surfboard|snowboard|skis?|skates|bow and|crossbow|lance|halberd|fan on a pole|banner|flag)\\b",
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "work_show",
@@ -41918,7 +44743,13 @@
    "needs_any": [
     "k_work"
    ],
-   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violi|noodles|batter|tart|cake|soup|tray|cocktail|ice cream|cone|popcorn|cotton candy|juice|archery|racket|baseball bat|golf|hockey|spear|sword|staff|pole|umbrella|parasol|fishing rod|kite|surfboard|snowboard|skis?|skates|bow and|crossbow|lance|halberd|fan on a pole|banner|flag)\\b"
+   "not_rx": "\\b(surfboard|snowboard|suitcase|sled|bowling ball|golf club|paddle|bucket|basket of|picnic basket|blanket|hay fork|nest box|saddle|harness|scale model|habitat model|jug|pitcher|bowl|lunchbox|teapot|watering can|tongs|helmet|telescope|tripod|reflector|hose|skateboard|pool float|guitar|saxophone|violi|noodles|batter|tart|cake|soup|tray|cocktail|ice cream|cone|popcorn|cotton candy|juice|archery|racket|baseball bat|golf|hockey|spear|sword|staff|pole|umbrella|parasol|fishing rod|kite|surfboard|snowboard|skis?|skates|bow and|crossbow|lance|halberd|fan on a pole|banner|flag)\\b",
+   "frames": [
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   },
   {
    "key": "stopped_working",
@@ -41930,7 +44761,14 @@
     "curious",
     "flustered"
    ],
-   "rx": "\\b(compass|camera|lantern|lamp|flashlight|torch|watch|clock|radio|music box|phone|smartphone|console|controller|hair dryer|binoculars|monitor|tablet|lighter|sparkler|pen|fountain pen|wand)\\b"
+   "rx": "\\b(compass|camera|lantern|lamp|flashlight|torch|watch|clock|radio|music box|phone|smartphone|console|controller|hair dryer|binoculars|monitor|tablet|lighter|sparkler|pen|fountain pen|wand)\\b",
+   "frames": [
+    "chest_up",
+    "waist_up",
+    "three_quarter",
+    "full_body",
+    "environmental"
+   ]
   }
  ]
 }

@@ -111,7 +111,8 @@ async function draw({ model, quality, prompt, ref, out, name, exposure, refSize,
 /* 채운 덩어리가 틀을 지켰나 — 설계 다섯 줄(Place · Activity · Pose · Framing · Outfit)만 채우고 나머지 줄은 낱말 그대로. 틀린 것 목록 */
 function freeBlockErrors(filled, tpl) {
   const trim = x => String(x || '').trim(); var errs = [], F = String(filled || '').split('\n'), Tl = String(tpl || '').split('\n'), design = /^(Place|Activity|Pose|Framing|Outfit): /;
-  Tl.filter(function (l) { return !design.test(l); }).forEach(function (l) { if (F.indexOf(l) < 0) errs.push('고치면 안 되는 줄이 바뀌었다: ' + l.slice(0, 60)); });
+  var late = [(T.FREE_DESIGN || {}).eventDistance];   /* 사건 거리 줄(2026-11-30) — 그 전 주문으로 채운 덩어리엔 없다(없어도 받는다, 있으면 글자 그대로) */
+  Tl.filter(function (l) { return !design.test(l); }).forEach(function (l) { if (F.indexOf(l) < 0 && late.indexOf(l) < 0) errs.push('고치면 안 되는 줄이 바뀌었다: ' + l.slice(0, 60)); });
   ['Place', 'Activity', 'Pose', 'Framing', 'Outfit'].forEach(function (h) {
     var l = F.filter(function (x) { return x.indexOf(h + ': ') === 0; })[0];
     if (!l) errs.push(h + ' 줄이 없다'); else if (/^…/.test(trim(l.slice(h.length + 2)))) errs.push(h + ' 줄을 안 채웠다');
