@@ -42,7 +42,7 @@ import {useFill} from './lib/fill-view.js?v=2';   /* 크게 보기 꽉 채우기
    · 그림 없는 장수는 빈 칸에 성씨 도장 글자가 흐리게(data-art="0"), 새 그림(가장 늦은 등록이 오늘 · 어제이고 아직 확인 안 함)은 「새 그림」 표지(data-new="1") — 그 장수의 그림을 크게 열면 꺼진다(이 브라우저에 samguk_seen_v1)
    · 크게 보기는 그 장수의 그림을 차례로 넘긴다(← → · 밀기 · Esc · 뒤로 가기는 팝업만 닫는다), 하트로 공방 모음 즐겨찾기에 담는다(a: samguk)
    · 주소 ?faction=&view=&w=&q=&only=&st=&style=&card=&pic= — faction 은 wei · shu · wu · qun(군웅 전체) 또는 군웅의 무리 열쇠(yuanshao · dong …), only 는 1(그림 있는 것만) · new · none.
-     ?card= 만 오면 그 장수의 첫 그림을 연다(막사에서 장수를 누른 길), ?card=&pic= 은 그 그림(공방 모음 즐겨찾기의 link). 보기 · 세계 · 걸러 보기는 이 기기에도(samguk_dex_v1) */
+     ?card= 만 오면 그 장수의 첫 그림을 연다(막사에서 장수를 누른 길 — 고른 화풍에 없으면 옛 판 · 다른 화풍), ?card=&pic= 은 그 그림(공방 모음 즐겨찾기의 link). 보기 · 세계 · 걸러 보기는 이 기기에도(samguk_dex_v1) */
 const W=window.W,IMG=window.AtelierImg,FAV=window.AtelierFavorites,T=window.Tianxia,FAV_HUB='/favorites.html',A='samguk',STORE='samguk_dex_v1';
 const VIEWS=['world','casual','all'],ROLES=['lord','general','strategist','official'],STATS=['lead','war','int','pol'],ONLY=['art','new','none'],MAIN=['wei','shu','wu'];
 /* 세력색 — 지도와 같은 색. data/draft2-factions.json 의 dex(목록의 세력 줄 열쇠 → 지도 세력 열쇠)로 찾고, 없는 줄(그 밖의 제후 · 군웅 전체)은 지도의 기본색 */
@@ -238,7 +238,10 @@ function Dex(){
     setTimeout(()=>{const el=document.getElementById('c-'+ck);if(el)el.scrollIntoView({block:'center'});},50);
     const stys=artStyles(doc).map(x=>x.key),st=pic&&stys.find(k=>picsOf(doc,g,k).some(p=>p.file===pic));   /* 즐겨찾기 그림이 다른 화풍이면 그 화풍으로 */
     if(st){if(st!==curStyle(doc))setSty(st);openBox({g,file:pic});return;}
-    const first=picsOf(doc,g,stys.includes(sty0)?sty0:doc.s.default)[0];if(first)openBox({g,file:first.file});else setOpen({[ck]:true});},[doc]);
+    /* 고른 화풍에 그 장수 그림이 없으면(기본 화풍 2판은 처음엔 비어 있다 — 2026-11-29) 그 판의 옛 열쇠(style.json edition), 그다음 그림 있는 화풍 차례 — 막사 얼굴이 옛 판 그림으로 보이는 것과 맞춘다 */
+    const base=stys.includes(sty0)?sty0:doc.s.default,old=((doc.s.edition||{}).styles||{})[base];
+    const pick=[base,old,...stys].filter((k,i,a)=>k&&a.indexOf(k)===i&&(k===base||stys.includes(k))).map(k=>[k,picsOf(doc,g,k)[0]]).find(x=>x[1]);
+    if(pick){if(pick[0]!==curStyle(doc))setSty(pick[0]);openBox({g,file:pick[1].file});}else setOpen({[ck]:true});},[doc]);
   /* 세력 줄에서 고른 세력이 화면 안으로 따라온다 */
   useEffect(()=>{const n=document.querySelector('.dx-facs'),a=n&&n.querySelector('[aria-current="page"]');if(n)n.scrollLeft=a?a.offsetLeft-n.offsetLeft-(n.clientWidth-a.offsetWidth)/2:0;},[doc,fac,!q.trim()]);   /* 찾는 중이면 맨 앞(「찾는 중」 단추)으로 */
   if(!doc)return h('p',{class:'dx-wait'},W('dex.loading'));

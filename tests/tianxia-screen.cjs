@@ -170,12 +170,25 @@ const hasNew = (era, f) => C.members(doc, era, f).some(m => C.isNew(C.lastAdded(
     assert.equal(await p.evaluate(() => new URLSearchParams(location.search).get('f')), C.ownerOf(doc, 'mx', 'yunnan')); await p.goBack(); await p.waitForSelector('.tx-city'); }
   /* 주소로 바로 — 가장 큰 막사 · 그림이 하나도 없는 막사 · 군주가 없는 무리도 넘치지 않고 모두 나온다 */
   const fsMx = C.factionsOf(doc, 'mx'), largest = fsMx.slice().sort((x, y) => y.count - x.count)[0].key;
-  const artless = fsMx.filter(f => C.members(doc, 'mx', f.key).every(m => !art(m.name))).sort((x, y) => y.count - x.count)[0].key;
-  const lordless = fsMx.find(f => C.members(doc, 'mx', f.key)[0].role !== 'lord').key;
-  for (const f of [largest, artless, lordless]) { await p.goto(BASE + '/index.html?era=mx&f=' + enc(f)); await p.waitForSelector('.tx-camp'); assert(await fits(p), f + ' 넘침');
+  /* 그림 없는 막사 · 군주 없는 무리는 자료에 따라 없을 수 있다(2026-11-29 군웅록 세력 모두 그림 한 장 이상) — 없으면 그 경우는 건너뛴다 */
+  const artless = fsMx.filter(f => C.members(doc, 'mx', f.key).every(m => !art(m.name))).sort((x, y) => y.count - x.count)[0]?.key;
+  const lordless = fsMx.find(f => C.members(doc, 'mx', f.key)[0].role !== 'lord')?.key;
+  for (const f of [...new Set([largest, artless, lordless].filter(Boolean))]) { await p.goto(BASE + '/index.html?era=mx&f=' + enc(f)); await p.waitForSelector('.tx-camp'); assert(await fits(p), f + ' 넘침');
     assert.equal(await p.locator('.tx-face[data-name]').count(), C.members(doc, 'mx', f).length, f + ' 장수 수'); assert.equal(await p.locator('.tx-lord').getAttribute('data-name'), C.chiefOf(doc, 'mx', f));
     assert.equal(await p.locator('.tx-face[data-name] img').count(), C.members(doc, 'mx', f).filter(m => art(m.name)).length, f + ' 그림 있는 얼굴 수'); }
-  await p.goto(BASE + '/index.html?era=mx&f=' + enc(artless)); await p.waitForSelector('.tx-camp'); assert.equal(await p.locator('.tx-face[data-name] img').count(), 0, '그림 없는 막사 — 도장 얼굴만');
+  /* 그림 없는 막사 — 도장 얼굴만. 자료에 없으면 둘째로 큰 세력의 그림을 뺀 img.json 을 넘겨 본다 */
+  if (artless) { await p.goto(BASE + '/index.html?era=mx&f=' + enc(artless)); await p.waitForSelector('.tx-camp'); assert.equal(await p.locator('.tx-face[data-name] img').count(), 0, '그림 없는 막사 — 도장 얼굴만'); }
+  else {
+    const bare = fsMx.filter(f => f.key !== largest).sort((x, y) => y.count - x.count)[0].key, fx = JSON.parse(JSON.stringify(IMGDOC));
+    for (const m of C.members(doc, 'mx', bare)) delete fx.img[m.name];
+    const v = await open({ width: 344, height: 882 }, true);
+    await v.ctx.route(/\/data\/img\.json(\?|$)/, r => r.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(fx) }));
+    await v.p.goto(BASE + '/index.html?era=mx&f=' + enc(bare)); await v.p.waitForSelector('.tx-camp');
+    assert.equal(await v.p.locator('.tx-face[data-name]').count(), C.members(doc, 'mx', bare).length, bare + ' (그림 뺌) 장수 수');
+    assert.equal(await v.p.locator('.tx-face[data-name][data-art="1"]').count(), 0, bare + ' (그림 뺌) 그림 있는 얼굴 없음');
+    assert.equal(await v.p.locator('.tx-face[data-name] img').count(), 0, '그림 없는 막사 — 도장 얼굴만');
+    assert(await fits(v.p), bare + ' (그림 뺌) 넘침'); assert.deepEqual(v.errors, []); await v.ctx.close();
+  }
   /* 주소로 바로 연 막사의 「‹ 천하 지도」 — 지도로(공방 밖으로 나가지 않는다) */
   await p.click('.tx-back'); await p.waitForSelector('.tx-city'); assert.match(p.url(), /index\.html\?era=mx/);
   /* 연도 판도의 떠도는 세력에도 들어간다 · 그해에 없는 세력의 주소는 지도로 */
