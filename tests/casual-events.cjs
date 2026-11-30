@@ -4,7 +4,8 @@
      영어 칸에 한글이 없다. 종류마다 사건, 필수 갈래(란제리풍 · 수영복 · 역할극)마다 사건, 역할 넷 · 세력 넷마다 무리 사건 둘 이상, 장소 대부분에 고를 사건이 있다.
      오늘의 물건이 드는 사건은 삼국시대 · 판타지의 「세계 안」 컷에 못 든다
    - 계획기(tools/casual-plan.cjs eventize): 일곱 장 묶음의 계획 장면 사건 EVENT_N 장까지(넓은 컷 · 상황 노출 · 순간 · 코스프레 · 자유 설계와 안 겹침), 자유 설계 칸엔 사건 종류,
-     묶음의 사건 컷 EVENT_TOTAL 장까지 · 평균은 일곱 장의 반쯤, 한 묶음 안 종류 안 겹침, 무리 사건은 그 장수에게만 · 두 장까지, 묶음 규칙(check) 통과, 기록 · --check · 쓴 횟수(sceneUsage)
+     묶음의 사건 컷 EVENT_TOTAL 장까지 · 평균은 일곱 장의 반쯤, 한 묶음 안 종류 안 겹침, 무리 사건은 그 장수에게만 · 한 장까지(2026-11-30 — 전엔 두 장), 묶음 규칙(check) 통과, 기록 · --check · 쓴 횟수(sceneUsage)
+   - 인물 사건(2026-11-30): 성정 · 재주 무리(event_traits) · 훅이 맞는 장수에게만 · 하이힐 X · 묶음에 한 장까지 · 세 세계 서로 다르게 · 수(장수 일화 · 성정 · 역할 · 세력)
    - 지시문(lib/prompt-sam.js): 사건 컷엔 EVENT · ACTION · 사건 시선 줄이 있고 자세 · 받침 · 손 · 소품 · 다리 · 돌아보기 줄이 없다, 표정은 분명하게, 주변의 반응(world),
      자유 설계 칸엔 사건 종류 주문(덩어리 안 — api-draw 의 틀 검사가 지킨다), 다른 컷은 그대로(화풍 꼴마다).
      --against <커밋> 이면 그 커밋의 조립부(lib/prompt-spec.js · lib/prompt-sam.js)로도 지어 사건 없는 컷의 지시문이 글자 하나 안 바뀌었나 본다(바꾼 날의 증명 — 평소엔 안 돈다) */
@@ -19,7 +20,7 @@ const D = JSON.parse(read('data/sam-design.json')), S = JSON.parse(read('data/st
 const tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json'));
 const t = C2.make(tree2, tree), EV = tree2.events, KD = tree2.event_kinds, kinds = KD.map(k => k.key), TP = tree2.event_templates;
 const MODERN = new RegExp(tree2.event_modern, 'i'), WORLDS = ['samguk', 'fantasy', 'mecha'];
-const ROLES = Object.keys(D.roles), FACTIONS = D.factions.map(f => f.key), GENERALS = D.generals.map(g => g.key);
+const ROLES = Object.keys(D.roles), FACTIONS = D.factions.map(f => f.key), GENERALS = D.generals.map(g => g.key), TRAITS = tree2.event_traits || {};
 
 /* 1. 표 */
 {
@@ -40,7 +41,7 @@ const ROLES = Object.keys(D.roles), FACTIONS = D.factions.map(f => f.key), GENER
     for (const x of r.eras || []) assert(eras.includes(x), w + ' 시대 ' + x);
     for (const x of r.worlds || []) assert(WORLDS.includes(x), w + ' 세계 ' + x);
     for (const x of r.ofams || []) assert(tree.required.outfits.includes(x), w + ' ofams ' + x);
-    for (const x of r.types || []) assert(ROLES.includes(x) || FACTIONS.includes(x) || GENERALS.includes(x), w + ' 무리 ' + x);
+    for (const x of r.types || []) assert(ROLES.includes(x) || FACTIONS.includes(x) || GENERALS.includes(x) || TRAITS[x], w + ' 무리 ' + x);
     assert((r.weather || ['']).includes('') && (r.times || ['']).includes(''), w + ' 날씨 · 시간대 조건엔 빈 값이 있어야 한다(계획기가 안 맞으면 비운다)');
   };
   /* 옷 특징 조건(outfit — 2026-11-29 돌 틈에 낀 굽 = heels · 다이빙 = swimsuit)이 있는 사건은 그 특징이 기본인 옷 갈래로 본다 */
@@ -91,7 +92,7 @@ const plans = [], totals = [], planned = [], seen = [];
 let traitN = 0, reqN = 0, tplN = 0, ofN = 0;
 for (const key of KEYS) {
   const card = C.cardOf(key), sub = C.subjectOf(card), mine = [];
-  assert.deepEqual(sub.types, [card.c.general.role, card.c.general.faction, key], key + ' 무리 — 역할 · 세력 · 장수');
+  assert.deepEqual(sub.types, [card.c.general.role, card.c.general.faction, key, ...Object.keys(TRAITS).filter(k => TRAITS[k].keys.includes(key))], key + ' 무리 — 역할 · 세력 · 장수 · 성정');
   for (const w of card.worlds) {
     card.world = w;
     const res = C.plan(card, FULL, [], { seed: 4, others: mine.slice() }), cuts = res.cuts, tag = key + ' ' + w + ' ';
@@ -99,7 +100,7 @@ for (const key of KEYS) {
     const ev = cuts.filter(c => c.event), fk = cuts.filter(c => c.evkind);
     assert(ev.length <= C.EVENT_N && ev.length + fk.length <= C.EVENT_TOTAL, tag + '사건 컷 수 ' + ev.length + ' + ' + fk.length);
     assert(ev.filter(c => C.requiredType(c)).length <= C.REQ_EVENT_MAX, tag + '필수 갈래 컷 사건');
-    assert(ev.filter(c => (C.evRow(c.event) || {}).types).length <= C.TYPE_EVENT_MAX, tag + '무리 사건은 두 장까지');
+    assert(ev.filter(c => (C.evRow(c.event) || {}).types).length <= C.TYPE_EVENT_MAX, tag + '인물 사건(무리 · 장수 · 성정)은 한 장까지');
     for (const c of ev) {
       const r = C.evRow(c.event), at = tag + c.n + '번 ';
       assert(r, at + '표에 없는 사건 ' + c.event);
@@ -161,6 +162,63 @@ assert(new Set(seen).size >= seen.length * 0.8, '사건이 퍼진다 — 서로 
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 }
 
+/* 2b. 인물 사건(2026-11-30 — 사용자 「사건을 추가했더니 좀 더 재밌는 장면들이 많이 나오던데, 이걸 다듬고 더 추가하는것도 좋을거 같아」 → 1 ~ 5 마지막, 그 장수 · 그 세계에서 나오는 사건).
+   훅 — 장수 열쇠(일화) · 성정 · 재주 무리(표 event_traits — t_wine · t_horse …) · 역할 · 세력. 그 훅이 맞는 장수에게만, 일곱 장 묶음에 한 장까지, 같은 장수의 세 세계는 서로 다른 인물 사건 */
+const traitStat = {};
+{
+  const HAN = /[가-힣]/, TK = Object.keys(TRAITS), EVT = EV.filter(r => r.types);
+  assert(TK.length >= 15, '성정 · 재주 무리 ' + TK.length);
+  for (const k of TK) {
+    const v = TRAITS[k];
+    assert(/^t_[a-z]+$/.test(k) && v.ko && HAN.test(v.ko) && v.keys.length >= 2 && new Set(v.keys).size === v.keys.length, '무리 ' + k);
+    for (const g of v.keys) assert(GENERALS.includes(g), '무리 ' + k + ' 의 장수 ' + g + ' 가 설계표에 없다');
+    assert(EVT.some(r => r.types.includes(k)), '무리 ' + k + ' 를 쓰는 사건이 없다');
+  }
+  const hookOf = r => r.types.some(x => GENERALS.includes(x)) ? 'key' : r.types.some(x => TRAITS[x]) ? 'trait' : r.types.some(x => ROLES.includes(x)) ? 'role' : 'faction';
+  for (const r of EVT) traitStat[hookOf(r)] = (traitStat[hookOf(r)] || 0) + 1;
+  assert(EVT.length >= 108 && traitStat.key >= 34 && traitStat.trait >= 40 && traitStat.role >= 16 && traitStat.faction >= 16, '인물 사건 수 ' + JSON.stringify(traitStat));
+  /* 훅이 맞는 장수에게만 — 그 사건이 되는 컷에서, 맞는 장수는 되고 안 맞는 장수는 안 된다. 하이힐 X 사건은 하이힐 옷 갈래(evening)에서 안 된다 */
+  const subOf = key => C.subjectOf(C.cardOf(key));
+  const SUBS = GENERALS.map(k => ({ k, sub: subOf(k) }));
+  for (const r of EVT) {
+    const w = '인물 사건 ' + r.key, yes = SUBS.find(x => r.types.some(y => x.sub.types.includes(y))), no = SUBS.find(x => !r.types.some(y => x.sub.types.includes(y)));
+    assert(yes && no, w + ' — 맞는 장수 · 안 맞는 장수');
+    assert(/\b(she|her)\b/.test(r.en) && r.en.length >= 60, w + ' — 그 사람이 보이는 순간(she · her)');
+    const cut = C2.allPlaces(t).filter(p => tree2.places[p.key]).flatMap(p => (p.eras || ['now']).map(era => ({ place: p.key, era, frame: 'environmental', ofam: (r.ofams || [])[0] || '', weather: '', time: '' }))).find(c => C2.eventOk(t, c, r, yes.sub));
+    assert(cut, w + ' — 고를 장소가 없다');
+    assert(!C2.eventOk(t, cut, r, no.sub) && !C2.eventOk(t, cut, r, { types: [] }), w + ' — 안 맞는 장수(' + no.k + ')에게도 된다');
+    if ((r.not_outfit || []).includes('heels')) assert(!C2.eventOk(t, { ...cut, ofam: 'evening' }, r, yes.sub), w + ' — 하이힐 옷에서도 된다');
+    if (r.places) assert(r.places.every(p => p[0] === '@' || C2.place(t, p)), w + ' 장소');
+  }
+  /* 장수의 무리에 성정 무리가 붙는다 */
+  assert(subOf('장비').types.includes('t_wine') && subOf('장비').types.includes('t_strong') && !subOf('관우').types.some(x => /^t_/.test(x)), '장비 — 술 · 괴력, 관우 — 성정 무리 없음');
+  /* 계획기 — 훅 있는 장수 · 세 세계: 인물 사건은 묶음에 한 장까지 · 그 장수에게 맞는 것 · 세 세계가 서로 다르게, 일화 · 성정 사건이 넉넉히 나온다 */
+  const extra = ['관우', '화타', '여포', '감녕', '조식', '전위'].map(key => {
+    const card = C.cardOf(key), mine = [], out = [];
+    for (const w of card.worlds) { card.world = w; const cuts = C.plan(card, FULL, [], { seed: 4, others: mine.slice() }).cuts; assert.deepEqual(C.check(cuts, card, [], mine), [], key + ' ' + w + ' 묶음 규칙'); out.push({ key, w, cuts }); mine.push(...cuts); }
+    return out;
+  }).flat();
+  const all = [...plans, ...extra], perKey = {};
+  let withEv = 0, own = 0, tot = 0;
+  for (const { key, w, cuts } of all) {
+    const sub = subOf(key), ty = cuts.filter(c => c.event && (C.evRow(c.event) || {}).types);
+    assert(ty.length <= 1, key + ' ' + w + ' 인물 사건 ' + ty.length + ' 장(한 장까지) — ' + ty.map(c => c.event));
+    for (const c of ty) { const r = C.evRow(c.event); assert(r.types.some(x => sub.types.includes(x)), key + ' ' + w + ' — 훅이 안 맞는 인물 사건 ' + c.event); (perKey[key] = perKey[key] || []).push(c.event); tot++; if (hookOf(r) === 'key' || hookOf(r) === 'trait') own++; }
+    if (ty.length) withEv++;
+  }
+  for (const [k, l] of Object.entries(perKey)) assert.equal(new Set(l).size, l.length, k + ' — 세 세계가 같은 인물 사건 ' + l);
+  assert(withEv >= all.length * 0.7, '인물 사건이 묶음 대부분에 — ' + withEv + ' / ' + all.length);
+  assert(own >= tot * 0.3, '훅 있는 장수에게 일화 · 성정 사건이 넉넉히 — ' + own + ' / ' + tot);
+  /* 묶음 규칙 — 인물 사건 두 장이면 걸린다(인물 사건 컷 하나 + 다른 사건 컷에 그 장수의 다른 인물 사건) */
+  { let hit = null;
+    for (const p of all) { const a = p.cuts.find(c => c.event && (C.evRow(c.event) || {}).types); if (!a) continue;
+      for (const b of p.cuts.filter(c => c.event && !(C.evRow(c.event) || {}).types)) { const r = EVT.find(r => r.key !== a.event && r.kind !== C.evKind(a) && C2.eventOk(t, b, r, subOf(p.key)) && C.evWorldOk(r, b, p.w)); if (r) { hit = { p, b, r }; break; } }
+      if (hit) break; }
+    assert(hit, '인물 사건 두 장을 지을 후보'); const card = C.cardOf(hit.p.key); card.world = hit.p.w;
+    assert(C.check(hit.p.cuts.map(c => c === hit.b ? { ...hit.b, event: hit.r.key, expr: '' } : c), card, []).some(e => /무리 사건 2 장/.test(e)), '인물 사건 두 장 — 묶음 규칙'); }
+  traitStat.sets = withEv + '/' + all.length; traitStat.own = own + '/' + tot; traitStat.traits = TK.length;
+}
+
 /* 3. 지시문 — 화풍 꼴마다(줄 꼴 · 2.5 API · 짧은 판 · 칸 꼴 · 자연판). 사건 컷 · 자유 설계 칸 · 보통 컷 */
 const BODY = /^(POSTURE|SUPPORT|RIGHT HAND|LEFT HAND|BOTH HANDS|PROP|LEGS|LOOK-BACK|Small moment): /m;
 const styleKeys = [S['default'], 'api25', ...Object.keys(S.styles)].filter((k, i, a) => S.styles[k] && a.indexOf(k) === i);
@@ -217,4 +275,5 @@ if (ai > 0) {
   console.log('  --against ' + sha + ': 사건 없는 지시문 ' + n + ' 개가 글자 하나 안 바뀌었다');
 }
 console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개(무리 ' + EV.filter(r => r.types).length + ' · 필수 갈래 ' + EV.filter(r => r.ofams).length + ') · 틀 ' + TP.length + ' · 종류 ' + kinds.length +
+  ' · 인물 사건(장수 일화 ' + traitStat.key + ' · 성정 ' + traitStat.trait + '(무리 ' + traitStat.traits + ') · 역할 ' + traitStat.role + ' · 세력 ' + traitStat.faction + ' — 묶음 ' + traitStat.sets + ' · 일화 · 성정 ' + traitStat.own + ', 묶음에 한 장까지 · 세 세계 서로 다르게)' +
   ' · 장수 ' + KEYS.length + ' × 세계 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' — 평균 ' + avg.toFixed(1) + '/7 · 무리 ' + traitN + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ') · 묶음 규칙 · 기록 · --check · 쓴 횟수 · 지시문(화풍 ' + Object.keys(forms).length + ' 꼴 — EVENT · ACTION · 사건 시선 · 분명한 표정 · 주변 반응 · 자유 설계 사건 종류 · 보통 컷 그대로)');

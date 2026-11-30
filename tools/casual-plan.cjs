@@ -667,12 +667,13 @@ function momentize(cuts, old = [], ra = Math.random, usage = null) {
    세계 묶음 일곱 장(그림자인 자유 설계 칸 둘을 빼면 계획 장면 다섯)에 — 계획 장면 EVENT_MIN ~ EVENT_N 장(씨앗으로)에 사건 하나(표 events · 틀 사건 event_templates × 소품 — 공용 모듈 eventCands),
    자유 설계 칸(ofree)엔 사건 종류 하나(evkind — 맡은 쪽이 그 장수에게서 나오는 사건을 짓는다), 묶음의 사건 컷은 EVENT_TOTAL 장까지(일곱 장의 반쯤).
    한 묶음 안에서 종류가 안 겹치고, 그림 저장소 기록(다른 장수)이 덜 쓴 사건 · 종류부터, 같은 장수의 다른 세계 · 같은 배치가 쓴 사건은 다른 후보가 있으면 안 고른다.
-   필수 갈래 컷 먼저(REQ_EVENT_MAX 장까지 — 그 옷 갈래 사건 ofams 가 조금 먼저), 그 장수의 역할 · 세력 · 장수 사건(types)은 TYPE_EVENT_MAX 장까지 · 첫 장만 조금 먼저.
+   필수 갈래 컷 먼저(REQ_EVENT_MAX 장까지 — 그 옷 갈래 사건 ofams 가 조금 먼저), 그 장수의 역할 · 세력 · 장수 · 성정 사건(types — 인물 사건)은 TYPE_EVENT_MAX 장까지 · 먼저(장수 일화 > 성정 · 재주 > 역할 · 세력 조금씩 — 같은 장수의 다른 세계 · 묶음과 돌려 쓴다).
    게임 코스프레 · 무대 의상 · 상황 노출 · 그 장수의 물건 · 무기 손질 · 아이들 장소 · 동물 돌봄 장소 컷은 뺀다.
    사건은 넓은 컷(EVENT_FRAMES)에서만 — 이미 넓은 컷부터, 아니면 프레이밍을 넓힌다(공용 모듈 set → repair, 묶음 규칙 check 가 새로 걸리는 것이 없을 때만 — 프레이밍 · 몸 방향 한도 그대로).
    「세계 안」 시대 컷은 그 세계에 맞는 사건만(표 worlds · event_modern — 삼국시대 · 판타지에 휴대폰 · 기계 · 풍선 같은 오늘의 물건 없이). 표정은 사건의 exprs 에서(어색한 표정 빼고 · 묶음이 안 쓴 것, 없으면 빈 칸).
    사건 컷의 몸 칸(자세 · 손 · 시선)은 그대로 남지만 지시문엔 안 실린다 — 몸은 사건이 정한다. 날씨 · 시간대(ambient)가 사건과 안 맞으면 그 뒤에 비운다(eventAmbient) */
-const EVENT_MIN = 2, EVENT_N = 3, EVENT_TOTAL = 4, REQ_EVENT_MAX = 2, TYPE_EVENT_MAX = 2, EVENT_FRAMES = C2.EVENT_FRAMES || ['environmental', 'full_body', 'three_quarter'];
+const EVENT_MIN = 2, EVENT_N = 3, EVENT_TOTAL = 4, REQ_EVENT_MAX = 2, TYPE_EVENT_MAX = 1,   /* 인물 사건은 일곱 장 묶음에 한 장(2026-11-30 — 전엔 두 장) */
+      EVENT_FRAMES = C2.EVENT_FRAMES || ['environmental', 'full_body', 'three_quarter'];
 const EV_KINDS = (tree2.event_kinds || []).map(k => k.key);
 const EXPR_EVENT_SKIP = ['bored', 'sleepy', 'exhausted', 'mildly_annoyed', 'unimpressed', 'cold_smile', 'provocative', 'lip_bite', 'heavy_lidded'];   /* 일상컷에 어색한 표정(2026-11-03 — 지루함 · 졸림 · 지침 · 짜증 · 시큰둥) */
 const EV_MODERN = tree2.event_modern ? new RegExp(tree2.event_modern, 'i') : null;
@@ -680,8 +681,12 @@ const EV_GEAR = new Set((((tree2.once_groups || {}).gear_care) || {}).uses || []
 const evRow = k => k ? C2.eventRowOf(T2, k) : null;
 const evFamily = k => { const i = String(k || '').indexOf('.'); return i < 0 ? k : String(k).slice(0, i); };   /* 틀 사건은 틀 하나로 센다 */
 const evKind = c => !c ? '' : c.evkind || (evRow(c.event) || {}).kind || '';
-/* 그 장수의 무리 — 역할 · 세력 · 장수 열쇠(표 events 의 types 와 맞춘다) */
-const subjectOf = card => ({ types: card && card.c && card.c.general ? [card.c.general.role, card.c.general.faction, card.key].filter(Boolean) : [] });
+/* 그 장수의 무리 — 역할 · 세력 · 장수 열쇠 + 성정 · 재주 무리(표 event_traits — 2026-11-30 인물 사건: t_wine · t_horse …, 그 무리의 keys 에 든 장수만). 표 events 의 types 와 맞춘다 */
+const EV_TRAITS = tree2.event_traits || {};
+const traitsOf = key => Object.keys(EV_TRAITS).filter(k => (EV_TRAITS[k].keys || []).includes(key));
+const subjectOf = card => ({ types: card && card.c && card.c.general ? [card.c.general.role, card.c.general.faction, card.key, ...traitsOf(card.key)].filter(Boolean) : [] });
+/* 인물 사건의 결 — 그 장수만의 일화(장수 열쇠) 0.5 · 성정 · 재주(t_) 0.4 · 역할 · 세력 0 — 점수에서 먼저(일화 · 성정은 창 0.35 안에서 섞이고, 둘 다 많이 쓰였으면 역할 · 세력 사건으로 돈다) */
+const evOwn = (r, key) => !r.types ? 0 : r.types.includes(key) ? 0.5 : r.types.some(x => /^t_/.test(x)) ? 0.4 : 0;
 /* 「세계 안」 시대 컷 — 표 worlds(그 세계에만), 삼국시대 · 판타지면 event_modern 꼴의 낱말이 든 사건(틀 사건의 소품까지) 없이 */
 function evWorldOk(r, c, world) {
   if (!r || c.era !== 'nation') return true;
@@ -704,6 +709,15 @@ function eventize(cuts, old = [], others = [], card = null, ra = Math.random, us
   const base = new Set(check(cuts, card, old, others)), noNew = list => check(list, card, old, others).every(e => base.has(e));
   const rank = c => (CT.isRequired(tree, c) ? 0 : 10) + (EVENT_FRAMES.includes(c.frame) ? EVENT_FRAMES.indexOf(c.frame) : EVENT_FRAMES.length);   /* 필수 갈래 컷 먼저, 그다음 넓은 컷 */
   const order = cuts.map((c, i) => ({ i, r: ra() })).filter(x => evElig(cuts[x.i])).sort((a, b) => (rank(cuts[a.i]) - rank(cuts[b.i])) || (a.r - b.r)).map(x => x.i);
+  /* 인물 사건(2026-11-30) — 그 장수의 인물 사건이 가장 잘 맞는 컷(일화 > 성정 · 재주 > 역할 · 세력, 같은 장수의 다른 세계 · 묶음이 쓴 것 빼고)을 맨 앞으로.
+     앞 컷이 넓은 역할 · 세력 사건을 먼저 집어 일화 · 성정 사건이 거의 안 나왔다. 넓히기가 막히면 그 컷은 다음 차례처럼 지나간다 */
+  if (typeEv < TYPE_EVENT_MAX && order.length > 1) {
+    const ownAt = c => { const cc = { ...c, frame: EVENT_FRAMES.includes(c.frame) ? c.frame : EVENT_FRAMES[0], weather: '', time: '' }; let b = 0;
+      for (const r of tree2.events) if (r.types && !near.has(r.key) && !hereEv.has(r.key) && !hereKinds.has(r.kind) && evWorldOk(r, cc, world) && C2.eventOk(T2, cc, r, sub)) b = Math.max(b, 0.1 + evOwn(r, card && card.key));
+      return CT.isRequired(tree, c) && reqEv >= REQ_EVENT_MAX ? 0 : b; };
+    const own = order.map(i => ownAt(cuts[i])), top = Math.max(...own);
+    if (top > 0) order.unshift(...order.splice(own.indexOf(top), 1));
+  }
   const rp = list => list[Math.floor(ra() * list.length)];
   for (const i of order) {
     if (need <= 0) break;
@@ -724,7 +738,7 @@ function eventize(cuts, old = [], others = [], card = null, ra = Math.random, us
       const fresh = list.filter(r => !near.has(evFamily(r.key)));
       if (!fresh.length && q < frames.length - 1) continue;   /* 같은 장수의 다른 세계가 쓴 사건뿐이면 다른 프레이밍부터 */
       if (fresh.length) list = fresh;
-      const sc = r => 2 * uEv(evFamily(r.key)) + uKd(r.kind) + 0.5 * (nearKind[r.kind] || 0) - (r.ofams ? 0.5 : 0) - (r.types && !typeEv ? 1 : 0);   /* 그 옷 갈래 사건 · 그 장수의 첫 무리 사건은 조금 먼저 */
+      const sc = r => 2 * uEv(evFamily(r.key)) + uKd(r.kind) + 0.5 * (nearKind[r.kind] || 0) - (r.ofams ? 0.5 : 0) - (r.types && !typeEv ? 1 + evOwn(r, card && card.key) : 0);   /* 그 옷 갈래 사건 · 그 장수의 인물 사건은 조금 먼저(일화 · 성정이 조금 더) */
       const lo = Math.min(...list.map(sc)), pool = list.filter(r => sc(r) - lo < 0.35), r = pool[Math.floor(ra() * pool.length)];
       cuts[i] = cand; cand.event = r.key;
       hereKinds.add(r.kind); hereEv.add(evFamily(r.key)); need--; if (CT.isRequired(tree, cand)) reqEv++; if (r.types) typeEv++;
