@@ -1,5 +1,9 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-11-30 · claude · GPT 구조형 검사 — 2안 없는 장수는 설계표 사본으로
+- tests/prompt-gpt.cjs — 모두 2안이 생긴 뒤(d5d9392) 「2안 없는 장수」 검사가 찾을 장수가 없어 깨졌다. 관우 2안을 뺀 사본으로 본다
+- tools/prompt-pack.cjs · tools/casual-plan.cjs — 환경 변수 SAM_DESIGN_FILE(검사용 설계표 사본)
+
 ## 2026-11-29 · claude · 세계컷 확장 — 실루엣 · 체형 · 헤어 · 의상 디테일
 - 사용자 「가장 눈에 띄는 변화는 실루엣이나 체형, 외모, 머리스타일에 변화를 주는거라 그쪽도 더 늘려보자.」 → (제안) → 「응 추천대로해주고, 실루엣은 아까 위에 추천한거처럼 의상디테일 칸도 넣자.」
 - lib/look-spec.js · lib/prompt-spec.js — core v11(style-atelier core/sync.cjs): VOCAB_EN.body 여섯(athletic_hourglass · soft_plush · long_legged_curvy · muscular_curvy · wasp_waist · top_heavy_slim) · VOCAB_EN.hair 열둘(high_ponytail · braided_pigtails · french_braid · bubble_ponytail · bun_tails · butterfly_layers · blunt_long · crimped_waves · bob_tails · wavy_bob · half_up_buns · side_shaved_braid) — 공방 표에 먼저 넣고 sync · --check 같음

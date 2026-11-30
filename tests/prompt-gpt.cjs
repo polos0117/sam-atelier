@@ -84,8 +84,13 @@ try {
     st.worlds.samguk.variant = 2; fs.writeFileSync(path.join(pk, 'settings.json'), JSON.stringify(st));
     assert.equal(run('build', '--dir', pk).status, 0);
     assert(rd2('samguk-casual1-prompt.txt').includes(b2) && !rd2('samguk-casual1-prompt.txt').includes(b1 + ' —') && rd2('samguk-prompt.txt').includes(b1), 'variant 2 — 일상컷 체형 줄이 2안으로(세계 그림 1안 글은 그대로)');
-    const s0 = JSON.parse(fs.readFileSync(path.join(tmp, 'pack', 'settings.json'), 'utf8')); s0.worlds.samguk.variant = 2; fs.writeFileSync(path.join(tmp, 'pack', 'settings.json'), JSON.stringify(s0));
-    const bad = run('build', '--dir', path.join(tmp, 'pack')); assert(bad.status === 1 && /2안\(look\.alt\)이 없다/.test(bad.stderr), '2안 없는 장수에 variant 2 면 멈춘다 ' + bad.stderr);
-    assert(!fs.existsSync(path.join(tmp, 'pack', 'samguk-prompt2.txt')) && /이 장수는 2안이 없다/.test(fs.readFileSync(path.join(tmp, 'pack', 'INDEX.md'), 'utf8')), '2안 없는 장수 — prompt2 없음 · INDEX 알림'); }
+    /* 2안 없는 장수 — 2026-11-29 부터 모두 2안이 있어(d5d9392) 관우 2안을 뺀 설계표 사본으로 본다(SAM_DESIGN_FILE) */
+    const D0 = JSON.parse(fs.readFileSync(path.join(R, 'data/sam-design.json'), 'utf8')); delete D0.generals.find(g => g.key === '관우').look.alt;
+    const dfile = path.join(tmp, 'design-noalt.json'), p0 = path.join(tmp, 'pack0'), env0 = Object.assign({}, process.env, { SAM_DESIGN_FILE: dfile }); fs.writeFileSync(dfile, JSON.stringify(D0));
+    const run0 = (...a) => cp.spawnSync(process.execPath, [path.join(R, 'tools/prompt-pack.cjs'), ...a], { encoding: 'utf8', env: env0 });
+    assert.equal(run0('init', '관우', '--dir', p0, '--plan', path.join(tmp, 'plan', 'plan.json')).status, 0); assert.equal(run0('build', '--dir', p0).status, 0);
+    const s0 = JSON.parse(fs.readFileSync(path.join(p0, 'settings.json'), 'utf8')); s0.worlds.samguk.variant = 2; fs.writeFileSync(path.join(p0, 'settings.json'), JSON.stringify(s0));
+    const bad = run0('build', '--dir', p0); assert(bad.status === 1 && /2안\(look\.alt\)이 없다/.test(bad.stderr), '2안 없는 장수에 variant 2 면 멈춘다 ' + bad.stderr);
+    assert(!fs.existsSync(path.join(p0, 'samguk-prompt2.txt')) && /이 장수는 2안이 없다/.test(fs.readFileSync(path.join(p0, 'INDEX.md'), 'utf8')), '2안 없는 장수 — prompt2 없음 · INDEX 알림'); }
 } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
 console.log(`PASS GPT 구조형: 세계 그림 ${nw} · 일상컷 ${nc} — 못 옮긴 줄 없음 · 고정 화풍 칸 · 세력 팔레트 · 손에 든 것 · 일상은 화풍 칸 없이 첨부 그림 · 작은 턱 · 체형 볼륨 · 묶음 도구가 <자리>-gpt.md · 우리 2안(<세계>-prompt2.txt · 여섯 장 번호 · variant)`);
