@@ -33186,6 +33186,10 @@
      "metal": "pale_gold",
      "accent": "rust_brown",
      "why": "공손찬 계열 월장석 흰색 · 옅은 금 장식 · 일화 · 성정의 변방 · 말 · 사막 → 녹슨 갈색"
+    },
+    "pick": {
+     "fantasy": 2,
+     "mecha": 2
     }
    },
    "worlds": {
