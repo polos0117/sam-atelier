@@ -2238,6 +2238,11 @@
      "metal": "copper",
      "accent": "turquoise",
      "why": "촉한 계열 세이지 녹색 · 구리 장식 · 일화 · 성정의 물 · 강 · 수군 → 터키석"
+    },
+    "pick": {
+     "samguk": 2,
+     "fantasy": 2,
+     "mecha": 2
     }
    },
    "history": [
