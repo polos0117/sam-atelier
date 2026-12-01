@@ -49,12 +49,14 @@ const ROLES = Object.keys(D.roles), FACTIONS = D.factions.map(f => f.key), GENER
   };
   /* 옷 특징 조건(outfit — 2026-11-29 돌 틈에 낀 굽 = heels · 다이빙 = swimsuit)이 있는 사건은 그 특징이 기본인 옷 갈래로 본다 */
   const famFor = r => (r.ofams || [])[0] || (r.outfit ? Object.keys(tree2.outfit_features.defaults).find(f => [].concat(r.outfit).every(x => tree2.outfit_features.defaults[f].includes(x))) : '') || '';
+  /* 옷마다 특징(act_* — 2026-12-01)은 그 특징을 다 가진 옷 하나로 본다 */
+  const itemFor = r => !r.outfit || famFor(r) ? null : tree.outfits.flatMap(f => f.items.map(i => ({ ofam: f.key, item: i.key }))).find(x => C2.features(t, x.ofam, x.item) && [].concat(r.outfit).every(y => C2.features(t, x.ofam, x.item).includes(y))) || null;
   for (const r of EV) {
     const w = '사건 ' + r.key;
     rowOk(r, w);
     assert(r.ko && HAN.test(r.ko) && r.en && !HAN.test(r.en) && !/[.]$/.test(r.en) && (!r.world || (!HAN.test(r.world) && !/[.]$/.test(r.world))), w + ' 글(영어 칸에 한글 · 끝 마침표 없음)');
     /* 넓은 컷에서 그 장소의 시대로 고를 곳이 하나는 있다 */
-    const sub = { types: r.types || [] }, can = C2.allPlaces(t).filter(p => tree2.places[p.key]).some(p => (p.eras || ['now']).some(era => C2.eventOk(t, { place: p.key, era, frame: 'environmental', ofam: famFor(r), weather: '', time: '' }, r, sub)));
+    const sub = { types: r.types || [] }, can = C2.allPlaces(t).filter(p => tree2.places[p.key]).some(p => (p.eras || ['now']).some(era => C2.eventOk(t, { place: p.key, era, frame: 'environmental', ofam: famFor(r), ...(itemFor(r) || {}), weather: '', time: '' }, r, sub)));
     assert(can, w + ' — 고를 장소가 없다');
   }
   for (const k of kinds) assert(EV.filter(r => r.kind === k).length >= 3, '종류 ' + k + ' 의 사건이 셋은 돼야 돌려 쓴다');
@@ -101,6 +103,16 @@ const ROLES = Object.keys(D.roles), FACTIONS = D.factions.map(f => f.key), GENER
   assert(share >= 0.3 && share <= 0.5, '가까운 사건 줄 ' + closeRows.length + ' / ' + (EV.length + TP.length));
   assert(EV.some(r => r.frames.includes('face_close')) && [...EV, ...TP].filter(r => r.frames.includes('face_close')).length <= 15, '얼굴만으로 읽히는 줄은 몇 안 된다');
   assert.deepEqual([...C.CLOSE_EVENT_FRAMES], ['face_close', 'chest_up', 'waist_up']); assert.equal(C.CLOSE_EVENT_MAX, 1);
+  /* 표정(2026-12-01 사용자 「이전에 삭제한 눈을 감고 크게 웃는 등의 과도한 표정 등을 덜 써줬으면 해」) — 공통 · 공방 줄 · 틀 모두 웃음 터뜨리기 · 비명 · 입 벌림 · 눈 감김 글 없이, exprs 에 laughing 없이 */
+  const LOUD = /laugh|giggl|shriek|scream|squeal|gasp|yell(?!ow)|mouth (wide|open)|eyes (squeezed|shut|closed)|jaw.?drop/i, LOUD_KO = /크게 웃|웃음을 터|터진 웃음|깔깔|폭소|비명|소리 ?지르/;
+  for (const r of [...EV, ...TP]) {
+    const m = [r.en, r.world || ''].join(' ').match(LOUD) || r.ko.match(LOUD_KO);
+    assert(!m, '사건 ' + r.key + ' — 과한 표정 글: ' + (m || [''])[0]);
+    assert(!r.exprs.includes('laughing'), '사건 ' + r.key + ' — 표정 laughing');
+  }
+  /* 세계 안 장소 사건(2026-12-01) — 사건이 가장 적던 세계의 자리(연꽃 호수 · 빗속 다리 · 정령의 샘 · 발진 갑판 · 메카 손바닥 …)마다 그 자리 사건이 하나는 */
+  for (const [pl, w, era] of [['nation_lotus_lake', 'samguk', 'nation'], ['nation_rain_bridge', 'samguk', 'nation'], ['nation_sect_gate', 'samguk', 'nation'], ['nation_waterfall_rock', 'samguk', 'nation'], ['nation_spirit_spring', 'fantasy', 'nation'], ['fx_spa', 'fantasy', 'fantasy'], ['fx_marble_bath', 'fantasy', 'fantasy'], ['nation_launch_deck', 'mecha', 'nation'], ['nation_mech_palm', 'mecha', 'nation'], ['nation_orbit_cupola', 'mecha', 'nation'], ['nation_cockpit', 'mecha', 'nation']])
+    assert(EV.some(r => (r.places || []).includes(pl) && C.evWorldOk(r, { era }, w) && C2.choices(t, { era, place: pl }, 'ofam', null).some(ofam => C2.eventOk(t, { place: pl, era, ofam, frame: 'environmental', weather: '', time: '' }, r, null))), pl + ' 의 자리 사건');
   /* 코스프레 컷에서 빼는 사건 — 옷을 덮거나 바꾸거나 벗기거나 망치는 것 · 무기 · 모자 · 갑옷 */
   for (const k of ['jacket_drape', 'dress_zip', 'doorbell_rush', 'wet_paint', 'flour_cloud', 'tr_heir_sleeves', 'g_dingfeng_snowball', 'g_hucheer_halberds']) assert(EV.find(r => r.key === k).not_cosplay, k + ' — 코스프레 컷에 안 얹는다');
   const cosSkip = new RegExp(tree2.cosplay_event_prop_skip, 'i');
@@ -113,7 +125,7 @@ const ROLES = Object.keys(D.roles), FACTIONS = D.factions.map(f => f.key), GENER
 
 /* 2. 계획기 */
 const KEYS = ['조조', '제갈량', '장비', '손권', '초선', '향총'], FULL = [1, 2, 3, 4, 5, 6, 7, 8];   /* 2026-11-30 새 판 여덟 장 */
-const distSets = [];   /* 거리 섞기 · 코스프레 컷 사건 · 상황 컷 순간(2026-11-30) — 아래 2c 에서 센다 */
+const distSets = [], actSets = [];   /* 거리 섞기 · 코스프레 컷 사건 · 상황 컷 순간(2026-11-30) — 아래 2c 에서 센다 */
 const plans = [], totals = [], planned = [], seen = [];
 let traitN = 0, reqN = 0, tplN = 0, ofN = 0;
 for (const key of KEYS) {
@@ -122,7 +134,7 @@ for (const key of KEYS) {
   for (const w of card.worlds) {
     card.world = w;
     const res = C.plan(card, FULL, [], { seed: 4, others: mine.slice() }), cuts = res.cuts, tag = key + ' ' + w + ' ';
-    distSets.push(cuts);
+    distSets.push(cuts); actSets.push({ cuts, sub: C.subjectOf(card), w });
     assert.deepEqual(C.check(cuts, card, [], mine), [], tag + '묶음 규칙');
     const ev = cuts.filter(c => c.event), fk = cuts.filter(c => c.evkind);
     assert(ev.length <= C.EVENT_N && ev.length + fk.length <= C.EVENT_TOTAL, tag + '사건 컷 수 ' + ev.length + ' + ' + fk.length);
@@ -375,7 +387,12 @@ if (ai > 0) {
   }
   console.log('  --against ' + sha + ': 사건 없는 지시문 ' + n + ' 개가 글자 하나 안 바뀌었다');
 }
+/* 옷 활동 특징 사건(2026-12-01 — 옷마다 사건이 거의 안 뽑혔다) — 그 옷에 맞는 act_* 사건이 있는 공통 사건 컷의 셋에 하나 이상이 그 사건 */
+const act = { n: 0, tag: 0, item: 0 };
+for (const { cuts, sub, w } of actSets) for (const c of cuts) { const r = c.event && C.evRow(c.event); if (!r || r.types || !C.actFits(c, sub, w)) continue; act.n++; if (C.actTier(r)) act.tag++; if (C.actTier(r) === 2) act.item++; }
+assert(act.n >= 4 && act.tag / act.n >= 0.3, '옷 활동 특징 사건 ' + act.tag + ' / ' + act.n);
+assert.equal(C.actTier(EV.find(r => r.key === 'wear_ball_spin')), 2); assert.equal(C.actTier(EV.find(r => r.key === 'fam_ev_stairs_hem')), 1); assert.equal(C.actTier(EV.find(r => r.key === 'downpour_dash')), 0);
 console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개(무리 ' + EV.filter(r => r.types).length + ' · 필수 갈래 ' + EV.filter(r => r.ofams).length + ') · 틀 ' + TP.length + ' · 종류 ' + kinds.length +
   ' · 인물 사건(장수 일화 ' + traitStat.key + ' · 성정 ' + traitStat.trait + '(무리 ' + traitStat.traits + ') · 역할 ' + traitStat.role + ' · 세력 ' + traitStat.faction + ' — 묶음 ' + traitStat.sets + ' · 일화 · 성정 ' + traitStat.own + ', 묶음에 꼭 한 장(장수 ' + traitStat.cards + ' 명 표본) · 받을 인물 사건 — 장수 ' + traitStat.cover + ' 명 모두 · 장수마다 그 장수만의 사건 ' + traitStat.min + ' 개 이상 · 일화 있는 장수 ' + traitStat.withOwn + ' · 세 세계 서로 다르게)' +
-  ' · 거리 섞기(묶음 ' + dist.sets + ' — 사건 컷 ' + dist.evN + ' 중 가까운 ' + dist.closeN + ' · 사건 둘 이상 ' + dist.multi + ' 중 섞임 ' + dist.mixed + ') · 코스프레 컷 사건 ' + dist.cosEv + '/' + dist.cosN + '(가까운 ' + dist.cosClose + ') · 상황 컷 순간 ' + dist.situMo + '/' + dist.situN +
+  ' · 거리 섞기(묶음 ' + dist.sets + ' — 사건 컷 ' + dist.evN + ' 중 가까운 ' + dist.closeN + ' · 사건 둘 이상 ' + dist.multi + ' 중 섞임 ' + dist.mixed + ') · 코스프레 컷 사건 ' + dist.cosEv + '/' + dist.cosN + '(가까운 ' + dist.cosClose + ') · 상황 컷 순간 ' + dist.situMo + '/' + dist.situN + ' · 옷 활동 특징 사건 ' + act.tag + '/' + act.n + '(옷마다 ' + act.item + ')' +
   ' · 장수 ' + KEYS.length + ' × 세계 계획(계획 장면 사건 ' + planned.join('') + ' · 모두 ' + totals.join('') + ' — 평균 ' + avg.toFixed(1) + '/8 · 무리 ' + traitN + ' · 필수 ' + reqN + ' · 틀 ' + tplN + ') · 묶음 규칙 · 기록 · --check · 쓴 횟수 · 지시문(화풍 ' + Object.keys(forms).length + ' 꼴 — EVENT · ACTION · 사건 시선 · 분명한 표정 · 주변 반응 · 자유 설계 사건 종류 · 보통 컷 그대로)');
