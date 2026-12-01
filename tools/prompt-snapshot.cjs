@@ -30,7 +30,7 @@ const sha = s => crypto.createHash('sha256').update(String(s)).digest('hex');
 function load() {
   const ctx = { window: {}, console }; vm.createContext(ctx);
   for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-sam.js']) vm.runInContext(read(f), ctx);
-  ctx.window.AtelierGameCosplay = JSON.parse(read('data/game-cosplay.json'));   /* 게임 코스프레 목록 — 조립부가 window 에서 읽는다(prompt-pack 과 같이) */
+  ctx.window.AtelierGameCosplay = JSON.parse(read('data/game-cosplay.json')); ctx.window.AtelierAnimeCosplay = JSON.parse(read('data/anime-cosplay.json'));   /* 애니 · 만화(2026-12-01) */   /* 게임 코스프레 목록 — 조립부가 window 에서 읽는다(prompt-pack 과 같이) */
   const D = JSON.parse(process.env.SAM_DESIGN_FILE ? fs.readFileSync(process.env.SAM_DESIGN_FILE, 'utf8') : read('data/sam-design.json'));
   return { T: ctx.window.AtelierSpec, P: ctx.window.AtelierPrompt, D, S: JSON.parse(read('data/style.json')) };
 }

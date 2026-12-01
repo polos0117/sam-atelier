@@ -1,5 +1,21 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-01 · claude · 코스프레 — 애니 · 만화 번갈아 · 재단 스물넷 · 상징 소품
+- 사용자 「A안으로 해줘」(코스프레 한 칸을 게임 / 애니 · 만화가 번갈아) · 「성인케릭터는 더 풀어줘」 · 「성인케릭터는 덮는재단 의상쪽의 수위를 기존 성인케릭 재단정도로 높여서도 나오게 해줘.」 · 「그래 그렇게 해줘」(마이 · 블루 메리를 못 알아봐 상징 소품 한 줄)
+- data/game-cosplay.json · data/anime-cosplay.json — 게임공방에서 받은 두 목록(여기서 고치지 않는다): 게임 FGO · 토오사카 린 modest · 에미야(아처) aka, 애니 · 만화 작품 35 · 캐릭터 203(modest 27), 재단 스물넷(노출 열일곱 + 덮는 일곱 modest_ok — 일상 · 겨울 · 축제 · 예복 · 트레이닝 · 수영복 버전은 성인용 en_adult), text.modest · modest_text
+- tools/casual-plan.cjs — 출처 번갈아(cosplaySource — 그 장수의 그린 기록 + 예약 + 앞 세계 줄을 출처마다 세어 적은 쪽, 같으면 이름 해시 + 홀짝), pickCosplay 에 출처 · cutsFor(수위 낮춤은 덮는 재단만) · chooseCut(성인 덮는 재단 COVER_RATE 0.25 · 원작 그대로 무게 3), 칸 scene.cosplay 에 source(옛 기록 = 게임) · modest, 수위 낮춤 옷 gcm_<재단> · 노출 축 moderate, 성인 코스프레 컷도 상황 노출(situate · check), 수영복 버전은 물가만(swim_only), check 가 수위 낮춤의 노출 재단 · 상황 · 도발 · bold 를 잡는다
+- data/casual-tree.json — game_cosplay 옷 열셋 더함(gc_ 노출 여섯 + 덮는 일곱 — 성인 글 en_adult, 수위 낮춤 gcm_ 일곱 — en), cosplay.swim_cuts 에 micro_bikini · swim, swim_only
+- data/casual-tree-v2.json — outfit_features: 노출 재단과 성인 덮는 재단 gc_* 에 allure(도발 자세 · 표정) · cleavage · swimsuit · legwear · heels · undies, 원작 그대로 · gcm_* 엔 allure 없이
+- lib/prompt-sam.js — 출처 목록(cosplayList — window.AtelierAnimeCosplay), 수위 낮춤이면 text.modest + modest_text · daring 없이 · 노출 축 bold → moderate · 상황 줄 없음, 성인 덮는 재단은 en_adult, 애니 출처면 코스프레 줄의 game 말을 anime or manga 로, 모든 코스프레 지시문에 COSPLAY SIGNATURE 한 줄(Outfit 뒤), 기록 generation.cosplay 에 source
+- lib/prompt-spec.js — CASUAL.cosplaySignature(상징 소품 줄) · lib/prompt-gpt.js — 구조형 칸 Cosplay signature
+- lib/studio.js — data/anime-cosplay.json 을 받아 조립부에 · prompt.html · promptapi.html — ?v=cos2
+- tools/prompt-pack.cjs · tools/api-draw.cjs · tools/prompt-snapshot.cjs — 애니 목록을 조립부에, 묶음 표에 출처 · generation.cosplay source, api-draw 재단 글 대조는 성인 en_adult
+- tools/casual-index.cjs — 코스프레 줄에 source, 애니 출처는 작품 · 캐릭터 한글을 애니 목록에서, 필수 한글 「애니 · 만화 코스프레」
+- tests/screen.cjs — 생성기 재단 수는 목록에서(스물넷 + 수위 낮춤 gcm_ 일곱)
+- tests/casual-plan.cjs · tests/casual-index.cjs · tests/api-draw.cjs — 번갈아(40명 × 세 번 · 계획기 넷 × 세 세계) · 재단 무게(덮는 25% · 원작 그대로 가장 자주) · 수위 낮춤(덮는 재단 · gcm_ · 상황 · 도발 · bold 없이 · text.modest) · 성인 일상 버전 en_adult / 수위 낮춤 en · 상징 소품 줄 · 수영복 버전 물가 · 옛 기록 · 애니 색인 한글
+- IMAGE_RULES.md · AGENTS.md · docs/IMAGE_AUTOMATION.md · .claude/skills/api25/SKILL.md — 코스프레 컷 설명
+- 세계컷 · GPT 주문 지시문 그대로(prompt-snapshot world · gpt 89,910 바뀜 0)
+
 ## 2026-12-01 · claude · 일상컷 사건 넓히기 — 의상 · 장소 · 표정
 - 사용자 「이전에 삭제한 눈을 감고 크게 웃는 등의 과도한 표정 등을 덜 써줬으면 해」 → 「농구저지나 비치발리(수영복,유니폼 등)을 입었을 땐 공 돌리기, 남이 던진 공을 잡기위해 뛰었는데 손이 안닿거나 바닥에 엎어지는 등」 → 「이대로 진행해주고」(네 공방 같은 공통 몫 + 삼국 몫)
 - data/casual-tree-v2.json — 공통 몫: 사건 +166(의상 계열 28 · 사건 적던 장소 14 — 자판기 골목은 없어 건너뜀 · 고요 · 설렘 · 발견 · 얼굴 15 · 옷마다 사건 109), 옷 활동 특징 act_* 55가지(outfit_features — 계열 아홉 defaults · 옷마다 46 add, 옷 409벌), 공통 줄 · 틀 81 표정 다듬기

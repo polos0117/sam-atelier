@@ -41,6 +41,10 @@ put('img-b', '조조', `fantasy-casual4.${S}-ui.json`, rec('fantasy', 4, { era: 
 put('img-b', '조조', `mecha-casual1.${S}-ui.json`, rec('mecha', 1, { era: 'now', place: 'home_living', ofam: 'game_cosplay', item: 'gc_idol', cosplay: { game: 'langrisser_2', character: '', cut: 'idol', round: 1, used: [] } },
   { imported: '2026-11-15T00:00:00Z', generation: { cosplay: { game: 'langrisser_2', character: 'Liana', cut: 'idol' } } }));
 put('img-b', '조조', `mecha-casual2.${S}-ui.json`, rec('mecha', 2, { era: 'now', place: 'water_pool', ofam: 'everyday', item: 'jeans_tee', situ: 'wet' }, { imported: '2026-11-15T00:00:00Z' }));
+/* 애니 · 만화 코스프레(2026-12-01) — 장면 source 'anime'(generation 엔 출처 없음), 수위 낮춤 옷 gcm_. 둘째 줄은 출처 표시 없이 작품 열쇠만(옛 꼴 — 그래도 애니 목록에서) */
+put('img-b', '조조', `mecha-casual3.${S}-ui.json`, rec('mecha', 3, { era: 'now', place: 'water_pool', ofam: 'game_cosplay', item: 'gcm_swim', cosplay: { game: 'frieren', character: 'Frieren', cut: 'swim', round: 1, source: 'anime', modest: true } },
+  { imported: '2026-11-15T00:00:00Z', generation: { cosplay: { game: 'frieren', character: 'Frieren', cut: 'swim' } } }));
+put('img-b', '조조', `mecha-casual4.${S}-ui.json`, rec('mecha', 4, { era: 'now', place: 'home_living', ofam: 'game_cosplay', item: 'gc_corset', cosplay: { game: 'one_piece', character: 'nami', cut: 'corset', round: 1 } }, { imported: '2026-11-15T00:00:00Z' }));
 
 const repos = [{ name: 'sam-atelier-img', dir: path.join(tmp, 'img-a') }, { name: 'sam-atelier-img-2', dir: path.join(tmp, 'img-b') }];
 const doc = X.build(repos, { built: '2026-11-17T00:00:00Z' });
@@ -68,7 +72,7 @@ for (const r of doc.rows) {
   if ('s' in r) assert.equal(Object.keys(r).pop(), 's', 's 는 줄 끝');
   for (const k of ['required', 'family', 'item', 'shade', 'world']) if (r[k]) assert.match(r[k + 'Ko'] || '', HAN, `${r.path} ${k}Ko 는 한글`); else if (k !== 'world') assert.equal(r[k + 'Ko'], null, `${r.path} ${k} 가 없으면 ${k}Ko 도 null`);
   assert.match(r.date, /^\d{4}-\d{2}-\d{2}$/);
-  if (r.cosplay) { assert.deepEqual(Object.keys(r.cosplay), ['game', 'gameKo', 'character', 'characterKo', 'cut', 'cutKo', 'by', 'round']); assert.match(r.cosplay.gameKo, HAN); assert.match(r.cosplay.cutKo, HAN); }
+  if (r.cosplay) { assert.deepEqual(Object.keys(r.cosplay), ['game', 'gameKo', 'character', 'characterKo', 'cut', 'cutKo', 'by', 'round', 'source']); assert.match(r.cosplay.gameKo, HAN); assert.match(r.cosplay.cutKo, HAN); assert.ok(['game', 'anime'].includes(r.cosplay.source)); }
   if (r.free) assert.deepEqual(Object.keys(r.free), ['kind', 'kindKo', 'outfit']);
 }
 const row = (w, n) => doc.rows.filter(r => r.world === w && r.n === n);
@@ -87,12 +91,18 @@ assert.equal(row('samguk', 1)[0].shadeKo, '스톤 베이지');
 assert.deepEqual(req('fantasy'), { 1: null, 2: 'nation', 3: 'situ', 4: 'lingerie' });
 assert.match(row('fantasy', 3)[0].requiredKo, /^상황 노출\(바람/);
 /* 묶음 C — 계획 없음: 코스프레가 셋째, 상황 컷은 아님 */
-assert.deepEqual(req('mecha'), { 1: 'cosplay', 2: null });
+assert.deepEqual(req('mecha'), { 1: 'cosplay', 2: null, 3: null, 4: null });
 /* 코스프레 by */
 const c3 = row('samguk', 3)[0].cosplay, m1 = row('mecha', 1)[0].cosplay;
 assert.deepEqual([c3.game, c3.character, c3.cut, c3.by, c3.round, c3.cutKo], ['overwatch', 'Tracer', 'bodysuit', 'planner', 1, '바디수트']);
 assert.deepEqual([m1.character, m1.by], ['Liana', 'gpt'], '장면 캐릭터가 비고 generation 에만 — gpt');
 assert.equal(row('samguk', 3)[0].shade, null); assert.equal(row('samguk', 3)[0].familyKo, '게임 코스프레');
+assert.equal(c3.source, 'game', '옛 기록(출처 없음)은 게임'); assert.equal(row('samguk', 3)[0].requiredKo, '게임 코스프레');
+/* 애니 · 만화 — 작품 · 캐릭터 한글은 애니 목록에서(2026-12-01), 수위 낮춤 옷 gcm_ 의 재단 한글 · 출처 없는 줄도 작품 열쇠로 */
+const a3 = row('mecha', 3)[0].cosplay, a4 = row('mecha', 4)[0].cosplay;
+assert.deepEqual([a3.source, a3.gameKo, a3.characterKo, a3.cut, a3.cutKo, a3.by], ['anime', '장송의 프리렌', '프리렌', 'swim', '수영복 버전', 'planner']);
+assert.deepEqual([a4.source, a4.gameKo, a4.characterKo, a4.cutKo], ['anime', '원피스', '나미', '코르셋'], '출처 없는 작품 열쇠 · 이름 대소문자 무시');
+assert.equal(X.requiredKo('cosplay', { cosplay: { source: 'anime' } }), '애니 · 만화 코스프레');
 /* 자유 설계 — 갈래 자유는 큰 갈래만, 옷은 GPT 영어 그대로 */
 const f5 = row('samguk', 5)[0], f6 = row('samguk', 6)[0];
 assert.deepEqual(f5.free, { kind: 'gfree', kindKo: '갈래 자유', outfit: 'a moss-green satin set' }, 'free_design 덩어리가 먼저');

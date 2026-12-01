@@ -35,7 +35,7 @@ for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js',
 const P = ctx.window.AtelierPrompt, T = ctx.window.AtelierSpec;
 const S = JSON.parse(read('data/style.json'));
 const tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json'));
-const GC = JSON.parse(read('data/game-cosplay.json')); ctx.window.AtelierGameCosplay = GC;   /* 게임 코스프레 목록(2026-11-15) */
+const GC = JSON.parse(read('data/game-cosplay.json')); ctx.window.AtelierGameCosplay = GC; ctx.window.AtelierAnimeCosplay = JSON.parse(read('data/anime-cosplay.json'));   /* 애니 · 만화 코스프레(2026-12-01) — 조립부가 출처로 고른다 */   /* 게임 코스프레 목록(2026-11-15) */
 const BASE = process.env.API_DRAW_BASE || 'https://api.openai.com/v1';   /* 검사(tests/api-draw.cjs)는 가짜 서버로 */
 /* 비슷한 등록작(세계컷 GPT 설계안 3단계, 2026-11-18) — 주문에 「이것들과도 다르게」. 그림 저장소가 없으면 빈 목록 */
 const PRIOR = require('./gpt-prior.cjs').priorFrom;
@@ -127,7 +127,8 @@ function cosplayLineCheck(line, cut) {
   if (!/^Outfit: /.test(l)) errs.push('Outfit: 로 시작하는 줄이 없다');
   if (/…/.test(l)) errs.push('「…」 을 안 채웠다');
   if (gm.en && low.indexOf(gm.en.toLowerCase()) < 0) errs.push('게임 이름(' + gm.en + ')이 없다');
-  if (cu.en && low.indexOf(cu.en.toLowerCase()) < 0) errs.push('재단 글(' + cu.en + ')이 없다');
+  const cuEn = !P.cosplayModest(cut, GC) && cu.en_adult ? cu.en_adult : cu.en;   /* 성인의 덮는 재단은 en_adult(2026-12-01) */
+  if (cuEn && low.indexOf(cuEn.toLowerCase()) < 0) errs.push('재단 글(' + cuEn + ')이 없다');
   const body = l.replace(/^Outfit:\s*/, '').replace(/^a daring adult cosplay of\s+/i, '');
   const name = (body.split(/\s+from\s+|\s+—\s+|,/)[0] || '').trim();
   if (!name || name.length > 60) errs.push('맨 앞에 캐릭터 이름이 없다');

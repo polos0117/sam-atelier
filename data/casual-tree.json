@@ -14319,6 +14319,127 @@
      "key": "gc_knit",
      "ko": "니트 원피스",
      "en": "cut as a cozy off-shoulder knit mini dress"
+    },
+    {
+     "key": "gc_micro_bikini",
+     "ko": "마이크로 비키니",
+     "en": "cut as a string micro bikini in the costume's colours, its signature accessory kept"
+    },
+    {
+     "key": "gc_sheer_robe",
+     "ko": "비치는 로브 + 란제리",
+     "en": "cut as a sheer short robe left open over matching lace lingerie"
+    },
+    {
+     "key": "gc_cutout_dress",
+     "ko": "컷아웃 미니",
+     "en": "cut as a bodycon mini dress with bold side and underbust cut-outs"
+    },
+    {
+     "key": "gc_backless",
+     "ko": "등 파인 홀터 미니",
+     "en": "cut as a backless halter mini dress, the back bare to the waist"
+    },
+    {
+     "key": "gc_latex",
+     "ko": "라텍스 캣수트",
+     "en": "cut as a glossy latex catsuit unzipped to the sternum"
+    },
+    {
+     "key": "gc_bunny",
+     "ko": "바니 레오타드",
+     "en": "cut as a strapless bunny-style leotard with sheer tights, wrist cuffs and a collar in the costume's colours"
+    },
+    {
+     "key": "gc_faithful",
+     "ko": "원작 그대로",
+     "en": "cut as the costume as designed — a faithful replica, nothing shortened or opened",
+     "covered": true
+    },
+    {
+     "key": "gc_street",
+     "ko": "일상 버전 (성인)",
+     "en": "cut as a daring street version in the costume's colours — a tiny cropped top or bralette under an open short jacket with micro shorts or a micro mini skirt, the character's emblem or signature accessory kept",
+     "covered": true
+    },
+    {
+     "key": "gc_winter",
+     "ko": "겨울 버전 (성인)",
+     "en": "cut as a daring winter version — an open short coat over a cropped knit or bralette, a micro mini skirt and thigh-high boots, scarf and gloves in the costume's colours, the signature accessory kept",
+     "covered": true
+    },
+    {
+     "key": "gc_festival",
+     "ko": "축제 유카타 버전 (성인)",
+     "en": "cut as a daring festival version — a short off-shoulder yukata in the costume's colours and motifs, the hem high on the thigh, the obi tied at the waist, the signature accessory kept",
+     "covered": true
+    },
+    {
+     "key": "gc_formal",
+     "ko": "예복 버전 (성인)",
+     "en": "cut as a daring formal version — a backless gown in the costume's colours with a plunging neckline and a thigh-high slit, its signature trim and emblem kept",
+     "covered": true
+    },
+    {
+     "key": "gc_sporty",
+     "ko": "트레이닝 버전 (성인)",
+     "en": "cut as a daring sporty version — a sports bra and tiny running shorts in the costume's colours, an open track jacket slipping off the shoulders, the emblem kept",
+     "covered": true
+    },
+    {
+     "key": "gc_swim",
+     "ko": "수영복 버전 (성인)",
+     "en": "cut as a daring swimsuit version — a string bikini or a high-cut one-piece in the costume's colours with its signature motif (trim, cape-like wrap or emblem) kept",
+     "covered": true
+    },
+    {
+     "key": "gcm_faithful",
+     "ko": "원작 그대로 (수위 낮춤)",
+     "en": "cut as the costume as designed — a faithful replica, nothing shortened or opened",
+     "covered": true,
+     "modest": true
+    },
+    {
+     "key": "gcm_street",
+     "ko": "일상 버전 (수위 낮춤)",
+     "en": "cut as an everyday street version in the costume's colours — a short jacket or top with trousers, shorts or a skirt; it may show the legs (shorts or a skirt above the knee) or a little midriff (a cropped top), only one of the two, the character's emblem or signature accessory kept",
+     "covered": true,
+     "modest": true
+    },
+    {
+     "key": "gcm_winter",
+     "ko": "겨울 버전 (수위 낮춤)",
+     "en": "cut as a winter version — a short coat over a knit, scarf and gloves in the costume's colours, with a skirt above the knee and boots or with trousers, the signature accessory or emblem kept",
+     "covered": true,
+     "modest": true
+    },
+    {
+     "key": "gcm_festival",
+     "ko": "축제 유카타 버전 (수위 낮춤)",
+     "en": "cut as a summer-festival version — a yukata in the costume's colours and motifs, the obi tied at the waist, its hem may be cut short to show the legs, the signature accessory kept",
+     "covered": true,
+     "modest": true
+    },
+    {
+     "key": "gcm_formal",
+     "ko": "예복 버전 (수위 낮춤)",
+     "en": "cut as a formal version — a long-sleeved, high-necked gown in the costume's colours with its signature trim and emblem, a slit or a hem above the knee may show the legs",
+     "covered": true,
+     "modest": true
+    },
+    {
+     "key": "gcm_sporty",
+     "ko": "트레이닝 버전 (수위 낮춤)",
+     "en": "cut as a sporty version — a zip-up track jacket in the costume's colours with track trousers or running shorts, or a short sports top showing a little midriff with full-length trousers — only one of legs or midriff shown, the emblem kept",
+     "covered": true,
+     "modest": true
+    },
+    {
+     "key": "gcm_swim",
+     "ko": "수영복 버전 (수위 낮춤)",
+     "en": "cut as a swimsuit version — an ordinary one-piece swimsuit, or a bikini worn with a sarong or board shorts, in the costume's colours with its signature motif (trim, cape-like wrap or emblem) kept; not micro, not high-cut",
+     "covered": true,
+     "modest": true
     }
    ]
   }
@@ -18558,8 +18679,13 @@
   ],
   "swim_cuts": [
    "bikini",
-   "one_piece"
+   "one_piece",
+   "micro_bikini",
+   "swim"
   ],
-  "note": "게임 코스프레 컷의 장소(2026-11-15) — 코스프레 행사 · 거실 · 침실 · 화보 스튜디오 · 별빛 무대 · 오락실(버전2 표 extra_places 에 더함), 비키니 · 원피스 수영복 재단이면 물가(swim_places)도. 계획기(tools/casual-plan.cjs)가 이 목록 안에서만 짠다 — 다른 컷엔 이 계열을 고르지 않는다. 재단(옷)은 data/game-cosplay.json cuts 와 같은 차례(열쇠 gc_<재단>)"
+  "note": "게임 코스프레 컷의 장소(2026-11-15) — 코스프레 행사 · 거실 · 침실 · 화보 스튜디오 · 별빛 무대 · 오락실(버전2 표 extra_places 에 더함), 비키니 · 원피스 수영복 재단이면 물가(swim_places)도. 계획기(tools/casual-plan.cjs)가 이 목록 안에서만 짠다 — 다른 컷엔 이 계열을 고르지 않는다. 재단(옷)은 data/game-cosplay.json cuts 와 같은 차례(열쇠 gc_<재단>) · 2026-12-01 재단 스물넷(노출 열일곱 + 덮는 일곱 — data/game-cosplay.json cuts, 옷 gc_<재단>). 덮는 재단은 옷이 둘 — 성인 캐릭터 gc_<재단>(en_adult 가 있으면 그 글 — 사용자 「성인케릭터는 덮는재단 의상쪽의 수위를 기존 성인케릭 재단정도로」), 수위 낮춤(modest) 캐릭터 gcm_<재단>(en 그대로 · 도발 자세 없이). 마이크로 비키니 · 수영복 버전도 수영복 재단(swim_cuts), 수영복 버전은 물가에서만(swim_only)",
+  "swim_only": [
+   "swim"
+  ]
  }
 }

@@ -298,7 +298,9 @@ function W0(k) { return ctx0.window.W(k); }
       if (!(await pg.locator('#panel .opt[data-pick="home_living"]').count()) && mob) await pg.click('#panel [data-gtab=""]');
       await pg.click('#panel .opt[data-pick="home_living"]');
       await pg.click('[data-open="ofam"]'); await pg.click('#panel .opt[data-pick="game_cosplay"]'); assert.equal(await openOf(pg), 'item', '코스프레 계열 다음 옷(재단)');
-      assert.equal(await pg.locator('#panel .opt[data-pick^="gc_"]').count(), 11, '재단 열하나');
+      { const cuts = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game-cosplay.json'), 'utf8')).cuts;   /* 재단 스물넷(2026-12-01) + 수위 낮춤 덮는 재단 gcm_ 일곱 */
+        assert.equal(await pg.locator('#panel .opt[data-pick^="gc_"]').count(), cuts.length, '재단 — 목록의 수');
+        assert.equal(await pg.locator('#panel .opt[data-pick^="gcm_"]').count(), cuts.filter(c => c.modest_ok).length, '수위 낮춤 덮는 재단'); }
       await pg.click('#panel .opt[data-pick="gc_bikini"]'); assert.equal(await openOf(pg), 'cosplay', '옷 다음 게임');
       assert.equal(await pg.locator('#panel .opt[data-pick]').count(), JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game-cosplay.json'), 'utf8')).games.length + 1, '목록의 게임 + 안 고름');   /* 게임 수는 목록에서(2026-11-17 — 열아홉 → 스물넷, 박아 둔 20 이 깨졌다) */
       await pg.click('#panel .opt[data-pick="legend_of_zelda"]'); assert.equal(await openOf(pg), 'hair', '게임 다음은 머리 — 옷 색 · 데니어 · 상황 칸이 없다');

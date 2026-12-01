@@ -10,7 +10,7 @@
      계획 파일(card · world · style · cuts[].n · required 「swimwear · nation · cosplay:… · situ:… · free:…」)이 있으면 그 표시를 먼저 본다 —
      노출 갈래는 계획이 적은 갈래의 컷, 셋째는 계획에 cosplay: 가 있으면 코스프레(상황 컷은 필수 아님), 없고 situ: 가 있으면 상황 노출.
      캐릭터만의 컷(90번)은 required "own". 갈래 자유 · 옷 자유 컷은 required 없이 free 칸에.
-   한글: 우리 표의 값(필수 갈래 · 옷 계열 · 옷 · shade · 게임 · 재단 · 세계 · 상황)은 표의 ko, 캐릭터는 data/game-cosplay.json 의 characters[].ko → 주인공 하나 게임 character_ko → null.
+   한글: 우리 표의 값(필수 갈래 · 옷 계열 · 옷 · shade · 게임 · 재단 · 세계 · 상황)은 표의 ko, 캐릭터는 data/game-cosplay.json 의 characters[].ko → 주인공 하나 게임 character_ko → null(애니 · 만화 출처 — 2026-12-01 — 는 data/anime-cosplay.json 의 characters[].ko, 줄 cosplay.source).
    GPT 가 지은 것(자유 설계 Outfit 줄 · 옛 pick 으로 GPT 가 고른 캐릭터 이름)은 기록의 영어 그대로.
    장면 풀이 s(2026-11-25, 줄 끝 — 장소 · 하는 일 · 구도 + 더 보기 칸, 빈 칸은 뺀다)는 tools/casual-detail.cjs(네 공방 같은 파일)가 짓는다.
 
@@ -27,6 +27,7 @@ for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js',
 const T = ctx.window.AtelierSpec, CT = ctx.window.AtelierCasualTree, C2 = ctx.window.AtelierCasualTreeV2, P = ctx.window.AtelierPrompt;
 const tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json')), T2 = C2.make(tree2, tree);
 const GC0 = JSON.parse(read('data/game-cosplay.json'));
+const AC0 = JSON.parse(read('data/anime-cosplay.json'));   /* 애니 · 만화 코스프레(2026-12-01) — 장면 scene.cosplay.source 'anime', 열쇠는 게임 목록과 안 겹친다 */
 const DETAIL = require('./casual-detail.cjs')(ROOT);   /* 장면 풀이 s(2026-11-25 — 크게 보기 둘째 줄 · 더 보기) */
 const OWN_N = (fs.existsSync(path.join(ROOT, 'data', 'casual-own.json')) ? JSON.parse(read('data/casual-own.json')).number : 0) || 90;
 const ATELIER = 'sam', OUT = 'data/casual-index.json';
@@ -66,9 +67,10 @@ function characterKo(gc, game, name) {
   const rk = (((gc || {}).retired_ko || {})[game] || {}), rn = Object.keys(rk).find(n => normName(n) === normName(name));   /* 명단에서 뺀 캐릭터(2026-11-17) */
   return rn ? rk[rn] : null;
 }
-const REQ_KO = { nation: () => (CT.era(tree, 'nation') || {}).ko || '세계 안', cosplay: () => '게임 코스프레', own: () => '캐릭터만의 컷' };
+const REQ_KO = { nation: () => (CT.era(tree, 'nation') || {}).ko || '세계 안', cosplay: s => ((s || {}).cosplay || {}).source === 'anime' ? '애니 · 만화 코스프레' : '게임 코스프레', own: () => '캐릭터만의 컷' };
 function requiredKo(req, scene) {
   if (!req) return null;
+  if (req === 'cosplay') return REQ_KO.cosplay(scene);
   if (EXPOSE.includes(req)) return `노출 갈래(${famKo(req) || req})`;
   if (req === 'situ') return `상황 노출(${situKo(scene.situ)})`;
   return REQ_KO[req] ? REQ_KO[req]() : req;
@@ -102,16 +104,19 @@ function freeOf(r) {
 }
 
 /* ── 게임 코스프레 — generation.cosplay(그린 것) > scene.cosplay. by: 장면에 캐릭터가 차 있으면 planner, 비고 generation 에만 있으면 gpt(옛 1회차 pick) ── */
-function cosplayOf(r, gc = GC0) {
+/* 2026-12-01 — 애니 · 만화 출처(source 'anime' · 또는 그 열쇠가 애니 목록에만)면 작품 목록에서 한글. 줄 끝 source('game' | 'anime') */
+function cosplayOf(r, gc = GC0, ac = AC0) {
   const s = r.scene || {}, sc = s.cosplay, gn = (r.generation || {}).cosplay;
   if (s.ofam !== COS_FAM && !sc && !gn) return null;
   const filled = x => x && String(x.character || '').trim();
   const game = (gn && gn.game) || (sc && sc.game) || '';
   const character = filled(gn) ? String(gn.character).trim() : filled(sc) ? String(sc.character).trim() : '';
-  const cut = (gn && gn.cut) || (sc && sc.cut) || String(s.item || '').replace(/^gc_/, '');
-  const gm = (gc.games || []).find(g => g.key === game) || {};
-  return { game, gameKo: gm.ko || null, character: character || null, characterKo: character ? characterKo(gc, game, character) : null,
-    cut: cut || null, cutKo: (by(gc.cuts, cut) || {}).ko || null, by: filled(sc) ? 'planner' : 'gpt', round: Number((sc && sc.round) || 1) };
+  const cut = (gn && gn.cut) || (sc && sc.cut) || String(s.item || '').replace(/^gcm?_/, '');
+  const srcTag = (gn && gn.source) || (sc && sc.source) || '', inG = (gc.games || []).some(g => g.key === game), inA = ((ac || {}).games || []).some(g => g.key === game);
+  const source = srcTag === 'anime' || (!srcTag && !inG && inA) ? 'anime' : 'game', L = source === 'anime' && ac ? ac : gc;
+  const gm = (L.games || []).find(g => g.key === game) || {};
+  return { game, gameKo: gm.ko || null, character: character || null, characterKo: character ? characterKo(L, game, character) : null,
+    cut: cut || null, cutKo: (by(L.cuts, cut) || {}).ko || null, by: filled(sc) ? 'planner' : 'gpt', round: Number((sc && sc.round) || 1), source };
 }
 
 /* ── 계획 파일 — records/<장수>/ 의 -ui.json 아닌 JSON 가운데 card · world · cuts[] 가 있는 것. 곁가지(원본 · 씨앗 · 다시 짠 · 고친 …)는 뒤로 ── */
@@ -181,7 +186,7 @@ function scan(repos) {
 }
 
 /* ── 색인 짓기 ── */
-function build(repos, { gc = GC0, built = new Date().toISOString() } = {}) {
+function build(repos, { gc = GC0, ac = AC0, built = new Date().toISOString() } = {}) {
   const { recs, plans } = scan(repos);
   const groups = new Map();
   for (const x of recs) { const k = [x.card, x.world, x.style].join('|'); (groups.get(k) || groups.set(k, []).get(k)).push(x); }
@@ -206,7 +211,7 @@ function build(repos, { gc = GC0, built = new Date().toISOString() } = {}) {
     for (const x of list) {
       const s = x.r.scene || {}, own = x.n === OWN_N || !!s.own;
       const required = own ? 'own' : req.get(x.n) || null;
-      const free = own ? null : freeOf(x.r), cos = s.ofam === COS_FAM ? cosplayOf(x.r, gc) : null;
+      const free = own ? null : freeOf(x.r), cos = s.ofam === COS_FAM ? cosplayOf(x.r, gc, ac) : null;
       const family = own ? null : free ? (s.ofreeFamily || null) : (s.ofam || null);
       const item = own || free ? null : (s.item || null);
       const shade = own || free || cos ? null : (s.shade || null);

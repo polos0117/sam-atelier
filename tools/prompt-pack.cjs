@@ -29,7 +29,7 @@ const T = ctx.window.AtelierSpec, C2 = ctx.window.AtelierCasualTreeV2, P = ctx.w
 /* SAM_DESIGN_FILE — 검사용 설계표 사본(2026-11-30 — 모두 2안이 생겨 「2안 없는 장수」 길을 사본으로 본다, tests/prompt-gpt.cjs) */
 const D = JSON.parse(process.env.SAM_DESIGN_FILE ? fs.readFileSync(process.env.SAM_DESIGN_FILE, 'utf8') : read('data/sam-design.json')), S = JSON.parse(read('data/style.json'));
 const tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json'));
-const GC = JSON.parse(read('data/game-cosplay.json')); ctx.window.AtelierGameCosplay = GC;   /* 게임 코스프레 목록(2026-11-15) */
+const GC = JSON.parse(read('data/game-cosplay.json')); ctx.window.AtelierGameCosplay = GC; ctx.window.AtelierAnimeCosplay = JSON.parse(read('data/anime-cosplay.json'));   /* 애니 · 만화 코스프레(2026-12-01) — 조립부가 출처로 고른다 */   /* 게임 코스프레 목록(2026-11-15) */
 const PLAN = require('./casual-plan.cjs'), STYLE = S['default'];
 const GPT = require('../lib/prompt-gpt.js');   /* GPT 세션용 구조형(docs/IMAGE_AUTOMATION.md 4절) */
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
@@ -194,9 +194,9 @@ function build(dir) {
   fs.writeFileSync(path.join(dir, 'outfit-catalog.md'), outfitCatalog(tree));
   /* 게임 코스프레 컷(2026-11-15) — 자리마다 게임 · 캐릭터(2026-11-16 부터 계획기가 정한다 — 옛 계획의 1회차만 고르기) · 재단 · 기록할 generation.cosplay · 2회차로 넘길 때의 줄(옛 pick 칸만) */
   const cosRows = out.filter(o => o.s.kind === 'casual' && P.isCosplay(o.s.cut)).map(({ s }) => {
-    const cs = s.cut.cosplay || {}, gm = GC.games.find(g => g.key === cs.game) || {}, cut = P.cosplayCut(s.cut), cu = GC.cuts.find(c => c.key === cut) || {}, pick = P.cosplayNeedsFill(s.cut, GC);
+    const cs = s.cut.cosplay || {}, L = P.cosplayList(s.cut, GC), gm = L.games.find(g => g.key === cs.game) || {}, cut = P.cosplayCut(s.cut), cu = L.cuts.find(c => c.key === cut) || {}, pick = P.cosplayNeedsFill(s.cut, GC), rc = P.cosplayRecord(s.cut, GC) || {};   /* 애니 · 만화 목록도(2026-12-01) */
     const again = pick && P.cosplayAgainScene(s.cut) ? s.slot + '-again-prompt.txt' : '';
-    return `| ${s.slot} | ${gm.ko || cs.game} | ${pick ? '옛 1회차 — 고르기(이미 쓴: ' + ((cs.used || []).join(', ') || '없음') + ')' : (cs.character || gm.character) + (cs.round === 2 ? ' · 2회차' : gm.many ? ' · 1회차(정해 둠)' : '')} | ${cu.ko || cut} | \`{"game": "${gm.key}", "character": "${pick ? '<그린 캐릭터 이름>' : cs.character || gm.character}", "cut": "${cut}"}\` | ${pick ? (again ? '`' + again + '` — ' + s.cut.cosplay.again.character + ' · ' + ((GC.cuts.find(c => c.key === s.cut.cosplay.again.cut) || {}).ko || s.cut.cosplay.again.cut) + '(2회차)' : '— (쓴 캐릭터가 없다 — 늘 고를 수 있다)') : '—'} |`;
+    return `| ${s.slot} | ${rc.source === 'anime' ? '(애니 · 만화) ' : ''}${gm.ko || cs.game} | ${pick ? '옛 1회차 — 고르기(이미 쓴: ' + ((cs.used || []).join(', ') || '없음') + ')' : (cs.character || gm.character) + (cs.round === 2 ? ' · 2회차' : gm.many ? ' · 1회차(정해 둠)' : '')} | ${cu.ko || cut} | \`{"game": "${gm.key}", "character": "${pick ? '<그린 캐릭터 이름>' : cs.character || gm.character}", "cut": "${cut}", "source": "${rc.source || 'game'}"}\` | ${pick ? (again ? '`' + again + '` — ' + s.cut.cosplay.again.character + ' · ' + ((GC.cuts.find(c => c.key === s.cut.cosplay.again.cut) || {}).ko || s.cut.cosplay.again.cut) + '(2회차)' : '— (쓴 캐릭터가 없다 — 늘 고를 수 있다)') : '—'} |`;
   });
   const rows = out.map(({ s, rec, gpt }, i) => `| ${i + 1} | ${s.slot} | ${s.kind === 'world' ? '세계 그림(첨부 없이)' : '일상(버전2)'} | ${s.attach.join(' + ') || '없음'} | ${sizeOf(s, rec)} | ${rec.file} | ${rec.record} | ${sha(rec.prompt).slice(0, 12)} | ${sha(gpt).slice(0, 12)} |`);
   fs.writeFileSync(path.join(dir, 'INDEX.md'), `# ${card.key}(${card.c.ko}) — 지시문 묶음\n\n만든 때 ${new Date().toISOString()} · 화풍 ${STYLE} · 사는 세계 ${card.worlds.join(' · ')} · 계획 ${plans.map(p => p.world).join(' · ') || '없음(일상 자리 없음)'}\n\n` +
