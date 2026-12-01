@@ -23830,6 +23830,10 @@
      "metal": "blackened_steel",
      "accent": "ash_grey",
      "why": "동오 계열 주사 붉은색 · 흑강 장식 · 역할의 기본 → 잿빛"
+    },
+    "pick": {
+     "samguk": 2,
+     "fantasy": 2
     }
    },
    "worlds": {
