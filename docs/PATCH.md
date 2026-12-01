@@ -1,5 +1,10 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-01 · claude · 반실사 얼굴 낱말 — 둥근 얼굴 · 나이 줄 · 홍조
+- 사용자 「부산 스팀펑크 이거 몇 안이야? 얼굴 왜 이래?」(새 판 1안이 볼 통통한 앳된 얼굴) → 「응 고쳐서 다시 그려줘」 → 다시 그린 그림을 보고 「이정도로 해줘」
+- lib/prompt-sam.js — core 블록 뒤 이 공방에서만: 둥근 얼굴형 「round, soft face with full cheeks and a small rounded chin」 → 「softly rounded adult face with gentle cheekbones and a defined chin」, 나이 early_20s 「about twenty — a youthful face」 → 「early twenties — an adult face」(낱말 수 같음), 둥근 얼굴 + 볼 홍조(mark blush)면 홍조를 뺀다. 원소 · 포켓몬 · core 는 그대로
+- prompt.html — ?v=face2 (화면이 읽는 조립기)
+
 ## 2026-12-01 · claude · 아기 얼굴형 빼기
 - 사용자 「아기얼굴형은 도시랑 삼국지에선 빼자. 화풍이 반실사쪽인데 너무 이상하게 나온다.」 — 얼굴형 baby_face(core v9 VOCAB_EN)는 어휘엔 남기고 이 공방 설계 · 주문에서만 뺀다.
 - tools/sam-design.py — PER_WORLD 얼굴형 · REFINE 에서 baby_face 를 빼고 NO_FACE · check(1안 · 2안 모든 세계에서 막는다), 새 명령 nobaby(baby_face 자리마다 다시 고르기 — 같은 세계의 다른 안 · 세계끼리 같은 사람 규칙 · 덜 쓴 값 · 부드러운 꼴 무게 SOFT_FACE_W, 1안은 얼굴형 한 칸만 · 2안 광대는 alt 규칙), lids_stack(눈을 작게 하는 값 수) — alt 도 둘 이상 겹친 얼굴엔 heavy_lids 를 안 얹는다
