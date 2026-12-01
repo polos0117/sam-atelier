@@ -845,7 +845,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "almond_wide",
         "eye_size": "medium",
         "eye_tilt": "up"
@@ -1027,10 +1027,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "cat",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "high"
        },
        "sil": "aero_racer",
        "outfit_detail": [
@@ -1175,10 +1176,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "archer",
        "outfit_detail": [
@@ -1799,7 +1801,7 @@
         "bangs": "choppy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "phoenix",
         "eye_size": "small",
         "eye_tilt": "up"
@@ -2173,10 +2175,11 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "celestial_shawl",
        "outfit_detail": [
@@ -2625,7 +2628,7 @@
         "hair_length": "waist"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -2814,7 +2817,7 @@
         "bangs": "straight"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "hooded",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -3024,7 +3027,7 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "large",
         "eye_tilt": "up"
@@ -3197,7 +3200,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "cat",
         "eye_size": "small",
         "eye_tilt": "up"
@@ -3383,10 +3386,11 @@
         "bangs": "baby"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "lean"
        },
        "sil": "half_armor",
        "outfit_detail": [
@@ -3568,7 +3572,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "cat",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -3751,10 +3755,11 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "deep_set",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "full"
        },
        "sil": "cape_general",
        "outfit_detail": [
@@ -3930,10 +3935,11 @@
         "bangs": "curtain"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "hooded",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "iron_scale_coat",
        "outfit_detail": [
@@ -4300,7 +4306,7 @@
       "lips": "cat_mouth",
       "mark": "red_lip",
       "eye_spacing": "close",
-      "eye_detail": "heavy_lids"
+      "eye_detail": null
      },
      "silhouette": {
       "body": "wasp_waist",
@@ -4314,11 +4320,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "small",
         "eye_tilt": "up",
-        "cheeks": null
+        "cheeks": "high"
        },
        "sil": "light_dancer",
        "outfit_detail": [
@@ -4672,7 +4678,7 @@
        "parting": "center"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "heart",
        "eyes": "phoenix",
        "eye_tilt": "up"
       }
@@ -4914,10 +4920,11 @@
         "hair_length": "shoulder"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "lean"
        },
        "sil": "naval_commander",
        "outfit_detail": [
@@ -5097,7 +5104,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "droopy_soft",
         "eye_size": "small",
         "eye_tilt": "down"
@@ -5286,7 +5293,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "narrow_upturned",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -5477,10 +5484,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "v_line",
         "eyes": "fox",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "lean"
        },
        "sil": "archer",
        "outfit_detail": [
@@ -5657,7 +5665,7 @@
       "lips": "soft_medium",
       "mark": "freckles",
       "eye_spacing": null,
-      "eye_detail": "heavy_lids"
+      "eye_detail": null
      },
      "silhouette": {
       "body": "voluptuous",
@@ -5711,7 +5719,7 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "large",
         "eye_tilt": "down",
@@ -5871,7 +5879,7 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -6055,7 +6063,7 @@
         "bangs": "baby"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "down"
@@ -6214,7 +6222,7 @@
        "bangs": "baby"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "oval",
        "eyes": "peach_blossom"
       }
      }
@@ -6247,10 +6255,11 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "celestial_shawl",
        "outfit_detail": [
@@ -6443,10 +6452,11 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "high"
        },
        "sil": "celestial_shawl",
        "outfit_detail": [
@@ -6612,8 +6622,7 @@
       "brows": "angled_sharp",
       "nose": "broad_soft",
       "lips": "cat_mouth",
-      "mark": "sun_kissed",
-      "eye_detail": "heavy_lids"
+      "mark": "sun_kissed"
      },
      "silhouette": {
       "body": "curvy",
@@ -6646,10 +6655,11 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "deep_set",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "lean"
        },
        "sil": "dragon_scale",
        "outfit_detail": [
@@ -6811,10 +6821,11 @@
         "hair_length": "waist"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "iron_scale_coat",
        "outfit_detail": [
@@ -7016,7 +7027,7 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "inverted_triangle",
         "eyes": "round_large",
         "eye_size": "large",
         "eye_tilt": "down",
@@ -7233,7 +7244,7 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "down"
@@ -7430,8 +7441,7 @@
       "brows": "soft_round",
       "nose": "small_button",
       "lips": "full_wide",
-      "mark": "smoky",
-      "eye_detail": "heavy_lids"
+      "mark": "smoky"
      },
      "silhouette": {
       "body": "hourglass",
@@ -7634,10 +7644,11 @@
         "bangs": "curtain"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "doe",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "full"
        },
        "sil": "veil_dancer",
        "outfit_detail": [
@@ -7817,7 +7828,7 @@
         "hair_length": "chin"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "almond_wide",
         "eye_size": "large",
         "eye_tilt": "down"
@@ -7999,10 +8010,11 @@
         "bangs": "straight"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "round_large",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "veil_dancer",
        "outfit_detail": [
@@ -8184,10 +8196,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "medium",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "crane_mantle",
        "outfit_detail": [
@@ -8577,10 +8590,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "cat",
         "eye_size": "medium",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "high"
        },
        "sil": "rune_cloak",
        "outfit_detail": [
@@ -8977,7 +8991,7 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "droopy_soft",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -9140,7 +9154,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "almond_wide",
         "eye_size": "large",
         "eye_tilt": "down"
@@ -9323,7 +9337,7 @@
         "hair_length": "chin"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "phoenix",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -9508,10 +9522,11 @@
         "hair_length": "shoulder"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "crane_mantle",
        "outfit_detail": [
@@ -9890,10 +9905,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "droopy_soft",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "noble_coat",
        "outfit_detail": [
@@ -10239,10 +10255,11 @@
         "hair_length": "waist"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "ruqun_ribbon",
        "outfit_detail": [
@@ -10424,10 +10441,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "doe",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "half_armor",
        "outfit_detail": [
@@ -10605,10 +10623,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "lean"
        },
        "sil": "iron_scale_coat",
        "outfit_detail": [
@@ -10797,7 +10816,7 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
         "eye_tilt": "down"
@@ -11176,8 +11195,7 @@
       "nose": "small_button",
       "lips": "plush_pout",
       "mark": "mole_eye",
-      "eye_spacing": "wide",
-      "eye_detail": "heavy_lids"
+      "eye_spacing": "wide"
      },
      "silhouette": {
       "body": "tall_curvy",
@@ -11226,7 +11244,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "deep_set",
         "eye_size": "small",
         "eye_tilt": "up"
@@ -11373,7 +11391,7 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "almond_wide",
         "eye_size": "large",
         "eye_tilt": "down"
@@ -11571,7 +11589,7 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "doe",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -11757,10 +11775,11 @@
         "hair_length": "mid_back"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "layered_skirt",
        "outfit_detail": [
@@ -12121,10 +12140,11 @@
         "bangs": "choppy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "medium",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "naval_commander",
        "outfit_detail": [
@@ -12295,8 +12315,7 @@
       "nose": "pointed_tip",
       "lips": "downturned",
       "mark": "sun_kissed",
-      "eye_spacing": null,
-      "eye_detail": "heavy_lids"
+      "eye_spacing": null
      },
      "silhouette": {
       "body": "wasp_waist",
@@ -12310,7 +12329,7 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "small",
         "eye_tilt": "up",
@@ -12517,7 +12536,7 @@
         "bangs": "straight"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "doe",
         "eye_size": "large",
         "eye_tilt": "down"
@@ -12708,7 +12727,7 @@
         "bangs": "baby"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "down"
@@ -12848,7 +12867,7 @@
        "parting": "center"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "heart",
        "eyes": "doe"
       }
      },
@@ -12925,7 +12944,7 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "almond_wide",
         "eye_size": "medium",
         "eye_tilt": "up",
@@ -13336,7 +13355,7 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "doe",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -13530,7 +13549,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "cat",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -13737,10 +13756,11 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "round_large",
         "eye_size": "medium",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "full"
        },
        "sil": "cape_general",
        "outfit_detail": [
@@ -13922,7 +13942,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -14291,10 +14311,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "round_large",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "lean"
        },
        "sil": "half_armor",
        "outfit_detail": [
@@ -14475,7 +14496,7 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -14662,10 +14683,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "ruqun_ribbon",
        "outfit_detail": [
@@ -14855,10 +14877,11 @@
         "bangs": "curtain"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "medium",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "quju_spiral",
        "outfit_detail": [
@@ -15036,7 +15059,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "cat",
         "eye_size": "small",
         "eye_tilt": "up"
@@ -15239,10 +15262,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "almond_wide",
         "eye_size": "medium",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "lean"
        },
        "sil": "priestess",
        "outfit_detail": [
@@ -15594,10 +15618,11 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "hooded",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "quju_spiral",
        "outfit_detail": [
@@ -15783,7 +15808,7 @@
         "hair_length": "shoulder"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "medium",
         "eye_tilt": "down"
@@ -16154,10 +16179,11 @@
         "bangs": "choppy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "full"
        },
        "sil": "ruqun_ribbon",
        "outfit_detail": [
@@ -16335,7 +16361,7 @@
         "bangs": "baby"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "doe",
         "eye_size": "large",
         "eye_tilt": "down"
@@ -16526,7 +16552,7 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "round_large",
         "eye_size": "large",
         "eye_tilt": "level",
@@ -16701,7 +16727,7 @@
        "hair_length": "shoulder"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "heart",
        "eyes": "sleepy"
       }
      },
@@ -16731,7 +16757,7 @@
       "lips": "heart_full",
       "mark": "gloss",
       "eye_spacing": null,
-      "eye_detail": "heavy_lids"
+      "eye_detail": null
      },
      "silhouette": {
       "body": "muscular_curvy",
@@ -16958,7 +16984,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "medium",
         "eye_tilt": "level"
@@ -17147,10 +17173,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "doe",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "lean"
        },
        "sil": "ruqun_ribbon",
        "outfit_detail": [
@@ -17353,10 +17380,11 @@
         "bangs": "baby"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "peach_blossom",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "quju_spiral",
        "outfit_detail": [
@@ -17736,10 +17764,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "veil_dancer",
        "outfit_detail": [
@@ -18116,10 +18145,11 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "full"
        },
        "sil": "ruqun_ribbon",
        "outfit_detail": [
@@ -18489,10 +18519,11 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "quju_spiral",
        "outfit_detail": [
@@ -18685,10 +18716,11 @@
         "bangs": "baby"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "droopy_soft",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "lean"
        },
        "sil": "celestial_shawl",
        "outfit_detail": [
@@ -18906,10 +18938,11 @@
         "hair_length": "waist"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "narrow_upturned",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "hover_rings",
        "outfit_detail": [
@@ -19072,7 +19105,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -19274,10 +19307,11 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "full"
        },
        "sil": "naval_commander",
        "outfit_detail": [
@@ -19642,8 +19676,7 @@
       "brows": "low_heavy",
       "nose": "upturned",
       "lips": "downturned",
-      "mark": "sun_kissed",
-      "eye_detail": "heavy_lids"
+      "mark": "sun_kissed"
      },
      "silhouette": {
       "body": "wasp_waist",
@@ -20033,10 +20066,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "medium",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "veil_dancer",
        "outfit_detail": [
@@ -20200,8 +20234,7 @@
       "nose": "broad_soft",
       "lips": "downturned",
       "mark": "red_lip",
-      "eye_spacing": "wide",
-      "eye_detail": "heavy_lids"
+      "eye_spacing": "wide"
      },
      "silhouette": {
       "body": "hourglass",
@@ -20214,7 +20247,7 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -20424,7 +20457,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "droopy_soft",
         "eye_size": "medium",
         "eye_tilt": "down",
@@ -20627,11 +20660,11 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "phoenix",
         "eye_size": "small",
         "eye_tilt": "level",
-        "cheeks": null
+        "cheeks": "full"
        },
        "sil": "noble_coat",
        "outfit_detail": [
@@ -20806,10 +20839,11 @@
         "bangs": "curtain"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "narrow_upturned",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "lean"
        },
        "sil": "light_dancer",
        "outfit_detail": [
@@ -20998,7 +21032,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "fox",
         "eye_size": "medium",
         "eye_tilt": "level"
@@ -21192,11 +21226,11 @@
         "hair_length": "waist"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "round_large",
         "eye_size": "large",
         "eye_tilt": "down",
-        "cheeks": null
+        "cheeks": "lean"
        },
        "sil": "cape_general",
        "outfit_detail": [
@@ -21403,7 +21437,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "fox",
         "eye_size": "small",
         "eye_tilt": "up"
@@ -21598,7 +21632,7 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "hooded",
         "eye_size": "small",
         "eye_tilt": "level",
@@ -21788,8 +21822,7 @@
       "nose": "pointed_tip",
       "lips": "cat_mouth",
       "mark": "blush",
-      "eye_spacing": "close",
-      "eye_detail": "heavy_lids"
+      "eye_spacing": "close"
      },
      "silhouette": {
       "body": "hourglass",
@@ -21803,7 +21836,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "droopy_soft",
         "eye_size": "small",
         "eye_tilt": "down"
@@ -21990,10 +22023,11 @@
         "bangs": "curtain"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "round_large",
         "eye_size": "medium",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "crane_mantle",
        "outfit_detail": [
@@ -22210,7 +22244,7 @@
         "bangs": "curtain"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "diamond",
         "eyes": "deep_set",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -22608,10 +22642,11 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "peach_blossom",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "phoenix_crown",
        "outfit_detail": [
@@ -22984,10 +23019,11 @@
         "hair_length": "shoulder"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "veil_dancer",
        "outfit_detail": [
@@ -23168,10 +23204,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "fox",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "back_banners",
        "outfit_detail": [
@@ -23518,8 +23555,7 @@
       "brows": "soft_round",
       "nose": "upturned",
       "lips": "soft_medium",
-      "mark": "bare",
-      "eye_detail": "heavy_lids"
+      "mark": "bare"
      },
      "silhouette": {
       "body": "willowy_curvy",
@@ -23568,10 +23604,11 @@
         "bangs": "baby"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "droopy_soft",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "hover_rings",
        "outfit_detail": [
@@ -23934,7 +23971,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "deep_set",
         "eye_size": "medium",
         "eye_tilt": "down"
@@ -24294,10 +24331,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "iron_scale_coat",
        "outfit_detail": [
@@ -24476,7 +24514,7 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "cat",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -24662,7 +24700,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
         "eye_tilt": "down"
@@ -24845,7 +24883,7 @@
         "bangs": "straight"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "down"
@@ -25225,11 +25263,11 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "medium",
         "eye_tilt": "down",
-        "cheeks": null
+        "cheeks": "high"
        },
        "sil": "iron_scale_coat",
        "outfit_detail": [
@@ -25439,11 +25477,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "almond_wide",
         "eye_size": "large",
         "eye_tilt": "down",
-        "cheeks": null
+        "cheeks": "high"
        },
        "sil": "fur_mantle",
        "outfit_detail": [
@@ -25681,10 +25719,11 @@
         "bangs": "choppy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "peach_blossom",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "light_agile",
        "outfit_detail": [
@@ -25850,10 +25889,11 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "medium",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "paladin_cape",
        "outfit_detail": [
@@ -26018,10 +26058,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "phoenix",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "lean"
        },
        "sil": "heavy_general",
        "outfit_detail": [
@@ -26217,7 +26258,7 @@
         "bangs": "straight"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "narrow_upturned",
         "eye_size": "small",
         "eye_tilt": "up"
@@ -26570,10 +26611,11 @@
         "bangs": "curtain"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "medium",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "celestial_shawl",
        "outfit_detail": [
@@ -26755,10 +26797,11 @@
         "bangs": "straight"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "medium",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "scholar_robe",
        "outfit_detail": [
@@ -26943,7 +26986,7 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "hooded",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -27124,10 +27167,11 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "court_regalia",
        "outfit_detail": [
@@ -27312,10 +27356,11 @@
         "bangs": "curtain"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "water_sleeves",
        "outfit_detail": [
@@ -27496,7 +27541,7 @@
         "bangs": "baby"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "doe",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -27691,7 +27736,7 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -27887,10 +27932,11 @@
         "bangs": "curtain"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "full"
        },
        "sil": "veil_dancer",
        "outfit_detail": [
@@ -28252,10 +28298,11 @@
         "hair_length": "waist"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "almond_wide",
         "eye_size": "medium",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "lean"
        },
        "sil": "back_banners",
        "outfit_detail": [
@@ -28438,10 +28485,11 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "fur_mantle",
        "outfit_detail": [
@@ -28846,10 +28894,11 @@
         "bangs": "choppy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "hooded",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "court_regalia",
        "outfit_detail": [
@@ -29026,10 +29075,11 @@
         "bangs": "baby"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "cavalry",
        "outfit_detail": [
@@ -29646,7 +29696,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "hooded",
         "eye_size": "small",
         "eye_tilt": "down"
@@ -30025,10 +30075,11 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "peach_blossom",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "lean"
        },
        "sil": "phoenix_crown",
        "outfit_detail": [
@@ -30394,10 +30445,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "high"
        },
        "sil": "layered_skirt",
        "outfit_detail": [
@@ -30596,7 +30648,7 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "fox",
         "eye_size": "medium",
         "eye_tilt": "level"
@@ -30763,10 +30815,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "peach_blossom",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "lean"
        },
        "sil": "shadow_garb",
        "outfit_detail": [
@@ -30949,10 +31002,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "half_armor",
        "outfit_detail": [
@@ -31504,7 +31558,7 @@
         "bangs": "baby"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -31880,10 +31934,11 @@
         "bangs": "choppy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "quju_spiral",
        "outfit_detail": [
@@ -32263,10 +32318,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "narrow_upturned",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "high"
        },
        "sil": "heavy_general",
        "outfit_detail": [
@@ -32462,7 +32518,7 @@
         "bangs": "straight"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -32600,7 +32656,7 @@
        "parting": "deep_side"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "oval",
        "eyes": "sleepy",
        "eye_tilt": "down"
       }
@@ -32643,7 +32699,7 @@
       "nose": "pointed_tip",
       "lips": "cat_mouth",
       "mark": "sun_kissed",
-      "eye_detail": "heavy_lids"
+      "eye_detail": null
      },
      "silhouette": {
       "body": "muscular_curvy",
@@ -32676,7 +32732,7 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "down",
@@ -32883,10 +32939,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "hooded",
         "eye_size": "medium",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "high"
        },
        "sil": "dark_spiked",
        "outfit_detail": [
@@ -33063,7 +33120,7 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "phoenix",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -33251,7 +33308,7 @@
         "bangs": "curtain"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "fox",
         "eye_size": "medium",
         "eye_tilt": "level"
@@ -33437,10 +33494,11 @@
         "bangs": "straight"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "full"
        },
        "sil": "crane_mantle",
        "outfit_detail": [
@@ -33607,8 +33665,7 @@
       "brows": "faint",
       "nose": "broad_soft",
       "lips": "thin_bow",
-      "mark": "blush",
-      "eye_detail": "heavy_lids"
+      "mark": "blush"
      },
      "silhouette": {
       "body": "curvy_athletic",
@@ -33622,10 +33679,11 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "peach_blossom",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "phoenix_crown",
        "outfit_detail": [
@@ -33809,7 +33867,7 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -34184,7 +34242,7 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "cat",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -34390,7 +34448,7 @@
         "hair_length": "mid_back"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -34581,10 +34639,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "medium",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "scholar_robe",
        "outfit_detail": [
@@ -34756,10 +34815,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "hooded",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "quju_spiral",
        "outfit_detail": [
@@ -34949,10 +35009,11 @@
         "bangs": "choppy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "droopy_soft",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "lean"
        },
        "sil": "celestial_shawl",
        "outfit_detail": [
@@ -35115,7 +35176,7 @@
        "parting": "none"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "diamond",
        "eyes": "almond_wide"
       }
      }
@@ -35147,7 +35208,7 @@
         "hair_length": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "fox",
         "eye_size": "small",
         "eye_tilt": "up"
@@ -35395,10 +35456,11 @@
         "bangs": "baby"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "narrow_upturned",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "high"
        },
        "sil": "segmented_parts",
        "outfit_detail": [
@@ -35771,7 +35833,7 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "hooded",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -36186,7 +36248,7 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "doe",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -36378,8 +36440,7 @@
       "nose": "upturned",
       "lips": "plush_pout",
       "mark": "dark_lip",
-      "eye_spacing": "wide",
-      "eye_detail": "heavy_lids"
+      "eye_spacing": "wide"
      },
      "silhouette": {
       "body": "curvy",
@@ -36412,7 +36473,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "medium",
         "eye_tilt": "up"
@@ -36570,7 +36631,7 @@
       "lips": "downturned",
       "mark": "mole_eye",
       "eye_spacing": "close",
-      "eye_detail": "heavy_lids"
+      "eye_detail": null
      },
      "silhouette": {
       "body": "top_heavy_slim",
@@ -36584,10 +36645,11 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "droopy_soft",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "full"
        },
        "sil": "celestial_shawl",
        "outfit_detail": [
@@ -36780,10 +36842,11 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "monolid_long",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "lean"
        },
        "sil": "veil_dancer",
        "outfit_detail": [
@@ -36987,7 +37050,7 @@
         "hair_length": "mid_back"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "down"
@@ -37156,10 +37219,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "crane_mantle",
        "outfit_detail": [
@@ -37344,10 +37408,11 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "hooded",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "crane_mantle",
        "outfit_detail": [
@@ -37724,7 +37789,7 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "narrow_upturned",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -37949,7 +38014,7 @@
         "hair_length": "mid_back"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "phoenix",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -38105,7 +38170,7 @@
         "hair_length": "waist"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
         "eye_tilt": "down"
@@ -38307,10 +38372,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "phoenix",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "high"
        },
        "sil": "fur_mantle",
        "outfit_detail": [
@@ -38494,7 +38560,7 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "medium",
         "eye_tilt": "level"
@@ -38682,10 +38748,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "droopy_soft",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "half_armor",
        "outfit_detail": [
@@ -38868,10 +38935,11 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "lean"
        },
        "sil": "half_armor",
        "outfit_detail": [
@@ -39072,10 +39140,11 @@
         "hair_length": "waist"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "dragon_scale",
        "outfit_detail": [
@@ -39252,10 +39321,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "almond_wide",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "cavalry",
        "outfit_detail": [
@@ -39877,7 +39947,7 @@
         "bangs": "curtain"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "hooded",
         "eye_size": "small",
         "eye_tilt": "down"
@@ -40080,10 +40150,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "high"
        },
        "sil": "iron_scale_coat",
        "outfit_detail": [
@@ -40477,10 +40548,11 @@
         "bangs": "choppy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "full"
        },
        "sil": "heavy_general",
        "outfit_detail": [
@@ -40683,10 +40755,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "phoenix",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "full"
        },
        "sil": "layered_skirt",
        "outfit_detail": [
@@ -40868,7 +40941,7 @@
         "bangs": "choppy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "almond_wide",
         "eye_size": "large",
         "eye_tilt": "down"
@@ -41248,7 +41321,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -41791,7 +41864,7 @@
        "bangs": "parted"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "heart",
        "eyes": "cat"
       }
      }
@@ -41824,10 +41897,11 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "medium",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "ruqun_ribbon",
        "outfit_detail": [
@@ -42040,7 +42114,7 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "small",
         "eye_tilt": "level",
@@ -42246,10 +42320,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "quju_spiral",
        "outfit_detail": [
@@ -42430,10 +42505,11 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "naval_commander",
        "outfit_detail": [
@@ -42613,7 +42689,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "peach_blossom",
         "eye_size": "small",
         "eye_tilt": "down"
@@ -42806,10 +42882,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "cat",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "high"
        },
        "sil": "iron_scale_coat",
        "outfit_detail": [
@@ -43004,10 +43081,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "hooded",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "celestial_shawl",
        "outfit_detail": [
@@ -43192,10 +43270,11 @@
         "hair_length": "shoulder"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "medium",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "back_banners",
        "outfit_detail": [
@@ -43576,8 +43655,7 @@
       "brows": "thick_arched",
       "nose": "broad_soft",
       "lips": "cat_mouth",
-      "mark": "bare",
-      "eye_detail": "heavy_lids"
+      "mark": "bare"
      },
      "silhouette": {
       "body": "long_legged_curvy",
@@ -43591,10 +43669,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "almond_wide",
         "eye_size": "medium",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "back_banners",
        "outfit_detail": [
@@ -43750,7 +43829,7 @@
        "bangs": "parted"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "oval",
        "eyes": "droopy_soft"
       }
      }
@@ -43786,7 +43865,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "round_large",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -43957,7 +44036,7 @@
        "hair_length": "waist"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "round",
        "eyes": "droopy_soft"
       }
      }
@@ -44011,7 +44090,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "narrow_upturned",
         "eye_size": "medium",
         "eye_tilt": "level",
@@ -44194,10 +44273,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "phoenix",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "lean"
        },
        "sil": "crane_mantle",
        "outfit_detail": [
@@ -44380,7 +44460,7 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "medium",
         "eye_tilt": "level"
@@ -44553,8 +44633,7 @@
       "nose": "high_bridge",
       "lips": "heart_full",
       "mark": "freckles",
-      "eye_spacing": null,
-      "eye_detail": "heavy_lids"
+      "eye_spacing": null
      },
      "silhouette": {
       "body": "curvy",
@@ -44776,7 +44855,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "round_large",
         "eye_size": "medium",
         "eye_tilt": "down"
@@ -44993,11 +45072,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "hooded",
         "eye_size": "large",
         "eye_tilt": "level",
-        "cheeks": null
+        "cheeks": "full"
        },
        "sil": "back_banners",
        "outfit_detail": [
@@ -45208,10 +45287,11 @@
         "hair_length": "shoulder"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "full"
        },
        "sil": "half_armor",
        "outfit_detail": [
@@ -45427,10 +45507,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "veil_dancer",
        "outfit_detail": [
@@ -45850,10 +45931,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "medium",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "naval_commander",
        "outfit_detail": [
@@ -45996,7 +46078,7 @@
        "parting": "off_center"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "round",
        "eyes": "deep_set"
       }
      },
@@ -46250,7 +46332,7 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -46467,10 +46549,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "monolid_long",
         "eye_size": "medium",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "full"
        },
        "sil": "witch_hat",
        "outfit_detail": [
@@ -46647,7 +46730,7 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "medium",
         "eye_tilt": "level"
@@ -46780,7 +46863,7 @@
        "bangs": "parted"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "heart",
        "eyes": "phoenix",
        "eye_size": "medium"
       }
@@ -46853,10 +46936,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "medium",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "riding_habit",
        "outfit_detail": [
@@ -47258,10 +47342,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "fox",
         "eye_size": "medium",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "iron_scale_coat",
        "outfit_detail": [
@@ -47449,8 +47534,7 @@
       "brows": "faint",
       "nose": "pointed_tip",
       "lips": "downturned",
-      "mark": "blush",
-      "eye_detail": "heavy_lids"
+      "mark": "blush"
      },
      "silhouette": {
       "body": "wasp_waist",
@@ -47464,10 +47548,11 @@
         "hair_length": "shoulder"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "high"
        },
        "sil": "half_armor",
        "outfit_detail": [
@@ -47654,7 +47739,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "narrow_upturned",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -47825,7 +47910,7 @@
        "bangs": "curtain"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "oval",
        "eyes": "droopy_soft"
       }
      }
@@ -47860,7 +47945,7 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "hooded",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -48071,7 +48156,7 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "cat",
         "eye_size": "small",
         "eye_tilt": "level",
@@ -48248,7 +48333,7 @@
        "parting": "deep_side"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "oval",
        "eyes": "droopy_soft"
       }
      }
@@ -48282,7 +48367,7 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "cat",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -48679,11 +48764,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "cat",
         "eye_size": "large",
         "eye_tilt": "level",
-        "cheeks": null
+        "cheeks": "high"
        },
        "sil": "shadow_garb",
        "outfit_detail": [
@@ -49077,10 +49162,11 @@
         "hair_length": "shoulder"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "archer",
        "outfit_detail": [
@@ -49251,7 +49337,7 @@
        "hair_length": "mid_back"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "oval",
        "eyes": "droopy_soft"
       }
      }
@@ -49286,7 +49372,7 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "doe",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -49490,10 +49576,11 @@
         "hair_length": "shoulder"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "back_banners",
        "outfit_detail": [
@@ -49675,10 +49762,11 @@
         "bangs": "curtain"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "fur_mantle",
        "outfit_detail": [
@@ -49899,10 +49987,11 @@
         "hair_length": "mid_back"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "doe",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "full_armor",
        "outfit_detail": [
@@ -50060,7 +50149,7 @@
       "lips": "cat_mouth",
       "mark": "red_lip",
       "eye_spacing": "wide",
-      "eye_detail": "heavy_lids"
+      "eye_detail": null
      },
      "silhouette": {
       "body": "curvy_athletic",
@@ -50074,7 +50163,7 @@
         "hair_length": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "hooded",
         "eye_size": "small",
         "eye_tilt": "down",
@@ -50283,10 +50372,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "almond_wide",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "ruqun_ribbon",
        "outfit_detail": [
@@ -50471,10 +50561,11 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "narrow_upturned",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "heavy_general",
        "outfit_detail": [
@@ -50878,10 +50969,11 @@
         "hair_length": "shoulder"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "hooded",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "full"
        },
        "sil": "wanderer",
        "outfit_detail": [
@@ -51061,7 +51153,7 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -51211,7 +51303,7 @@
        "hair_length": "waist"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "oval",
        "eyes": "deep_set"
       }
      },
@@ -51260,10 +51352,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "naval_commander",
        "outfit_detail": [
@@ -51470,7 +51563,7 @@
         "hair_length": "shoulder"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -51629,7 +51722,7 @@
        "bangs": "parted"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "heart",
        "eyes": "narrow_upturned",
        "eye_size": "medium"
       }
@@ -51891,10 +51984,11 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "full"
        },
        "sil": "back_banners",
        "outfit_detail": [
@@ -52063,7 +52157,7 @@
        "hair_length": "waist"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "oval",
        "eyes": "deep_set"
       }
      },
@@ -52112,7 +52206,7 @@
         "hair_length": "shoulder"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "fox",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -52585,11 +52679,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "large",
         "eye_tilt": "up",
-        "cheeks": null
+        "cheeks": "high"
        },
        "sil": "segmented_parts",
        "outfit_detail": [
@@ -52760,7 +52854,7 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "deep_set",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -53193,11 +53287,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "phoenix",
         "eye_size": "medium",
         "eye_tilt": "level",
-        "cheeks": null
+        "cheeks": "lean"
        },
        "sil": "light_dancer",
        "outfit_detail": [
@@ -53400,10 +53494,11 @@
         "bangs": "choppy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "hooded",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "full"
        },
        "sil": "ruqun_ribbon",
        "outfit_detail": [
@@ -53533,7 +53628,7 @@
        "parting": "center"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "inverted_triangle",
        "eyes": "fox",
        "eye_size": "medium"
       }
@@ -53607,10 +53702,11 @@
         "bangs": "baby"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "fox",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "full"
        },
        "sil": "bard",
        "outfit_detail": [
@@ -53799,7 +53895,7 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "fox",
         "eye_size": "medium",
         "eye_tilt": "level"
@@ -54059,11 +54155,11 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "medium",
         "eye_tilt": "up",
-        "cheeks": null
+        "cheeks": "high"
        },
        "sil": "shield_arms",
        "outfit_detail": [
@@ -54277,10 +54373,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "round_large",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "float_units",
        "outfit_detail": [
@@ -54629,10 +54726,11 @@
         "bangs": "straight"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "doe",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "crane_mantle",
        "outfit_detail": [
@@ -54838,11 +54936,11 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "almond_wide",
         "eye_size": "large",
         "eye_tilt": "down",
-        "cheeks": null
+        "cheeks": "high"
        },
        "sil": "water_sleeves",
        "outfit_detail": [
@@ -55052,10 +55150,11 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "medium",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "iron_scale_coat",
        "outfit_detail": [
@@ -55272,10 +55371,11 @@
         "bangs": "choppy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "wing_binder",
        "outfit_detail": [
@@ -55423,7 +55523,7 @@
       "lips": "downturned",
       "mark": "mole_cheek",
       "eye_spacing": "wide",
-      "eye_detail": "heavy_lids"
+      "eye_detail": null
      },
      "silhouette": {
       "body": "voluptuous",
@@ -55437,11 +55537,11 @@
         "hair_length": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "large",
         "eye_tilt": "level",
-        "cheeks": null
+        "cheeks": "lean"
        },
        "sil": "half_armor",
        "outfit_detail": [
@@ -55648,7 +55748,7 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -55855,7 +55955,7 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "deep_set",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -56060,10 +56160,11 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "round_large",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "water_sleeves",
        "outfit_detail": [
@@ -56269,7 +56370,7 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "hooded",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -56487,10 +56588,11 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "monolid_long",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "ribbon_thrusters",
        "outfit_detail": [
@@ -56643,10 +56745,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "peach_blossom",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "full"
        },
        "sil": "archer",
        "outfit_detail": [
@@ -56855,7 +56958,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "cat",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -57237,7 +57340,7 @@
         "bangs": "curtain"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "deep_set",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -57616,10 +57719,11 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "naval_commander",
        "outfit_detail": [
@@ -57795,7 +57899,7 @@
        "parting": "center"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "heart",
        "eyes": "almond_wide"
       }
      }
@@ -57826,7 +57930,7 @@
         "bangs": "choppy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "narrow_upturned",
         "eye_size": "small",
         "eye_tilt": "up"
@@ -58046,10 +58150,11 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "full"
        },
        "sil": "water_sleeves",
        "outfit_detail": [
@@ -58463,7 +58568,7 @@
         "bangs": "straight"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "fox",
         "eye_size": "small",
         "eye_tilt": "up"
@@ -58844,10 +58949,11 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "full"
        },
        "sil": "wanderer",
        "outfit_detail": [
@@ -59029,7 +59135,7 @@
       "nose": "broad_soft",
       "lips": "soft_medium",
       "mark": "dark_lip",
-      "eye_detail": "heavy_lids"
+      "eye_detail": null
      },
      "silhouette": {
       "body": "long_legged_curvy",
@@ -59044,10 +59150,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "cat",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "high"
        },
        "sil": "celestial_shawl",
        "outfit_detail": [
@@ -59200,7 +59307,7 @@
        "parting": "center"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "inverted_triangle",
        "eyes": "cat"
       }
      },
@@ -59418,7 +59525,7 @@
        "bangs": "parted"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "heart",
        "eyes": "almond_wide"
       }
      },
@@ -59684,10 +59791,11 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "v_line",
         "eyes": "fox",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "lean"
        },
        "sil": "water_sleeves",
        "outfit_detail": [
@@ -59893,11 +60001,11 @@
         "hair_length": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "doe",
         "eye_size": "large",
         "eye_tilt": "level",
-        "cheeks": null
+        "cheeks": "full"
        },
        "sil": "scholar_robe",
        "outfit_detail": [
@@ -60112,10 +60220,11 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "heavy_general",
        "outfit_detail": [
@@ -60264,7 +60373,7 @@
        "bangs": "parted"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "heart",
        "eyes": "deep_set"
       }
      },
@@ -60489,7 +60598,7 @@
        "parting": "deep_side"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "oval",
        "eyes": "deep_set"
       }
      },
@@ -60536,7 +60645,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "medium",
         "eye_tilt": "level"
@@ -61363,7 +61472,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "small",
         "eye_tilt": "up",
@@ -61569,10 +61678,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "hooded",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "layered_skirt",
        "outfit_detail": [
@@ -62166,7 +62276,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "deep_set",
         "eye_size": "small",
         "eye_tilt": "up"
@@ -62312,7 +62422,7 @@
        "bangs": "parted"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "v_line",
        "eyes": "sleepy"
       }
      }
@@ -62347,7 +62457,7 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "phoenix",
         "eye_size": "medium",
         "eye_tilt": "level",
@@ -62715,8 +62825,7 @@
       "brows": "faint",
       "nose": "small_button",
       "lips": "thin_bow",
-      "mark": "blush",
-      "eye_detail": "heavy_lids"
+      "mark": "blush"
      },
      "silhouette": {
       "body": "busty_slender",
@@ -62729,10 +62838,11 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "phoenix",
         "eye_size": "small",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "high"
        },
        "sil": "celestial_shawl",
        "outfit_detail": [
@@ -62921,10 +63031,11 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "fox",
         "eye_size": "medium",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "lean"
        },
        "sil": "veil_dancer",
        "outfit_detail": [
@@ -63110,7 +63221,7 @@
         "hair_length": "shoulder"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "medium",
         "eye_tilt": "down"
@@ -63271,7 +63382,7 @@
        "bangs": "parted"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "oval",
        "eyes": "droopy_soft"
       }
      }
@@ -63695,10 +63806,11 @@
         "hair_length": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "doe",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "ruqun_ribbon",
        "outfit_detail": [
@@ -63911,7 +64023,7 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "hooded",
         "eye_size": "large",
         "eye_tilt": "level",
@@ -64124,10 +64236,11 @@
         "bangs": "choppy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "doe",
         "eye_size": "medium",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "full"
        },
        "sil": "half_armor",
        "outfit_detail": [
@@ -64314,7 +64427,7 @@
         "bangs": "baby"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "peach_blossom",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -64686,7 +64799,7 @@
         "bangs": "curtain"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "almond_wide",
         "eye_size": "medium",
         "eye_tilt": "level"
@@ -64873,10 +64986,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "full"
        },
        "sil": "crane_mantle",
        "outfit_detail": [
@@ -65057,7 +65171,7 @@
         "bangs": "wispy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -65218,7 +65332,7 @@
        "parting": "none"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "round",
        "eyes": "droopy_soft"
       }
      }
@@ -65252,10 +65366,11 @@
         "hair_length": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "peach_blossom",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "layered_skirt",
        "outfit_detail": [
@@ -65470,7 +65585,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "almond_wide",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -65642,7 +65757,7 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "cat",
         "eye_size": "small",
         "eye_tilt": "up"
@@ -65858,10 +65973,11 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "doe",
         "eye_size": "medium",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "lean"
        },
        "sil": "split_tabard",
        "outfit_detail": [
@@ -66403,11 +66519,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "monolid_long",
         "eye_size": "medium",
         "eye_tilt": "level",
-        "cheeks": null
+        "cheeks": "high"
        },
        "sil": "court_regalia",
        "outfit_detail": [
@@ -66836,7 +66952,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "round_large",
         "eye_size": "medium",
         "eye_tilt": "down"
@@ -66995,7 +67111,7 @@
        "parting": "none"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "heart",
        "eyes": "deep_set"
       }
      },
@@ -67071,7 +67187,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "diamond",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "up",
@@ -67443,10 +67559,11 @@
         "hair_length": "chin"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "droopy_soft",
         "eye_size": "small",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "veil_dancer",
        "outfit_detail": [
@@ -67669,10 +67786,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "large",
-        "eye_tilt": "up"
+        "eye_tilt": "up",
+        "cheeks": "high"
        },
        "sil": "power_limbs",
        "outfit_detail": [
@@ -68020,10 +68138,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "full"
        },
        "sil": "phoenix_crown",
        "outfit_detail": [
@@ -68211,11 +68330,11 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "sleepy",
         "eye_size": "small",
         "eye_tilt": "level",
-        "cheeks": null
+        "cheeks": "full"
        },
        "sil": "iron_scale_coat",
        "outfit_detail": [
@@ -68444,7 +68563,7 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "round_large",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -68680,7 +68799,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "phoenix",
         "eye_size": "medium",
         "eye_tilt": "up"
@@ -68848,10 +68967,11 @@
         "hair_length": "chin"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "narrow_upturned",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "cape_general",
        "outfit_detail": [
@@ -69052,7 +69172,7 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -69284,7 +69404,7 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "round",
         "eyes": "sleepy",
         "eye_size": "small",
         "eye_tilt": "down"
@@ -69462,10 +69582,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "hooded",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "full"
        },
        "sil": "fur_mantle",
        "outfit_detail": [
@@ -69650,7 +69771,7 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "hooded",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -70036,7 +70157,7 @@
        "bangs": "curtain"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "round",
        "eyes": "sleepy"
       }
      }
@@ -70072,10 +70193,11 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "phoenix",
         "eye_size": "medium",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "iron_scale_coat",
        "outfit_detail": [
@@ -70407,7 +70529,7 @@
        "bangs": "choppy"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "heart",
        "eyes": "double_lid"
       }
      },
@@ -70499,7 +70621,7 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "monolid_long",
         "eye_size": "small",
         "eye_tilt": "down",
@@ -70664,10 +70786,11 @@
         "parting": "none"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "medium",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "quju_spiral",
        "outfit_detail": [
@@ -70854,7 +70977,7 @@
         "bangs": "parted"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "medium",
         "eye_tilt": "level"
@@ -71007,7 +71130,7 @@
        "bangs": "curtain"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "oval",
        "eyes": "droopy_soft"
       }
      }
@@ -71027,8 +71150,7 @@
       "nose": "pointed_tip",
       "lips": "m_lip",
       "mark": "mole_cheek",
-      "eye_spacing": "close",
-      "eye_detail": "heavy_lids"
+      "eye_spacing": "close"
      },
      "silhouette": {
       "body": "wasp_waist",
@@ -71042,7 +71164,7 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "phoenix",
         "eye_size": "medium",
         "eye_tilt": "level"
@@ -71239,7 +71361,7 @@
       "lips": "thin_bow",
       "mark": "blush",
       "eye_spacing": null,
-      "eye_detail": "heavy_lids"
+      "eye_detail": null
      },
      "silhouette": {
       "body": "athletic_hourglass",
@@ -71253,7 +71375,7 @@
         "hair_length": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "peach_blossom",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -71495,7 +71617,7 @@
         "parting": "off_center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "doe",
         "eye_size": "large",
         "eye_tilt": "level"
@@ -71660,10 +71782,11 @@
         "parting": "center"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "doe",
         "eye_size": "large",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "iron_scale_coat",
        "outfit_detail": [
@@ -71854,7 +71977,7 @@
         "bangs": "straight"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "fox",
         "eye_size": "medium",
         "eye_tilt": "level"
@@ -72035,10 +72158,11 @@
         "parting": "deep_side"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "ruqun_ribbon",
        "outfit_detail": [
@@ -72221,10 +72345,11 @@
         "hair_length": "mid_back"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "double_lid",
         "eye_size": "large",
-        "eye_tilt": "down"
+        "eye_tilt": "down",
+        "cheeks": "high"
        },
        "sil": "veil_dancer",
        "outfit_detail": [
@@ -72420,7 +72545,7 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "inverted_triangle",
         "eyes": "doe",
         "eye_size": "medium",
         "eye_tilt": "down",
@@ -72626,7 +72751,7 @@
         "bangs": "choppy"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "heart",
         "eyes": "sleepy",
         "eye_size": "small",
         "eye_tilt": "down"
@@ -72822,7 +72947,7 @@
         "bangs": "baby"
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "fox",
         "eye_size": "small",
         "eye_tilt": "level"
@@ -73034,10 +73159,11 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "cat",
         "eye_size": "small",
-        "eye_tilt": "level"
+        "eye_tilt": "level",
+        "cheeks": "high"
        },
        "sil": "court_regalia",
        "outfit_detail": [
@@ -73198,7 +73324,7 @@
        "bangs": "choppy"
       },
       "face": {
-       "face_shape": "baby_face",
+       "face_shape": "oval",
        "eyes": "deep_set"
       }
      },
@@ -73284,11 +73410,11 @@
         "parting": null
        },
        "face": {
-        "face_shape": "baby_face",
+        "face_shape": "oval",
         "eyes": "double_lid",
         "eye_size": "large",
         "eye_tilt": "level",
-        "cheeks": null
+        "cheeks": "full"
        },
        "sil": "cape_plates",
        "outfit_detail": [

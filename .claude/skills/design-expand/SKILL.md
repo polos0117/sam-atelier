@@ -98,6 +98,7 @@ node tools/prompt-snapshot.cjs diff before.json after.json --undrawn            
 - **낱말 한도 930**(기본 화풍 칸 꼴 세계 그림 — `WORD_CAP` · `tests/prompt-v2.cjs` 같은 수, 짧은 꼴 810). 900 이던 것이 색 줄 · 글자 규칙으로 930 이 됐다 — 줄을 더하면 판타지가 먼저 넘는다(최대 918). `alt --redo` 는 넘으면 체형 · 실루엣을 글이 짧은 것으로 바꾼다 — 한도를 올리기 전에 사용자에게 말한다.
 - **kv 판 Hair 줄 · 얼굴 목록은 따로 짓는다**(`buildKv`) — 가르마 · 길이(v10), 광대 · 눈 간격 · 눈매 디테일(v9)은 줄 꼴 `silhouetteItems` · `faceItems` 와 kv 판 양쪽에 넣어야 했다. 칸 꼴(`SECTIONS.world`)은 디테일이 있으면 실루엣 줄 꼬리를 짧은 꼴(`silhouetteDet`)로.
 - 헤어 글에 길이 말이 없는 스타일만 `LENGTH_OF`(올림머리 · 번은 길이 없음), 가르마는 앞머리가 드러낼 때만(`PARTING_OF`), 한쪽으로 쏠린 머리는 `PARTING_HAIR`(side_shaved_braid — deep_side · none 만). 2안에 안 맞는 1안 값은 `null`.
+- **아기 얼굴형(`baby_face`)은 이 공방에서 안 쓴다**(2026-12-01 「아기얼굴형은 도시랑 삼국지에선 빼자」 — core 어휘엔 남는다) — 돌림 목록 · REFINE 에 다시 넣지 않는다, `check` 가 1안 · 2안을 막고 GPT 얼굴형 목록은 `lib/prompt-sam.js` FACE_NO 가 뺀다.
 - **세계마다 다른 사람** — 헤어 · 앞머리 · 얼굴형 · 눈은 `look.worlds.<세계>` 마다 달라야 한다(같으면 `check`). 2안은 얼굴 칸 모두 · 헤어 · 앞머리 · 머리색 · 체형 · 실루엣 · 팔레트 세 칸이 세계마다 1안과 달라야 한다.
 - 실루엣 고르게는 1안 · 2안을 **합쳐** 센다(`tests/prompt-v2.cjs` — 차 4 까지, 새 갈래도 1안에 한 번은). 그래서 새 실루엣은 그림 없는 장수 1안 몇(`--rebalance`) + 2안 다수(`alt --redo` · 룬 망토는 1안 여덟 · 2안 스물셋)로 채운다.
 - 판타지는 서양 옷만(한복 · 동양 갑옷 금지), 삼국시대는 후한 옷만, 메카는 장갑 디테일뿐 · 위팔 · 허리 · 허벅지(노출 두 곳)에 붙는 디테일 없음. 판타지 「no corset」 과 부딪치는 글을 쓰지 않는다.

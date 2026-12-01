@@ -1,5 +1,13 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-01 · claude · 아기 얼굴형 빼기
+- 사용자 「아기얼굴형은 도시랑 삼국지에선 빼자. 화풍이 반실사쪽인데 너무 이상하게 나온다.」 — 얼굴형 baby_face(core v9 VOCAB_EN)는 어휘엔 남기고 이 공방 설계 · 주문에서만 뺀다.
+- tools/sam-design.py — PER_WORLD 얼굴형 · REFINE 에서 baby_face 를 빼고 NO_FACE · check(1안 · 2안 모든 세계에서 막는다), 새 명령 nobaby(baby_face 자리마다 다시 고르기 — 같은 세계의 다른 안 · 세계끼리 같은 사람 규칙 · 덜 쓴 값 · 부드러운 꼴 무게 SOFT_FACE_W, 1안은 얼굴형 한 칸만 · 2안 광대는 alt 규칙), lids_stack(눈을 작게 하는 값 수) — alt 도 둘 이상 겹친 얼굴엔 heavy_lids 를 안 얹는다
+- data/sam-design.json — nobaby: 1안 31자리(oval 12 · heart 11 · round 4 · inverted_triangle 2 · v_line 1 · diamond 1 — 모두 그림 없는 장수, 1안 잠금은 이 한 칸만 풀었다) · 2안 283자리(heart 127 · oval 123 · round 27 · diamond · v_line · inverted_triangle 각 2, 광대 더함 157 — 지금 판 그림 장수 2안 열 자리도: 방통 samguk · 감녕 fantasy 는 고른 안, 그림 · 기록은 그대로) · 지금 판 그림 없는 2안 heavy_lids 뺌 24명(눈을 작게 하는 값 둘 이상)
+- lib/prompt-sam.js — GPT 주문 얼굴형 목록에서 baby_face 를 뺀다(FACE_NO) · prompt.html · promptapi.html — ?v=nobaby
+- AGENTS.md 3절 · .claude/skills/design-expand/SKILL.md — 규칙 한 줄
+- 대조: 스냅샷 9.3만 지시문 — 바뀐 세계컷은 설계가 바뀐 294명만(v1 1116 · v2 12060), 그린 장수 1안 그대로(--drawn --variant 1 --expect-none 통과), GPT 주문 9990 은 목록 줄에서 baby_face 글이 빠진 것 · 일상 표본 그대로. 모든 세계컷 · GPT 주문(화풍 아홉 · 1안 · 2안 · 노출)에 baby 글 0. 검사 sam-design check · sil-spread --check · prompt-v2(앞서부터 걸리던 제갈량 2안 실루엣 · 코스프레 Outfit 두 줄 빼고 통과) · design-near · look-spec · words · prompt-gpt
+
 ## 2026-12-01 · claude · 코스프레 — 애니 · 만화 번갈아 · 재단 스물넷 · 상징 소품
 - 사용자 「A안으로 해줘」(코스프레 한 칸을 게임 / 애니 · 만화가 번갈아) · 「성인케릭터는 더 풀어줘」 · 「성인케릭터는 덮는재단 의상쪽의 수위를 기존 성인케릭 재단정도로 높여서도 나오게 해줘.」 · 「그래 그렇게 해줘」(마이 · 블루 메리를 못 알아봐 상징 소품 한 줄)
 - data/game-cosplay.json · data/anime-cosplay.json — 게임공방에서 받은 두 목록(여기서 고치지 않는다): 게임 FGO · 토오사카 린 modest · 에미야(아처) aka, 애니 · 만화 작품 35 · 캐릭터 203(modest 27), 재단 스물넷(노출 열일곱 + 덮는 일곱 modest_ok — 일상 · 겨울 · 축제 · 예복 · 트레이닝 · 수영복 버전은 성인용 en_adult), text.modest · modest_text

@@ -20,6 +20,8 @@
   python3 tools/sam-design.py palette [--redo]          갑옷색 다양화(2026-11-30) — 군웅록 덧색(palette_accent)을 지금 이력(고침 표 · extra.career · 정사 palette_career)으로 다시 짓고,
                                                      장수마다 1안 look.palette_personal · 2안 look.alt.palette_personal(세력 계열 shade · 금속 · 덧색 하나)을 채운다(--redo 면 모두 다시). 새 장수 · alt 뒤에도
   python3 tools/sam-design.py picks [--check]          그림 저장소 기록(generation.variant — ours1 · ours2 · gpt1 · gpt2)에서 세계마다 고른 안을 look.pick 에 맞춘다(GPT 세션 길 뒤)
+  python3 tools/sam-design.py nobaby                 아기 얼굴형 빼기(2026-12-01 「아기얼굴형은 도시랑 삼국지에선 빼자」) — 1안 · 2안의 baby_face 자리마다 얼굴형을 다시 고른다(1안은 그 한 칸만),
+                                                     지금 판 그림 없는 2안은 눈을 작게 하는 값이 겹치면 heavy_lids 를 뺀다. check 가 baby_face 를 막는다
 
 설계 상태(사용자 2026-11-02 「손 설계가 마음에 안 들면 다시 설계」 · 「가로 진행」 — 시안 상태로도 그린다):
   auto  — 자동 설계(seed 가 세력 팔레트 · 역할 · 열쇠로 돌렸다). 그리기 전에 시안으로 올린다
@@ -163,7 +165,8 @@ PER_WORLD = {
           'high_ponytail', 'braided_pigtails', 'french_braid', 'bubble_ponytail', 'bun_tails', 'butterfly_layers', 'blunt_long', 'crimped_waves',
           'bob_tails', 'wavy_bob', 'half_up_buns', 'side_shaved_braid'],
  # 길고 각진 쪽(long · square_soft · angular)은 돌림에서 뺀다 — 어휘엔 남는다(2026-11-03 「손책 … 일상컷 얼굴이 길고 각지고 못생기게」)
- 'face_shape': ['oval', 'heart', 'diamond', 'round', 'v_line', 'inverted_triangle', 'baby_face'],
+ # 아기 얼굴형(baby_face)도 뺀다 — 어휘(core)엔 남지만 이 공방 설계엔 없다(2026-12-01 「아기얼굴형은 도시랑 삼국지에선 빼자. 화풍이 반실사쪽인데 너무 이상하게 나온다.」, check 가 막는다)
+ 'face_shape': ['oval', 'heart', 'diamond', 'round', 'v_line', 'inverted_triangle'],
  'eyes': ['almond_wide', 'narrow_upturned', 'round_large', 'droopy_soft', 'deep_set', 'monolid_long', 'phoenix', 'hooded', 'cat', 'peach_blossom', 'fox', 'doe', 'sleepy', 'double_lid'],
  'bangs': ['none', 'straight', 'side_swept', 'curtain', 'one_eye', 'parted', 'choppy', 'wispy', 'baby', 'side_locks', 'asymmetric', 'swept_back'],
 }
@@ -539,6 +542,8 @@ def check():
             od1 = ((g.get('worlds') or {}).get(w) or {}).get('outfit_detail')
             if od1 is not None: errs += det_errors('%s worlds.%s' % (k, w), SP0, w, od1, ((g.get('worlds') or {}).get(w) or {}).get('sil'))   # 의상 디테일(2026-11-29)
             seen.append((sw.get('hair'), fw.get('face_shape'), fw.get('eyes')))
+            for nm, ff in (('1안', eff(lk, w)[0]), ('2안', eff_alt(lk, w)[0] if lk.get('alt') else {})):
+                if ff.get('face_shape') in NO_FACE: errs.append('%s %s %s 얼굴형 %s — 이 공방에선 뺐다(2026-12-01 「아기얼굴형은 … 빼자」, python3 tools/sam-design.py nobaby)' % (k, nm, w, ff['face_shape']))
         if len(set(seen)) < len(seen):
             errs.append('%s 세계끼리 같은 사람(헤어·얼굴형·눈이 같다)' % k)
         for w, gw in (g.get('worlds') or {}).items():
@@ -692,14 +697,17 @@ def rehair():
 REFINE = {   # 칸: {옛 값: [(새 값, 몫 %)]}
  'eyes': {'narrow_upturned': [('fox', 50)], 'cat': [('fox', 30)], 'round_large': [('doe', 60)], 'hooded': [('sleepy', 60)],
           'almond_wide': [('double_lid', 40)], 'droopy_soft': [('sleepy', 25)]},
- 'face_shape': {'round': [('baby_face', 50)]},
  'brows': {'straight_thin': [('straight_short', 50)], 'high_arched': [('thick_arched', 40)], 'arched_thin': [('faint', 30)], 'soft_round': [('faint', 20)]},
  'nose': {'small_button': [('snub', 50)], 'petite_straight': [('pointed_tip', 40)], 'high_bridge': [('pointed_tip', 40)]},
  'lips': {'soft_medium': [('downturned', 35), ('cat_mouth', 35)], 'heart_full': [('m_lip', 40)], 'small_bow': [('m_lip', 30)], 'thin_bow': [('cat_mouth', 30)]},
  'mark': {'bare': [('sun_kissed', 30)], 'blush': [('sun_kissed', 30)], 'mole_eye': [('mole_cheek', 30)]},
 }
-# 광대는 세계마다(얼굴형이 세계마다 다르다) — 얼굴형 글에 이미 광대 · 볼이 있는 것(round · baby_face · diamond · inverted_triangle · angular)은 더하지 않는다
+# 광대는 세계마다(얼굴형이 세계마다 다르다) — 얼굴형 글에 이미 광대 · 볼이 있는 것(round · diamond · inverted_triangle · angular)은 더하지 않는다. 아기 얼굴형(baby_face)은 2026-12-01 뺐다(NO_FACE)
 CHEEK_OF = {'heart': ['high'], 'v_line': ['lean'], 'long': ['lean', 'high'], 'square_soft': ['high'], 'oval': ['high', 'full', 'lean']}
+NO_FACE = {'baby_face'}   # 이 공방 설계에 쓰지 않는 얼굴형(2026-12-01 사용자 「아기얼굴형은 도시랑 삼국지에선 빼자」) — check 가 1안 · 2안 모두 막는다
+SOFT_FACE_W = {'heart': 3, 'oval': 3, 'round': 1.5}   # 아기 얼굴형을 갈아 끼울 때 — 부드러운 꼴 먼저(아이 같은 인상 없이)
+EYE_SMALL = {'droopy_soft', 'sleepy', 'hooded'}   # 눈을 작게 · 졸리게 하는 눈 모양
+LIDS_HEAVY_IMP = {'languid', 'provocative'}       # 반쯤 감은 눈의 인상(languid — sleepy-eyed, provocative — half-lidded)
 SOFT_IMP = {'cute', 'innocent', 'cheerful', 'soft', 'shy', 'coquettish', 'boyish', 'dreamy', 'wistful'}
 SHARP_IMP = {'sharp', 'fierce', 'icy', 'cool', 'stoic', 'haughty', 'femme_fatale', 'rugged', 'regal'}
 LIDS_IMP = {'languid', 'decadent', 'seductive', 'mature', 'femme_fatale', 'mysterious', 'provocative', 'glamorous'}
@@ -959,12 +967,18 @@ def alt_look(g, V, SP, cnt):
     eyes2 = {worlds[w]['face']['eyes'] for w in WORLDS}
     if f1.get('eye_spacing'): face['eye_spacing'] = None   # 값이 둘뿐 — 1안의 반대를 주면 GPT 설계가 고를 것이 없다
     elif hkey(k + '|alt|sp') % 100 < 40: face['eye_spacing'] = 'wide' if imp2 in SOFT_IMP else 'close' if imp2 in SHARP_IMP else ['close', 'wide'][hkey(k + '|alt|sp2') % 2]
-    det = [x for x in ('aegyo_sal', 'heavy_lids', 'long_lashes') if x != f1.get('eye_detail') and not (x == 'heavy_lids' and eyes2 & {'doe', 'round_large'})]
+    stack = max(lids_stack(dict(face, **worlds[w]['face'])) for w in WORLDS)   # 2026-12-01 — 눈을 작게 하는 값이 둘 이상 겹친 얼굴엔 heavy_lids 를 더 얹지 않는다
+    det = [x for x in ('aegyo_sal', 'heavy_lids', 'long_lashes') if x != f1.get('eye_detail') and not (x == 'heavy_lids' and (eyes2 & {'doe', 'round_large'} or stack >= 2))]
     want = 'aegyo_sal' if imp2 in SOFT_IMP else 'heavy_lids' if imp2 in LIDS_IMP else 'long_lashes'
     if hkey(k + '|alt|dt') % 100 < 55 and det: face['eye_detail'] = want if want in det else det[hkey(k + '|alt|dt2') % len(det)]
     elif f1.get('eye_detail'): face['eye_detail'] = None
     return {'face': face, 'silhouette': sil, 'worlds': worlds, 'by': 'tools/sam-design.py alt', 'date': '2026-11-29',
             'why': '2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.'}
+
+
+def lids_stack(f):
+    """그 세계 얼굴에서 눈을 작게 · 졸리게 하는 값의 수(작은 눈 · 처진 눈꼬리 · 처진 · 졸린 · 무거운 눈 · 반쯤 감은 인상) — 눈매 디테일 heavy_lids 를 빼고"""
+    return (f.get('eye_size') == 'small') + (f.get('eye_tilt') == 'down') + (f.get('eyes') in EYE_SMALL) + (f.get('impression') in LIDS_HEAVY_IMP)
 
 
 def alt_errors(g, V, SP):
@@ -1476,6 +1490,61 @@ def palette_errors(d, PS=None):
     return errs
 
 
+# ── 아기 얼굴형 빼기(2026-12-01) ─────────────────────────────────────────────────────
+# 사용자 「아기얼굴형은 도시랑 삼국지에선 빼자. 화풍이 반실사쪽인데 너무 이상하게 나온다.」 — 1안 · 2안 모두(이 한 칸만은 1안 잠금도 푼다).
+# baby_face 인 자리마다 얼굴형을 다시 고른다: 돌림 목록(PER_WORLD) 가운데 같은 세계의 다른 안과 다르게 · 그 안의 다른 세계와 같은 사람(헤어 · 얼굴형 · 눈)이 안 되게,
+# 그 안의 다른 세계 얼굴형은 뒤로, 덜 쓴 값 먼저(부드러운 꼴 heart · oval · round 에 무게 — SOFT_FACE_W), 같으면 열쇠 해시. 1안은 얼굴형 한 칸만 바꾼다(광대도 그대로),
+# 2안 광대는 alt 규칙(CHEEK_OF · 1안과 다르게 · 열쇠 해시 65%). 지금 판 그림이 없는 2안은 눈을 작게 하는 값이 둘 이상 겹치면 눈매 디테일 heavy_lids 를 뺀다.
+def nobaby():
+    d = load()
+    img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
+    cnt = {}
+    for g in d['generals']:
+        for w in WORLDS:
+            for ff in (eff(g['look'], w)[0],) + ((eff_alt(g['look'], w)[0],) if g['look'].get('alt') else ()):
+                v = ff.get('face_shape')
+                if v: cnt[v] = cnt.get(v, 0) + 1
+    out = {1: {}, 2: {}}; lids = []; cheeks = 0; drawn2 = []
+    def pick_face(k, w, v, avoid, mine, ok):
+        cands = [x for x in PER_WORLD['face_shape'] if x not in NO_FACE and x not in avoid and ok(x)]
+        if not cands: sys.exit('%s %s %d안 — 고를 얼굴형이 없다' % (k, w, v))
+        best = min(cands, key=lambda x: ((x in mine) * 1000 + (cnt.get(x, 0) + 1) / SOFT_FACE_W.get(x, 1), hkey('%s|nobaby|%d|%s|%s' % (k, v, w, x))))
+        cnt['baby_face'] = cnt.get('baby_face', 1) - 1; cnt[best] = cnt.get(best, 0) + 1
+        out[v][best] = out[v].get(best, 0) + 1
+        return best
+    for g in sorted(d['generals'], key=lambda g: hkey(g['key'] + '|nobaby')):
+        k, lk = g['key'], g['look']; a = lk.get('alt')
+        for w in WORLDS:   # 1안 — 얼굴형 한 칸만
+            fw = lk['worlds'][w].setdefault('face', {})
+            if eff(lk, w)[0].get('face_shape') not in NO_FACE: continue
+            hair, eyes = eff(lk, w)[1].get('hair'), eff(lk, w)[0].get('eyes')
+            others = [(eff(lk, o)[1].get('hair'), eff(lk, o)[0].get('face_shape'), eff(lk, o)[0].get('eyes')) for o in WORLDS if o != w]
+            avoid = {eff_alt(lk, w)[0].get('face_shape')} if a else set()
+            fw['face_shape'] = pick_face(k, w, 1, avoid, {eff(lk, o)[0].get('face_shape') for o in WORLDS if o != w}, lambda x: (hair, x, eyes) not in others)
+        if not a: continue
+        for w in WORLDS:   # 2안 — 얼굴형 · 광대(alt 규칙)
+            if eff_alt(lk, w)[0].get('face_shape') not in NO_FACE: continue
+            if drawn_new(img, k): drawn2.append('%s %s%s' % (k, w, ' (고른 안)' if (lk.get('pick') or {}).get(w) == 2 else ''))
+            f1 = eff(lk, w)[0]; f2, s2 = eff_alt(lk, w)
+            others = [(eff_alt(lk, o)[1].get('hair'), eff_alt(lk, o)[0].get('face_shape'), eff_alt(lk, o)[0].get('eyes')) for o in WORLDS if o != w]
+            aw = a.setdefault('worlds', {}).setdefault(w, {}).setdefault('face', {})
+            fs = aw['face_shape'] = pick_face(k, w, 2, {f1.get('face_shape')}, {eff_alt(lk, o)[0].get('face_shape') for o in WORLDS if o != w}, lambda x: (s2.get('hair'), x, f2.get('eyes')) not in others)
+            opts = [x for x in CHEEK_OF.get(fs, []) if x != f1.get('cheeks')]
+            if opts and hkey(k + '|alt|ck|' + w) % 100 < 65: aw['cheeks'] = opts[hkey(k + '|nobaby|ck|' + w) % len(opts)]; cheeks += 1
+        if not drawn_new(img, k) and eff_alt(lk, 'samguk')[0].get('eye_detail') == 'heavy_lids' and max(lids_stack(eff_alt(lk, w)[0]) for w in WORLDS) >= 2:
+            if lk.get('face', {}).get('eye_detail'): a.setdefault('face', {})['eye_detail'] = None
+            else: (a.get('face') or {}).pop('eye_detail', None)
+            for w in WORLDS: ((a.get('worlds') or {}).get(w) or {}).get('face', {}).pop('eye_detail', None)
+            lids.append(k)
+    V, SP = vocab(), spec_lists()
+    errs = [e for g in d['generals'] for e in alt_errors(g, V, SP)]
+    if errs: print('\n'.join(errs[:40])); sys.exit('규칙을 어겼다 — 쓰지 않았다(%d)' % len(errs))
+    save(d)
+    fmt = lambda c: ' · '.join('%s %d' % x for x in sorted(c.items(), key=lambda x: -x[1]))
+    print('아기 얼굴형 빼기 — 1안 %d자리(%s) · 2안 %d자리(%s, 광대 더함 %d) · heavy_lids 뺀 2안 %d명(%s)' % (sum(out[1].values()), fmt(out[1]), sum(out[2].values()), fmt(out[2]), cheeks, len(lids), ' '.join(lids)))
+    if drawn2: print('지금 판 그림이 있는 장수의 2안도 바꿨다(그림 · 기록은 그대로): ' + ', '.join(drawn2))
+
+
 def status():
     d = load(); gs = d['generals']
     for st in STATES:
@@ -1503,4 +1572,4 @@ if __name__ == '__main__':
         ra = sys.argv[sys.argv.index('--repos') + 1].split(',') if '--repos' in sys.argv else None
         picks('--check' in sys.argv[2:], ra)
     else:
-        {'seed': seed, 'check': check, 'status': status, 'rehair': rehair, 'reface': reface, 'reshape': reshape}[cmd]()
+        {'seed': seed, 'check': check, 'status': status, 'rehair': rehair, 'reface': reface, 'reshape': reshape, 'nobaby': nobaby}[cmd]()
