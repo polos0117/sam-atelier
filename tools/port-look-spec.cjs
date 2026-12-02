@@ -48,7 +48,9 @@ const EXTRA = {
     ombre_pink: 'silver hair fading to pink at the tips',
     ombre_violet: 'deep violet hair fading to lilac at the tips'
   },
-  eye_color: { violet: 'pale violet eyes', graphite_grey: 'graphite-grey eyes', indigo: 'deep indigo-blue eyes' /* 손권(사용자 2026-11-09 「인디고가 어울릴거 같아」) */ },
+  eye_color: { violet: 'pale violet eyes', graphite_grey: 'graphite-grey eyes', indigo: 'deep indigo-blue eyes' /* 손권(사용자 2026-11-09 「인디고가 어울릴거 같아」) */,
+    /* 갈색 눈 넷(2026-12-02 core v13 — 사용자 「기분탓인지 모르겠는데 4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」. 따뜻한 눈이 금빛 · 노랑으로 그려져 노란 계열을 갈색으로 옮긴다 — 글은 core 가 덮는다) */
+    chestnut_brown: 'warm chestnut-brown eyes, not amber or gold', black_brown: 'deep black-brown eyes', soft_brown: 'soft medium-brown eyes, not amber or gold', grey_brown: 'taupe grey-brown eyes' },
   /* 글래머러스한 체형 — 원소 공방과 같은 넷(사용자 2026-11-01 「hourglass, voluptuous 등 글래머러스한 몸매가 더 많았으면」) */
   body: {
     hourglass: 'hourglass-figured — full bust and hips, distinctly narrow-waisted',

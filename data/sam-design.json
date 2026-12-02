@@ -1727,7 +1727,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "amber",
+     "eye_color": "forest_green",
      "impression": "mature",
      "expr": "smug",
      "skin_tone": "golden_tan",
@@ -1776,7 +1776,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「노년에 정군산에서 하후연을 베었다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「노년에 정군산에서 하후연을 베었다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 숲빛 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — mecha eye_size large→medium(phoenix). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
     "alt": {
@@ -3496,7 +3496,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "amber",
+     "eye_color": "grey_brown",
      "impression": "boyish",
      "expr": "determined",
      "skin_tone": "fair",
@@ -3546,7 +3546,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「아비의 장팔사모를 물려받았다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「아비의 장팔사모를 물려받았다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — samguk eye_tilt down→up(phoenix) · fantasy eye_tilt down→up(cat). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
     "alt": {
@@ -4049,7 +4049,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "honey",
+     "eye_color": "emerald",
      "impression": "rugged",
      "expr": "focused",
      "skin_tone": "golden_tan",
@@ -4097,7 +4097,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「글은 열 자를 못 읽어도 진은 읽었다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. 체형은 굴곡형에서 모래시계형(으)로(사용자 2026-11-02 「굴곡형 일부를 풍만형·모래시계형으로」).",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「글은 열 자를 못 읽어도 진은 읽었다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. 체형은 굴곡형에서 모래시계형(으)로(사용자 2026-11-02 「굴곡형 일부를 풍만형·모래시계형으로」). · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 에메랄드 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 bronze → ombre_crimson, 눈 teal → honey(머리 45 · 눈 27가지에서 고르게)",
     "alt": {
@@ -4705,7 +4705,7 @@
      "face": {
       "impression": "shy",
       "skin_tone": "warm_beige",
-      "eye_color": "hazel",
+      "eye_color": "black_brown",
       "brows": "feathered",
       "nose": "broad_soft",
       "lips": "m_lip",
@@ -4774,7 +4774,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "shu",
       "shade": "pine",
@@ -5205,7 +5205,7 @@
    "design_by": "claude",
    "design_date": "2026-11-02",
    "summary": {
-    "ko": "항복은 없다 — 청동 도끼 · 무거운 청동 갑옷 · 전기 파랑 머리 · 개암빛 눈 · 꼿꼿한 자부 · 골반 굴곡형"
+    "ko": "항복은 없다 — 청동 도끼 · 무거운 청동 갑옷 · 전기 파랑 머리 · 밤갈색 눈 · 꼿꼿한 자부 · 골반 굴곡형"
    },
    "title": {
     "en": "the unbending old general of Ba — 'take my head, but not my surrender'"
@@ -5218,7 +5218,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "hazel",
+     "eye_color": "chestnut_brown",
      "impression": "fierce",
      "expr": "proud",
      "skin_tone": "olive",
@@ -5266,7 +5266,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「목은 벨 수 있어도 항복은 없다 했다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「목은 벨 수 있어도 항복은 없다 했다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 antique_gold → cherry_pink, 눈 violet → hazel(머리 45 · 눈 27가지에서 고르게) / 2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 cherry_pink → electric_blue(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "age_note": "2026-11-03 사용자 「미시 느낌(나이대가 있어도 섹시한)으로」 — 노장 · 원로라 early_30s → late_30s",
@@ -6434,7 +6434,7 @@
      "face": {
       "impression": "shy",
       "skin_tone": "golden_tan",
-      "eye_color": "honey",
+      "eye_color": "emerald",
       "brows": "arched_thin",
       "nose": "snub",
       "lips": "thin_bow",
@@ -6504,7 +6504,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 에메랄드 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "shu",
       "shade": "forest_emerald",
@@ -7150,7 +7150,7 @@
    "design_by": "claude",
    "design_date": "2026-11-18",
    "summary": {
-    "ko": "촉의 학자 — 고친 죽간 사서 · 항복을 권한 · 산호 분홍 머리 · 담갈색 눈 · 우수에 찬 · 생각에 잠긴 · 말랑한 풍만형"
+    "ko": "촉의 학자 — 고친 죽간 사서 · 항복을 권한 · 산호 분홍 머리 · 부드러운 갈색 눈 · 우수에 찬 · 생각에 잠긴 · 말랑한 풍만형"
    },
    "title": {
     "en": "the plain-mannered scholar who wrote \"On Rival States\" and counselled surrender"
@@ -7163,7 +7163,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "hazel",
+     "eye_color": "soft_brown",
      "impression": "melancholic",
      "expr": "pensive",
      "skin_tone": "fair",
@@ -7216,7 +7216,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-18) — 삼국지 촉서 초주전에서 이름 설명 · 물건 · 인상(우수에 찬) · 표정(생각에 잠긴)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(잿빛) · 눈 색(담갈색)은 같은 묶음 27명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — brows soft_round→faint, lips heart_full→m_lip, mecha eyes droopy_soft→sleepy, eye_spacing close, eye_detail long_lashes · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — body voluptuous→soft_plush, samguk 디테일 slit_sleeves + shawl_loop, fantasy 디테일 fur_fold_collar + lace_veil, mecha 디테일 ring_collar + two_tier_skirt",
+    "why": "시안(claude 2026-11-18) — 삼국지 촉서 초주전에서 이름 설명 · 물건 · 인상(우수에 찬) · 표정(생각에 잠긴)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(잿빛) · 눈 색(부드러운 갈색)은 같은 묶음 27명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — brows soft_round→faint, lips heart_full→m_lip, mecha eyes droopy_soft→sleepy, eye_spacing close, eye_detail long_lashes · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — body voluptuous→soft_plush, samguk 디테일 slit_sleeves + shawl_loop, fantasy 디테일 fur_fold_collar + lace_veil, mecha 디테일 ring_collar + two_tier_skirt · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "color_note": "2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 ash_gray → coral_pink(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "reface": "2026-11-29",
     "reshape": "2026-11-29",
@@ -7809,7 +7809,7 @@
      "face": {
       "impression": "seductive",
       "skin_tone": "honey_tan",
-      "eye_color": "gold",
+      "eye_color": "soft_brown",
       "brows": "faint",
       "nose": "aquiline",
       "lips": "downturned",
@@ -7878,7 +7878,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "shu",
       "shade": "sage",
@@ -8120,7 +8120,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "hazel",
+     "eye_color": "chestnut_brown",
      "impression": "glamorous",
      "expr": "gentle",
      "skin_tone": "porcelain",
@@ -8169,7 +8169,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「가산을 털어 유비의 유랑을 먹였다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「가산을 털어 유비의 유랑을 먹였다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 jade_green → ink_blue, 눈 teal → hazel(머리 45 · 눈 27가지에서 고르게)",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — fantasy eye_size large→medium(phoenix). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
@@ -8495,7 +8495,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "hazel",
+     "eye_color": "black_brown",
      "impression": "glamorous",
      "expr": "smug",
      "skin_tone": "warm_beige",
@@ -8544,7 +8544,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「탁고의 신하였으나 군량에서 무너졌다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「탁고의 신하였으나 군량에서 무너졌다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 golden_blonde → caramel, 눈 forest_green → hazel(머리 45 · 눈 27가지에서 고르게) / 2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 caramel → teal(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — samguk eye_size large→medium(phoenix). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
@@ -8861,7 +8861,7 @@
    "design_by": "claude",
    "design_date": "2026-11-18",
    "summary": {
-    "ko": "오계만의 왕 — 쇠촉 창 · 유비에게 응한 · 귤빛 머리 · 꿀빛 눈 · 사나운 · 결연한 · 탄탄한 굴곡형"
+    "ko": "오계만의 왕 — 쇠촉 창 · 유비에게 응한 · 귤빛 머리 · 흑갈색 눈 · 사나운 · 결연한 · 탄탄한 굴곡형"
    },
    "title": {
     "en": "the tribal king of the Five Streams who answered Liu Bei's call and fell at Xiaoting"
@@ -8874,7 +8874,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "honey",
+     "eye_color": "black_brown",
      "impression": "fierce",
      "expr": "determined",
      "skin_tone": "bronze",
@@ -8928,7 +8928,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-18) — 삼국지 오서 육손전에서 이름 설명 · 물건 · 인상(사나운) · 표정(결연한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(불꽃 주황) · 눈 색(꿀빛)은 같은 묶음 25명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — nose petite_straight→pointed_tip, eye_spacing close · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 bell_anklets + layered_cuffs, fantasy 디테일 laced_bodice + laced_gauntlets, mecha hair lob→wavy_bob, mecha 디테일 hex_vambraces + docked_drones",
+    "why": "시안(claude 2026-11-18) — 삼국지 오서 육손전에서 이름 설명 · 물건 · 인상(사나운) · 표정(결연한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(불꽃 주황) · 눈 색(흑갈색)은 같은 묶음 25명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — nose petite_straight→pointed_tip, eye_spacing close · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 bell_anklets + layered_cuffs, fantasy 디테일 laced_bodice + laced_gauntlets, mecha hair lob→wavy_bob, mecha 디테일 hex_vambraces + docked_drones · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "color_note": "2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 flame_orange → tangerine(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "reface": "2026-11-29",
     "reshape": "2026-11-29",
@@ -8936,7 +8936,7 @@
      "face": {
       "impression": "stoic",
       "skin_tone": "deep_brown",
-      "eye_color": "gold",
+      "eye_color": "chestnut_brown",
       "brows": "arched_thin",
       "nose": "aquiline",
       "lips": "cat_mouth",
@@ -9005,7 +9005,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "shu",
       "shade": "sage",
@@ -9503,7 +9503,7 @@
      "face": {
       "impression": "soft",
       "skin_tone": "warm_beige",
-      "eye_color": "honey",
+      "eye_color": "emerald",
       "brows": "thick_arched",
       "nose": "petite_straight",
       "lips": "small_bow",
@@ -9573,7 +9573,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 에메랄드 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "shu",
       "shade": "jade",
@@ -9815,7 +9815,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "gold",
+     "eye_color": "soft_brown",
      "impression": "boyish",
      "expr": "curious",
      "skin_tone": "olive",
@@ -9863,7 +9863,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「추녀로 소문났으나 재주는 남편에 견줬다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「추녀로 소문났으나 재주는 남편에 견줬다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "alt": {
      "face": {
@@ -10054,7 +10054,7 @@
      "face": {
       "impression": "haughty",
       "skin_tone": "olive",
-      "eye_color": "hazel",
+      "eye_color": "soft_brown",
       "brows": "angled_sharp",
       "nose": "snub",
       "lips": "plush_pout",
@@ -10124,7 +10124,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "shu",
       "shade": "moss",
@@ -11571,7 +11571,7 @@
      "face": {
       "impression": "cool",
       "skin_tone": "golden_tan",
-      "eye_color": "honey",
+      "eye_color": "navy",
       "brows": "low_heavy",
       "nose": "small_button",
       "lips": "m_lip",
@@ -11639,7 +11639,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 남빛 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wei",
       "shade": "prussian_blue",
@@ -12829,7 +12829,7 @@
    "design_by": "claude",
    "design_date": "2026-11-18",
    "summary": {
-    "ko": "남은 원소의 장수 — 무거운 극 · 주인을 골라 남은 · 끝이 분홍인 은빛 머리 · 담갈색 눈 · 거친 · 진지한 · 아담한 풍만형"
+    "ko": "남은 원소의 장수 — 무거운 극 · 주인을 골라 남은 · 끝이 분홍인 은빛 머리 · 회갈색 눈 · 거친 · 진지한 · 아담한 풍만형"
    },
    "title": {
     "en": "the officer lent by Yuan Shao who chose to stay with Cao Cao, saying she had never seen a truer lord"
@@ -12842,7 +12842,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "hazel",
+     "eye_color": "grey_brown",
      "impression": "rugged",
      "expr": "serious",
      "skin_tone": "fair",
@@ -12896,7 +12896,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-18) — 삼국지 위서 서황전 끝 주령에서 이름 설명 · 물건 · 인상(거친) · 표정(진지한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(짙은 갈색) · 눈 색(담갈색)은 같은 묶음 24명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — samguk face_shape round→baby_face, samguk eyes round_large→doe, fantasy cheeks high, eye_spacing close · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 pearl_strands + cloud_shoes, fantasy 디테일 mail_cuffs + lion_pauldrons, mecha 디테일 light_panel_cape + hinged_flaps",
+    "why": "시안(claude 2026-11-18) — 삼국지 위서 서황전 끝 주령에서 이름 설명 · 물건 · 인상(거친) · 표정(진지한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(짙은 갈색) · 눈 색(회갈색)은 같은 묶음 24명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — samguk face_shape round→baby_face, samguk eyes round_large→doe, fantasy cheeks high, eye_spacing close · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 pearl_strands + cloud_shoes, fantasy 디테일 mail_cuffs + lion_pauldrons, mecha 디테일 light_panel_cape + hinged_flaps · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "color_note": "2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 dark_brown → ombre_pink(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "reface": "2026-11-29",
     "reshape": "2026-11-29",
@@ -12904,7 +12904,7 @@
      "face": {
       "impression": "icy",
       "skin_tone": "golden_tan",
-      "eye_color": "amber",
+      "eye_color": "soft_brown",
       "brows": "low_heavy",
       "nose": "broad_soft",
       "lips": "cat_mouth",
@@ -12977,7 +12977,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wei",
       "shade": "dusk_cobalt",
@@ -13126,7 +13126,7 @@
      "face": {
       "impression": "stoic",
       "skin_tone": "honey_tan",
-      "eye_color": "honey",
+      "eye_color": "steel_blue",
       "brows": "arched_thin",
       "nose": "broad_soft",
       "lips": "plush_pout",
@@ -13195,7 +13195,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 강철빛 파랑 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wei",
       "shade": "prussian_blue",
@@ -13529,7 +13529,7 @@
      "face": {
       "impression": "fierce",
       "skin_tone": "porcelain",
-      "eye_color": "hazel",
+      "eye_color": "grey_brown",
       "brows": "feathered",
       "nose": "small_button",
       "lips": "m_lip",
@@ -13599,7 +13599,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wei",
       "shade": "dusk_cobalt",
@@ -15982,7 +15982,7 @@
      "face": {
       "impression": "melancholic",
       "skin_tone": "porcelain",
-      "eye_color": "hazel",
+      "eye_color": "steel_blue",
       "brows": "straight_thick",
       "nose": "petite_straight",
       "lips": "full_wide",
@@ -16049,7 +16049,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 강철빛 파랑 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wei",
       "shade": "steel_blue",
@@ -16294,7 +16294,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "honey",
+     "eye_color": "chestnut_brown",
      "impression": "haughty",
      "expr": "proud",
      "skin_tone": "fair",
@@ -16342,7 +16342,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「선대의 그늘에서 촉과 오를 막아냈다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 위 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「선대의 그늘에서 촉과 오를 막아냈다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 위 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 ink_blue → indigo, 눈 teal → honey(머리 45 · 눈 27가지에서 고르게) / 2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 indigo → peach(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "alt": {
@@ -16538,7 +16538,7 @@
      "face": {
       "impression": "femme_fatale",
       "skin_tone": "golden_tan",
-      "eye_color": "amber",
+      "eye_color": "chestnut_brown",
       "brows": "low_heavy",
       "nose": "small_button",
       "lips": "thin_bow",
@@ -16610,7 +16610,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wei",
       "shade": "deep_navy",
@@ -16679,7 +16679,7 @@
    "design_by": "claude",
    "design_date": "2026-11-18",
    "summary": {
-    "ko": "칼을 뺀 학자 임금 — 가는 어검 · 사마소에게 맞선 · 민트 머리 · 금빛 눈 · 날 선 · 결연한 · 골반 굴곡형"
+    "ko": "칼을 뺀 학자 임금 — 가는 어검 · 사마소에게 맞선 · 민트 머리 · 연보라 눈 · 날 선 · 결연한 · 골반 굴곡형"
    },
    "title": {
     "en": "the scholar emperor of Wei who drew her sword against Sima Zhao rather than wait to be deposed"
@@ -16692,7 +16692,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "gold",
+     "eye_color": "violet",
      "impression": "sharp",
      "expr": "determined",
      "skin_tone": "fair",
@@ -16748,7 +16748,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-18) — 삼국지 위서 삼소제기(고귀향공)에서 이름 설명 · 물건 · 인상(날 선) · 표정(결연한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(끝이 진홍인 검은) · 눈 색(금빛)은 같은 묶음 24명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — brows straight_thin→straight_short, lips heart_full→m_lip, fantasy face_shape round→baby_face, fantasy eyes hooded→sleepy, samguk cheeks lean, mecha cheeks high, eye_spacing close, eye_detail long_lashes · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk hair braids→french_braid, samguk 디테일 jade_comb + jade_necklace, fantasy 디테일 laced_bodice + fur_stole, mecha 디테일 compact_pack + raised_visor",
+    "why": "시안(claude 2026-11-18) — 삼국지 위서 삼소제기(고귀향공)에서 이름 설명 · 물건 · 인상(날 선) · 표정(결연한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(끝이 진홍인 검은) · 눈 색(연보라)은 같은 묶음 24명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — brows straight_thin→straight_short, lips heart_full→m_lip, fantasy face_shape round→baby_face, fantasy eyes hooded→sleepy, samguk cheeks lean, mecha cheeks high, eye_spacing close, eye_detail long_lashes · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk hair braids→french_braid, samguk 디테일 jade_comb + jade_necklace, fantasy 디테일 laced_bodice + fur_stole, mecha 디테일 compact_pack + raised_visor · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 연보라 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "color_note": "2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 ombre_crimson → mint(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "reface": "2026-11-29",
     "reshape": "2026-11-29",
@@ -16969,7 +16969,7 @@
      "face": {
       "impression": "cute",
       "skin_tone": "olive",
-      "eye_color": "gold",
+      "eye_color": "soft_brown",
       "brows": "thick_arched",
       "nose": "pointed_tip",
       "lips": "downturned",
@@ -17039,7 +17039,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wei",
       "shade": "dusk_cobalt",
@@ -17501,7 +17501,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "hazel",
+     "eye_color": "soft_brown",
      "impression": "icy",
      "expr": "cold_smile",
      "skin_tone": "warm_beige",
@@ -17550,7 +17550,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「사마씨의 안살림을 쥐고 흔들리지 않았다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 위 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「사마씨의 안살림을 쥐고 흔들리지 않았다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 위 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 ash_gray → platinum_blonde, 눈 graphite_grey → hazel(머리 45 · 눈 27가지에서 고르게)",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — fantasy eye_tilt down→up(phoenix). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
@@ -17938,7 +17938,7 @@
      "face": {
       "impression": "innocent",
       "skin_tone": "porcelain",
-      "eye_color": "amber",
+      "eye_color": "navy",
       "brows": "straight_thin",
       "nose": "broad_soft",
       "lips": "cat_mouth",
@@ -18007,7 +18007,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 남빛 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wei",
       "shade": "slate_blue",
@@ -18437,7 +18437,7 @@
    "design_by": "claude",
    "design_date": "2026-11-18",
    "summary": {
-    "ko": "무선황후 — 검은 옻칠 부채 · 헛소문에도 흔들리지 않은 · 바다빛 머리 · 꿀빛 눈 · 섹시한 · 온화한 · 굴곡형"
+    "ko": "무선황후 — 검은 옻칠 부채 · 헛소문에도 흔들리지 않은 · 바다빛 머리 · 밤갈색 눈 · 섹시한 · 온화한 · 굴곡형"
    },
    "title": {
     "en": "Cao Cao's empress, once a singer, who held his scattered followers together on a false report of his death"
@@ -18450,7 +18450,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "honey",
+     "eye_color": "chestnut_brown",
      "impression": "seductive",
      "expr": "gentle",
      "skin_tone": "fair",
@@ -18499,7 +18499,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-18) — 삼국지 위서 후비전 무선변황후에서 이름 설명 · 물건 · 인상(섹시한) · 표정(온화한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(로즈 골드) · 눈 색(꿀빛)은 같은 묶음 24명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다.",
+    "why": "시안(claude 2026-11-18) — 삼국지 위서 후비전 무선변황후에서 이름 설명 · 물건 · 인상(섹시한) · 표정(온화한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(로즈 골드) · 눈 색(밤갈색)은 같은 묶음 24명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "color_note": "2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 rose_gold → ocean_blue(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "alt": {
      "face": {
@@ -19677,7 +19677,7 @@
      "face": {
       "impression": "provocative",
       "skin_tone": "warm_beige",
-      "eye_color": "hazel",
+      "eye_color": "graphite_grey",
       "brows": "low_heavy",
       "nose": "upturned",
       "lips": "downturned",
@@ -19745,7 +19745,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 흑연빛 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wei",
       "shade": "midnight_indigo",
@@ -20179,7 +20179,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "honey",
+     "eye_color": "grey_brown",
      "impression": "confident",
      "expr": "determined",
      "skin_tone": "olive",
@@ -20227,7 +20227,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「천 명으로 제갈량의 대군을 스무 날 막았다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 위 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「천 명으로 제갈량의 대군을 스무 날 막았다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 위 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 navy → sunset_pink, 눈 amber → honey(머리 45 · 눈 27가지에서 고르게)",
     "alt": {
@@ -21133,7 +21133,7 @@
    "design_by": "claude",
    "design_date": "2026-11-18",
    "summary": {
-    "ko": "사치한 대장군 — 보석 박힌 지휘봉 · 천자를 흉내 낸 · 전기 파랑 머리 · 호박빛 눈 · 퇴폐적인 · 우쭐한 · 탄탄한 굴곡형"
+    "ko": "사치한 대장군 — 보석 박힌 지휘봉 · 천자를 흉내 낸 · 전기 파랑 머리 · 흑연빛 눈 · 퇴폐적인 · 우쭐한 · 탄탄한 굴곡형"
    },
    "title": {
     "en": "the regent-general of Wei who lived like an emperor and lost everything at Gaoping Tombs"
@@ -21146,7 +21146,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "amber",
+     "eye_color": "graphite_grey",
      "impression": "decadent",
      "expr": "smug",
      "skin_tone": "fair",
@@ -21203,7 +21203,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-18) — 삼국지 위서 조진전(조상)에서 이름 설명 · 물건 · 인상(퇴폐적인) · 표정(우쭐한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(버건디) · 눈 색(호박빛)은 같은 묶음 24명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — brows high_arched→thick_arched, samguk cheeks high, fantasy cheeks lean, mecha cheeks high, eye_spacing wide · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 archer_cuffs + scalloped_hem, fantasy 디테일 mail_mantle + fringed_sash, mecha 디테일 jaw_antennae + hair_light_rings",
+    "why": "시안(claude 2026-11-18) — 삼국지 위서 조진전(조상)에서 이름 설명 · 물건 · 인상(퇴폐적인) · 표정(우쭐한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(버건디) · 눈 색(흑연빛)은 같은 묶음 24명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — brows high_arched→thick_arched, samguk cheeks high, fantasy cheeks lean, mecha cheeks high, eye_spacing wide · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 archer_cuffs + scalloped_hem, fantasy 디테일 mail_mantle + fringed_sash, mecha 디테일 jaw_antennae + hair_light_rings · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 흑연빛 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "color_note": "2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 burgundy → electric_blue(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "reface": "2026-11-29",
     "reshape": "2026-11-29",
@@ -21955,7 +21955,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "amber",
+     "eye_color": "chestnut_brown",
      "impression": "confident",
      "expr": "confident",
      "skin_tone": "warm_beige",
@@ -22003,7 +22003,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「낙양의 잿더미에서 옥새를 건졌다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「낙양의 잿더미에서 옥새를 건졌다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "alt": {
      "face": {
@@ -22137,7 +22137,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "gold",
+     "eye_color": "coral",
      "impression": "glamorous",
      "expr": "proud",
      "skin_tone": "warm_beige",
@@ -22185,7 +22185,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「작은 패왕, 강동을 여섯 해에 갈랐다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-11-03 다시: 얼굴형 V라인 · 역삼각 · 각진 → 계란 · 하트 · 둥근(일상컷이 길고 각지게 나왔다), 크게 웃는 표정 → 자부(proud), 나이 30대 초 → 20대 후반 · 눈 크기 작게 → 보통(「작고 가는 눈」 과 「크고 둥근 눈」 이 함께 들어갔다)",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「작은 패왕, 강동을 여섯 해에 갈랐다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-11-03 다시: 얼굴형 V라인 · 역삼각 · 각진 → 계란 · 하트 · 둥근(일상컷이 길고 각지게 나왔다), 크게 웃는 표정 → 자부(proud), 나이 30대 초 → 20대 후반 · 눈 크기 작게 → 보통(「작고 가는 눈」 과 「크고 둥근 눈」 이 함께 들어갔다) · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 산호빛 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "expr_note": "2026-11-03 사용자 「저렇게 호탕하게 웃는 얼굴은 빼자」 — 크게 웃는 표정(laughing) → proud",
     "alt": {
@@ -22437,7 +22437,7 @@
      "face": {
       "impression": "glamorous",
       "skin_tone": "olive",
-      "eye_color": "hazel",
+      "eye_color": "chestnut_brown",
       "brows": "straight_thick",
       "nose": "snub",
       "lips": "heart_full",
@@ -22506,7 +22506,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wu",
       "shade": "madder",
@@ -23319,7 +23319,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "gold",
+     "eye_color": "black_brown",
      "impression": "mysterious",
      "expr": "calm",
      "skin_tone": "fair",
@@ -23367,7 +23367,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「이릉에 불을 놓아 촉의 기세를 끝냈다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「이릉에 불을 놓아 촉의 기세를 끝냈다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "lips_note": "2026-11-04 wide_smile(크게 웃는 입) → full_wide(넓고 도톰한 입술) — 2026-11-03 「호탕하게 웃는 얼굴은 빼자」 때 돌림 목록에서만 빠지고 이미 받은 장수에 남아 있었다(사용자 「응 설계값 채워줘」 문앙 대조에서 찾음). 입 모양 넓이는 그대로, 웃음만 뺐다",
     "alt": {
      "face": {
@@ -23488,7 +23488,7 @@
    "design_by": "claude",
    "design_date": "2026-11-18",
    "summary": {
-    "ko": "귤을 품은 아이 — 작은 혼천의 · 귤 셋을 품은 · 캐러멜빛 머리 · 꿀빛 눈 · 새침한 · 부드러운 미소 · 아담한 굴곡형"
+    "ko": "귤을 품은 아이 — 작은 혼천의 · 귤 셋을 품은 · 캐러멜빛 머리 · 산호빛 눈 · 새침한 · 부드러운 미소 · 아담한 굴곡형"
    },
    "title": {
     "en": "the scholar of Wu who, at six, hid three of Yuan Shu's oranges to bring home to her mother"
@@ -23501,7 +23501,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "honey",
+     "eye_color": "coral",
      "impression": "coquettish",
      "expr": "soft_smile",
      "skin_tone": "golden_tan",
@@ -23550,13 +23550,13 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-18) — 삼국지 오서 육적전에서 이름 설명 · 물건 · 인상(새침한) · 표정(부드러운 미소)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(구릿빛) · 눈 색(꿀빛)은 같은 묶음 24명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다.",
+    "why": "시안(claude 2026-11-18) — 삼국지 오서 육적전에서 이름 설명 · 물건 · 인상(새침한) · 표정(부드러운 미소)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(구릿빛) · 눈 색(산호빛)은 같은 묶음 24명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 산호빛 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "color_note": "2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 copper → caramel(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "alt": {
      "face": {
       "impression": "seductive",
       "skin_tone": "warm_beige",
-      "eye_color": "amber",
+      "eye_color": "grey_brown",
       "brows": "soft_round",
       "nose": "upturned",
       "lips": "soft_medium",
@@ -23624,7 +23624,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wu",
       "shade": "vermilion",
@@ -23694,7 +23694,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "amber",
+     "eye_color": "ember",
      "impression": "rugged",
      "expr": "determined",
      "skin_tone": "olive",
@@ -23744,7 +23744,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「손책과 맨몸으로 뒤엉켜 싸웠다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「손책과 맨몸으로 뒤엉켜 싸웠다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 불씨빛 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — samguk eye_size small→large(round_large) · mecha eye_size small→medium(almond_wide). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
     "alt": {
      "face": {
@@ -24270,7 +24270,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "hazel",
+     "eye_color": "black_brown",
      "impression": "innocent",
      "expr": "determined",
      "skin_tone": "fair",
@@ -24318,7 +24318,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「주공의 붉은 두건을 쓰고 대신 죽었다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「주공의 붉은 두건을 쓰고 대신 죽었다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 ink_green → emerald_green, 눈 emerald → hazel(머리 45 · 눈 27가지에서 고르게)",
     "alt": {
@@ -24452,7 +24452,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "amber",
+     "eye_color": "coral",
      "impression": "mature",
      "expr": "calm",
      "skin_tone": "fair",
@@ -24500,7 +24500,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「손씨 삼대를 모두 모신 노장」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「손씨 삼대를 모두 모신 노장」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 산호빛 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 jet_black → bronze, 눈 gold → amber(머리 45 · 눈 27가지에서 고르게)",
     "age_note": "2026-11-03 사용자 「미시 느낌(나이대가 있어도 섹시한)으로」 — 노장 · 원로라 early_30s → late_30s",
@@ -25676,7 +25676,7 @@
      "face": {
       "impression": "cool",
       "skin_tone": "honey_tan",
-      "eye_color": "amber",
+      "eye_color": "chestnut_brown",
       "brows": "low_heavy",
       "nose": "snub",
       "lips": "small_bow",
@@ -25747,7 +25747,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wu",
       "shade": "cinnabar",
@@ -26236,7 +26236,7 @@
      "face": {
       "impression": "rugged",
       "skin_tone": "honey_tan",
-      "eye_color": "gold",
+      "eye_color": "soft_brown",
       "brows": "angled_sharp",
       "nose": "petite_straight",
       "lips": "soft_medium",
@@ -26303,7 +26303,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wu",
       "shade": "crimson",
@@ -26795,7 +26795,7 @@
      "face": {
       "impression": "coquettish",
       "skin_tone": "golden_tan",
-      "eye_color": "amber",
+      "eye_color": "black_brown",
       "brows": "low_heavy",
       "nose": "petite_straight",
       "lips": "downturned",
@@ -26864,7 +26864,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wu",
       "shade": "scarlet",
@@ -28241,7 +28241,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "honey",
+     "eye_color": "soft_brown",
      "impression": "regal",
      "expr": "serious",
      "skin_tone": "fair",
@@ -28289,7 +28289,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「오의 병권을 오래 맡은 장수」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「오의 병권을 오래 맡은 장수」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 sunset_pink → ash_gray, 눈 crimson → honey(머리 45 · 눈 27가지에서 고르게) / 2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 ash_gray → fuchsia(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "alt": {
@@ -30629,7 +30629,7 @@
      "face": {
       "impression": "cheerful",
       "skin_tone": "golden_tan",
-      "eye_color": "honey",
+      "eye_color": "black_brown",
       "brows": "soft_round",
       "nose": "snub",
       "lips": "small_bow",
@@ -30696,7 +30696,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wu",
       "shade": "cinnabar",
@@ -30941,7 +30941,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "hazel",
+     "eye_color": "ember",
      "impression": "fierce",
      "expr": "determined",
      "skin_tone": "olive",
@@ -30991,7 +30991,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「다섯 자루 칼을 걸고 배 위에서 죽었다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「다섯 자루 칼을 걸고 배 위에서 죽었다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 오 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 불씨빛 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 ink_green → ocean_blue, 눈 ember → hazel(머리 45 · 눈 27가지에서 고르게)",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — samguk eye_size large→medium(narrow_upturned) · mecha eye_size large→medium(monolid_long). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
@@ -31877,7 +31877,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "gold",
+     "eye_color": "soft_brown",
      "impression": "haughty",
      "expr": "proud",
      "skin_tone": "fair",
@@ -31926,7 +31926,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「사대에 걸쳐 삼공을 낸 집안의 주인」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「사대에 걸쳐 삼공을 낸 집안의 주인」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "lips_note": "2026-11-04 wide_smile(크게 웃는 입) → full_wide(넓고 도톰한 입술) — 2026-11-03 「호탕하게 웃는 얼굴은 빼자」 때 돌림 목록에서만 빠지고 이미 받은 장수에 남아 있었다(사용자 「응 설계값 채워줘」 문앙 대조에서 찾음). 입 모양 넓이는 그대로, 웃음만 뺐다",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — fantasy eye_tilt down→up(narrow_upturned). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
     "alt": {
@@ -32314,7 +32314,7 @@
      "face": {
       "impression": "fierce",
       "skin_tone": "olive",
-      "eye_color": "amber",
+      "eye_color": "grey_brown",
       "brows": "thick_arched",
       "nose": "pointed_tip",
       "lips": "full_wide",
@@ -32385,7 +32385,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "gongsun",
       "shade": "ivory",
@@ -32853,7 +32853,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "honey",
+     "eye_color": "black_brown",
      "impression": "cheerful",
      "expr": "confident",
      "skin_tone": "fair",
@@ -32906,7 +32906,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「형을 따라 발해의 병사를 이끌었다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. 체형은 굴곡형에서 풍만형(으)로(사용자 2026-11-02 「굴곡형 일부를 풍만형·모래시계형으로」). · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — samguk eyes narrow_upturned→fox · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk hair low_ponytail→bubble_ponytail, samguk 디테일 pleated_apron + small_guan, fantasy 디테일 rose_pauldrons + pulled_overskirt, mecha 디테일 arm_light_strips + compact_pack",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「형을 따라 발해의 병사를 이끌었다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. 체형은 굴곡형에서 풍만형(으)로(사용자 2026-11-02 「굴곡형 일부를 풍만형·모래시계형으로」). · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — samguk eyes narrow_upturned→fox · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk hair low_ponytail→bubble_ponytail, samguk 디테일 pleated_apron + small_guan, fantasy 디테일 rose_pauldrons + pulled_overskirt, mecha 디테일 arm_light_strips + compact_pack · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 ink_blue → navy, 눈 amber → honey(머리 45 · 눈 27가지에서 고르게) / 2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 navy → amethyst(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — samguk eye_size large→medium(narrow_upturned) · mecha eye_size large→medium(monolid_long). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
@@ -34392,7 +34392,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "honey",
+     "eye_color": "teal",
      "impression": "melancholic",
      "expr": "wistful",
      "skin_tone": "fair",
@@ -34441,7 +34441,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「호가 열여덟 박을 남기고 흉노 땅에서 돌아왔다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「호가 열여덟 박을 남기고 흉노 땅에서 돌아왔다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 청록 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 silver_white → violet, 눈 emerald → honey(머리 45 · 눈 27가지에서 고르게)",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — samguk eye_tilt up→down(droopy_soft). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
@@ -34816,7 +34816,7 @@
      "face": {
       "impression": "androgynous",
       "skin_tone": "honey_tan",
-      "eye_color": "gold",
+      "eye_color": "black_brown",
       "brows": "thick_arched",
       "nose": "snub",
       "lips": "m_lip",
@@ -34887,7 +34887,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "lubu",
       "shade": "carmine",
@@ -35209,7 +35209,7 @@
      "face": {
       "impression": "sassy",
       "skin_tone": "olive",
-      "eye_color": "honey",
+      "eye_color": "black_brown",
       "brows": "straight_thick",
       "nose": "high_bridge",
       "lips": "soft_medium",
@@ -35280,7 +35280,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "court",
       "shade": "raven",
@@ -35774,7 +35774,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "amber",
+     "eye_color": "soft_brown",
      "impression": "coquettish",
      "expr": "smug",
      "skin_tone": "fair",
@@ -35825,7 +35825,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「아버지의 편애가 화의 씨앗이 되었다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — samguk eyes almond_wide→double_lid, fantasy eyes round_large→doe, eye_spacing wide · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk hair double_buns→bun_tails, samguk 디테일 layered_cuffs + tassel_knots, fantasy 디테일 lion_pauldrons + fur_boots, mecha 디테일 hinged_flaps + blade_fins",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「아버지의 편애가 화의 씨앗이 되었다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — samguk eyes almond_wide→double_lid, fantasy eyes round_large→doe, eye_spacing wide · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk hair double_buns→bun_tails, samguk 디테일 layered_cuffs + tassel_knots, fantasy 디테일 lion_pauldrons + fur_boots, mecha 디테일 hinged_flaps + blade_fins · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 bronze → platinum_blonde, 눈 ember → amber(머리 45 · 눈 27가지에서 고르게) / 2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 platinum_blonde → peach(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "reface": "2026-11-29",
@@ -36789,7 +36789,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "gold",
+     "eye_color": "soft_brown",
      "impression": "sassy",
      "expr": "serious",
      "skin_tone": "fair",
@@ -36837,7 +36837,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「옳은 말을 하고 옥에서 죽었다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「옳은 말을 하고 옥에서 죽었다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 ash_gray → indigo, 눈 sky_blue → gold(머리 45 · 눈 27가지에서 고르게)",
     "alt": {
@@ -37408,7 +37408,7 @@
      "face": {
       "impression": "languid",
       "skin_tone": "honey_tan",
-      "eye_color": "honey",
+      "eye_color": "chestnut_brown",
       "brows": "high_arched",
       "nose": "high_bridge",
       "lips": "m_lip",
@@ -37478,7 +37478,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "yuanshao",
       "shade": "marigold",
@@ -38172,7 +38172,7 @@
      "face": {
       "impression": "sassy",
       "skin_tone": "porcelain",
-      "eye_color": "hazel",
+      "eye_color": "grey_brown",
       "brows": "faint",
       "nose": "snub",
       "lips": "m_lip",
@@ -38240,7 +38240,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "yellow",
       "shade": "dusty_saffron",
@@ -38318,7 +38318,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "honey",
+     "eye_color": "chestnut_brown",
      "impression": "provocative",
      "expr": "smug",
      "skin_tone": "fair",
@@ -38366,7 +38366,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「술이 식기 전에 목이 떨어졌다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「술이 식기 전에 목이 떨어졌다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 bronze → lavender, 눈 amber → honey(머리 45 · 눈 27가지에서 고르게)",
     "alt": {
@@ -38502,7 +38502,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "hazel",
+     "eye_color": "teal",
      "impression": "mature",
      "expr": "calm",
      "skin_tone": "porcelain",
@@ -38552,7 +38552,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「유비와 공손찬을 가르친 유장(儒將)」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. 체형은 굴곡형에서 풍만형(으)로(사용자 2026-11-02 「굴곡형 일부를 풍만형·모래시계형으로」).",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「유비와 공손찬을 가르친 유장(儒將)」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. 체형은 굴곡형에서 풍만형(으)로(사용자 2026-11-02 「굴곡형 일부를 풍만형·모래시계형으로」). · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 청록 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 jet_black → sky_blue, 눈 amber → hazel(머리 45 · 눈 27가지에서 고르게)",
     "age_note": "2026-11-03 사용자 「미시 느낌(나이대가 있어도 섹시한)으로」 — 노장 · 원로라 early_30s → late_30s",
@@ -39468,7 +39468,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "honey",
+     "eye_color": "chestnut_brown",
      "impression": "coquettish",
      "expr": "soft_smile",
      "skin_tone": "bronze",
@@ -39523,7 +39523,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「형 대신 술잔을 받다 번번이 사로잡혔다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — samguk eyes round_large→doe, mecha eyes almond_wide→double_lid, samguk cheeks lean, mecha cheeks high, eye_spacing wide, eye_detail aegyo_sal · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk hair undercut_sweep→side_shaved_braid, samguk 디테일 beast_pauldrons + back_bow, fantasy 디테일 pulled_overskirt + gem_gorget, mecha 디테일 hovering_shoulders + hover_pads",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「형 대신 술잔을 받다 번번이 사로잡혔다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — samguk eyes round_large→doe, mecha eyes almond_wide→double_lid, samguk cheeks lean, mecha cheeks high, eye_spacing wide, eye_detail aegyo_sal · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk hair undercut_sweep→side_shaved_braid, samguk 디테일 beast_pauldrons + back_bow, fantasy 디테일 pulled_overskirt + gem_gorget, mecha 디테일 hovering_shoulders + hover_pads · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "expr_note": "2026-11-03 사용자 「저렇게 호탕하게 웃는 얼굴은 빼자」 — 크게 웃는 표정(laughing) → soft_smile",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 wine_red → strawberry_blonde, 눈 sky_blue → honey(머리 45 · 눈 27가지에서 고르게) / 2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 strawberry_blonde → wine_red(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
@@ -40268,7 +40268,7 @@
    "design_by": "claude",
    "design_date": "2026-11-18",
    "summary": {
-    "ko": "남중의 대성 — 한 장짜리 답장 · 정삭이 셋 · 귤빛 머리 · 호박빛 눈 · 도발적인 · 차가운 미소 · 아담한 풍만형"
+    "ko": "남중의 대성 — 한 장짜리 답장 · 정삭이 셋 · 귤빛 머리 · 청록 눈 · 도발적인 · 차가운 미소 · 아담한 풍만형"
    },
    "title": {
     "en": "the Nanzhong clan chief who answered Shu's six-page letter with one page — three calendars, so whom to follow?"
@@ -40281,7 +40281,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "amber",
+     "eye_color": "teal",
      "impression": "provocative",
      "expr": "cold_smile",
      "skin_tone": "fair",
@@ -40332,7 +40332,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-18) — 삼국지 촉서 여개전에서 이름 설명 · 물건 · 인상(도발적인) · 표정(차가운 미소)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(자줏빛 검은) · 눈 색(호박빛)은 같은 묶음 25명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — brows arched_thin→faint, eye_spacing wide · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 tassel_cords + tassel_knots, fantasy 디테일 ankle_cape + ram_horns, mecha 디테일 chest_trim + waist_light_ring",
+    "why": "시안(claude 2026-11-18) — 삼국지 촉서 여개전에서 이름 설명 · 물건 · 인상(도발적인) · 표정(차가운 미소)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(자줏빛 검은) · 눈 색(청록)은 같은 묶음 25명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — brows arched_thin→faint, eye_spacing wide · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 tassel_cords + tassel_knots, fantasy 디테일 ankle_cape + ram_horns, mecha 디테일 chest_trim + waist_light_ring · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 청록 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "color_note": "2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 plum_black → tangerine(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "reface": "2026-11-29",
     "reshape": "2026-11-29",
@@ -40478,7 +40478,7 @@
    "design_by": "claude",
    "design_date": "2026-11-18",
    "summary": {
-    "ko": "월수의 이왕 — 산악 장도 · 높은 곳에 버틴 · 캐러멜빛 머리 · 금빛 눈 · 거친 · 당당한 · 아담한 굴곡형"
+    "ko": "월수의 이왕 — 산악 장도 · 높은 곳에 버틴 · 캐러멜빛 머리 · 흑갈색 눈 · 거친 · 당당한 · 아담한 굴곡형"
    },
    "title": {
     "en": "the Sou tribal king of Yuexi who rebelled against Shu and was cut down in Zhuge Liang's southern campaign"
@@ -40491,7 +40491,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "gold",
+     "eye_color": "black_brown",
      "impression": "rugged",
      "expr": "proud",
      "skin_tone": "deep_brown",
@@ -40541,7 +40541,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-18) — 삼국지 촉서 후주전에서 이름 설명 · 물건 · 인상(거친) · 표정(당당한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(청동빛) · 눈 색(금빛)은 같은 묶음 25명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — lips heart_full→m_lip, mecha eyes almond_wide→double_lid, eye_spacing close · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 jade_necklace + cloud_shoes, fantasy 디테일 shoulder_streamers + fur_boots, mecha 디테일 pod_belt + light_panel_cape",
+    "why": "시안(claude 2026-11-18) — 삼국지 촉서 후주전에서 이름 설명 · 물건 · 인상(거친) · 표정(당당한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(청동빛) · 눈 색(흑갈색)은 같은 묶음 25명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — lips heart_full→m_lip, mecha eyes almond_wide→double_lid, eye_spacing close · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 jade_necklace + cloud_shoes, fantasy 디테일 shoulder_streamers + fur_boots, mecha 디테일 pod_belt + light_panel_cape · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "color_note": "2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 bronze → caramel(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "reface": "2026-11-29",
     "reshape": "2026-11-29",
@@ -40944,7 +40944,7 @@
      "face": {
       "impression": "fierce",
       "skin_tone": "deep_brown",
-      "eye_color": "amber",
+      "eye_color": "chestnut_brown",
       "brows": "feathered",
       "nose": "snub",
       "lips": "m_lip",
@@ -41011,7 +41011,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "nanman",
       "shade": "deep_crimson",
@@ -41135,7 +41135,7 @@
      "face": {
       "impression": "androgynous",
       "skin_tone": "porcelain",
-      "eye_color": "gold",
+      "eye_color": "soft_brown",
       "brows": "faint",
       "nose": "aquiline",
       "lips": "small_bow",
@@ -41205,7 +41205,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "recluse",
       "shade": "raw_silk",
@@ -41265,7 +41265,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "hazel",
+     "eye_color": "crimson",
      "impression": "shy",
      "expr": "gentle",
      "skin_tone": "fair",
@@ -41314,7 +41314,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「머리를 열자 하였다가 옥에 갇혔다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「머리를 열자 하였다가 옥에 갇혔다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 진홍 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 violet → bright_red, 눈 emerald → hazel(머리 45 · 눈 27가지에서 고르게)",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — samguk eye_tilt up→down(droopy_soft). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
@@ -41707,7 +41707,7 @@
      "face": {
       "impression": "decadent",
       "skin_tone": "porcelain",
-      "eye_color": "gold",
+      "eye_color": "black_brown",
       "brows": "feathered",
       "nose": "high_bridge",
       "lips": "full_wide",
@@ -41776,7 +41776,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "recluse",
       "shade": "hemp",
@@ -43026,7 +43026,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "honey",
+     "eye_color": "black_brown",
      "impression": "femme_fatale",
      "expr": "cold_smile",
      "skin_tone": "golden_tan",
@@ -43074,7 +43074,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「동탁을 무너뜨리고 자신도 무너졌다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. 체형은 굴곡형에서 풍만형(으)로(사용자 2026-11-02 「굴곡형 일부를 풍만형·모래시계형으로」).",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「동탁을 무너뜨리고 자신도 무너졌다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. 체형은 굴곡형에서 풍만형(으)로(사용자 2026-11-02 「굴곡형 일부를 풍만형·모래시계형으로」). · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 royal_purple → mint, 눈 graphite_grey → honey(머리 45 · 눈 27가지에서 고르게)",
     "age_note": "2026-11-03 사용자 「미시 느낌(나이대가 있어도 섹시한)으로」 — 노장 · 원로라 early_30s → late_30s",
@@ -43865,7 +43865,7 @@
      "face": {
       "impression": "mysterious",
       "skin_tone": "warm_beige",
-      "eye_color": "hazel",
+      "eye_color": "crimson",
       "brows": "low_heavy",
       "nose": "upturned",
       "lips": "downturned",
@@ -43936,7 +43936,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 진홍 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "yuanshu",
       "shade": "saffron",
@@ -44577,7 +44577,7 @@
    "design_by": "claude",
    "design_date": "2026-11-18",
    "summary": {
-    "ko": "첨산의 문전박대 — 산채 도끼 · 옛 주인을 돌려보낸 · 벚꽃 분홍 머리 · 호박빛 눈 · 냉미녀 · 시큰둥한 · 장신 굴곡형"
+    "ko": "첨산의 문전박대 — 산채 도끼 · 옛 주인을 돌려보낸 · 벚꽃 분홍 머리 · 밤갈색 눈 · 냉미녀 · 시큰둥한 · 장신 굴곡형"
    },
    "title": {
     "en": "the retainer of Yuan Shu who held Mount Qian and turned her fallen lord away"
@@ -44590,7 +44590,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "amber",
+     "eye_color": "chestnut_brown",
      "impression": "icy",
      "expr": "unimpressed",
      "skin_tone": "porcelain",
@@ -44640,7 +44640,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-18) — 삼국지 위서 원술전에서 이름 설명 · 물건 · 인상(냉미녀) · 표정(시큰둥한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(청록) · 눈 색(호박빛)은 같은 묶음 27명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — brows high_arched→thick_arched, eye_spacing close · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 cord_cinch + bronze_greaves, fantasy 디테일 spike_tiara + rose_pauldrons, mecha hair braids→braided_pigtails, mecha 디테일 calf_vents + flared_cuffs",
+    "why": "시안(claude 2026-11-18) — 삼국지 위서 원술전에서 이름 설명 · 물건 · 인상(냉미녀) · 표정(시큰둥한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(청록) · 눈 색(밤갈색)은 같은 묶음 27명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — brows high_arched→thick_arched, eye_spacing close · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 cord_cinch + bronze_greaves, fantasy 디테일 spike_tiara + rose_pauldrons, mecha hair braids→braided_pigtails, mecha 디테일 calf_vents + flared_cuffs · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "color_note": "2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 teal → cherry_pink(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "reface": "2026-11-29",
     "reshape": "2026-11-29",
@@ -45647,7 +45647,7 @@
    "design_by": "claude",
    "design_date": "2026-11-18",
    "summary": {
-    "ko": "여강태수 — 곡식 사는 편지 · 빈 성을 빼앗긴 · 딸기 금발 머리 · 금빛 눈 · 화려한 · 자신 있는 · 슬림 근육형"
+    "ko": "여강태수 — 곡식 사는 편지 · 빈 성을 빼앗긴 · 딸기 금발 머리 · 부드러운 갈색 눈 · 화려한 · 자신 있는 · 슬림 근육형"
    },
    "title": {
     "en": "the Lujiang administrator who sheltered Yuan Shu's family and lost her city to Sun Ce's ruse"
@@ -45660,7 +45660,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "gold",
+     "eye_color": "soft_brown",
      "impression": "glamorous",
      "expr": "confident",
      "skin_tone": "golden_tan",
@@ -45712,7 +45712,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-18) — 삼국지 오서 손책전에서 이름 설명 · 물건 · 인상(화려한) · 표정(자신 있는)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(앤티크 골드) · 눈 색(금빛)은 같은 묶음 27명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 그대로. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — brows straight_thin→straight_short, fantasy eyes narrow_upturned→fox, eye_spacing close · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 small_guan + layered_collar, fantasy 디테일 mail_cuffs + split_cloak, mecha 디테일 two_tier_skirt + stacked_pauldrons",
+    "why": "시안(claude 2026-11-18) — 삼국지 오서 손책전에서 이름 설명 · 물건 · 인상(화려한) · 표정(자신 있는)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(앤티크 골드) · 눈 색(부드러운 갈색)은 같은 묶음 27명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 그대로. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — brows straight_thin→straight_short, fantasy eyes narrow_upturned→fox, eye_spacing close · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 small_guan + layered_collar, fantasy 디테일 mail_cuffs + split_cloak, mecha 디테일 two_tier_skirt + stacked_pauldrons · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "color_note": "2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 antique_gold → strawberry_blonde(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "reface": "2026-11-29",
     "reshape": "2026-11-29",
@@ -47739,7 +47739,7 @@
      "face": {
       "impression": "rugged",
       "skin_tone": "warm_beige",
-      "eye_color": "gold",
+      "eye_color": "crimson",
       "brows": "straight_short",
       "nose": "aquiline",
       "lips": "plush_pout",
@@ -47810,7 +47810,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 진홍 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "yuanshao",
       "shade": "imperial_gold",
@@ -47945,7 +47945,7 @@
      "face": {
       "impression": "innocent",
       "skin_tone": "porcelain",
-      "eye_color": "honey",
+      "eye_color": "grey_brown",
       "brows": "faint",
       "nose": "pointed_tip",
       "lips": "m_lip",
@@ -48015,7 +48015,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "xuzhou",
       "shade": "sea_salt",
@@ -48156,7 +48156,7 @@
      "face": {
       "impression": "seductive",
       "skin_tone": "honey_tan",
-      "eye_color": "hazel",
+      "eye_color": "violet",
       "brows": "low_heavy",
       "nose": "snub",
       "lips": "small_bow",
@@ -48228,7 +48228,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 연보라 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "xuzhou",
       "shade": "harbour",
@@ -49880,7 +49880,7 @@
    "design_by": "claude",
    "design_date": "2026-11-18",
    "summary": {
-    "ko": "여남의 황건 — 이 빠진 큰 칼 · 다시 일어난 잔당 · 짙은 갈색 머리 · 담갈색 눈 · 거친 · 결연한 · 가슴 볼륨 슬림형"
+    "ko": "여남의 황건 — 이 빠진 큰 칼 · 다시 일어난 잔당 · 짙은 갈색 머리 · 밤갈색 눈 · 거친 · 결연한 · 가슴 볼륨 슬림형"
    },
    "title": {
     "en": "the Yellow Turban chief of Runan who surrendered and rose again"
@@ -49893,7 +49893,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "hazel",
+     "eye_color": "chestnut_brown",
      "impression": "rugged",
      "expr": "determined",
      "skin_tone": "porcelain",
@@ -49944,7 +49944,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-18) — 삼국지 위서 무제기에서 이름 설명 · 물건 · 인상(거친) · 표정(결연한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(금발) · 눈 색(담갈색)은 같은 묶음 14명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 그대로. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — samguk eyes round_large→doe, eye_spacing close · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — body busty_slender→top_heavy_slim, samguk 디테일 beast_pauldrons + archer_cuffs, fantasy 디테일 sabatons + plate_tassets, mecha 디테일 hovering_shoulders + two_tier_skirt",
+    "why": "시안(claude 2026-11-18) — 삼국지 위서 무제기에서 이름 설명 · 물건 · 인상(거친) · 표정(결연한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(금발) · 눈 색(밤갈색)은 같은 묶음 14명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 그대로. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — samguk eyes round_large→doe, eye_spacing close · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — body busty_slender→top_heavy_slim, samguk 디테일 beast_pauldrons + archer_cuffs, fantasy 디테일 sabatons + plate_tassets, mecha 디테일 hovering_shoulders + two_tier_skirt · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "color_note": "2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 golden_blonde → dark_brown(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "reface": "2026-11-29",
     "reshape": "2026-11-29",
@@ -52991,7 +52991,7 @@
    "design_by": "claude",
    "design_date": "2026-11-18",
    "summary": {
-    "ko": "안정의 항장 — 넓은 언월도 · 항복하고 고을을 지킨 · 해바라기빛 머리 · 담갈색 눈 · 성숙한 · 차분한 · 풍만형"
+    "ko": "안정의 항장 — 넓은 언월도 · 항복하고 고을을 지킨 · 해바라기빛 머리 · 회갈색 눈 · 성숙한 · 차분한 · 풍만형"
    },
    "title": {
     "en": "the Anding warlord who surrendered after Tong Pass and was kept on to soothe her people"
@@ -53004,7 +53004,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "hazel",
+     "eye_color": "grey_brown",
      "impression": "mature",
      "expr": "calm",
      "skin_tone": "fair",
@@ -53054,7 +53054,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-18) — 삼국지 위서 무제기 건안 16년(211)에서 이름 설명 · 물건 · 인상(성숙한) · 표정(차분한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(짙은 갈색) · 눈 색(담갈색)은 같은 묶음 27명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — eye_detail heavy_lids · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 bracer_sleeves + small_guan, fantasy hair long_layered→butterfly_layers, fantasy 디테일 sweeping_train + plate_fauld, mecha hair half_up→half_up_buns, mecha 디테일 hip_pods + mic_headset",
+    "why": "시안(claude 2026-11-18) — 삼국지 위서 무제기 건안 16년(211)에서 이름 설명 · 물건 · 인상(성숙한) · 표정(차분한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(짙은 갈색) · 눈 색(회갈색)은 같은 묶음 27명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — eye_detail heavy_lids · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 bracer_sleeves + small_guan, fantasy hair long_layered→butterfly_layers, fantasy 디테일 sweeping_train + plate_fauld, mecha hair half_up→half_up_buns, mecha 디테일 hip_pods + mic_headset · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "color_note": "2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 dark_brown → sunflower(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "reface": "2026-11-29",
     "reshape": "2026-11-29",
@@ -53896,7 +53896,7 @@
      "face": {
       "impression": "provocative",
       "skin_tone": "golden_tan",
-      "eye_color": "gold",
+      "eye_color": "grey_brown",
       "brows": "low_heavy",
       "nose": "high_bridge",
       "lips": "downturned",
@@ -53966,7 +53966,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "chenliu",
       "shade": "apricot",
@@ -54480,7 +54480,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "hazel",
+     "eye_color": "violet",
      "impression": "soft",
      "expr": "gentle",
      "skin_tone": "fair",
@@ -54529,7 +54529,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「백성이 따랐으나 창끝을 들 줄 몰랐다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「백성이 따랐으나 창끝을 들 줄 몰랐다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 연보라 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 plum_black → magenta, 눈 gold → hazel(머리 45 · 눈 27가지에서 고르게) / 2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 magenta → silver_white(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — samguk eye_tilt up→down(droopy_soft). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
@@ -55280,7 +55280,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "hazel",
+     "eye_color": "grey_brown",
      "impression": "dreamy",
      "expr": "pensive",
      "skin_tone": "fair",
@@ -55329,7 +55329,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「강동을 지키다 손책에게 밀렸다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. 체형은 굴곡형에서 모래시계형(으)로(사용자 2026-11-02 「굴곡형 일부를 풍만형·모래시계형으로」).",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「강동을 지키다 손책에게 밀렸다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. 체형은 굴곡형에서 모래시계형(으)로(사용자 2026-11-02 「굴곡형 일부를 풍만형·모래시계형으로」). · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 antique_gold → dark_auburn, 눈 ice_blue → hazel(머리 45 · 눈 27가지에서 고르게) / 2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 dark_auburn → navy(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — fantasy eye_tilt down→up(narrow_upturned). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
@@ -55537,7 +55537,7 @@
      "face": {
       "impression": "glamorous",
       "skin_tone": "porcelain",
-      "eye_color": "amber",
+      "eye_color": "chestnut_brown",
       "brows": "feathered",
       "nose": "petite_straight",
       "lips": "downturned",
@@ -55610,7 +55610,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "liuyao",
       "shade": "peony",
@@ -56162,7 +56162,7 @@
      "face": {
       "impression": "cute",
       "skin_tone": "honey_tan",
-      "eye_color": "hazel",
+      "eye_color": "grey_brown",
       "brows": "thick_arched",
       "nose": "aquiline",
       "lips": "thin_bow",
@@ -56232,7 +56232,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "qun",
       "shade": "deep_amethyst",
@@ -57858,7 +57858,7 @@
    "design_by": "claude",
    "design_date": "2026-11-18",
    "summary": {
-    "ko": "파서태수 — 고을 깃발 · 아이들을 데려온 · 끝이 라일락인 보라 머리 · 꿀빛 눈 · 부드러운 · 온화한 · 탄탄한 굴곡형"
+    "ko": "파서태수 — 고을 깃발 · 아이들을 데려온 · 끝이 라일락인 보라 머리 · 회갈색 눈 · 부드러운 · 온화한 · 탄탄한 굴곡형"
    },
    "title": {
     "en": "the old family friend who brought Liu Yan's grandchildren into Shu and guarded Baxi against Zhang Lu"
@@ -57871,7 +57871,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "honey",
+     "eye_color": "grey_brown",
      "impression": "soft",
      "expr": "gentle",
      "skin_tone": "fair",
@@ -57924,7 +57924,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-18) — 삼국지 촉서 유이목전에서 이름 설명 · 물건 · 인상(부드러운) · 표정(온화한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(청동빛) · 눈 색(꿀빛)은 같은 묶음 27명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — brows arched_thin→faint, fantasy eyes cat→fox, mecha face_shape round→baby_face, fantasy cheeks full, eye_detail aegyo_sal · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 fur_collar + leg_wraps, fantasy 디테일 ram_horns + bell_sleeves, mecha 디테일 ear_sensors + two_tier_skirt",
+    "why": "시안(claude 2026-11-18) — 삼국지 촉서 유이목전에서 이름 설명 · 물건 · 인상(부드러운) · 표정(온화한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(청동빛) · 눈 색(회갈색)은 같은 묶음 27명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — brows arched_thin→faint, fantasy eyes cat→fox, mecha face_shape round→baby_face, fantasy cheeks full, eye_detail aegyo_sal · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk 디테일 fur_collar + leg_wraps, fantasy 디테일 ram_horns + bell_sleeves, mecha 디테일 ear_sensors + two_tier_skirt · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "color_note": "2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 bronze → ombre_violet(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "reface": "2026-11-29",
     "reshape": "2026-11-29",
@@ -62659,7 +62659,7 @@
      "face": {
       "impression": "sharp",
       "skin_tone": "warm_beige",
-      "eye_color": "gold",
+      "eye_color": "grey_brown",
       "brows": "straight_thin",
       "nose": "upturned",
       "lips": "thin_bow",
@@ -62727,7 +62727,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wei",
       "shade": "slate_blue",
@@ -63949,7 +63949,7 @@
    "design_by": "claude",
    "design_date": "2026-11-18",
    "summary": {
-    "ko": "서쪽의 파수 — 놋쇠 망원통 · 여덟 해 서쪽을 지킨 · 적갈색 머리 · 호박빛 눈 · 성숙한 · 차분한 · 건장한 굴곡형"
+    "ko": "서쪽의 파수 — 놋쇠 망원통 · 여덟 해 서쪽을 지킨 · 적갈색 머리 · 부드러운 갈색 눈 · 성숙한 · 차분한 · 건장한 굴곡형"
    },
    "title": {
     "en": "the cousin of the Sima clan who held the western frontier against Jiang Wei for eight years"
@@ -63962,7 +63962,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "amber",
+     "eye_color": "soft_brown",
      "impression": "mature",
      "expr": "calm",
      "skin_tone": "fair",
@@ -64016,7 +64016,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-18) — 진서 · 영어 위키백과 사마망에서 이름 설명 · 물건 · 인상(성숙한) · 표정(차분한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(와인빛) · 눈 색(호박빛)은 같은 묶음 27명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — samguk eyes droopy_soft→sleepy, mecha eyes hooded→sleepy, samguk cheeks lean, fantasy cheeks high, mecha cheeks lean, eye_detail heavy_lids · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk hair lob→wavy_bob, samguk 디테일 pheasant_plumes + ankle_trousers, fantasy 디테일 lion_pauldrons + chain_girdle, mecha 디테일 hip_pods + cable_arms",
+    "why": "시안(claude 2026-11-18) — 진서 · 영어 위키백과 사마망에서 이름 설명 · 물건 · 인상(성숙한) · 표정(차분한)을 잡았다. 말 · 짐승은 넣지 않았다. 머리 색(와인빛) · 눈 색(부드러운 갈색)은 같은 묶음 27명 · 같은 무리의 기존 장수와 겹치지 않게 덜 쓴 색에서 손으로 골랐다. 체형 · 이목구비 · 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림(tools/sam-design.py auto_look) 에서 겹친 자리만 바꿨다. · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — samguk eyes droopy_soft→sleepy, mecha eyes hooded→sleepy, samguk cheeks lean, fantasy cheeks high, mecha cheeks lean, eye_detail heavy_lids · 2026-11-29 세계컷 확장(core v11, 그림 전 시안) — samguk hair lob→wavy_bob, samguk 디테일 pheasant_plumes + ankle_trousers, fantasy 디테일 lion_pauldrons + chain_girdle, mecha 디테일 hip_pods + cable_arms · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
     "color_note": "2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 wine_red → dark_auburn(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "reface": "2026-11-29",
     "reshape": "2026-11-29",
@@ -64237,7 +64237,7 @@
      "face": {
       "impression": "confident",
       "skin_tone": "olive",
-      "eye_color": "hazel",
+      "eye_color": "soft_brown",
       "brows": "straight_short",
       "nose": "snub",
       "lips": "downturned",
@@ -64306,7 +64306,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "shu",
       "shade": "pine",
@@ -64988,7 +64988,7 @@
      "face": {
       "impression": "cute",
       "skin_tone": "porcelain",
-      "eye_color": "amber",
+      "eye_color": "black_brown",
       "brows": "thick_arched",
       "nose": "snub",
       "lips": "m_lip",
@@ -65057,7 +65057,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "shu",
       "shade": "pine",
@@ -65510,7 +65510,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "amber",
+     "eye_color": "black_brown",
      "impression": "fierce",
      "expr": "determined",
      "skin_tone": "warm_beige",
@@ -65559,7 +65559,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「관을 지키다 끝내 물러서지 않았다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「관을 지키다 끝내 물러서지 않았다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "lips_note": "2026-11-03 「저렇게 호탕하게 웃는 얼굴은 빼자」 — 입술 wide_smile(크게 웃는 입) → soft_medium",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — samguk eye_tilt up→down(droopy_soft). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
@@ -65759,7 +65759,7 @@
      "face": {
       "impression": "provocative",
       "skin_tone": "warm_beige",
-      "eye_color": "honey",
+      "eye_color": "leaf_green",
       "brows": "straight_short",
       "nose": "upturned",
       "lips": "plush_pout",
@@ -65829,7 +65829,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 잎빛 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "shu",
       "shade": "celadon",
@@ -65957,7 +65957,7 @@
      "face": {
       "impression": "icy",
       "skin_tone": "golden_tan",
-      "eye_color": "honey",
+      "eye_color": "chestnut_brown",
       "brows": "straight_thin",
       "nose": "small_button",
       "lips": "plush_pout",
@@ -66028,7 +66028,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 밤갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "shu",
       "shade": "pine",
@@ -69115,7 +69115,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "amber",
+     "eye_color": "grey_brown",
      "impression": "languid",
      "expr": "pensive",
      "skin_tone": "fair",
@@ -69165,7 +69165,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「형과 달리 형주를 등졌다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「형과 달리 형주를 등졌다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 촉 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "lips_note": "2026-11-03 「저렇게 호탕하게 웃는 얼굴은 빼자」 — 입술 wide_smile(크게 웃는 입) → soft_medium",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — samguk eye_size small→large(round_large) · mecha eye_size small→medium(almond_wide). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
@@ -69524,7 +69524,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "gold",
+     "eye_color": "crimson",
      "impression": "fierce",
      "expr": "determined",
      "skin_tone": "golden_tan",
@@ -69573,7 +69573,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「아비의 창을 이어받아 하비의 성벽에 섰다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「아비의 창을 이어받아 하비의 성벽에 섰다」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(금빛 → 진홍 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "lips_note": "2026-11-03 「저렇게 호탕하게 웃는 얼굴은 빼자」 — 입술 wide_smile(크게 웃는 입) → soft_medium",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 violet → jade_green, 눈 gold → gold(머리 45 · 눈 27가지에서 고르게)",
@@ -69583,7 +69583,7 @@
      "face": {
       "impression": "sharp",
       "skin_tone": "porcelain",
-      "eye_color": "hazel",
+      "eye_color": "teal",
       "brows": "feathered",
       "nose": "pointed_tip",
       "lips": "m_lip",
@@ -69652,7 +69652,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 청록 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "lubu",
       "shade": "ruby",
@@ -70586,7 +70586,7 @@
      "face": {
       "impression": "coquettish",
       "skin_tone": "warm_beige",
-      "eye_color": "amber",
+      "eye_color": "leaf_green",
       "brows": "high_arched",
       "nose": "petite_straight",
       "lips": "small_bow",
@@ -70656,7 +70656,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 잎빛 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "shu",
       "shade": "forest_emerald",
@@ -70920,7 +70920,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "honey",
+     "eye_color": "grey_brown",
      "impression": "soft",
      "expr": "calm",
      "skin_tone": "porcelain",
@@ -70970,7 +70970,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「—」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 위 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로.",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「—」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 위 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 회갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "lips_note": "2026-11-03 「저렇게 호탕하게 웃는 얼굴은 빼자」 — 입술 wide_smile(크게 웃는 입) → thin_bow",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 ink_blue → crimson, 눈 graphite_grey → honey(머리 45 · 눈 27가지에서 고르게) / 2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 crimson → cyan(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
@@ -71922,7 +71922,7 @@
    },
    "look": {
     "face": {
-     "eye_color": "honey",
+     "eye_color": "teal",
      "impression": "mature",
      "expr": "calm",
      "skin_tone": "fair",
@@ -71971,7 +71971,7 @@
       }
      }
     },
-    "why": "시안(claude 2026-11-02) — 게임 일화 「—」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. 체형은 굴곡형에서 풍만형(으)로(사용자 2026-11-02 「굴곡형 일부를 풍만형·모래시계형으로」).",
+    "why": "시안(claude 2026-11-02) — 게임 일화 「—」 와 역사 속 성정에서 이름 설명 · 물건 · 인상 · 표정을 잡고, 머리 · 눈 색은 군웅 팔레트 안에서 다른 장수와 겹치지 않게. 헤어 · 얼굴형 · 눈 모양(세계마다)은 자동 돌림 그대로. 체형은 굴곡형에서 풍만형(으)로(사용자 2026-11-02 「굴곡형 일부를 풍만형·모래시계형으로」). · 2026-12-02 눈 색 노란 계열 줄이기(꿀빛 → 청록 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」)",
     "spread": "2026-11-03 외형 다시 나누기 — 많이 쓴 값 · 겹치는 조합을 덜 쓴 값으로(사용자 「외형 관련 분류가 부족하면 더 추가 … 겹치는게 있을 수 밖에」)",
     "color_note": "2026-11-03 사용자 「진영색 상관없이 색팔레트를 많이 다양하게」 — 머리 crimson → dark_brown, 눈 sky_blue → honey(머리 45 · 눈 27가지에서 고르게) / 2026-11-18 사용자 「머리색 더 다양하게 넣어주고, 지금 기본화풍 없는 그림 위주로 분배해줘」 — 머리 dark_brown → turquoise(61가지에서, 기본 화풍 그림 있는 장수와 겹치는 색부터 덜어 냄)",
     "eye_note": "2026-11-10 눈 크기 · 눈꼬리가 세계별 눈 모양과 부딪친 자리를 그 세계에서만 맞췄다(모양을 살린다) — fantasy eye_tilt down→up(narrow_upturned). 사용자 「크고 둥근 눈으로」 · 「삼국지 설계표도 다 수정해줘」",
@@ -72545,7 +72545,7 @@
      "face": {
       "impression": "fierce",
       "skin_tone": "olive",
-      "eye_color": "amber",
+      "eye_color": "black_brown",
       "brows": "straight_thick",
       "nose": "aquiline",
       "lips": "m_lip",
@@ -72619,7 +72619,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(호박빛 → 흑갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "jiaozhou",
       "shade": "parrot",
@@ -73373,7 +73373,7 @@
      "face": {
       "impression": "cheerful",
       "skin_tone": "honey_tan",
-      "eye_color": "hazel",
+      "eye_color": "soft_brown",
       "brows": "low_heavy",
       "nose": "petite_straight",
       "lips": "full_wide",
@@ -73445,7 +73445,7 @@
      },
      "by": "tools/sam-design.py alt",
      "date": "2026-11-29",
-     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로.",
+     "why": "2안(2026-11-29 「A1 추천대로 … A5 1안도 남기는식으로」) — 1안과 얼굴 · 헤어 · 앞머리 · 머리색 · 체형 · 옷 실루엣이 세계마다 다 다르게, 덜 쓴 값 먼저 열쇠 해시로 골랐다. 화풍 · 무기 · 세력 색 · 노출 · 구도 · 나이 · 표정은 1안 그대로. · 2026-12-02 눈 색 노란 계열 줄이기(담갈색 → 부드러운 갈색 — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)",
      "palette_personal": {
       "family": "wei",
       "shade": "deep_navy",

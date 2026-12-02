@@ -1,5 +1,14 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-02 · claude · 눈 색 — 노란 계열 줄이기
+- 사용자 「기분탓인지 모르겠는데 4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 대전 먼저 올리고 눈 색 작업해줘」 → 그린 1안은 「응 그 칸만 풀어서 바꿔줘」(눈 색 한 칸만 잠금을 푼다). 노란 계열 = amber · gold · honey · rust_amber · sodium_yellow · pale_citrine · chartreuse · hazel
+- lib/look-spec.js — 눈 색 표에 core v13 갈색 넷(chestnut_brown · black_brown · soft_brown · grey_brown — dark_brown 은 있었다). tools/port-look-spec.cjs EXTRA 에도 같은 넷(스크립트 출력은 지금 표와 어긋나 다시 돌리지 않고 표에 손으로)
+- tools/sam-design.py — EYE_YELLOW · EYE_YELLOW_CAP(12%) · EYE_BROWN · EYE_KO(눈 색 한글) · EYE_KEEP(정체인 노랑), 세력 팔레트 EYE_COLOR 의 amber · gold → 갈색(새 장수 돌림만), alt 눈 색 고르기에 무게(노랑 0.25 · 갈색 1.5), 새 명령 eyes [--drawn-eye](그림 없는 1안 · 지금 판 그림 없는 2안 — --drawn-eye 면 그린 1안의 눈 색 한 칸도 — 노란 눈을 갈색 70% · 세력 팔레트 다른 색 30% 로, 같은 안에서 덜 쓴 색 · 열쇠 해시, 1안 ≠ 2안, 짙은 피부엔 짙은 갈색, 1안 요약 · 까닭의 눈 색 말도), check 에 노란 몫 규칙(안마다 12% 넘으면 — 그린 · 둔 설계뿐이면 알림, 그림 없는 설계가 넘기면 틀림)
+- data/sam-design.json — 1안 노랑 58 → 8 / 370(15.7% → 2.2% — 그림 없는 16 · 그린 34 다시 고름), 2안 49 → 4(13.2% → 1.1% — 45 다시 고름, 남은 넷은 지금 판 그림 잠금). 갈색 1안 46 · 2안 47. 둔 노랑(EYE_KEEP) 1안 여덟 — 제갈량(「금빛 눈(별을 읽는다)」) · 강유(와룡의 후계) · 장각(황건) · 감녕(금범적) · 주유 · 손상향 · 장비 · 유비(확정 설계가 눈 색을 적었다)
+- lib/prompt-sam.js — GPT 주문 눈 색 목록에서 꿀빛 · 금빛을 뺀다(FACE_NO — 우리 것이면 남긴다). 목록 30 가운데 노랑 호박 · 담갈 둘, 갈색 다섯
+- prompt.html · promptapi.html — ?v=eyes1
+- 대조: 스냅샷 9.3만 — 그린 장수 1안은 눈 색을 바꾼 34명의 세계 지시문 3672장만 바뀌고 모두 눈 색 글만 다르다(앞뒤 글 대조 — 눈 색 글을 되돌리면 글자 그대로, 나머지 22032장 같음), 일상 표본 그대로, 지금 판 그림 2안 그대로(--drawn --variant 2 --expect-none), GPT 주문 9990 은 눈 색 목록 줄. 그림 없는 1안 1728 · 2안 4860. 검사 sam-design check · look-spec · prompt-gpt · words · prompt-v2(앞서부터 걸리던 제갈량 2안 실루엣 · 코스프레 Outfit 두 줄 빼고 통과)
+
 ## 2026-12-02 · claude · core v13 — 갈색 눈(노랗게 그리지 않게)
 - 사용자 「4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 대전 먼저 올리고 눈 색 작업해줘」
 - lib/prompt-spec.js · lib/look-spec.js — style-atelier core v13 블록: dark_brown 「…, not amber or gold」, hazel 「green-brown, not yellow」(이 공방 표에 있는 열쇠만 덮는다 — 새 열쇠 chestnut_brown · black_brown · soft_brown · grey_brown 은 공방 표에 넣을 때 쓴다)

@@ -20,6 +20,9 @@
   python3 tools/sam-design.py palette [--redo]          갑옷색 다양화(2026-11-30) — 군웅록 덧색(palette_accent)을 지금 이력(고침 표 · extra.career · 정사 palette_career)으로 다시 짓고,
                                                      장수마다 1안 look.palette_personal · 2안 look.alt.palette_personal(세력 계열 shade · 금속 · 덧색 하나)을 채운다(--redo 면 모두 다시). 새 장수 · alt 뒤에도
   python3 tools/sam-design.py picks [--check]          그림 저장소 기록(generation.variant — ours1 · ours2 · gpt1 · gpt2)에서 세계마다 고른 안을 look.pick 에 맞춘다(GPT 세션 길 뒤)
+  python3 tools/sam-design.py eyes                   눈 색 노란 계열 줄이기(2026-12-02 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, core v13 갈색 넷) — 그림 없는 1안 · 지금 판 그림 없는 2안의
+                                                     노란 계열 눈 색(EYE_YELLOW)을 갈색 쪽(EYE_BROWN)으로, 일부는 세력 팔레트 다른 색으로. check 가 안마다 노란 몫 12% 를 본다.
+                                                     --drawn-eye 면 그린 1안도 눈 색 한 칸만(같은 날 「응 그 칸만 풀어서 바꿔줘」 — 정체인 노랑 EYE_KEEP 은 둔다)
   python3 tools/sam-design.py nobaby                 아기 얼굴형 빼기(2026-12-01 「아기얼굴형은 도시랑 삼국지에선 빼자」) — 1안 · 2안의 baby_face 자리마다 얼굴형을 다시 고른다(1안은 그 한 칸만),
                                                      지금 판 그림 없는 2안은 눈을 작게 하는 값이 겹치면 heavy_lids 를 뺀다. check 가 baby_face 를 막는다
 
@@ -104,12 +107,25 @@ HAIR_COLOR = {
  'wu': ['crimson', 'wine_red', 'dark_auburn', 'flame_orange', 'bright_red', 'copper', 'jet_black'],
  'qun': ['plum_black', 'violet', 'royal_purple', 'antique_gold', 'silver_white', 'bronze', 'jet_black', 'sunset_pink'],
 }
+# 2026-12-02 눈 색 — 노란 계열 줄이기(사용자 「기분탓인지 모르겠는데 4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「… 눈 색 작업해줘」, core v13 갈색 넷):
+# 세력 팔레트의 amber · gold 를 갈색(EYE_BROWN)으로 — 따뜻한 눈은 그림에서 금빛 · 노랑으로 나온다. 돌림은 look 이 없는 새 장수만(seed · add-generals)
 EYE_COLOR = {
- 'wei': ['steel_blue', 'ice_blue', 'navy', 'graphite_grey', 'violet'],
- 'shu': ['emerald', 'forest_green', 'leaf_green', 'amber', 'gold'],
- 'wu': ['crimson', 'amber', 'ember', 'gold', 'coral'],
- 'qun': ['violet', 'gold', 'amber', 'crimson', 'teal'],
+ 'wei': ['steel_blue', 'ice_blue', 'navy', 'graphite_grey', 'violet', 'grey_brown'],
+ 'shu': ['emerald', 'forest_green', 'leaf_green', 'chestnut_brown', 'dark_brown'],
+ 'wu': ['crimson', 'black_brown', 'ember', 'soft_brown', 'coral'],
+ 'qun': ['violet', 'chestnut_brown', 'dark_brown', 'crimson', 'teal'],
 }
+# 노란 계열 눈 색(2026-12-02 — 네 공방 같은 묶음). 한 안(1안 · 2안)에서 이 몫이 EYE_YELLOW_CAP 을 넘으면 check 가 알린다 — 잠기지 않은 설계가 넘기면 막는다
+EYE_YELLOW = {'amber', 'gold', 'honey', 'rust_amber', 'sodium_yellow', 'pale_citrine', 'chartreuse', 'hazel'}
+EYE_YELLOW_CAP = 0.12
+EYE_BROWN = ['dark_brown', 'chestnut_brown', 'black_brown', 'soft_brown', 'grey_brown']   # core v13 — 「not amber or gold」
+EYE_BROWN_DEEP = ['black_brown', 'dark_brown', 'chestnut_brown']                          # 짙은 피부(남방 · bronze · deep_brown)엔 짙은 갈색 쪽
+# 눈 색 한글(요약 summary.ko 「<색> 눈」 · 까닭 「눈 색(<색>)」 — tools/batches 의 eye_ko 와 같은 말)
+EYE_KO = {'steel_blue': '강철빛 파랑', 'ice_blue': '얼음빛', 'navy': '남빛', 'graphite_grey': '흑연빛', 'violet': '연보라', 'emerald': '에메랄드', 'forest_green': '숲빛',
+          'leaf_green': '잎빛', 'amber': '호박빛', 'gold': '금빛', 'crimson': '진홍', 'ember': '불씨빛', 'coral': '산호빛', 'teal': '청록', 'azure': '창공빛', 'sky_blue': '하늘빛',
+          'hazel': '담갈색', 'honey': '꿀빛', 'rose': '장밋빛', 'lilac': '라일락빛', 'magenta': '마젠타', 'aqua': '맑은 물빛', 'jade': '옥빛', 'sapphire': '사파이어빛',
+          'indigo': '쪽빛', 'silver': '은빛', 'obsidian': '흑요석빛', 'dark_brown': '짙은 갈색', 'chestnut_brown': '밤갈색', 'black_brown': '흑갈색', 'soft_brown': '부드러운 갈색',
+          'grey_brown': '회갈색'}
 # 볼륨 · 굴곡이 있는 체형만(사용자 2026-11-02 「체형을 전체적으로 볼륨감과 굴곡감이 느껴지게」). check 가 이 밖의 체형을 막는다
 # 2026-11-03 사용자 「외형 관련 분류가 부족하면 더 추가해도 괜찮아 … 돌려쓰는 입장이라 겹치는게 있을 수 밖에」 — 체형 · 머리 · 앞머리 · 얼굴형 · 눈매 · 눈썹 · 코 · 입술을 늘렸다
 BODY = ['hourglass', 'voluptuous', 'curvy_athletic', 'busty_slender', 'curvy', 'tall_curvy', 'strong_curvy', 'petite_curvy', 'pear_curvy', 'willowy_curvy', 'lean_toned', 'petite_voluptuous',
@@ -563,6 +579,9 @@ def check():
     for g in d.get('generals', []):   # 우리 2안(2026-11-29) — 1안과 다 다르게 · 어휘 · 설계 규칙 · 고른 안
         errs += alt_errors(g, V, SP)
     errs += palette_errors(d)   # 갑옷색 다양화(2026-11-30) — 덧색 이력 · 변주 어휘 · 짝 겹침 · 머리색
+    ew, ee = eye_yellow_report(d)   # 눈 색 노란 계열 몫(2026-12-02)
+    errs += ee
+    for x in ew: print('(알림) ' + x)
     if errs:
         print('\n'.join(errs[:60]))
         print('틀림 %d' % len(errs))
@@ -936,7 +955,7 @@ def alt_look(g, V, SP, cnt):
     imp = [x for x in IMPRESSION.get(role, []) if x != f1.get('impression')] or [x for x in V['impression'] if x != f1.get('impression')]
     face['impression'] = choose('impression', imp)
     face['skin_tone'] = choose('skin_tone', [x for x in (SKIN_SOUTH if k in SOUTH else ALT_SKIN) if x != f1.get('skin_tone')])
-    face['eye_color'] = choose('eye_color', [x for x in V['eye_color'] if x != f1.get('eye_color')])
+    face['eye_color'] = choose('eye_color', [x for x in V['eye_color'] if x != f1.get('eye_color')], weight=lambda v: 0.25 if v in EYE_YELLOW else 1.5 if v in EYE_BROWN else 1)   # 노란 계열은 덜, 갈색은 더(2026-12-02)
     for a in ('brows', 'nose', 'lips', 'mark'):
         face[a] = choose(a, [x for x in AXES[a] if x != f1.get(a)])
     sil = {'body': choose('body', [x for x in BODY if x != s1.get('body')], weight=lambda v: BODY_W[BODY.index(v)]),   # 체형은 돌림 무게(BODY_W)에 맞춰 — 드문 체형만 몰리지 않게
@@ -1545,6 +1564,109 @@ def nobaby():
     if drawn2: print('지금 판 그림이 있는 장수의 2안도 바꿨다(그림 · 기록은 그대로): ' + ', '.join(drawn2))
 
 
+def eye_yellow_share(d):
+    """안마다 노란 계열 눈 색 — {1: (노랑 수, 모두, 잠기지 않은 노랑 열쇠 목록), 2: …}. 1안 잠금 = 어느 판이든 그림, 2안 = 지금 판 그림"""
+    img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
+    out = {1: [0, 0, []], 2: [0, 0, []]}
+    for g in d['generals']:
+        lk = g['look']
+        for v, f, locked in ((1, lk.get('face') or {}, drawn_any(img, g['key'])), (2, (lk.get('alt') or {}).get('face') or {}, drawn_new(img, g['key']))):
+            if v == 2 and not lk.get('alt'): continue
+            out[v][1] += 1
+            if f.get('eye_color') in EYE_YELLOW:
+                out[v][0] += 1
+                if not locked: out[v][2].append(g['key'])
+    return out
+
+
+def eye_yellow_report(d):
+    """노란 계열 몫이 EYE_YELLOW_CAP 을 넘으면 — 잠긴(그린) 설계만으로 넘으면 알림, 잠기지 않은 설계가 넘기면 틀림(eyes 로 다시 고른다)"""
+    warn, errs = [], []
+    for v, (y, n, free) in eye_yellow_share(d).items():
+        if not n or y / n <= EYE_YELLOW_CAP: continue
+        kept = [k for k in free if (k, v) in EYE_KEEP]
+        msg = '%d안 노란 계열 눈 색 %d/%d = %.1f%% — 한도 %d%%(2026-12-02 「눈 색에 노란색이 왜 이렇게 많은거 같아?」)' % (v, y, n, 100 * y / n, EYE_YELLOW_CAP * 100)
+        if len(free) > len(kept): errs.append(msg + ' — 그림 없는 설계 %s 를 python3 tools/sam-design.py eyes 로' % ' · '.join(k for k in free if (k, v) not in EYE_KEEP))
+        else: warn.append(msg + ' — 그린 설계 · 둔 설계(EYE_KEEP)뿐이라 알림만')
+    return warn, errs
+
+
+# 노란 눈을 그대로 둔 설계 — {(장수, 안): 까닭}(일화 · 성정 · 확정 설계가 노란 눈을 말할 때만). 그림 없는 설계엔 노란 눈 까닭이 적힌 것이 없었고,
+# 그린 1안(--drawn-eye)은 아래만 둔다
+EYE_KEEP = {
+ ('제갈량', 1): '확정 설계 — 「금빛 눈(별을 읽는다)」',
+ ('강유', 1): '와룡의 후계 — 제갈량과 같은 금빛 눈',
+ ('장각', 1): '누런 두건(황건)의 대현량사 — 금빛이 정체',
+ ('감녕', 1): '금범적(금빛 돛의 해적) — 금빛이 정체',
+ ('주유', 1): '확정 설계 — 요약에 「금빛 눈」',
+ ('손상향', 1): '확정 설계 — 까닭에 「호박색 눈」',
+ ('장비', 1): '확정 설계 — 까닭에 「호박색 눈」(범)',
+ ('유비', 1): '확정 설계 — 까닭에 「금빛 호박색이 눈」',
+}
+# 요약 · 까닭에 쓰인 노란 눈 색의 다른 한글(바꿀 때 같이 찾는다)
+EYE_KO_ALT = {'hazel': ['개암빛'], 'amber': ['호박색']}
+EYE_BROWN_SHARE = 70   # 다시 고를 때 갈색 몫(%) — 나머지는 세력 팔레트의 다른 색(노랑 아닌)
+
+
+def eyes_cmd(drawn_eye=False):
+    """눈 색 — 노란 계열 줄이기(2026-12-02). --drawn-eye — 그린 1안도 눈 색 한 칸만 푼다(같은 날 사용자 「응 그 칸만 풀어서 바꿔줘」 — 다른 칸 · 2안 잠금은 그대로, EYE_KEEP 은 둔다). 그림 없는 설계(1안 = 어느 판이든 그림 없음 · 2안 = 지금 판 그림 없음)의 노란 계열 눈 색을
+    갈색(EYE_BROWN — 짙은 피부엔 EYE_BROWN_DEEP) 쪽으로, 일부는 세력 팔레트의 다른 색으로 다시 고른다(열쇠 해시 — 몫 EYE_BROWN_SHARE, 같은 안에서 덜 쓴 색 먼저).
+    1안 · 2안은 서로 다르게. 1안은 요약 · 까닭의 눈 색 말도 바꾼다. 두 번 돌려도 같다(노란 눈이 남지 않으면 아무것도 안 한다)"""
+    d = load()
+    img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
+    V = vocab()
+    miss = [x for x in EYE_BROWN if x not in V['eye_color']]
+    if miss: sys.exit('어휘에 없는 갈색 눈: %s — lib/look-spec.js 눈 색 표에' % ' · '.join(miss))
+    before = {v: (y, n) for v, (y, n, _) in eye_yellow_share(d).items()}
+    cnt = {1: {}, 2: {}}
+    for g in d['generals']:
+        lk = g['look']
+        for v, f in ((1, lk.get('face') or {}), (2, (lk.get('alt') or {}).get('face') or {})):
+            e = f.get('eye_color')
+            if e: cnt[v][e] = cnt[v].get(e, 0) + 1
+    moved = {1: [], 2: []}
+    for g in sorted(d['generals'], key=lambda g: hkey(g['key'] + '|eyes')):
+        k, lk = g['key'], g['look']; a = lk.get('alt')
+        for v in (1, 2):
+            if v == 2 and not a: continue
+            if (v == 1 and drawn_any(img, k) and not drawn_eye) or (v == 2 and drawn_new(img, k)) or (k, v) in EYE_KEEP: continue
+            f = lk['face'] if v == 1 else a['face']
+            old = f.get('eye_color')
+            if old not in EYE_YELLOW: continue
+            other = (a or {}).get('face', {}).get('eye_color') if v == 1 else lk['face'].get('eye_color')
+            skin = (a['face'] if v == 2 and a['face'].get('skin_tone') else lk['face']).get('skin_tone')
+            browns = EYE_BROWN_DEEP if (k in SOUTH or skin in ('bronze', 'deep_brown')) else EYE_BROWN
+            rest = [x for x in EYE_COLOR.get(g.get('faction'), []) if x not in EYE_BROWN and x not in EYE_YELLOW]
+            pool = browns if hkey('%s|eyes|%d' % (k, v)) % 100 < EYE_BROWN_SHARE or not rest else rest
+            cands = [x for x in pool if x != other and x in V['eye_color']] or [x for x in browns if x != other]
+            new = min(cands, key=lambda x: (cnt[v].get(x, 0), hkey('%s|eyes|%d|%s' % (k, v, x))))
+            cnt[v][old] -= 1; cnt[v][new] = cnt[v].get(new, 0) + 1
+            f['eye_color'] = new
+            note = ' · 2026-12-02 눈 색 노란 계열 줄이기(%s → %s — 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, python3 tools/sam-design.py eyes)' % (EYE_KO.get(old, old), EYE_KO.get(new, new))
+            if v == 1:
+                sm = g.get('summary') or {}
+                why = lk.get('why') or ''
+                for ok in [EYE_KO.get(old, old)] + EYE_KO_ALT.get(old, []):
+                    if sm.get('ko'): sm['ko'] = sm['ko'].replace('%s 눈' % ok, '%s 눈' % EYE_KO.get(new, new))
+                    why = why.replace('눈 색(%s)' % ok, '눈 색(%s)' % EYE_KO.get(new, new)).replace('%s 눈' % ok, '%s 눈' % EYE_KO.get(new, new))
+                if drawn_any(img, k): note = note.replace('python3 tools/sam-design.py eyes', 'python3 tools/sam-design.py eyes --drawn-eye — 그린 1안 눈 색 한 칸만, 「응 그 칸만 풀어서 바꿔줘」')
+                lk['why'] = why + note
+            else:
+                a['why'] = (a.get('why') or '') + note
+            moved[v].append('%s %s→%s' % (k, old, new))
+    V2, SP = V, spec_lists()
+    errs = [e for g in d['generals'] for e in alt_errors(g, V2, SP)]
+    if errs: print('\n'.join(errs[:40])); sys.exit('규칙을 어겼다 — 쓰지 않았다(%d)' % len(errs))
+    if moved[1] or moved[2]: save(d)
+    after = eye_yellow_share(d)
+    for v in (1, 2):
+        y0, n = before[v]; y1 = after[v][0]
+        top = sorted(cnt[v].items(), key=lambda x: (-x[1], x[0]))[:8]
+        print('%d안 노란 계열 %d → %d / %d (%.1f%% → %.1f%%) · 다시 고름 %d · 남은 노랑 중 그림 없는 것 %s · 많은 색 %s' % (v, y0, y1, n, 100 * y0 / n, 100 * y1 / n, len(moved[v]),
+              ' · '.join(after[v][2]) or '없음', ' · '.join('%s %d' % x for x in top)))
+        if moved[v]: print('   ' + ', '.join(moved[v]))
+
+
 def status():
     d = load(); gs = d['generals']
     for st in STATES:
@@ -1572,4 +1694,4 @@ if __name__ == '__main__':
         ra = sys.argv[sys.argv.index('--repos') + 1].split(',') if '--repos' in sys.argv else None
         picks('--check' in sys.argv[2:], ra)
     else:
-        {'seed': seed, 'check': check, 'status': status, 'rehair': rehair, 'reface': reface, 'reshape': reshape, 'nobaby': nobaby}[cmd]()
+        {'seed': seed, 'check': check, 'status': status, 'rehair': rehair, 'reface': reface, 'reshape': reshape, 'nobaby': nobaby}[cmd]() if cmd != 'eyes' else eyes_cmd('--drawn-eye' in sys.argv[2:])
