@@ -1,5 +1,12 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-02 · claude · 각진 얼굴 + 아이 같은 값 겹침 고치기 · 막기
+- 도시 공방 사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」 — 삼국지는 막기와 그림 없는 설계만 고친다
+- tools/sam-design.py — 아이 같은 값 무리 여섯(인상 cute · innocent · shy · cheerful · coquettish · dreamy / 눈 round_large · doe · 큰 눈 크기 / 코 small_button · snub · upturned / 홍조 blush / petite 든 체형 / 애교살)을 한 안 · 한 세계(합친 값)마다 세는 `child_hits` · `child_clash`(각진 얼굴형 square_soft · long · diamond 는 둘까지, 아무 얼굴형이든 셋까지). check — 그림 없는 설계(1안 어느 판이든 그림 없음 · 2안 지금 판 그림 없음)는 틀림, 그린 설계는 알림. 고르는 도구 — alt(`child_fix`) · reface(애교살 대신 긴 속눈썹 · child_fix) · nobaby(겹치는 얼굴형 건너뜀) · seed(auto_look — 표식 → 코 → 인상 → 눈 크기)는 겹침을 만들지 않는다. 새 명령 `child` — 겹친 안마다 가장 적은 칸만(표식 → 애교살 → 눈 크기 → 코 → 인상 → 눈 모양 → 체형 차례, 2안 규칙 · 세계끼리 다른 사람 · 눈 부딪침 · 낱말 한도 930)
+- data/sam-design.json — 오늘 겹침 72자리(장수 · 안 · 세계) 가운데 그림 없는 설계 37안(1안 10 · 2안 27)을 고침: 애교살 → 긴 속눈썹 · 지움, 홍조 → 볼 점 · 맨얼굴, 코 → 끝이 뾰족한 코 · 곧고 가는 코, 공도 1안 인상 cheerful → confident, 교모 2안 메카 눈 크기 large → medium. 그린 설계 일곱(장비 2안 메카 — 지금 판 그림 · 손환 · 손노반 · 유장 · 한복 · 손등 · 종요 1안 — 옛 판 그림)은 그대로(check 알림)
+- 대조: 스냅샷 9.3만 — 바뀐 지시문은 고친 37명뿐(세계 3996 · GPT 783), 그린 장수 1안 지시문은 글자 그대로
+- AGENTS.md · .claude/skills/design-expand/SKILL.md — 한 줄씩
+
 ## 2026-12-02 · claude · 눈 색 — 노란 계열 줄이기
 - 사용자 「기분탓인지 모르겠는데 4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 대전 먼저 올리고 눈 색 작업해줘」 → 그린 1안은 「응 그 칸만 풀어서 바꿔줘」(눈 색 한 칸만 잠금을 푼다). 노란 계열 = amber · gold · honey · rust_amber · sodium_yellow · pale_citrine · chartreuse · hazel
 - lib/look-spec.js — 눈 색 표에 core v13 갈색 넷(chestnut_brown · black_brown · soft_brown · grey_brown — dark_brown 은 있었다). tools/port-look-spec.cjs EXTRA 에도 같은 넷(스크립트 출력은 지금 표와 어긋나 다시 돌리지 않고 표에 손으로)

@@ -23,6 +23,8 @@
   python3 tools/sam-design.py eyes                   눈 색 노란 계열 줄이기(2026-12-02 「눈 색에 노란색이 왜 이렇게 많은거 같아?」, core v13 갈색 넷) — 그림 없는 1안 · 지금 판 그림 없는 2안의
                                                      노란 계열 눈 색(EYE_YELLOW)을 갈색 쪽(EYE_BROWN)으로, 일부는 세력 팔레트 다른 색으로. check 가 안마다 노란 몫 12% 를 본다.
                                                      --drawn-eye 면 그린 1안도 눈 색 한 칸만(같은 날 「응 그 칸만 풀어서 바꿔줘」 — 정체인 노랑 EYE_KEEP 은 둔다)
+  python3 tools/sam-design.py child                  각진 얼굴 + 아이 같은 값 겹침 고치기(2026-12-02 — 도시 공방 사용자 「… 앞으로는 같은 조합 안나오게해줘.」) — 그림 없는 설계(1안 어느 판이든 그림 없음 · 2안 지금 판 그림 없음)의
+                                                     겹친 안마다 가장 적은 칸만(child_fix — 표식 → 애교살 → 눈 크기 → 코 → 인상 → 눈 모양 → 체형). check 가 겹침을 막는다(그린 설계는 알림), alt · reface · nobaby · seed 는 만들지 않는다
   python3 tools/sam-design.py nobaby                 아기 얼굴형 빼기(2026-12-01 「아기얼굴형은 도시랑 삼국지에선 빼자」) — 1안 · 2안의 baby_face 자리마다 얼굴형을 다시 고른다(1안은 그 한 칸만),
                                                      지금 판 그림 없는 2안은 눈을 작게 하는 값이 겹치면 heavy_lids 를 뺀다. check 가 baby_face 를 막는다
 
@@ -248,6 +250,11 @@ def auto_look(g):
         worlds[w] = {'silhouette': {'hair': ws['hair'], 'bangs': ws['bangs']}, 'face': {'face_shape': ws['face_shape'], 'eyes': ws['eyes']}}
         # 메카 올림머리를 포니테일로 바꾸던 줄은 뺐다(2026-11-14 사용자 「메카쪽에 올림머리 들어가도 돼」)
     look = {'face': face, 'silhouette': sil, 'worlds': worlds}
+    fix_eye_clash(look)
+    # 각진 얼굴 + 아이 같은 값 겹침(2026-12-02) — 겹치면 표식 → 코 → 인상 → 눈 크기 차례로 아이 같지 않은 값으로
+    for a, to in (('mark', 'bare'), ('nose', 'straight_narrow'), ('impression', next((x for x in IMPRESSION[role] if x not in CHILD_IMP), 'elegant')), ('eye_size', 'medium')):
+        if not any(child_clash(dict(face, **worlds[w]['face']), sil) for w in WORLDS): break
+        if a == 'eye_size' and face.get(a) == 'large' or a != 'eye_size' and face.get(a) in CHILD_IMP + CHILD_NOSE + ('blush',): face[a] = to
     fix_eye_clash(look)
     return {'face': face, 'silhouette': sil, 'worlds': look['worlds'],
             'why': '자동 — 세력 팔레트에서 머리·눈 색, 역할에서 인상·표정, 나머지는 장수 열쇠로 돌렸다. 세계마다 헤어·앞머리·얼굴형·눈이 다르다(세계마다 다른 사람). 손으로 고치면 designed 를 hand 로.'}
@@ -582,6 +589,9 @@ def check():
     ew, ee = eye_yellow_report(d)   # 눈 색 노란 계열 몫(2026-12-02)
     errs += ee
     for x in ew: print('(알림) ' + x)
+    ce, cw = child_report(d)   # 각진 얼굴 + 아이 같은 값 겹침(2026-12-02) — 그림 없는 설계는 틀림 · 그린 설계는 알림
+    errs += ce
+    for x in cw: print('(알림) ' + x)
     if errs:
         print('\n'.join(errs[:60]))
         print('틀림 %d' % len(errs))
@@ -773,11 +783,13 @@ def reface():
         if r3 < 55:
             det = 'aegyo_sal' if imp in SOFT_IMP else 'heavy_lids' if imp in LIDS_IMP else 'long_lashes'
             if det == 'heavy_lids' and eyes_all & {'doe', 'round_large'}: det = 'long_lashes'
+            if det == 'aegyo_sal' and any(child_clash(dict(eff(lk, w)[0], eye_detail=det), eff(lk, w)[1]) for w in WORLDS): det = 'long_lashes'   # 아이 같은 값 겹침(2026-12-02)
             f['eye_detail'] = det
         for a in ('eye_spacing', 'eye_detail'):
             if f.get(a): notes.append('%s %s' % (a, f[a])); cnt[a + ':' + f[a]] = cnt.get(a + ':' + f[a], 0) + 1
         lk['reface'] = '2026-11-29'   # 다시 돌려도 두 번 다듬지 않는다
         fix_eye_clash(lk)
+        if child_worlds(lk, 1): child_fix(g, 1, vocab(), spec_lists())   # 아이 같은 값 겹침(2026-12-02) — 다듬은 값이 겹치면 가장 적은 칸만
         lk['why'] = (lk.get('why') or '') + ' · 2026-11-29 외형 문구 늘리기(core v9, 그림 전 시안) — ' + (', '.join(notes) or '그대로')
     save(d)
     print('외형 문구 늘리기 — 시안(그림 없음) %d명 · %s' % (len(todo), ' '.join('%s %d' % x for x in sorted(cnt.items(), key=lambda x: -x[1]))))
@@ -1041,6 +1053,150 @@ def alt_errors(g, V, SP):
     return errs
 
 
+# ── 각진 얼굴 + 아이 같은 값 겹침(2026-12-02 도시 공방 사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」) ──
+# 반실사 화풍에서 각진 턱에 아이 같은 값(귀여운 인상 · 크고 둥근 눈 · 단추 코 · 홍조 · 작은 키에 큰 가슴 · 애교살)이 몰리면 어색하다. 한 안 · 한 세계(합친 값)에서 무리 여섯 가운데
+# 몇이 아이 같은가를 센다: 인상 · 눈(둥근 큰 눈 · 사슴 눈 · 큰 눈 크기) · 코 · 홍조(blush 만) · 작은 체구(petite 든 체형) · 애교살. 각진 얼굴형(CHILD_ANGULAR)은 둘까지, 아무 얼굴형이든 셋까지 —
+# 넘으면 겹침. check — 그림 없는 설계(1안 어느 판이든 그림 없음 · 2안 지금 판 그림 없음)는 틀림, 그린 설계는 알림. 고르는 도구(alt · reface · nobaby · seed)는 만들지 않는다(child_fix)
+CHILD_IMP = ('cute', 'innocent', 'shy', 'cheerful', 'coquettish', 'dreamy')
+CHILD_EYES = ('round_large', 'doe')
+CHILD_NOSE = ('small_button', 'snub', 'upturned')
+CHILD_ANGULAR = ('square_soft', 'long', 'diamond')
+CHILD_MAX_ANGULAR, CHILD_MAX = 2, 3
+CHILD_DATE = '2026-12-02'
+CHILD_QUOTE = '도시 공방 사용자 「베네치아 1안 설계 너무 이상해..」 → 「… 앞으로는 같은 조합 안나오게해줘.」'
+# 고칠 때 새 값 후보(앞이 먼저 — 그 안의 결을 살리는 쪽)
+CHILD_IMP_TO = {'cute': ('mischievous', 'sassy', 'confident'), 'innocent': ('soft', 'elegant', 'wistful'), 'shy': ('wistful', 'soft', 'melancholic'),
+                'cheerful': ('confident', 'sassy', 'mischievous'), 'dreamy': ('wistful', 'mysterious', 'melancholic'), 'coquettish': ('sassy', 'mischievous', 'seductive')}
+CHILD_MARK_TO = ('bare', 'mole_cheek', 'gloss', 'mole_eye')
+CHILD_NOSE_TO = ('straight_narrow', 'pointed_tip', 'petite_straight', 'high_bridge', 'aquiline')
+CHILD_EYES_TO = ('almond_wide', 'double_lid', 'deep_set', 'peach_blossom', 'monolid_long')
+CHILD_BODY_TO = {'petite_curvy': ('curvy', 'pear_curvy', 'willowy_curvy'), 'petite_voluptuous': ('voluptuous', 'hourglass', 'busty_slender')}
+
+
+def child_hits(f, s):
+    """그 안 · 그 세계(합친 face · silhouette)의 아이 같은 값 무리 — 목록(impression · eyes · nose · blush · petite · aegyo_sal)"""
+    return [n for n, hit in (('impression', f.get('impression') in CHILD_IMP), ('eyes', f.get('eyes') in CHILD_EYES or f.get('eye_size') == 'large'),
+                             ('nose', f.get('nose') in CHILD_NOSE), ('blush', f.get('mark') == 'blush'), ('petite', 'petite' in (s.get('body') or '')),
+                             ('aegyo_sal', f.get('eye_detail') == 'aegyo_sal')) if hit]
+
+
+def child_clash(f, s):
+    """각진 얼굴에 아이 같은 값 셋 이상 · 아무 얼굴형에 넷 이상"""
+    return len(child_hits(f, s)) > (CHILD_MAX_ANGULAR if f.get('face_shape') in CHILD_ANGULAR else CHILD_MAX)
+
+
+def child_worlds(lk, v):
+    """그 안(1 · 2)에서 겹친 세계"""
+    if v == 2 and not lk.get('alt'): return []
+    return [w for w in WORLDS if child_clash(*(eff(lk, w) if v == 1 else eff_alt(lk, w)))]
+
+
+def child_report(d):
+    """(틀림, 알림) — 그림 없는 설계의 겹침은 틀림, 그린 설계는 알림"""
+    img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
+    errs, warns = [], []
+    for g in d['generals']:
+        for v in (1, 2):
+            for w in child_worlds(g['look'], v):
+                f, s = eff(g['look'], w) if v == 1 else eff_alt(g['look'], w)
+                drawn = drawn_any(img, g['key']) if v == 1 else drawn_new(img, g['key'])
+                (warns if drawn else errs).append('%s %d안 %s 아이 같은 값 겹침 — 얼굴형 %s 에 %s(%s)%s' % (
+                    g['key'], v, w, f.get('face_shape'), ' · '.join(child_hits(f, s)), '각진 얼굴은 %d개까지' % CHILD_MAX_ANGULAR if f.get('face_shape') in CHILD_ANGULAR else '%d개까지' % CHILD_MAX,
+                    ' — 그린 설계라 둔다' if drawn else ' — python3 tools/sam-design.py child'))
+    return errs, warns
+
+
+def child_one_errors(g, V, SP):
+    """겹침을 고친 뒤 지켜야 할 것 — 2안 규칙(alt_errors) · 1안 세계끼리 다른 사람 · 1안 눈 크기 · 눈꼬리 부딪침 · 어휘"""
+    errs = alt_errors(g, V, SP)
+    lk, seen = g['look'], []
+    for w in WORLDS:
+        f, s = eff(lk, w)
+        if EYE_SIZE_FIX.get((f.get('eye_size'), f.get('eyes'))) or EYE_TILT_FIX.get((f.get('eye_tilt'), f.get('eyes'))): errs.append('%s 1안 %s 눈 부딪침' % (g['key'], w))
+        for a, x in list(f.items()) + list(s.items()):
+            if a in V and x not in V[a]: errs.append('%s 1안 %s %s=%s 어휘에 없다' % (g['key'], w, a, x))
+        if s.get('body') not in BODY: errs.append('%s 1안 체형 %s' % (g['key'], s.get('body')))
+        seen.append((s.get('hair'), f.get('face_shape'), f.get('eyes')))
+    if len(set(seen)) < len(seen): errs.append('%s 1안 세계끼리 같은 사람' % g['key'])
+    return errs
+
+
+def child_fix(g, v, V, SP, why=True):
+    """그 안(1 · 2)의 겹침을 가장 적은 칸으로 푼다 — 수의 값 차례(표식 → 애교살 → 눈 크기 → 코 → 인상 → 눈 모양 → 체형), 공통 칸은 세 세계에 같이 걸린다.
+    child_one_errors 를 지키는 첫 것. 바꾼 칸 목록(못 풀면 sys.exit). why=True 면 그 안의 까닭 끝에 한 토막(요약의 체형 이름도)"""
+    lk = g['look']
+    bad = child_worlds(lk, v)
+    if not bad: return []
+    a = lk.get('alt') if v == 2 else None
+    face_box = lambda: lk['face'] if v == 1 else a.setdefault('face', {})
+    wface_box = lambda w: (lk['worlds'][w] if v == 1 else a.setdefault('worlds', {}).setdefault(w, {})).setdefault('face', {})
+    sil_box = lambda: lk['silhouette'] if v == 1 else a.setdefault('silhouette', {})
+    ev = (lambda w: eff(lk, w)) if v == 1 else (lambda w: eff_alt(lk, w))
+    rot = lambda opts, tag: sorted(opts, key=lambda o: (opts.index(o) // 2, hkey('%s|child|%d|%s|%s' % (g['key'], v, tag, o))))
+    hits = {h for w in bad for h in child_hits(*ev(w))}
+    f0, s0 = ev(bad[0])
+    moves = []   # (값, [(상자, 칸, 후보들)])
+    if 'blush' in hits: moves.append((1, [(face_box, 'mark', rot(CHILD_MARK_TO, 'mark'))]))
+    if 'aegyo_sal' in hits: moves.append((2, [(face_box, 'eye_detail', ['long_lashes', None])]))
+    for w in bad:
+        f, _ = ev(w)
+        if f.get('eye_size') == 'large' and f.get('eyes') not in CHILD_EYES: moves.append((3, [(lambda w=w: wface_box(w), 'eye_size', ['medium'])]))
+        elif f.get('eyes') in CHILD_EYES and f.get('eye_size') != 'large': moves.append((6, [(lambda w=w: wface_box(w), 'eyes', rot(CHILD_EYES_TO, 'eyes|' + w))]))
+        elif f.get('eyes') in CHILD_EYES: moves.append((8, [(lambda w=w: wface_box(w), 'eyes', rot(CHILD_EYES_TO, 'eyes|' + w)), (lambda w=w: wface_box(w), 'eye_size', ['medium'])]))
+    if 'nose' in hits: moves.append((4, [(face_box, 'nose', rot(CHILD_NOSE_TO, 'nose'))]))
+    if 'impression' in hits: moves.append((5, [(face_box, 'impression', list(CHILD_IMP_TO.get(f0.get('impression'), ('elegant',))))]))
+    if 'petite' in hits: moves.append((9, [(sil_box, 'body', list(CHILD_BODY_TO.get(s0.get('body'), ('curvy',))))]))
+    import itertools
+    base = set(child_one_errors(g, V, SP))   # 고치기 전부터 있던 틀림은 새로 만든 것만 본다(alt 가 짓는 도중 — 낱말 한도 맞추기 전)
+    combos = sorted((c for n in range(1, len(moves) + 1) for c in itertools.combinations(moves, n)), key=lambda c: (len(c), sum(m[0] for m in c)))
+    for combo in combos:
+        slots = [x for m in combo for x in m[1]]
+        for vals in itertools.islice(itertools.product(*[o for _, _, o in slots]), 30):
+            old = [(box(), ax, box().get(ax, KeyError)) for box, ax, _ in slots]
+            for (bx, ax, o), nv in zip(old, vals):
+                if nv is None:   # 그 칸을 비운다 — 2안은 1안 값이 있으면 null(1안 값을 물려받지 않게)
+                    if v == 2 and (lk.get('face') or {}).get(ax): bx[ax] = None
+                    else: bx.pop(ax, None)
+                else: bx[ax] = nv
+            if not child_worlds(lk, v) and set(child_one_errors(g, V, SP)) <= base:
+                notes = ['%s%s %s→%s' % ('' if bx is face_box() or bx is sil_box() else next(w for w in WORLDS if bx is wface_box(w)) + ' ', ax,
+                                         (o if o is not KeyError else None) or (f0 if ax != 'body' else s0).get(ax) or '-', nv or '지움') for (bx, ax, o), nv in zip(old, vals)]
+                for (bx, ax, o), nv in zip(old, vals):   # 체형이 바뀌면 요약의 체형 이름도(1안)
+                    if ax == 'body' and v == 1:
+                        sm = g.get('summary') or {}
+                        ob = o if o is not KeyError else s0.get('body')
+                        if sm.get('ko') and BODY_KO.get(ob) in sm['ko'].split(' · '): sm['ko'] = ' · '.join(BODY_KO.get(nv, nv) if x == BODY_KO[ob] else x for x in sm['ko'].split(' · '))
+                if why:
+                    tgt = lk if v == 1 else a
+                    tgt['why'] = (tgt.get('why') or '') + ' · %s 각진 얼굴 + 아이 같은 값 겹침 고치기(%s, python3 tools/sam-design.py child) — %s' % (CHILD_DATE, CHILD_QUOTE, ', '.join(notes))
+                return notes
+            for bx, ax, o in old:
+                if o is KeyError: bx.pop(ax, None)
+                else: bx[ax] = o
+    sys.exit('%s %d안 — 규칙을 다 지키며 겹침을 푸는 값이 없다(%s)' % (g['key'], v, ' · '.join(sorted(hits))))
+
+
+def child_cmd():
+    """겹침 고치기 — 그림 없는 설계만(1안 어느 판이든 그림 없음 · 2안 지금 판 그림 없음), 그린 설계는 둔다(check 알림)"""
+    d = load()
+    img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
+    V, SP = vocab(), spec_lists()
+    done, kept = [], []
+    for g in d['generals']:
+        for v in (1, 2):
+            bad = child_worlds(g['look'], v)
+            if not bad: continue
+            if (drawn_any(img, g['key']) if v == 1 else drawn_new(img, g['key'])):
+                kept.append('%s %d안(%s)' % (g['key'], v, ' · '.join(bad))); continue
+            done.append('%s %d안(%s) %s' % (g['key'], v, ' · '.join(bad), ', '.join(child_fix(g, v, V, SP))))
+    over = {k: x for k, x in prompt_words(d, sorted({x.split()[0] for x in done})).items() if x[0] >= WORD_CAP} if done else {}
+    if over: sys.exit('2안 지시문 낱말 한도 %d 넘음 — %s' % (WORD_CAP, over))
+    if done: save(d)
+    print('각진 얼굴 + 아이 같은 값 겹침 고치기 — 고침 %d · 그린 설계라 둔 %d' % (len(done), len(kept)))
+    for x in done: print('  ' + x)
+    for x in kept: print('  둠: ' + x)
+
+
 WORD_CAP = 930   # 기본 화풍(칸 꼴) 세계 그림 낱말 한도 — tests/prompt-v2.cjs 와 같다(2026-11-30 갑옷색 변주 · 장비 글자 규칙이 판타지에 스무 낱말쯤 더해 900 → 930)
 
 
@@ -1100,6 +1256,7 @@ def alt(names, redo=False):
         for w in WORLDS:   # 가르마 · 머리 길이(2026-11-29) — 2안에, 그림 없는 장수면 1안에도(그린 장수의 1안은 그대로)
             if not drawn_any(img, g['key']): detail_fill(g, w, 1, dcnt, V)
             detail_fill(g, w, 2, dcnt, V)
+        child_fix(g, 2, V, SP)   # 각진 얼굴 + 아이 같은 값 겹침(2026-12-02) — 2안이 겹치면 가장 적은 칸만 바꾼다
     # 낱말 한도(2026-11-29 세계컷 확장) — 2안 지시문이 WORD_CAP 을 넘으면 체형을 글이 짧은 덜 쓴 체형으로(체형 글이 4 ~ 25 낱말로 가장 크게 흔들린다)
     BT = {b: len(t.split()) for b, t in json.loads(subprocess.check_output(['node', '-e', "global.window=global;require('./lib/prompt-spec.js');require('./lib/look-spec.js');console.log(JSON.stringify(window.AtelierSpec.VOCAB_EN.body))"], cwd=ROOT)).items()}
     for _ in range(3):
@@ -1539,7 +1696,8 @@ def nobaby():
             hair, eyes = eff(lk, w)[1].get('hair'), eff(lk, w)[0].get('eyes')
             others = [(eff(lk, o)[1].get('hair'), eff(lk, o)[0].get('face_shape'), eff(lk, o)[0].get('eyes')) for o in WORLDS if o != w]
             avoid = {eff_alt(lk, w)[0].get('face_shape')} if a else set()
-            fw['face_shape'] = pick_face(k, w, 1, avoid, {eff(lk, o)[0].get('face_shape') for o in WORLDS if o != w}, lambda x: (hair, x, eyes) not in others)
+            f1w, s1w = eff(lk, w)
+            fw['face_shape'] = pick_face(k, w, 1, avoid, {eff(lk, o)[0].get('face_shape') for o in WORLDS if o != w}, lambda x: (hair, x, eyes) not in others and not child_clash(dict(f1w, face_shape=x), s1w))
         if not a: continue
         for w in WORLDS:   # 2안 — 얼굴형 · 광대(alt 규칙)
             if eff_alt(lk, w)[0].get('face_shape') not in NO_FACE: continue
@@ -1547,7 +1705,7 @@ def nobaby():
             f1 = eff(lk, w)[0]; f2, s2 = eff_alt(lk, w)
             others = [(eff_alt(lk, o)[1].get('hair'), eff_alt(lk, o)[0].get('face_shape'), eff_alt(lk, o)[0].get('eyes')) for o in WORLDS if o != w]
             aw = a.setdefault('worlds', {}).setdefault(w, {}).setdefault('face', {})
-            fs = aw['face_shape'] = pick_face(k, w, 2, {f1.get('face_shape')}, {eff_alt(lk, o)[0].get('face_shape') for o in WORLDS if o != w}, lambda x: (s2.get('hair'), x, f2.get('eyes')) not in others)
+            fs = aw['face_shape'] = pick_face(k, w, 2, {f1.get('face_shape')}, {eff_alt(lk, o)[0].get('face_shape') for o in WORLDS if o != w}, lambda x: (s2.get('hair'), x, f2.get('eyes')) not in others and not child_clash(dict(f2, face_shape=x), s2))
             opts = [x for x in CHEEK_OF.get(fs, []) if x != f1.get('cheeks')]
             if opts and hkey(k + '|alt|ck|' + w) % 100 < 65: aw['cheeks'] = opts[hkey(k + '|nobaby|ck|' + w) % len(opts)]; cheeks += 1
         if not drawn_new(img, k) and eff_alt(lk, 'samguk')[0].get('eye_detail') == 'heavy_lids' and max(lids_stack(eff_alt(lk, w)[0]) for w in WORLDS) >= 2:
@@ -1694,4 +1852,4 @@ if __name__ == '__main__':
         ra = sys.argv[sys.argv.index('--repos') + 1].split(',') if '--repos' in sys.argv else None
         picks('--check' in sys.argv[2:], ra)
     else:
-        {'seed': seed, 'check': check, 'status': status, 'rehair': rehair, 'reface': reface, 'reshape': reshape, 'nobaby': nobaby}[cmd]() if cmd != 'eyes' else eyes_cmd('--drawn-eye' in sys.argv[2:])
+        {'seed': seed, 'check': check, 'status': status, 'rehair': rehair, 'reface': reface, 'reshape': reshape, 'nobaby': nobaby, 'child': child_cmd}[cmd]() if cmd != 'eyes' else eyes_cmd('--drawn-eye' in sys.argv[2:])
