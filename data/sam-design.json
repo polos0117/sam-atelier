@@ -24217,6 +24217,10 @@
      "metal": "pale_gold",
      "accent": "ember_orange",
      "why": "동오 계열 주홍 · 옅은 금 장식 · 일화 · 성정의 불꽃 · 화공 → 불씨 주황"
+    },
+    "pick": {
+     "fantasy": 2,
+     "mecha": 2
     }
    },
    "worlds": {
