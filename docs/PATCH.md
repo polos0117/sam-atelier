@@ -1,5 +1,10 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-02 · claude · core v13 — 갈색 눈(노랗게 그리지 않게)
+- 사용자 「4개공방 눈 색에 노란색이 왜 이렇게 많은거 같아?」 → 「응 대전 먼저 올리고 눈 색 작업해줘」
+- lib/prompt-spec.js · lib/look-spec.js — style-atelier core v13 블록: dark_brown 「…, not amber or gold」, hazel 「green-brown, not yellow」(이 공방 표에 있는 열쇠만 덮는다 — 새 열쇠 chestnut_brown · black_brown · soft_brown · grey_brown 은 공방 표에 넣을 때 쓴다)
+- prompt.html · promptapi.html — ?v=core13
+
 ## 2026-12-02 · gpt · 서황 선택 원본 체형 유지
 - tools/prompt-pack.cjs — 일상컷 기록 조립에 refFree를 전달해 GPT 설계 세계컷을 선택했을 때 기존 설계표의 체형 문장이 섞이지 않고 첨부 원본 체형을 따르게 함. 세계컷 글과 설계표는 그대로.
 
