@@ -15311,6 +15311,11 @@
      "metal": "polished_gold",
      "accent": "serpent_green",
      "why": "조위 계열 강철 파랑 · 윤낸 금 장식 · 일화 · 성정의 독 · 계략 → 뱀비늘 녹색"
+    },
+    "pick": {
+     "samguk": 2,
+     "fantasy": 2,
+     "mecha": 2
     }
    },
    "worlds": {
