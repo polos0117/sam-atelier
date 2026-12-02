@@ -145,7 +145,7 @@ function recordOf(card, set, s, v) {
   if (x.color) scene.color = x.color;
   if (x.situ === 'none') { delete scene.situ; delete scene.ofreeSitu; }   /* 상황 노출(2026-11-09) — 막혀 뺄 때만(갈래 자유 컷의 상황도, 2026-11-11) */
   if (x.denier === 'none') delete scene.denier; else if (x.denier) scene.denier = x.denier;   /* 데니어(2026-11-08) — none 이면 비침 줄 없이 */   /* 옷 색 갈래(2026-11-08) — 비우면 계획기가 나눠 준 갈래 */   /* 피부 광택 단계(2026-11-06) — 비우면 화풍 기본 */
-  return { ...P.casualRecord(designOf(card, set, s.world), S, card.key, scene, { world: s.world, style: STYLE, tree, tree2 }, n), record: PLAN.recordRel(card.key, s.world, n), storage: storageOf(card, s, x, scene) };
+  return { ...P.casualRecord(designOf(card, set, s.world), S, card.key, scene, { world: s.world, style: STYLE, tree, tree2, refFree: PLAN.refFree(card.key, s.world) }, n), record: PLAN.recordRel(card.key, s.world, n), storage: storageOf(card, s, x, scene) };
 }
 
 function outfitCatalog(t) {

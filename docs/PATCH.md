@@ -1,5 +1,8 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-02 · gpt · 서황 선택 원본 체형 유지
+- tools/prompt-pack.cjs — 일상컷 기록 조립에 refFree를 전달해 GPT 설계 세계컷을 선택했을 때 기존 설계표의 체형 문장이 섞이지 않고 첨부 원본 체형을 따르게 함. 세계컷 글과 설계표는 그대로.
+
 ## 2026-12-01 · claude · 반실사 얼굴 낱말 — 둥근 얼굴 · 나이 줄 · 홍조
 - 사용자 「부산 스팀펑크 이거 몇 안이야? 얼굴 왜 이래?」(새 판 1안이 볼 통통한 앳된 얼굴) → 「응 고쳐서 다시 그려줘」 → 다시 그린 그림을 보고 「이정도로 해줘」
 - lib/prompt-sam.js — core 블록 뒤 이 공방에서만: 둥근 얼굴형 「round, soft face with full cheeks and a small rounded chin」 → 「softly rounded adult face with gentle cheekbones and a defined chin」, 나이 early_20s 「about twenty — a youthful face」 → 「early twenties — an adult face」(낱말 수 같음), 둥근 얼굴 + 볼 홍조(mark blush)면 홍조를 뺀다. 원소 · 포켓몬 · core 는 그대로
