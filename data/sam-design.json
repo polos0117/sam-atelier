@@ -2696,6 +2696,11 @@
      "metal": "copper",
      "accent": "wisteria",
      "why": "촉한 계열 숲 에메랄드 · 구리 장식 · 일화 · 성정의 눈물 · 슬픔 → 등꽃 연보라"
+    },
+    "pick": {
+     "samguk": 2,
+     "fantasy": 2,
+     "mecha": 2
     }
    },
    "worlds": {
