@@ -1,5 +1,11 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-02 · claude · 그린 설계 겹침 고치기 · 스킬 정리
+- tools/sam-design.py — `child --drawn`(사용자 「설계만 고쳐줘」 — `CHILD_DRAWN_QUOTE`): 그린 설계(1안 drawn_any · 2안 drawn_new)도 child_fix 가 만지는 칸만, 겹친 세계의 세계 칸에만(`local` — 같은 장수 다른 세계 · 다른 안 지시문 그대로, 애교살은 지우지 않고 long_lashes, 새로 만든 빈 칸은 치움). 사용자가 부탁할 때만, check 알림 글에 `child --drawn`
+- data/sam-design.json — 그린 설계 일곱(그림은 그대로 · 다음에 다시 그릴 때 새 설계): 장비 2안 메카 eye_detail aegyo_sal → long_lashes, 손환 판타지 · 종요 무협 nose small_button → straight_narrow, 손등 판타지 nose upturned → pointed_tip, 한복 세 세계 nose upturned → straight_narrow + 무협 eye_size large → medium, 유장 무협 impression dreamy → wistful, 손노반 판타지 mark blush → bare. 스냅샷: 바뀐 것은 1안 세계컷 288(그 여덟 장수 × 세계) · 장비 메카 2안 36 · GPT 주문 162(정상)뿐, 다른 세계 · 다른 안 · 일상컷 0 — 글은 그 얼굴 토막만. check 겹침 알림 9 → 0
+- .claude/skills/design-expand/SKILL.md — 겹침 줄에 `child --drawn`(부탁할 때만), 반실사 얼굴 낱말 줄(2026-12-01 「응 고쳐서 다시 그려줘」 → 「이정도로 해줘」 — round · early_20s 덮기 · round 면 홍조 뺌, core 로 옮기지 않음). 사용자 「그리고 이거 skills 에도 정의되어 있지 않았나? 거기도 수정해야지?」
+- AGENTS.md — 겹침 줄에 그린 설계 일곱을 `child --drawn` 으로 고친 것, 반실사 얼굴 낱말 한 줄
+
 ## 2026-12-02 · claude · 각진 얼굴 + 아이 같은 값 겹침 고치기 · 막기
 - 도시 공방 사용자 「베네치아 1안 설계 너무 이상해..」 → 「응 올려줘. 나머지 다른 설계도 고쳐주고, 앞으로는 같은 조합 안나오게해줘.」 — 삼국지는 막기와 그림 없는 설계만 고친다
 - tools/sam-design.py — 아이 같은 값 무리 여섯(인상 cute · innocent · shy · cheerful · coquettish · dreamy / 눈 round_large · doe · 큰 눈 크기 / 코 small_button · snub · upturned / 홍조 blush / petite 든 체형 / 애교살)을 한 안 · 한 세계(합친 값)마다 세는 `child_hits` · `child_clash`(각진 얼굴형 square_soft · long · diamond 는 둘까지, 아무 얼굴형이든 셋까지). check — 그림 없는 설계(1안 어느 판이든 그림 없음 · 2안 지금 판 그림 없음)는 틀림, 그린 설계는 알림. 고르는 도구 — alt(`child_fix`) · reface(애교살 대신 긴 속눈썹 · child_fix) · nobaby(겹치는 얼굴형 건너뜀) · seed(auto_look — 표식 → 코 → 인상 → 눈 크기)는 겹침을 만들지 않는다. 새 명령 `child` — 겹친 안마다 가장 적은 칸만(표식 → 애교살 → 눈 크기 → 코 → 인상 → 눈 모양 → 체형 차례, 2안 규칙 · 세계끼리 다른 사람 · 눈 부딪침 · 낱말 한도 930)
