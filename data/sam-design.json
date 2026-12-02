@@ -33407,6 +33407,9 @@
      "metal": "copper",
      "accent": "ink_black",
      "why": "유표 계열 바다 녹색 · 구리 장식 · 일화 · 성정의 글 · 학문 → 먹 검정"
+    },
+    "pick": {
+     "mecha": 2
     }
    },
    "worlds": {
@@ -33595,6 +33598,10 @@
      "metal": "rose_gold",
      "accent": "ice_blue",
      "why": "유장 계열 병 녹색 · 로즈골드 장식 · 일화 · 성정의 늑대 · 이리 → 얼음 파랑"
+    },
+    "pick": {
+     "samguk": 2,
+     "mecha": 2
     }
    },
    "worlds": {
