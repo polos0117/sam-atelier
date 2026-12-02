@@ -33771,6 +33771,11 @@
      "metal": "dark_iron",
      "accent": "vermilion",
      "why": "서량 계열 낙타 황갈 · 검은 쇠 장식 · 일화 · 성정의 붉은빛 → 주홍"
+    },
+    "pick": {
+     "samguk": 2,
+     "mecha": 2,
+     "fantasy": 2
     }
    },
    "worlds": {
