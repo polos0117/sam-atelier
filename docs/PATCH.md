@@ -1,5 +1,11 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-03 · claude · 자유 칸 사건 — 거리 · 공방 안 겹침 피하기
+- lib/prompt-spec.js — 자유 설계 사건 줄에서 「삼분의 일」 문장을 뺐다(나머지 글자 그대로), 거리 줄은 「Event distance: close (chest-up, waist-up, face-only), cause and reaction both in frame, or wide; contrast this set's other events.」(사용자 「응 진행해줘」) · 자주 쓴 것 줄 틀 · 표
+- lib/prompt-sam.js — 옷 자유 최근 장면 줄 뒤에 「Used often lately in this atelier — …」(사용자 「겹치는 소품 피하기는 그 공방내에서만 피하게 하면 되지 않나?」) · 장면 칸 `often`
+- tools/casual-plan.cjs — 이 공방 GPT 자유 설계 최근 30장에서 세 번 넘게 나온 소품(`freeOften`) · 자유 설계 칸 둘 가운데 한 칸에만 사건 종류(사용자 「응 1장은 일상순간으로 해주고, 1장은 사건인데…」) · 묶음 검사 한 칸까지(옛 묶음 그대로)
+- tests/casual-events.cjs — 자주 쓴 것 · 자유 사건 한 칸 · 검사 · prompt.html · promptapi.html `?v=often1` · IMAGE_RULES.md · AGENTS.md · .claude/skills/api25
+
 ## 2026-12-03 · claude · 일상컷 색인 읽기 맞추기(포켓몬 판)
 - tools/casual-detail.cjs — 포켓몬 공방의 새 판(GPT 자유 칸 글 덩이 · Scene note · 곁 파일에서 장소 · 하는 일 · 구도를 더 읽는 `proseDesign`)을 그대로 옮겨 네 공방 같은 파일로. 이 공방은 하는 일 빈 자유 칸이 0이라 결과는 같다(예전 꼴로 나오면 새 길을 안 탄다)
 
