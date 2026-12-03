@@ -1,5 +1,8 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-03 · claude · 등록 워크플로 저장소 겹침 지우기
+- .github/workflows/register-images.yml — 고른 안 줍기(`sam-design.py picks --repos`)에 `img-repo-4` 가 두 번 들어간 것을 하나로(원소 그림 저장소 넷째 연결을 하다 봄 — 동작 같음)
+
 ## 2026-12-02 · claude · 그린 설계 겹침 고치기 · 스킬 정리
 - tools/sam-design.py — `child --drawn`(사용자 「설계만 고쳐줘」 — `CHILD_DRAWN_QUOTE`): 그린 설계(1안 drawn_any · 2안 drawn_new)도 child_fix 가 만지는 칸만, 겹친 세계의 세계 칸에만(`local` — 같은 장수 다른 세계 · 다른 안 지시문 그대로, 애교살은 지우지 않고 long_lashes, 새로 만든 빈 칸은 치움). 사용자가 부탁할 때만, check 알림 글에 `child --drawn`
 - data/sam-design.json — 그린 설계 일곱(그림은 그대로 · 다음에 다시 그릴 때 새 설계): 장비 2안 메카 eye_detail aegyo_sal → long_lashes, 손환 판타지 · 종요 무협 nose small_button → straight_narrow, 손등 판타지 nose upturned → pointed_tip, 한복 세 세계 nose upturned → straight_narrow + 무협 eye_size large → medium, 유장 무협 impression dreamy → wistful, 손노반 판타지 mark blush → bare. 스냅샷: 바뀐 것은 1안 세계컷 288(그 여덟 장수 × 세계) · 장비 메카 2안 36 · GPT 주문 162(정상)뿐, 다른 세계 · 다른 안 · 일상컷 0 — 글은 그 얼굴 토막만. check 겹침 알림 9 → 0

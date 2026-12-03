@@ -109,7 +109,7 @@ jobs:
       - name: 고른 안
         continue-on-error: true
         run: |
-          python3 tools/sam-design.py picks --repos img-repo,img-repo-2,img-repo-3,img-repo-4,img-repo-4
+          python3 tools/sam-design.py picks --repos img-repo,img-repo-2,img-repo-3,img-repo-4
           python3 tools/sam-design.py check > /dev/null || git checkout -- data/sam-design.json
 
       - name: 되커밋
