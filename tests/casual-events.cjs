@@ -367,7 +367,7 @@ let tmEv = 0, tmPlain = 0, tmFree = 0;
       assert(!/^GAZE: /m.test(p) && !/^EXPRESSION: /m.test(p), at + '시선 · 표정 줄은 반응이 대신');
       if (c.event) {
         const r = C.evRow(c.event);
-        assert(p.includes(T.CASUAL.eventLine.replace('{event}', TM.stripEvent(r.en))) && /^ACTION: she is caught/m.test(p) && !BODY.test(p) && !p.includes(T.CASUAL.eventGaze) && !p.includes(T.CASUAL.eventExpr.trim()), at + '사건 줄 · 몸 줄 없음 · 사건 시선 · 분명한 표정 꼬리 없음');
+        assert(p.includes(T.CASUAL.eventLine.replace('{event}', TM.stripEvent(r.en, TM.compose(c.reaction.id)))) && /^ACTION: she is caught/m.test(p) && !p.includes('Her face shows what the event makes her feel') && !BODY.test(p) && !p.includes(T.CASUAL.eventGaze) && !p.includes(T.CASUAL.eventExpr.trim()), at + '사건 줄 · 몸 줄 없음 · 사건 시선 · 분명한 표정 꼬리 없음');
         assert(!/\b(hands?|arms?|fists?|fingers?)\b/.test(rx[0].split('. Her face')[0]), at + '사건 반응은 몸만 — ' + rx[0]);
         assert(p.indexOf('REACTION: ') > p.indexOf('ACTION: she is caught'), at + '반응은 ACTION 뒤(사건 시선 자리)');
         tmEv++;

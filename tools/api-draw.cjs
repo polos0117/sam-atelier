@@ -209,8 +209,14 @@ async function cmdCasual(o) {
   if (plan.style && plan.style !== o.style) throw new Error('계획의 화풍은 ' + plan.style + ' 인데 ' + o.style + ' 로 그리려 한다 — --style ' + plan.style + ' 로 부르거나 계획을 casual-plan --style ' + o.style + ' 로 다시 짠다(2026-11-29 API 길 기본이 api25_r2 — 파일 이름 · 기록 열쇠가 어긋나지 않게)');
   const model = o.model || styleModel(o.style), blocked = [];
   const D = P.designWithPick(D0, plan.card, plan.world, refVariant(o.ref, o.variant));   /* 고른 세계 그림의 안(1안 · 2안)으로 — 체형 줄 · 기록 */
-  for (const cut of plan.cuts.filter(c => !o.slots || o.slots.includes(c.n))) {
-    const { n, ...sc } = cut, exp = o.exposure[n] || 'bold', name = plan.world + '-casual' + n;
+  /* 캐릭터만의 컷(OWN_N — 계획기가 plan.json 밖 <세계>-casual90.<화풍>-ui.json 에 쓴다)도 같이 그린다(2026-12-03 — 계획의 90번이 안 그려졌다). 노출은 그 기록의 단계, own 표시는 기록에 그대로 */
+  const OWN_N = (fs.existsSync(path.join(ROOT, 'data', 'casual-own.json')) ? JSON.parse(read('data/casual-own.json')).number : 0) || 90;
+  const ownFile = path.join(path.dirname(o._[0]), plan.world + '-casual' + OWN_N + '.' + (plan.style || o.style) + '-ui.json');
+  const ownRec = !plan.cuts.some(c => c.n === OWN_N) && fs.existsSync(ownFile) ? JSON.parse(fs.readFileSync(ownFile, 'utf8')) : null;
+  const all = plan.cuts.concat(ownRec && ownRec.scene ? [{ ...ownRec.scene, n: OWN_N }] : []);
+  for (const cut of all.filter(c => !o.slots || o.slots.includes(c.n))) {
+    const own = !!ownRec && cut.n === OWN_N;
+    const { n, ...sc } = cut, exp = o.exposure[n] || (own && (sc.axes || {}).skin_exposure) || 'bold', name = plan.world + '-casual' + n;
     const scene = { ...sc, axes: { ...FIXED, ...(sc.axes || {}), skin_exposure: exp }, aspect: sc.aspect || '2:3', unlocked: sc.unlocked || [] };   /* 화면비는 계획대로(옛 계획은 2:3) */
     let rec = P.casualRecord(D, S, plan.card, scene, { world: plan.world, style: o.style, tree, tree2, refFree: refIsFree(o.ref, o['ref-free']) }, n);
     let prompt = rec.prompt;
@@ -249,7 +255,7 @@ async function cmdCasual(o) {
     if (gen.blocked) { blocked.push(name); continue; }
     if (cut.ofree) { gen.design = cut.ofreeFamily ? 'ofree_family' : 'ofree'; gen.free_design = block; gen.free_prompt = prompt; gen.free_by = o.by || 'claude'; }
     if (cos) { gen.cosplay = JSON.parse(JSON.stringify(cos)); if (cosLine) { gen.cosplay_line = cosLine; gen.cosplay_prompt = prompt; gen.cosplay_by = o.by || 'claude'; } }
-    writeRec(out, name, { ...rec, generation: gen });
+    writeRec(out, name, { ...rec, ...(own && ownRec.own ? { own: ownRec.own } : {}), generation: gen });
   }
   return blocked;
 }

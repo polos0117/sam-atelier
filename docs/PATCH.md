@@ -1,5 +1,14 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-03 · claude · 기질 2판 — 꼴에 맞는 반응 · 반응 몫 70% · 남은 기분 말 빼기 · 든 것 갈래
+- data/temper.json · lib/temper.js · tools/temper-table.py — 기질 2판(실제 묶음 시험에서 드러난 것, 사용자 「응 고쳐주고」, 네 공방 같은 사본): 행마다 needs · forbid 를 컷 꼴(`cutTags` — 앉음 · 누움 · 기댐 · 가까움 · 옆 · 뒤 · 두 손 · 브이 · 사건 바쁨 · 입 · 조용 · 사람 · 장난 친 쪽)과 견줘 자세 · 받침이 안 맞는 행은 안 고름, 얼굴만 행 · 사람 없는 사건 행 · 둘째 기질 행(2~3 → 7~8) · 기분 반전 행 더해 248 → 427행, 시선이 카메라인 컷은 camera, 날씨 사고 → mishap · 조용한 일 · 손일 사건엔 큰 웃음 없음 · 장난 친 쪽은 ev.prank, 세계컷 든 것을 무기 · 도구 · 그릇 · 작은 물건 · 빈손으로(`heldKind`), 한 묶음 안 같은 행 되풀이 없음 · 계획 표정 = 반응 표정
+- data/temper.json — 반응 몫 0.7(일상컷 70%, 상황별 덮어쓰기 없음 — 카메라 컷도 70%) 사용자 「70%로 하고 카메라 앞 컷은 늘 안나와도 될 것 같아」. 몫 밖 컷은 reaction null · reactionWhy rate 로 원래 줄 그대로
+- lib/prompt-sam.js — 반응이 있으면 사건 글 · 장면 메모 · ACTION 「Her face shows …」 의 기분 말을 뺌, 세계컷 든 것 갈래(`heldKind`)와 그 이름, 기질 자세가 들어가면 설계표 기본 표정 줄은 뺌(원소 · 도시와 같게, 직접 고른 표정은 그대로)
+- tools/api-draw.cjs — cmdCasual 이 캐릭터만의 컷(90번)도 그림(계획 폴더의 casual90 기록, 노출은 그 기록 값)
+- prompt.html · promptapi.html — ?v=temper2(draft.html 은 그대로)
+- tests/prompt-v2.cjs · tests/casual-plan.cjs · tests/casual-events.cjs · tests/api-draw.cjs — 표 2판 427행 · 든 것 갈래 · 몫 밖 컷 · 빼는 말, api-draw 검사 vm 에 기질 모듈(채우기 틀이 도구와 안 맞던 사전 실패도 풀림)
+- AGENTS.md — 기질 2판 한 줄
+
 ## 2026-12-03 · claude · 기질 엔진 — 반응 표 · 분배기 · 일상 · 세계컷 줄(포켓몬 공방에서 옮김)
 - data/temper.json · lib/temper.js · tools/temper-table.py — 포켓몬 공방 엔진(a949c80)을 그대로 옮김(네 공방 같은 사본, 사용자 「이대로 분배기랑 성향 만들어서 다른 공방에도 같이 적용해줘」). 표 · 표 도구는 도시 공방이 고친 판(strip 줄 — 사건 글이 말 중간에 안 잘리게)과 같은 글
 - tools/casual-plan.cjs — 묶음 끝 · 캐릭터만의 컷에 temperCuts(temper · reaction, 표정은 이 공방 규칙 `exprPool` · `evExprs` 안일 때만, 옷 자유 칸은 temper 만), 보여 주기 줄에 「기질」

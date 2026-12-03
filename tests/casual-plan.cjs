@@ -589,7 +589,7 @@ console.log('PASS 코스프레(2026-12-01): 게임 / 애니 · 만화 번갈아 
    얼굴이 안 보이는 컷은 반응 없이, 자유 설계 칸(ofree)은 기질만, 묶음 안 같은 반응 없음, 표정은 묶음 규칙(check)의 표정 칸 안에서. 캐릭터만의 컷도(familiar). 기질이 없으면 계획 그대로 */
 {
   const TM = C.TM, CAST = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/temper-cast.json'), 'utf8')), TREE2 = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/casual-tree-v2.json'), 'utf8'));
-  let nr = 0, ng = 0, nown = 0;
+  let nr = 0, ng = 0, nown = 0, nskip = 0;
   for (const key of ['유장', '장비', ...pickKeys.slice(0, 2)]) {
     const card = C.cardOf(key), cast = TM.castOf(key);
     assert(cast && cast.base === CAST[key].base && cast.second === CAST[key].second, key + ' 기질');
@@ -605,6 +605,7 @@ console.log('PASS 코스프레(2026-12-01): 게임 / 애니 · 만화 번갈아 
         const bd = TREE2.body.find(b => b.key === c.body) || {}, hd = TREE2.head.find(h => h.key === c.head) || {};
         if (!c.event && bd.face_hidden && !hd.look_back) { assert(!c.temper && !c.reaction, at + '얼굴이 안 보이면 반응 없음'); continue; }
         assert(c.temper && c.temper.base === cast.base && c.temper.second === cast.second, at + 'temper');
+        if (c.reaction === null && c.reactionWhy === 'rate') { nskip++; continue; }   /* 몫 0.7 밖(2026-12-03 2판) */
         assert(c.reaction && TM.compose(c.reaction.id) && ['base', 'second'].includes(c.reaction.lead) && typeof c.reaction.gap === 'boolean' && /[가-힣]/.test(c.reaction.ko) && !/\{hand\}|\{other\}|\{held\}/.test(c.reaction.en), at + 'reaction ' + JSON.stringify(c.reaction));
         assert(TM.forScene(c, key), at + '조립부가 그 반응을 다시 짓는다');
         if (c.event) assert(/^ev\./.test(c.reaction.sit) && !TM.compose(c.reaction.id).hands, at + '사건 컷은 몸만 된 행');
@@ -619,8 +620,8 @@ console.log('PASS 코스프레(2026-12-01): 게임 / 애니 · 만화 번갈아 
   /* 기질이 없으면 계획 그대로(temper · reaction 없이, 표정도 그대로) */
   { const card = C.cardOf('장비'); card.world = 'samguk'; const a = C.plan(card, EIGHT, [], { seed: 4 }); TM.use({ cast: {} }); const b = C.plan(card, EIGHT, [], { seed: 4 }); TM.use({ cast: CAST });
     assert(b.cuts.every(c => !c.temper && !c.reaction), '기질 없으면 temper · reaction 없음');
-    const strip = c => { const x = { ...c }; delete x.temper; delete x.reaction; delete x.expr; return x; };
+    const strip = c => { const x = { ...c }; delete x.temper; delete x.reaction; delete x.reactionWhy; delete x.expr; return x; };
     assert.equal(JSON.stringify(a.cuts.map(strip)), JSON.stringify(b.cuts.map(strip)), '기질은 계획의 다른 칸을 안 바꾼다(표정만 반응 쪽으로)'); }
-  assert(nr >= 30 && nown >= 1, '기질 견본 — 반응 ' + nr + ' · 기분 반전 ' + ng + ' · 캐릭터만의 컷 ' + nown);
+  assert(nr >= 30 && nown >= 1 && nskip > 0 && nskip < nr, '기질 견본 — 반응 ' + nr + ' · 몫 밖 ' + nskip + ' · 기분 반전 ' + ng + ' · 캐릭터만의 컷 ' + nown);
   console.log('PASS 기질(2026-12-03): 반응 ' + nr + '컷 · 기분 반전 ' + ng + ' · 캐릭터만의 컷 ' + nown + ' · 자유 설계 칸 기질만 · 묶음 규칙 · 기질 없으면 계획 그대로');
 }

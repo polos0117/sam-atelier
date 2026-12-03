@@ -141,6 +141,7 @@
 - 표 · 배역표는 화면(`lib/studio.js` → `AtelierTemper.use`)과 도구(casual-plan · prompt-pack · api-draw · free-brief · world-fill-check)가 싣는다.
   `tools/prompt-snapshot.cjs` 는 일부러 안 싣는다(1안 대조는 설계 변화만 본다).
 - 기질이 없거나 계획에 반응이 없으면 지시문은 글자 하나 안 바뀐다. 검사 `tests/prompt-v2.cjs` · `tests/casual-events.cjs` · `tests/casual-plan.cjs` 의 「기질」 칸.
+- **2판(2026-12-03, 실제 묶음 시험 뒤)**: 행마다 `needs` · `forbid`(컷 꼴 `cutTags` — 앉음 · 누움 · 기댐 · 가까움 · 옆 · 뒤 · 두 손 · 브이 · 사건 바쁨 · 입 · 조용 · 사람 · 장난 친 쪽)로 꼴과 안 맞는 행은 안 고른다, 얼굴만 행(`face`) · 사람 없는 사건 행 · 기분 반전(`gap`) 행을 더해 427행. 시선이 카메라면 camera 상황. 반응은 일상컷의 **70%**(`rate.casual` 0.7, 상황별 덮어쓰기 없음 — 사용자 「70%로 하고 카메라 앞 컷은 늘 안나와도 될 것 같아」), 몫 밖 컷은 `reaction: null` · `reactionWhy: 'rate'` 로 원래 줄 그대로. 한 묶음 안 같은 행 되풀이 없음, 계획 표정은 반응 표정. 반응이 있으면 사건 글 · 장면 메모 · ACTION 「Her face shows …」 의 기분 말과(눈 감는 반응이면) 응시 말도 뺀다. 세계컷 든 것은 `heldKind`(무기 · 도구 · 그릇 · 작은 물건 · 빈손)로 쥐는 법을 고른다.
 
 ### 4. 화면에 말을 적지 않는다
 
