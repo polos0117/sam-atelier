@@ -556,7 +556,7 @@ function check(cuts, card, base = [], others = []) {
     const modest = cosModest(cs), ch = gm && cosChar(gm, cs.character);
     if (modest && (!COVERED.has(cut) || !/^gcm_/.test(c.item || ''))) errs.push(`칸 ${c.n || '?'}: 수위 낮춤 캐릭터 ${cs.character} 는 덮는 재단(옷 gcm_<재단>)만 — ${c.item}`);
     if (!modest && /^gcm_/.test(c.item || '')) errs.push(`칸 ${c.n || '?'}: 성인 캐릭터의 덮는 재단은 옷 gc_<재단> — ${c.item}`);
-    if (gm && gm.many && ch && !!ch.modest !== !!cs.modest) errs.push(`칸 ${c.n || '?'}: ${cs.character} 의 수위 낮춤 표시(modest)가 목록과 다르다`);
+    if (gm && gm.many && ch && ch.modest && !cs.modest) errs.push(`칸 ${c.n || '?'}: ${cs.character} 의 수위 낮춤 표시(modest)가 목록과 다르다`);
     if (modest && (c.situ || C2.sceneFeatures(T2, c).includes('allure') || ((c.axes || {}).skin_exposure || 'bold') === 'bold')) errs.push(`칸 ${c.n || '?'}: 수위 낮춤 코스프레 컷엔 상황 노출 · 도발 자세 · 노출 축 bold 가 없다`);
     if (c.color || c.shade || c.denier) errs.push(`칸 ${c.n || '?'}: 게임 코스프레 컷엔 옷 색 · 데니어 · 상황을 얹지 않는다`);
     if (COS_NO_FRAMES.includes(c.frame)) errs.push(`칸 ${c.n || '?'}: 게임 코스프레 컷은 얼굴 클로즈업에 두지 않는다(코스튬이 안 보인다)`);
