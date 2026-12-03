@@ -25,6 +25,8 @@ const ROOT = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const ctx = { window: {}, console }; vm.createContext(ctx);
 for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-sam.js']) vm.runInContext(read(f), ctx);
+/* 기질(2026-12-03, lib/temper.js — 네 공방 같은 사본) — 생성기 화면과 같은 지시문(세계컷 기본 자세 · 계획의 일상 반응). 계획기 · 묶음 도구 · API 도구 · GPT 칸 채우기 검사가 같은 글을 보게 */
+vm.runInContext(read('lib/temper.js'), ctx); ctx.window.AtelierTemper.use({ table: JSON.parse(read('data/temper.json')), cast: JSON.parse(read('data/temper-cast.json')) });
 const T = ctx.window.AtelierSpec, C2 = ctx.window.AtelierCasualTreeV2, P = ctx.window.AtelierPrompt;
 /* SAM_DESIGN_FILE — 검사용 설계표 사본(2026-11-30 — 모두 2안이 생겨 「2안 없는 장수」 길을 사본으로 본다, tests/prompt-gpt.cjs) */
 const D = JSON.parse(process.env.SAM_DESIGN_FILE ? fs.readFileSync(process.env.SAM_DESIGN_FILE, 'utf8') : read('data/sam-design.json')), S = JSON.parse(read('data/style.json'));

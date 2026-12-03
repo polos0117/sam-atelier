@@ -347,6 +347,39 @@ const dist = {};
   Object.assign(dist, { cosChecked, closeChecked, situChecked });
 }
 
+/* 3d. 기질(2026-12-03, lib/temper.js — 네 공방 같은 사본) — 계획기(tools/casual-plan.cjs temperCuts)가 반응을 적은 묶음이 장부 check 를 지나고, 사건 컷은 사건 시선 · 표정 줄 대신
+   REACTION 한 줄(몸만 — 손은 사건 줄 몫), 사건 글의 기질 말(「with a squeak」 · 「in surprise」 …)은 빠진다. 보통 컷은 손 · 시선 · 표정 줄 대신, 자유 설계 칸은 Temperament 한 줄 */
+let tmEv = 0, tmPlain = 0, tmFree = 0;
+{
+  const WT = load([...LIBS, 'lib/temper.js'].map(f => [f, read(f)])), PT = WT.AtelierPrompt, TM = WT.AtelierTemper.use({ table: JSON.parse(read('data/temper.json')), cast: JSON.parse(read('data/temper-cast.json')) });
+  const stT = S['default'], BODY = /^(POSTURE|SUPPORT|RIGHT HAND|LEFT HAND|BOTH HANDS|PROP|LEGS|LOOK-BACK): /m;
+  for (const { key, w, card, cuts } of plans) {
+    assert.deepEqual(C.check(cuts, { ...card, world: w }, []), [], key + ' ' + w + ' 반응을 적은 묶음도 장부 check');
+    const cast = TM.castOf(key), combos = cuts.filter(c => c.reaction).map(c => c.reaction.id);
+    assert.equal(new Set(combos).size, combos.length, key + ' ' + w + ' 한 묶음 안 같은 반응 없음 — ' + combos);
+    for (const c of cuts) {
+      const { n, ...sc } = c, p = PT.buildCasual(D, S, key, sc, { world: w, style: stT, tree, tree2, n }), at = key + ' ' + w + ' ' + n + '번 기질 ';
+      if (c.ofree) { assert(c.temper && !c.reaction && P.freeBlockOf(p).split('\n').includes(TM.pairLine(cast)), at + '자유 설계 덩어리 안 Temperament 한 줄'); tmFree++; continue; }
+      if (!c.reaction) continue;
+      assert(c.temper.base === cast.base && c.reaction.id && c.reaction.ko && c.reaction.en && c.reaction.sit && c.reaction.lead, at + '계획에 기질 · 반응(id · ko · en · sit · lead · gap)');
+      const rx = p.match(/^REACTION: .*$/gm) || [];
+      assert(rx.length === 1 && rx[0].endsWith('Her face shape and features stay exactly as in the attached image.'), at + 'REACTION 한 줄\n' + p);
+      assert(!/^GAZE: /m.test(p) && !/^EXPRESSION: /m.test(p), at + '시선 · 표정 줄은 반응이 대신');
+      if (c.event) {
+        const r = C.evRow(c.event);
+        assert(p.includes(T.CASUAL.eventLine.replace('{event}', TM.stripEvent(r.en))) && /^ACTION: she is caught/m.test(p) && !BODY.test(p) && !p.includes(T.CASUAL.eventGaze) && !p.includes(T.CASUAL.eventExpr.trim()), at + '사건 줄 · 몸 줄 없음 · 사건 시선 · 분명한 표정 꼬리 없음');
+        assert(!/\b(hands?|arms?|fists?|fingers?)\b/.test(rx[0].split('. Her face')[0]), at + '사건 반응은 몸만 — ' + rx[0]);
+        assert(p.indexOf('REACTION: ') > p.indexOf('ACTION: she is caught'), at + '반응은 ACTION 뒤(사건 시선 자리)');
+        tmEv++;
+      } else tmPlain++;
+    }
+  }
+  assert(tmEv >= 5 && tmPlain >= 20 && tmFree >= 10, '기질 견본 — 사건 ' + tmEv + ' · 보통 ' + tmPlain + ' · 자유 ' + tmFree);
+  /* 기질 말 빼기 — 사건 글이 끊기지 않는다(쉼표 · 줄표 · 접속사로 끝나거나 겹치지 않는다) */
+  for (const r of [...EV, ...TP]) { if (!r.en) continue; const x = TM.stripEvent(r.en); assert(x.split(' ').length >= 5 && !/(,\s*,|—\s*$|,\s*$|\bwith\s*[,.]|\band\s*$|\ba\s*$)/.test(x), '기질 말 빼기 ' + r.key + ' — ' + x); }
+  assert.equal(TM.stripEvent('she yelps — she is blinking hard behind one raised hand, with a squeak'), 'she yelps', '빼기 견본');
+  assert.equal(TM.stripEvent('she spins round in surprise, cheeks pink, with a startled grin'), 'she spins round', '빼기 견본 2');
+}
 /* 3. 지시문 — 화풍 꼴마다(줄 꼴 · 2.5 API · 짧은 판 · 칸 꼴 · 자연판). 사건 컷 · 자유 설계 칸 · 보통 컷 */
 const BODY = /^(POSTURE|SUPPORT|RIGHT HAND|LEFT HAND|BOTH HANDS|PROP|LEGS|LOOK-BACK|Small moment): /m;
 const styleKeys = [S['default'], 'api25', ...Object.keys(S.styles)].filter((k, i, a) => S.styles[k] && a.indexOf(k) === i);
@@ -408,6 +441,7 @@ for (const { cuts, sub, w } of actSets) for (const c of cuts) { const r = c.even
 assert(act.n >= 4 && act.tag / act.n >= 0.3, '옷 활동 특징 사건 ' + act.tag + ' / ' + act.n);
 assert.equal(C.actTier(EV.find(r => r.key === 'wear_ball_spin')), 2); assert.equal(C.actTier(EV.find(r => r.key === 'fam_ev_stairs_hem')), 1); assert.equal(C.actTier(EV.find(r => r.key === 'downpour_dash')), 0);
 assert(FREE_EV.ofree && FREE_EV.gfree && FREE_EV.checked, '사건 종류 칸은 옷 자유 · 갈래 자유 둘 다 나오고 check 가 둘을 잡는다 — ' + JSON.stringify(FREE_EV));
+console.log('  기질 — 사건 컷 반응 ' + tmEv + ' · 보통 컷 반응 ' + tmPlain + ' · 자유 설계 칸 ' + tmFree);
 console.log('PASS 일상컷 사건: 사건 ' + EV.length + '개(무리 ' + EV.filter(r => r.types).length + ' · 필수 갈래 ' + EV.filter(r => r.ofams).length + ') · 틀 ' + TP.length + ' · 종류 ' + kinds.length +
   ' · 인물 사건(장수 일화 ' + traitStat.key + ' · 성정 ' + traitStat.trait + '(무리 ' + traitStat.traits + ') · 역할 ' + traitStat.role + ' · 세력 ' + traitStat.faction + ' — 묶음 ' + traitStat.sets + ' · 일화 · 성정 ' + traitStat.own + ', 묶음에 꼭 한 장(장수 ' + traitStat.cards + ' 명 표본) · 받을 인물 사건 — 장수 ' + traitStat.cover + ' 명 모두 · 장수마다 그 장수만의 사건 ' + traitStat.min + ' 개 이상 · 일화 있는 장수 ' + traitStat.withOwn + ' · 세 세계 서로 다르게)' +
   ' · 자유 설계 칸 사건 옷 자유 ' + FREE_EV.ofree + ' · 갈래 자유 ' + FREE_EV.gfree + ' · 없음 ' + FREE_EV.none + ' · 자주 쓴 것 줄 ' + dist.often + ' · 거리 섞기(묶음 ' + dist.sets + ' — 사건 컷 ' + dist.evN + ' 중 가까운 ' + dist.closeN + ' · 사건 둘 이상 ' + dist.multi + ' 중 섞임 ' + dist.mixed + ') · 코스프레 컷 사건 ' + dist.cosEv + '/' + dist.cosN + '(가까운 ' + dist.cosClose + ') · 상황 컷 순간 ' + dist.situMo + '/' + dist.situN + ' · 옷 활동 특징 사건 ' + act.tag + '/' + act.n + '(옷마다 ' + act.item + ')' +

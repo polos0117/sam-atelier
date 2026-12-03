@@ -180,6 +180,87 @@ assert(/^CONCEPT: /.test(P.build(D, S, k0, 'mecha', { style: 'kr_mmorpg' })), 'k
   console.log('PASS 기본 화풍 2판: ' + Object.keys(E.styles).join(' · ') + ' — 옛 줄 그대로 · 지시문 ' + ne + '장 글자 그대로'); }
 console.log('PASS 프롬프트 v2: 실루엣 표 · 무리 색 · 기본 화풍 그대로 · 내린 화풍');
 
+/* 기질(2026-12-03 — 사용자 「이대로 분배기랑 성향 만들어서 다른 공방에도 같이 적용해줘」, lib/temper.js · data/temper.json — pkm · sam · element · city 네 공방 같은 사본).
+   표가 이 공방 표(손 · 장소 종류 · 사건 종류 · 표정)와 맞고, 세계컷(자세를 손으로 안 고른 것)은 기본 자세 줄 하나 · 물건 줄의 「든다 · 앞이나 옆」 만 base 반응으로 바뀌고(나머지 글자 그대로 · 낱말 한도 930 · 짧은 꼴 810),
+   일상컷은 반응이 손 · 시선 · 표정 줄을 대신(덧붙이지 않는다), 기질이 없거나 계획에 반응이 없으면 글자 하나 안 바뀐다. 2026-12-03 이 블록을 사전 실패(우리 2안 마초) 앞에 둔다 */
+let tmW = 0, tmC = 0, tmMax = 0;
+{
+  vm.runInContext(fs.readFileSync(path.join(R, 'lib/temper.js'), 'utf8'), ctx);
+  const TM = ctx.window.AtelierTemper, J = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')), TB = J('data/temper.json'), CAST = J('data/temper-cast.json');
+  const tr = J('data/casual-tree.json'), tr2 = J('data/casual-tree-v2.json'), SF = J('data/style.json'), opt = { style: SF.default }, WS = T.SECTIONS.world, words = x => x.split(/\s+/).length;
+  /* 표 — 이 공방 표와 맞나(공용 사본은 고치지 않는다) */
+  assert.equal(TB.rows.length, 248, '반응 248행');
+  assert(TB.hands.v.concat(TB.hands.idle).every(h => tr2.hands.some(x => x.key === h)), '손 열쇠가 이 공방 표에');
+  assert(TB.places.familiar.concat(TB.places.stranger).every(k => Object.values(tr2.places).some(l => l.includes(k))), '장소 종류(k_*)가 이 공방 표에');
+  assert.deepEqual(Object.values(TB.families).flatMap(f => f.kinds || []).sort(), tr2.event_kinds.map(k => k.key).sort(), '사건 종류 열다섯이 다섯 갈래에');
+  assert(TB.rows.every(r => !r.expr || tr2.expressions[r.expr]), '반응 표정이 이 공방 표정 표에');
+  TM.use({ table: TB, cast: CAST });
+  assert(P.cards(D).every(k => TM.castOf(k)), '장수 370명 모두 기질');
+  /* 세계컷 — 칸 꼴(기본 화풍) 1안 · 2안 모두 */
+  const heldOf = k => P.isWeapon(P.holdOf(P.card(D, k))) ? 'weapon' : 'tool';
+  const poseOf = k => { const h = heldOf(k), r = TM.worldFor(k, h), tail = TB.lines.world.split('{en}')[1]; return TM.worldPose(r, h, false).replace(/\bher tool\b/, 'her signature item').slice(0, -tail.length); };
+  const SIG0 = 'She holds it at full scale: one whole object, drawn once, held in front of or beside her body;', SIG1 = 'Full scale: one whole object, drawn once;';
+  for (const g of D.generals) {
+    const k = g.key, pose = poseOf(k), w0 = TM.worldFor(k, heldOf(k));
+    assert(pose.includes(heldOf(k) === 'weapon' ? 'her weapon ' : 'her signature item ') && !/\{held\}|her tool/.test(pose), k + ' 세계컷 쥔 것 — ' + pose);
+    for (const w of ['samguk', 'fantasy', 'mecha']) for (const v of [1, 2]) {
+      const Dv = P.designWithPick(D, k, w, v);
+      TM.use({ cast: {} }); const before = P.build(Dv, SF, k, w, opt);
+      TM.use({ cast: { 없는장수: CAST[k] } }); assert.equal(P.build(Dv, SF, k, w, opt), before, k + ' 기질 없는 장수는 그대로');
+      TM.use({ cast: CAST }); const after = P.build(Dv, SF, k, w, opt), at = k + ' ' + w + ' ' + v + '안 기질 세계컷';
+      assert.deepEqual(TM.worldFor(k, heldOf(k)), w0, at + ' — 세계 · 안이 달라도 같은 행');
+      assert.equal(after, before.replace('\nPose: ' + WS.poseDefault + '.', '\nPose: ' + pose + '.').replace(SIG0, SIG1), at + ' — 자세 줄 · 물건 줄만\n' + after);
+      assert(!after.includes(WS.poseDefault) && after.includes('\nPose: ' + pose + '.') && !/chin neither raised nor tucked/.test(after), at + ' 자세');
+      assert(words(after) < 930, at + ' 낱말 ' + words(after)); tmMax = Math.max(tmMax, words(after)); tmW++;
+      if (v === 1 && tmW % 7 === 1) { const ko = { style: SF.default, shot: { pose: 'kneel' } }, a1 = P.build(Dv, SF, k, w, ko); TM.use({ cast: {} }); assert.equal(a1, P.build(Dv, SF, k, w, ko), at + ' — 손으로 고른 자세는 그대로'); TM.use({ cast: CAST }); }
+    }
+  }
+  /* 다른 꼴 — 줄 꼴(OUTPUT 줄 · api25 2.5 글) · 짧은 꼴 · 칸 꼴 다른 화풍 */
+  for (const k of P.cards(D).filter((x, i) => i % 11 === 0)) for (const w of ['samguk', 'fantasy', 'mecha']) {
+    const pose = poseOf(k), Pose = pose.charAt(0).toUpperCase() + pose.slice(1);
+    for (const st of ['api25', 'kr_mmorpg']) { const p = P.build(D, S, k, w, { style: st }); assert(p.includes(' (front or three-quarter). ' + Pose + '; the environment may be rich') && !p.includes(T.POSE_DEFAULT), k + ' ' + w + ' ' + st + ' 줄 꼴 OUTPUT 자세'); }
+    const sp = P.build(D, SS, k, w, { style: 'mmorpg_cg' }); assert(sp.includes('\n\nPose: ' + pose + TB.lines.world.split('{en}')[1]) && !sp.includes(T.WORLD_SHORT.pose) && words(sp) < 810, k + ' ' + w + ' 짧은 꼴 자세 · 낱말 ' + words(sp));
+    for (const st of ['kv_jp_paint', 'glossy_kr_game']) { const p = P.build(D, SX, k, w, { style: st }); assert(p.includes('\nPose: ' + pose + '.') && words(p) < 930, k + ' ' + w + ' ' + st + ' 칸 꼴 · 낱말 ' + words(p)); }
+  }
+  /* GPT 칸 채우기 틀도 같은 자세 줄(채운 글 검사가 같은 틀을 본다) */
+  assert(P.worldFillTemplate(D, SF, '장비', 'samguk', opt).includes('\nPose: ' + poseOf('장비') + '.'), 'GPT 칸 채우기 틀 — 기질 자세');
+  /* 일상컷 — 계획기(tools/casual-plan.cjs — 기질을 적는다)의 묶음 */
+  const Cp = require('../tools/casual-plan.cjs');
+  for (const k of ['유장', '장비', '조조', '초선', '여포', '제갈량']) {
+    const card = Cp.cardOf(k);
+    for (const w of card.worlds) { card.world = w;
+      for (const cut of Cp.plan(card, [1, 2, 3, 4, 5, 6, 7, 8], [], { seed: 21 }).cuts) {
+        const { n, ...sc } = cut, bare = { ...sc }; delete bare.temper; delete bare.reaction;
+        const mk = (s, st) => P.casualRecord(D, SF, k, s, { world: w, style: st || SF.default, tree: tr, tree2: tr2 }, n).prompt, at = k + ' ' + w + ' ' + n + '번 기질';
+        TM.use({ cast: {} }); const before = mk(bare), noCast = mk(sc);
+        TM.use({ cast: CAST });
+        assert.equal(noCast, before, at + ' — 기질이 없으면 계획에 반응이 있어도 그대로');
+        assert.equal(mk(bare), before, at + ' — 계획에 반응이 없으면 그대로');
+        TM.use({ cast: { [k]: { base: CAST[k].base === 'shy' ? 'bold' : 'shy', second: 'tidy' } } }); assert.equal(mk(sc), before, at + ' — 기질이 바뀌면(다른 장수 · 옛 계획) 그대로'); TM.use({ cast: CAST });
+        const after = mk(sc);
+        if (sc.ofree) { assert(sc.temper && !sc.reaction && P.freeBlockOf(after).split('\n').includes(TM.pairLine(TM.castOf(k))) && !/^REACTION: /m.test(after), at + ' 자유 설계 덩어리 안 Temperament 한 줄'); continue; }
+        if (!sc.reaction) { assert.equal(after, before, at + ' 반응 없는 컷(얼굴 안 보임)'); continue; }
+        const rx = after.match(/^REACTION: .*$/gm) || [];
+        assert(rx.length === 1 && rx[0].endsWith(TB.lines.guard) && !/\{hand\}|\{other\}/.test(after), at + ' REACTION 한 줄\n' + after);
+        assert(!/^GAZE: /m.test(after) && !/^EXPRESSION: /m.test(after) && !after.includes(T.CASUAL.exprTail.lips) && !after.includes(T.EXPR_TAIL.trim()), at + ' 시선 · 표정 줄(꼬리까지)은 반응이 대신');
+        const R0 = TM.forScene(sc, k), Dd = TM.dropSides(R0, sc, !!sc.event);
+        for (const side of Dd.drop) assert(!after.includes(side.toUpperCase() + ' HAND: ') && before.includes(side.toUpperCase() + ' HAND: '), at + ' 대신한 손 줄 ' + side);
+        if (Dd.drop.length) assert(/(Her (right|left) arm|Each arm) is one unbroken arm from shoulder to hand/.test(rx[0]), at + ' 팔 한 줄');
+        if (sc.event) { const C2 = ctx.window.AtelierCasualTreeV2, ev = C2.eventRowOf(C2.make(tr2, tr), sc.event);
+          assert(after.includes(T.CASUAL.eventLine.replace('{event}', TM.stripEvent(ev.en))) && !after.includes(T.CASUAL.eventGaze) && after.indexOf('REACTION: ') > after.indexOf('ACTION: she is caught'), at + ' 사건 — 기질 말 뺀 사건 글 · 사건 시선 자리에 반응');
+          assert(!/\b(hands?|arms?|fists?|fingers?)\b/.test(rx[0].split('. Her face')[0]), at + ' 사건 반응은 몸만 — ' + rx[0]); }
+        if (sc.reaction.sit === 'camera') assert(/V sign[^.]*two fingers clearly up/.test(rx[0]), at + ' 브이 그대로');
+        for (const st of ['api25', 'mmorpg_cg']) { TM.use({ cast: {} }); const b2 = mk(bare, st); TM.use({ cast: CAST }); const a2 = mk(sc, st); assert(/^REACTION: /m.test(a2) && !/^GAZE: /m.test(a2) && words(a2) <= words(b2) + 45, at + ' ' + st + ' 꼴 · 낱말 ' + words(b2) + ' → ' + words(a2)); }
+        assert(words(after) <= words(before) + 45, at + ' 낱말 ' + words(before) + ' → ' + words(after));
+        tmC++;
+      }
+    }
+  }
+  assert(tmC >= 60, '기질 일상 견본 ' + tmC);
+  TM.use({ table: null, cast: null });
+}
+console.log('PASS 기질: 세계컷 ' + tmW + '장(칸 꼴 기본 화풍 1안 · 2안 — 자세 줄 · 물건 줄만, 낱말 최대 ' + tmMax + ' / 930) · 줄 꼴 · 짧은 꼴 · GPT 틀 · 일상 반응 ' + tmC + '컷(기질 없으면 · 반응 없으면 · 다른 기질이면 글자 그대로)');
+
 /* 짧은 세계 그림(2026-11-08 「화풍글 다 축소판으로 해주고, mmorpg cg를 공방 기본키로」) — 기본 화풍 mmorpg_cg, 모든 줄 꼴 · kv 판이 짧은 꼴.
    꼭 남는 줄: 수염 없음 · 전설 · 세계 경계 · 구도 · 화풍 단락(shortStyle), 600낱말 안 */
 { assert.equal(SS['default'], 'kr_drawn_rim_dewy_r2'); SS['default'] = 'mmorpg_cg'; let nw = 0;   /* 기본은 2.5 글 판 kr_mmorpg_26(2026-11-10) — 짧은 판 검사는 앞 기본 mmorpg_cg 를 기본으로 둔 사본으로 */

@@ -585,3 +585,42 @@ console.log(`PASS 묶음 크기(2026-11-30): 새 판 여덟 장 · 인물 사건
 console.log(`PASS 구체 색(shade):표 · 머리색 갈래 읽기 · 고르게(1000번) · 덜 쓴 것 먼저 · 분홍 머리에 분홍 없음 · 묶음 안 겹침 없음 · 이어 짠 묶음 고르게 · 옛 장면 결정적 · 색 고정 · 코스프레 없음 · 쓴 수 읽기 — 수영복 표본 ${(globalThis.__swim || []).join(' ')}`);
 console.log(`PASS 일상컷 묶음 계획기: ${n} 묶음(장수 ${pickKeys.length} × 세계 셋 × 씨앗 하나)이 여덟 장(인물 사건 한 장) · 묶음 규칙 · 정해 둔 세 갈래 + 자유 설계 둘(옷 자유 · 갈래 자유 — 덩어리 · 최근 장면 · 갈래 겹침 없이 · 상황 열기, 옛 여섯 장 그대로 · 일곱째 하나만)(노출 · 세계 안 · 게임 코스프레 — 게임 · 재단 · 장소 · 코스튬 줄, 상황은 일반 컷에 가끔, 새 계열 모험가 · 신화 드레이프) · 게임 코스프레 고르기(덜 쓴 게임 · 안 입은 재단 · 다 찬 게임 빠짐 · 1회차 assigned(여자 무게 2) · 2회차 again · 옛 pick 칸 그대로 · 세 공방 기록 + 예약 읽기 · --recosplay) · 옛 묶음(상황 필수 시절) 그대로 · 네 시대 · 기록 꼴, 있는 두 장 위에 세 장 · 카드 사이 안 쓴 장소 · 자세 추천 · 표정 먼저 · 세계 셋 한 번에 새 묶음(세계 · 옛 묶음 사이 같은 장면 없음) · 무기는 장신구로(부채 · 두루마리는 손에) · 시대 몫(지금 현실 둘) · 세계 안 갈래 장소 일곱 · 표정 후보(어색한 것 빼고 고르게, 문구 단서 두셋)`);
 console.log('PASS 코스프레(2026-12-01): 게임 / 애니 · 만화 번갈아 · 재단 스물넷 무게 · 수위 낮춤(덮는 재단 · 상황 · 도발 · bold 없이 · text.modest) · 성인 en_adult · 상징 소품 줄 · 수영복 버전 물가 · 옛 기록 — ' + cosNote.join(' / ') + ' · 출처 표본 ' + JSON.stringify(cosSrc) + ' · 성인 코스프레 상황 ' + cosSitu);
+/* 기질(2026-12-03, tools/casual-plan.cjs temperCuts — lib/temper.js · data/temper.json 네 공방 같은 사본) — 묶음 끝에 컷마다 temper(기본 · 둘째) · reaction(id · sit · lead · gap · ko · en),
+   얼굴이 안 보이는 컷은 반응 없이, 자유 설계 칸(ofree)은 기질만, 묶음 안 같은 반응 없음, 표정은 묶음 규칙(check)의 표정 칸 안에서. 캐릭터만의 컷도(familiar). 기질이 없으면 계획 그대로 */
+{
+  const TM = C.TM, CAST = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/temper-cast.json'), 'utf8')), TREE2 = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/casual-tree-v2.json'), 'utf8'));
+  let nr = 0, ng = 0, nown = 0;
+  for (const key of ['유장', '장비', ...pickKeys.slice(0, 2)]) {
+    const card = C.cardOf(key), cast = TM.castOf(key);
+    assert(cast && cast.base === CAST[key].base && cast.second === CAST[key].second, key + ' 기질');
+    for (const w of card.worlds) {
+      card.world = w;
+      const res = C.plan(card, EIGHT, [], { seed: 9 });
+      assert.deepEqual(C.check(res.cuts, card, []), [], key + ' ' + w + ' 반응을 적은 묶음 규칙');
+      const ids = res.cuts.filter(c => c.reaction).map(c => c.reaction.id);
+      assert.equal(new Set(ids).size, ids.length, key + ' ' + w + ' 같은 반응 없음');
+      for (const c of res.cuts) {
+        const at = key + ' ' + w + ' ' + c.n + '번 ';
+        if (c.ofree) { assert(c.temper && c.temper.base === cast.base && !c.reaction, at + '자유 설계 칸은 기질만'); continue; }
+        const bd = TREE2.body.find(b => b.key === c.body) || {}, hd = TREE2.head.find(h => h.key === c.head) || {};
+        if (!c.event && bd.face_hidden && !hd.look_back) { assert(!c.temper && !c.reaction, at + '얼굴이 안 보이면 반응 없음'); continue; }
+        assert(c.temper && c.temper.base === cast.base && c.temper.second === cast.second, at + 'temper');
+        assert(c.reaction && TM.compose(c.reaction.id) && ['base', 'second'].includes(c.reaction.lead) && typeof c.reaction.gap === 'boolean' && /[가-힣]/.test(c.reaction.ko) && !/\{hand\}|\{other\}|\{held\}/.test(c.reaction.en), at + 'reaction ' + JSON.stringify(c.reaction));
+        assert(TM.forScene(c, key), at + '조립부가 그 반응을 다시 짓는다');
+        if (c.event) assert(/^ev\./.test(c.reaction.sit) && !TM.compose(c.reaction.id).hands, at + '사건 컷은 몸만 된 행');
+        nr++; if (c.reaction.gap) ng++;
+      }
+    }
+    /* 캐릭터만의 컷 — 익숙한 일(familiar) */
+    const w0 = card.worlds.find(w => C.ownRow(card, w));
+    if (w0) { card.world = w0; const oc = C.ownCut(card, w0); C.temperCuts(key, [oc], 'own|' + key, []);
+      if (oc.reaction) { assert.equal(oc.reaction.sit, 'familiar', key + ' 캐릭터만의 컷 반응 자리'); nown++; } }
+  }
+  /* 기질이 없으면 계획 그대로(temper · reaction 없이, 표정도 그대로) */
+  { const card = C.cardOf('장비'); card.world = 'samguk'; const a = C.plan(card, EIGHT, [], { seed: 4 }); TM.use({ cast: {} }); const b = C.plan(card, EIGHT, [], { seed: 4 }); TM.use({ cast: CAST });
+    assert(b.cuts.every(c => !c.temper && !c.reaction), '기질 없으면 temper · reaction 없음');
+    const strip = c => { const x = { ...c }; delete x.temper; delete x.reaction; delete x.expr; return x; };
+    assert.equal(JSON.stringify(a.cuts.map(strip)), JSON.stringify(b.cuts.map(strip)), '기질은 계획의 다른 칸을 안 바꾼다(표정만 반응 쪽으로)'); }
+  assert(nr >= 30 && nown >= 1, '기질 견본 — 반응 ' + nr + ' · 기분 반전 ' + ng + ' · 캐릭터만의 컷 ' + nown);
+  console.log('PASS 기질(2026-12-03): 반응 ' + nr + '컷 · 기분 반전 ' + ng + ' · 캐릭터만의 컷 ' + nown + ' · 자유 설계 칸 기질만 · 묶음 규칙 · 기질 없으면 계획 그대로');
+}

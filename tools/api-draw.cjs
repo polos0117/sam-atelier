@@ -32,6 +32,8 @@ const fs = require('node:fs'), path = require('node:path'), vm = require('node:v
 const ROOT = path.join(__dirname, '..'), read = f => fs.readFileSync(path.join(ROOT, f), 'utf8'), REPOS = require('./img-repos.cjs');
 const ctx = { window: {}, console }; vm.createContext(ctx);
 for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-sam.js']) vm.runInContext(read(f), ctx);
+/* 기질(2026-12-03, lib/temper.js — 네 공방 같은 사본) — 생성기 화면과 같은 지시문(세계컷 기본 자세 · 계획의 일상 반응). 계획기 · 묶음 도구 · API 도구 · GPT 칸 채우기 검사가 같은 글을 보게 */
+vm.runInContext(read('lib/temper.js'), ctx); ctx.window.AtelierTemper.use({ table: JSON.parse(read('data/temper.json')), cast: JSON.parse(read('data/temper-cast.json')) });
 const P = ctx.window.AtelierPrompt, T = ctx.window.AtelierSpec;
 const S = JSON.parse(read('data/style.json'));
 const tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json'));

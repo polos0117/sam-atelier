@@ -1,5 +1,15 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-03 · claude · 기질 엔진 — 반응 표 · 분배기 · 일상 · 세계컷 줄(포켓몬 공방에서 옮김)
+- data/temper.json · lib/temper.js · tools/temper-table.py — 포켓몬 공방 엔진(a949c80)을 그대로 옮김(네 공방 같은 사본, 사용자 「이대로 분배기랑 성향 만들어서 다른 공방에도 같이 적용해줘」). 표 · 표 도구는 도시 공방이 고친 판(strip 줄 — 사건 글이 말 중간에 안 잘리게)과 같은 글
+- tools/casual-plan.cjs — 묶음 끝 · 캐릭터만의 컷에 temperCuts(temper · reaction, 표정은 이 공방 규칙 `exprPool` · `evExprs` 안일 때만, 옷 자유 칸은 temper 만), 보여 주기 줄에 「기질」
+- lib/prompt-sam.js — 일상컷 REACTION 한 줄(맡은 손 줄 · GAZE · EXPRESSION · 사건 EXPRESSION 대신, 사건 컷은 사건 시선 줄 자리에 몸만 · 사건 글 기질 말 빼기), 자유 설계 칸 Temperament 한 줄, 장면 칸 temper · reaction, 세계컷 기본 자세 → base 의 world.<든 것> 행(`worldTemperPose` — 칸 꼴 · 긴 판 · 짧은 판 · kv, 칸 꼴은 물건 줄을 줄여 930 낱말 안 · 가장 긴 것 926 그대로)
+- lib/prompt-gpt.js — GPT 구조형 Action 칸에 Reaction
+- lib/studio.js · prompt.html · promptapi.html — 표 · 배역표 읽기, 다시 굴리면 반응 지움(잠그지 않음), `?v=temper1`(draft.html 은 그대로)
+- tools/prompt-pack.cjs · tools/api-draw.cjs · tools/free-brief.cjs · tools/world-fill-check.cjs — 같은 모듈을 실어 생성기와 같은 글(prompt-snapshot 은 1안 대조라 안 실음)
+- tests/prompt-v2.cjs · tests/casual-events.cjs · tests/casual-plan.cjs — 표 열쇠 · 반응이 줄을 대신(덧붙이지 않음) · 기질 없으면 글자 그대로 · 낱말 상한
+- AGENTS.md — 3-2 「기질」 네 공방 같은 사본
+
 ## 2026-12-03 · claude · 기질 쌍 배역표(장수 370)
 - data/temper-cast.json — 새 기질 체계(사용자 승인, 엔진은 포켓몬 공방에서 만든 뒤 이리로 옮긴다)의 배역표. 장수 열쇠(설계표 `generals[].key` — casual-plan · prompt-sam 과 같은 이름)마다 `base`(12) · `second`(15 + 자기 base 아닌 base) · `src`(근거 한 토막). 한 장수 한 줄 · 열쇠 정렬. 아직 아무 코드도 읽지 않는다
 - tools/temper-cast.py — 규칙 점수(사건 무리 t_* · 인상 · 표정 · 새 판 군주 기질 · 일화 낱말) 뒤 370명을 한 명씩 읽고 정한 표 `JUDGED`(몸짓 · 소품으로 보이는 쪽 먼저 — 유장 shy + gentle(t_timid · t_generous) · 장비 fiery + bravado(fierce joy · wine) · 황월영 curious + clumsy(먹 묻은 손가락) · 유선 drowsy + charming). 새 장수는 표에 없으면 규칙 값으로 들어간다. `--check` — 어휘 · base≠second · 빠진/남는 열쇠 · 정렬 · 쏠림(base 15% · 쌍 3%) · 분포 · 무작위 15, `--rules` 는 규칙 초안만

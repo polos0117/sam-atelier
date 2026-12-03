@@ -124,6 +124,24 @@
 - 줄마다 장소 글 · 하는 일 · 자세 추천 · 도구 · 노출 단계별 의상 글 셋을 다 쓰고 `node tools/casual-plan.cjs <장수> --world all` 로 90번이 짜지는지 본다. 동물 · 둘째 인물 · 실제 상표 · 작품 이름은 지시문에 쓰지 않는다(예외는 일상컷 코스프레 갈래뿐 — 게임 · 애니 · 만화 작품과 캐릭터 이름을 넣는다, IMAGE_RULES 2절). 목록 파일(`docs/casual-own-list.md`)에도 한 줄 더한다.
 - 직업은 설계하는 쪽이 하나로 정해 적고 사용자는 목록을 훑어 마음에 안 드는 줄만 짚는다. 사용자와 얘기하다 나온 연상이 있으면 그것을 먼저 쓴다.
 
+### 3-2. 기질(2026-12-03) — 네 공방 같은 사본
+
+`data/temper.json`(표) · `lib/temper.js`(고르기 · 줄 만들기) · `tools/temper-table.py`(표 다시 쓰기)는 **pkm · sam · element · city 네 공방이
+글자 하나 다르지 않은 사본**이다. 한 곳에서 고치면 넷 다 같은 글로 덮는다(표는 손으로 고치지 말고 `python3 tools/temper-table.py data/temper.json`).
+이 공방 몫은 장수 기질 `data/temper-cast.json`(`{ <장수 열쇠>: { base, second, src } }` — `tools/temper-cast.py`)과 부르는 자리뿐이다.
+
+- 계획기 `tools/casual-plan.cjs` 의 `temperCuts` 가 묶음 끝 · 캐릭터만의 컷에 `temper`(쌍) · `reaction`(행 id · ko · en · lead · gap)을 적고,
+  반응의 표정이 이 공방 규칙(보통 컷 `exprPool` · 사건 컷 `evExprs`) 안일 때만 `expr` 로 쓴다. 옷 자유(`ofree` — 통째로 자유 설계)는 `temper` 만.
+  보여 주기 줄에 「기질 <상황> · 기본/둘째 — ko」. 기질이 없는 장수는 아무것도 안 적는다.
+- 조립부 `lib/prompt-sam.js` `casualDetailsV2` 는 계획의 행 id 를 표에서 다시 지어 지금 장수 기질과 맞을 때만, 그 행이 맡은 손 줄 · GAZE · EXPRESSION
+  (사건 EXPRESSION · 꼬리 말 포함)을 빼고 `REACTION:` 한 줄을 넣는다. 사건 컷은 사건 시선 줄 자리에 몸만 된 행, 사건 글에서 기질 말(`stripEvent`)을 뺀다.
+  자유 설계 칸은 `Temperament:` 한 줄(`pairFor`). GPT 구조형(`lib/prompt-gpt.js`)은 Action 칸에 `Reaction:`.
+- 세계컷은 계획 없이도 base 의 `world.<든 것>` 행(무기 · 도구 · 빈손 — `holdOf`)이 기본 자세 줄을 대신한다(`worldTemperPose` — 칸 꼴 · 긴 판 · 짧은 판 · kv 넷, 손으로 고른 자세는 그대로).
+  칸 꼴 · 긴 판은 꼬리 말 없이, 칸 꼴은 물건 줄의 「held in front of or beside her body」를 줄여 930 낱말 안(가장 긴 것 926). 이 공방엔 턱 줄이 없다.
+- 표 · 배역표는 화면(`lib/studio.js` → `AtelierTemper.use`)과 도구(casual-plan · prompt-pack · api-draw · free-brief · world-fill-check)가 싣는다.
+  `tools/prompt-snapshot.cjs` 는 일부러 안 싣는다(1안 대조는 설계 변화만 본다).
+- 기질이 없거나 계획에 반응이 없으면 지시문은 글자 하나 안 바뀐다. 검사 `tests/prompt-v2.cjs` · `tests/casual-events.cjs` · `tests/casual-plan.cjs` 의 「기질」 칸.
+
 ### 4. 화면에 말을 적지 않는다
 
 사람이 읽는 말은 `lib/words.js` 에서 온다. 영어 문구는 `lib/prompt-spec.js`, 외형 어휘는 `lib/look-spec.js`(`tools/port-look-spec.cjs` 가 game 표에서 만든다 — 삼국지 몫 색은 스크립트의 EXTRA 에만). `node tests/words.cjs` — 게임 파일은 이 검사 밖이다.
