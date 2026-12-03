@@ -22117,6 +22117,9 @@
      "metal": "bronze",
      "accent": "pearl_white",
      "why": "동오 계열 주홍 · 청동 장식 · 일화 · 성정의 옥 · 인덕 → 진주 흰색"
+    },
+    "pick": {
+     "samguk": 2
     }
    },
    "worlds": {
@@ -57657,6 +57660,9 @@
      "metal": "blackened_steel",
      "accent": "rust_brown",
      "why": "유장 계열 노간주 녹색 · 흑강 장식 · 일화 · 성정의 변방 · 말 · 사막 → 녹슨 갈색"
+    },
+    "pick": {
+     "mecha": 2
     }
    },
    "extra": {
