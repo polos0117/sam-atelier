@@ -1870,6 +1870,10 @@
      "metal": "copper",
      "accent": "vermilion",
      "why": "촉한 계열 이끼 녹색 · 구리 장식 · 일화 · 성정의 붉은빛 → 주홍"
+    },
+    "pick": {
+     "samguk": 2,
+     "mecha": 2
     }
    },
    "worlds": {
