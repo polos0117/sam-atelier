@@ -17471,6 +17471,10 @@
      "metal": "dark_iron",
      "accent": "deep_crimson",
      "why": "조위 계열 강철 파랑 · 검은 쇠 장식 · 일화 · 성정의 피 · 잔혹 → 짙은 진홍"
+    },
+    "pick": {
+     "samguk": 2,
+     "fantasy": 2
     }
    },
    "worlds": {
