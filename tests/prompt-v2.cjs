@@ -189,7 +189,7 @@ let tmW = 0, tmC = 0, tmMax = 0; const heldN = {};
   const TM = ctx.window.AtelierTemper, J = f => JSON.parse(fs.readFileSync(path.join(R, f), 'utf8')), TB = J('data/temper.json'), CAST = J('data/temper-cast.json');
   const tr = J('data/casual-tree.json'), tr2 = J('data/casual-tree-v2.json'), SF = J('data/style.json'), opt = { style: SF.default }, WS = T.SECTIONS.world, words = x => x.split(/\s+/).length;
   /* 표 — 이 공방 표와 맞나(공용 사본은 고치지 않는다) */
-  assert.equal(TB.rows.length, 427, '반응 427행(2판 2026-12-03)');
+  assert.equal(TB.rows.length, 428, '반응 428행(3판 2026-12-03 — 먹보 사건 행 둘)');
   assert(TB.hands.v.concat(TB.hands.idle).every(h => tr2.hands.some(x => x.key === h)), '손 열쇠가 이 공방 표에');
   assert(TB.places.familiar.concat(TB.places.stranger).every(k => Object.values(tr2.places).some(l => l.includes(k))), '장소 종류(k_*)가 이 공방 표에');
   assert.deepEqual(Object.values(TB.families).flatMap(f => f.kinds || []).sort(), tr2.event_kinds.map(k => k.key).sort(), '사건 종류 열다섯이 다섯 갈래에');
@@ -198,12 +198,12 @@ let tmW = 0, tmC = 0, tmMax = 0; const heldN = {};
   assert(P.cards(D).every(k => TM.castOf(k)), '장수 370명 모두 기질');
   /* 세계컷 — 칸 꼴(기본 화풍) 1안 · 2안 모두 */
   const hkOf = k => TM.heldKind(String(P.holdOf(P.card(D, k)) || '').trim(), P.isWeapon), heldOf = k => hkOf(k).kind;   /* 2판 — 무기 · 도구 · 그릇 · 작은 물건 · 빈손 */
-  const poseOf = k => { const hk = hkOf(k), r = TM.worldFor(k, hk.kind), tail = TB.lines.world.split('{en}')[1]; return TM.worldPose(r, hk.kind, false, hk.noun).replace(/\bher tool\b/, 'her signature item').slice(0, -tail.length); };
+  const poseOf = k => { const hk = hkOf(k), r = TM.worldFor(k, hk.kind), tail = TB.lines.world.split('{en}')[1]; return TM.worldPose(r, hk.kind, false, hk.noun, hk.placed).replace(/\bher tool\b/, 'her signature item').slice(0, -tail.length); };
   const SIG0 = 'She holds it at full scale: one whole object, drawn once, held in front of or beside her body;', SIG1 = 'Full scale: one whole object, drawn once;';
   for (const g of D.generals) {
     const k = g.key, pose = poseOf(k), w0 = TM.worldFor(k, heldOf(k));
     heldN[heldOf(k)] = (heldN[heldOf(k)] || 0) + 1;
-    assert(!/\{held\}|\{noun\}|her tool\b/.test(pose) && (heldOf(k) !== 'weapon' || pose.includes('her weapon ')) && (heldOf(k) !== 'tool' || pose.includes('her signature item ')), k + ' 세계컷 쥔 것 — ' + pose);
+    assert(!/\{held\}|\{noun\}|her tool\b/.test(pose) && (heldOf(k) !== 'weapon' || pose.includes('her weapon' + (hkOf(k).placed ? '' : ' '))) && (heldOf(k) !== 'tool' || pose.includes('her signature item' + (hkOf(k).placed ? '' : ' '))) && (!hkOf(k).placed || !pose.includes(w0.grip)), k + ' 세계컷 쥔 것 — ' + pose);
     for (const w of ['samguk', 'fantasy', 'mecha']) for (const v of [1, 2]) {
       const Dv = P.designWithPick(D, k, w, v);
       TM.use({ cast: {} }); const before = P.build(Dv, SF, k, w, opt);
