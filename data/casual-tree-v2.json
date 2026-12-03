@@ -860,7 +860,8 @@
     "three_quarter",
     "full_body",
     "environmental"
-   ]
+   ],
+   "legs_en": "legs folded together to one side, knees close together"
   },
   {
    "key": "kneel",
@@ -881,7 +882,8 @@
     "three_quarter",
     "full_body",
     "environmental"
-   ]
+   ],
+   "legs_en": "both knees side by side on the ground, her lower legs folded straight back beneath her"
   },
   {
    "key": "half_kneel",
@@ -942,6 +944,11 @@
     "three_quarter",
     "full_body",
     "environmental"
+   ],
+   "legs_en": "legs stretched out long side by side, ankles loosely together",
+   "not_bodies": [
+    "rear_3q",
+    "back"
    ]
   },
   {
@@ -964,6 +971,14 @@
     "three_quarter",
     "full_body",
     "environmental"
+   ],
+   "legs_en": "legs stacked as she lies — her lower left leg straight along the ground, her upper right knee bent slightly forward over it, both feet together at the far end of her body",
+   "legs_turn": {
+    "near": "her knees pointing toward the camera with her chest",
+    "far": "her knees pointing away from the camera with her hips"
+   },
+   "lookback_not_bodies": [
+    "back"
    ]
   },
   {
@@ -986,6 +1001,10 @@
     "three_quarter",
     "full_body",
     "environmental"
+   ],
+   "legs_en": "legs stretched out straight behind her, side by side",
+   "lookback_not_bodies": [
+    "back"
    ]
   },
   {
@@ -1368,6 +1387,10 @@
    "outfit": "swimsuit",
    "not_has": [
     "aboard"
+   ],
+   "not_bodies": [
+    "rear_3q",
+    "back"
    ]
   },
   {
@@ -1412,6 +1435,10 @@
    "outfit": "swimsuit",
    "not_has": [
     "aboard"
+   ],
+   "not_bodies": [
+    "rear_3q",
+    "back"
    ]
   },
   {
@@ -3075,7 +3102,12 @@
     "lie_side"
    ],
    "feet": false,
-   "en": "one knee drawn up, the other leg resting flat"
+   "en": "one knee drawn up, the other leg resting flat",
+   "by_posture": {
+    "lie_side": "legs stacked as she lies — her lower left leg straight along the ground, her upper right knee bent slightly forward over it, both feet together at the far end of her body",
+    "recline": "one knee drawn up with that foot flat beside her other leg, the other leg stretched out straight, both legs side by side from her hips"
+   },
+   "note_by_posture": "2026-12-03 사용자 「몸은 뒤를 보고 누웠는데 … 다리도 이상하네」 → 「아 정확히는 다리가 이상한거네」(삼국 유선 일상7 — 옆으로 누운 뒷태에 한쪽 무릎만 세우라 하니 다른 다리가 몸 뒤로 접혀 한 몸으로 안 읽혔다)"
   },
   {
    "key": "kneel_sit",
@@ -3115,7 +3147,13 @@
     "lie_front"
    ],
    "feet": true,
-   "en": "legs stretched out long"
+   "en": "legs stretched out long",
+   "by_posture": {
+    "lie_side": "legs stacked and stretched out long — her upper right leg lying straight along her lower left leg, knees and ankles together at the far end of her body",
+    "lie_front": "legs stretched out straight behind her, side by side, the tops of her feet resting on the ground",
+    "recline": "legs stretched out long side by side, ankles loosely together"
+   },
+   "note_by_posture": "2026-12-03 사용자 「몸은 뒤를 보고 누웠는데 … 다리도 이상하네」 → 「아 정확히는 다리가 이상한거네」(삼국 유선 일상7 — 옆으로 누운 뒷태에 한쪽 무릎만 세우라 하니 다른 다리가 몸 뒤로 접혀 한 몸으로 안 읽혔다)"
   },
   {
    "key": "legs_bent_side",
@@ -3129,7 +3167,11 @@
     "lie_side"
    ],
    "feet": false,
-   "en": "legs bent together to one side"
+   "en": "legs bent together to one side",
+   "by_posture": {
+    "lie_side": "legs stacked and bent together — both knees drawn a little forward, her upper right leg resting along her lower left leg, both feet together at the far end of her body"
+   },
+   "note_by_posture": "2026-12-03 사용자 「몸은 뒤를 보고 누웠는데 … 다리도 이상하네」 → 「아 정확히는 다리가 이상한거네」(삼국 유선 일상7 — 옆으로 누운 뒷태에 한쪽 무릎만 세우라 하니 다른 다리가 몸 뒤로 접혀 한 몸으로 안 읽혔다)"
   },
   {
    "key": "feet_up",
@@ -3141,7 +3183,7 @@
     "lie_front"
    ],
    "feet": true,
-   "en": "lower legs raised behind her, ankles loosely crossed"
+   "en": "knees together on the ground, lower legs raised behind her, ankles loosely crossed"
   },
   {
    "key": "feet_in_water",
@@ -31818,9 +31860,29 @@
  "note_once_groups": "once_groups(2026-11-25 사용자 「일상컷에 … 가슴 사이에 물병이나 다른 물건 끼우거나 올리기, 경례하기, 가로브이, 갸루피스, 눈가리기 브이 장면도 넣어줘」 · 「무기나 갑옷 손질하는 씬도 있으면 좋을듯」) — 새 몸짓(손) · 가슴 사이 물건(소품 동작) · 무기 · 갑옷 손질은 무리마다 한 묶음(그 세계 묶음 · 포켓몬은 한 캐릭터) 한 장까지(계획기). 운동 · 놀이 · 게임 · 빵 물기 같은 일상 장면은 다른 일상 장면처럼 보통 빈도(사용자 「몇 개는 일상적으로 흔하게 하는 것들인데, 특히 운동은 … 이제는 신경안쓰려고」) — 한 장까지 무리에 넣지 않고 start_median 으로만 섞는다. 소품 동작 · 자세 추천의 exprs 는 고를 표정(빵 물기 — 입을 벌리지 않는 표정, 몸짓 — 장난 · 당당 · 윙크).",
  "note_gear_care": "무기 · 갑옷 손질(2026-11-25 사용자 「무기나 갑옷 손질하는 씬도 있으면 좋을듯. 갑옷은 손질하거나 이제 입는 중 이런식으로」, 삼국지만) — 세계 안(nation) 막사 · 군막 · 수련장 · 마구 창고 · 마구간 · 격납고에서 자기 무기 닦기 · 날 갈기 · 활 시위 걸기 · 갑옷에 기름 · 어깨 갑옷 끈 매기 · 팔 보호대 차기 · 흉갑 끈 조이기. 옷은 속옷차림(옷 특징 underlayer), 갑옷은 손에 들거나 반쯤 걸친 조각 — 예복이 되지 않는다. 일상컷의 「무기 없음 · 장신구로만」 규칙의 한 가지 예외(지시문 CASUAL.gearCare). 소품 weapon: true 면 그 장수의 무기 글(hold)이 무기일 때 그 글로. 한 묶음 한 장까지(once_groups.gear_care).",
  "kids_place": {
-  "note": "아이들이 오는 곳(장소 특징 k_kids — 놀이터, 2026-11-25 사용자 「아이들은 배경에 작게만, 노출 없는 옷만」): 조립기가 장면 줄 Place 뒤에 두 줄을 싣고, 노출 축은 적게(low) · 상황 노출 · 드러내기는 뺀다",
-  "people": "People: children may appear only as small, soft-focus background figures far behind her — never interacting with her, never in focus.",
-  "cover": "Coverage: her outfit stays fully non-revealing here — covered and relaxed, nothing low-cut, cropped, sheer or tight-fitting."
+  "note": "아이들이 오는 곳(장소 특징 k_kids — 놀이터, 2026-11-25 사용자 「아이들은 배경에 작게만, 노출 없는 옷만」): 조립기가 장면 줄 Place 뒤에 두 줄을 싣고, 노출 축은 적게(low) · 상황 노출 · 드러내기는 뺀다 · 2026-12-03 놀이터엔 배경 사람을 두지 않는다(people — 아이들 없이 빈 놀이터; 유선 일상7 놀이터에 비치는 레오타드로 누운 컷 곁에 아이들이 나왔다). people_own — 아이들 자리인 캐릭터만의 컷 장소 글(유치원 · 어린이집 · 보육실 · 장난감 가게 …)도 빈 곳으로(조립기 KIDS_TEXT)",
+  "people": "People: no one else is in the scene — the playground is empty around her; no children or other people anywhere.",
+  "cover": "Coverage: her outfit stays fully non-revealing here — covered and relaxed, nothing low-cut, cropped, sheer or tight-fitting.",
+  "people_own": "People: no one else is in the scene — the place is empty around her; no children or other people anywhere.",
+  "event_not_ofams": [
+   "lingerie",
+   "swimwear",
+   "bath",
+   "roleplay",
+   "costume",
+   "halloween",
+   "game_cosplay",
+   "pokemon_costume",
+   "dongtan",
+   "party"
+  ],
+  "event_not_features": [
+   "cleavage",
+   "allure",
+   "swimsuit",
+   "undies"
+  ],
+  "event_not_words": "\\b(crop|cropped|bikini|bralette|bra|sheer|mesh|see-through|cut-?outs?|backless|mini|micro|halter|tube top|corset|bustier|lingerie|slip dress|low-cut|plunging|bodysuit|leotard|bodycon|hot pants|short shorts|garter|fishnet)\\b"
  },
  "note_events": "사건(events, 2026-11-29 — 포켓몬공방에서 옮겼다, 사용자 「다른 공방에도 적용해줘」. 그쪽 사용자 「일상컷 구분을 엄청 많이 해놨는데도 겹치는 느낌이 많은 원인」 → 「5가지 다 넣어도 좋을 거 같은 아이디어네」) — 장소 · 옷 · 자세는 잘게 나뉘었는데 「무슨 일이 일어나고 있나」 가 비어 있었다. 계획기(tools/casual-plan.cjs eventize)가 세계 묶음 일곱 장 가운데 계획 장면 두세 장에 사건 하나씩(cut.event), 자유 설계 칸(ofree)에 사건 종류(cut.evkind — 그 장수에게서 나오는 사건을 맡은 쪽이 짓는다)를 주어 묶음의 사건 컷이 서너 장이 되게 한다. 한 묶음 안에서 종류(event_kinds)가 안 겹치고, 다른 장수 기록 · 같은 장수의 다른 세계가 덜 쓴 사건부터. 사건 컷은 넓은 구도(frames — 안 적으면 environmental · full_body · three_quarter)에서만, 조건은 순간(moments)과 같다(needs · needs_any · not_has · places · eras · weather · times — 공용 모듈 eventOk). 시대 — 오늘의 물건(휴대폰 · 기계 · 풍선 · 선크림 …)이 드는 사건은 eras 를 지금 현실 · 역사의 자리(+ 무대 · 환상)로. worlds(이 공방만) — 「세계 안」 시대 컷에서 그 세계에만(불꽃놀이 · 유리창 · 책은 판타지 · 메카). event_modern — 「세계 안」 삼국시대 · 판타지 컷엔 이 꼴의 낱말이 든 사건(틀 사건의 소품까지)을 안 준다. ofams — 그 의상 계열 컷에만(필수 갈래 란제리풍 · 수영복 · 역할극, 노출을 일으키는 사건은 넣지 않는다). types — 그 장수에게만(역할 general · official · strategist · lord, 세력 wei · shu · wu · qun, 장수 열쇠 — 그 사람이라서 일어나는 일상의 한 순간, 2026-11-30 부터 성정 · 재주 무리 t_<무리>(event_traits)도 — 인물 사건, 계획기가 먼저 · 묶음에 한 장까지). 지시문은 자세 · 받침 · 손 · 소품 · 다리 · 시선 · 돌아보기 줄 대신 EVENT · ACTION · 사건 시선 줄 — 몸은 사건이 정한다(계획의 몸 칸은 그대로 남는다). world 는 주변이 그 사건에 반응하는 모습(ONE MAIN FIGURE 줄에 붙는다). exprs 는 그 컷의 표정 후보(계획기가 일상컷에 어색한 표정 — 지루함 · 졸림 · 지침 · 짜증 · 시큰둥 — 은 뺀다). · 2026-11-29 확장(사용자 「일상컷 쪽에는 어떤걸 더 추가하는게 좋을까? … 사건을 추가했더니 좀 더 재밌는 장면들이 많이 나오던데, 이걸 다듬고 더 추가하는것도 좋을거 같아」 → 「1~5 다 해줘」): 종류 여섯(설렘 · 로맨스 romance · 장난 · 몰래 prank · 요리 · 손재주 실패 craft_fail · 고장 · 길 잃음 breakdown · 계절 행사 seasonal — 종교 의식 없이 · 일하다 생긴 일 work_moment — 일터 k_work 만), 공통 사건 52(옛 종류 20 · 새 종류 32 — 네 공방 같은 글, 한 장면에서 보이는 순간 · 둘째 사람은 손 · 어깨만 · 오늘의 기계 없이), 그림으로 안 읽히던 사건 다듬기(소리 · 화면 밖 원인 — 탄 토스트 연기 · 문 두드리는 손 · 무대 옆 손짓 · 창밖 등불 …), 옷 특징 조건 outfit(그 특징이 다 있어야 — 돌 틈에 낀 굽 = heels) · not_outfit(하나도 없어야 — 전력 질주 · 다이빙 · 정상에 하이힐 X, 공용 모듈 eventOutfitOk). 빈도 — 계획 장면 사건은 일곱 장 묶음 2 ~ 3장 · 열 장 묶음 2 ~ 4장(일곱 장당 3장 안팎), 자유 설계 칸의 사건 종류 둘은 따로, 한 묶음 안 종류(사건 + 사건 종류)는 안 겹친다 · 2026-12-01 사건 넓히기(사용자 「이전에 삭제한 눈을 감고 크게 웃는 등의 과도한 표정 등을 덜 써줬으면 해」 → 「농구저지나 비치발리(수영복,유니폼 등)을 입었을 땐 공 돌리기, 남이 던진 공을 잡기위해 뛰었는데 손이 안닿거나 바닥에 엎어지는 등」 → 「이대로 진행해주고」): 표정 다듬기 — 공통 사건 · 틀의 웃음 터뜨리기 · 비명 · 입 벌림 · 눈 질끈 감기를 작은 반응(입 다문 미소 · 눈이 조금 커짐 · 숨 고르기)으로, exprs 에서 laughing 빼고 laughing_open · surprised 줄임. 새 사건 — 의상 계열(ofams) 셋씩(이브닝 · 홈웨어 · 목욕 · 전통 · 오피스+작업복 · 운동 · 웨딩 · 겨울 니트 · 에디토리얼 + 수영복 튜브 하나), 사건이 적던 장소(택시 · 차 안 · 조종석 · 전차 · 사우나 · 찜질방 · 하맘 · 환상 목욕 · 다이빙 풀 · 우주 창 · 범퍼카 · 자판기 골목), 고요 · 설렘 · 발견 · 얼굴 클로즈업(눈송이 · 찬 잔 · 귀 뒤 머리카락 …), 옷마다 사건 — 옷 활동 특징 act_*(outfit_features.add, 사건 outfit 조건 — 공놀이 옷이면 공 돌리기 · 손이 한 뼘 모자란 점프 · 엎어진 채 고개 들기 …). 엎어짐은 「누운 채 고개 들고 멋쩍은 미소」 로, 슬랩스틱 없이 · 삼국 몫(같은 날): 장수 일화 · 성정 · 세력 사건 81 줄도 같은 표정 다듬기(주변 사람의 웃음 터뜨리기 · 숨 멎는 소리 · 턱 떨어짐도 미소 · 고개 젓기 · 입술 꾹으로, laughing 빼고 surprised 줄임), 세계 안 장소 사건 nw_* 열다섯(세계마다 다섯 — 연꽃 호수 · 빗속 다리 · 산문 · 폭포 바위 · 정령의 샘 · 환상 목욕 · 발진 갑판 · 메카 손바닥 · 궤도 관측창 · 조종석)",
  "event_kinds": [
@@ -40391,7 +40453,8 @@
     "three_quarter",
     "full_body",
     "environmental"
-   ]
+   ],
+   "kids": true
   },
   {
    "key": "tr_veteran_tale",
@@ -40416,7 +40479,8 @@
     "three_quarter",
     "full_body",
     "environmental"
-   ]
+   ],
+   "kids": true
   },
   {
    "key": "tr_prodigy_elders",
@@ -41869,7 +41933,8 @@
     "three_quarter",
     "full_body",
     "environmental"
-   ]
+   ],
+   "kids": true
   },
   {
    "key": "g_yuejin_front",
@@ -48353,6 +48418,7 @@
    ]
   }
  ],
+ "note_event_kids": "아이가 나오는 사건(kids, 2026-12-03): 공용 모듈 eventOk 가 놀이터(k_kids)가 받는 옷 계열(평상복 · 운동복 · 레트로)에 목선 열린 옷 · 상황 노출 없는 컷에만 고르고, 조립기가 노출을 적게 · 덮인 옷 줄(kids_place.cover)을 싣는다",
  "note_event_traits": "성정 · 재주 무리(event_traits, 2026-11-30 사용자 「사건을 추가했더니 좀 더 재밌는 장면들이 많이 나오던데, 이걸 다듬고 더 추가하는것도 좋을거 같아」 → 1 ~ 5 마지막 — 인물 · 세계 사건) — 열쇠마다 한글 이름(ko)과 그 무리의 장수 열쇠(keys, 설계표 traits · lore 에서 골랐다). 계획기(tools/casual-plan.cjs subjectOf)가 장수의 무리에 역할 · 세력 · 장수 열쇠 + 이 표의 무리를 넣어, 사건의 types 에 t_<무리> 가 있으면 그 무리 장수에게만 고른다. 인물 사건(types 가 있는 사건 — 역할 · 세력 · 장수 · 성정)은 일곱 장 묶음에 한 장까지(TYPE_EVENT_MAX), 맞는 것이 여럿이면 덜 쓴 것 · 다른 세계가 안 쓴 것부터",
  "event_traits": {
   "t_wine": {
