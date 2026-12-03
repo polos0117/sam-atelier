@@ -1,5 +1,12 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-03 · claude · 기질 4판 — 세계컷 쥐는 꼴 · 받침 말 · 눈 말 빼기
+- data/temper.json · tools/temper-table.py · lib/temper.js(네 공방 같은 사본) — 다시 그리기 시험(sam 유선 잔은 엉덩이 높이로 내려왔는데 거의 안 기울고, city 하노이 국수 그릇은 Prop 줄 「a warming ring glowing softly beneath it」 때문에 손바닥 위 수평, 유선 FACE 줄 「eyes fully open」 이 졸음과 싸움) 뒤 사용자 「그렇게 해줘」. 세계컷 그릇 · 작은 물건(과 haughty · aloof · mischievous 의 무기 · 도구 · 빈손 몇) 쥐는 법을 높이 + 물건이 놓인 꼴로(졸린 그릇 「dangling at her hip from the slack fingertips of one limp hand, rim tipped toward the ground, its contents about to slop over the edge」), 졸린 도구 · 그릇 · 작은 물건 행에 「her eyelids drooping half shut」, curious 그릇 행 겹말 꼬리 뗌. 표 strip_prop(받침 · 수평 말) · strip_face{drowsy · shy · aloof}(어긋나는 눈 말) · strip_face_lines, 엔진 stripProp · stripFace · worldFace · worldGrips
+- lib/prompt-sam.js — 기질 세계컷이면 줄 꼴 SIGNATURE ITEM 물건 글의 받침 · 수평 말(쥐는 법이 붙을 때만)과 FACE 줄의 어긋나는 눈 말을 뺀다(worldTemperOf · worldTemperHold · worldTemperFace — 칸 꼴 · 짧은 꼴은 그 줄을 뽑는다, kv 는 칸마다). 칸 꼴 930 안(가장 긴 것 921), 기질 없는 장수 · 반응 없는 옛 계획은 글자 그대로
+- tests/prompt-v2.cjs — 기질 세계컷 「나머지 그대로」 에 4판 빼기 · 유선 잔 기울기 · FACE 눈 말 검사
+- prompt.html · promptapi.html — temper.js · prompt-sam.js ?v=temper4
+- AGENTS.md — 기질 4판
+
 ## 2026-12-03 · claude · 기질 3판 — 끊긴 사건 글 · 반응 없는 사건 컷 표정 · 세계컷 손 높이
 - data/temper.json · lib/temper.js · tools/temper-table.py — 기질 3판(v2 다시 짓기에서 남은 것, 사용자 「응 고쳐주고」, 네 공방 같은 사본): 사건 글 기분 · 응시 말 빼기가 자리표(\u0001)를 남기고 그 자리에서만 문장을 다듬는다 — 꼬리 and · then · is · she is · while · 쉼표, 「and ,」 · 겹친 띄어쓰기, 기능어 끝이면 절째로 뺌. 다른 사람 · 둘레 것들(all · everyone)의 말은 안 뺌(주어 찾기), 응시를 빼면 반이 안 남으면 응시는 남김. 반응 없는 사건 컷 표정은 그 사건 줄 exprs 안에서(묶음이 안 쓴 것, 없으면 비움 — pkm 핑복 11번). 세계컷 그릇 · 작은 물건 줄과 도구 · 무기 손 몇 줄을 높이 · 자리 말로(「held at chest height …」), 든 것 글이 스스로 손 자리를 정하면(held.placed — held up · over her shoulder · at her belt …) 손 말을 안 붙임. 먹보 사건 행 둘(볼 가득 · 먹을 것 쪽으로 고개 — 몸 · 얼굴 닻), 무언가 하는 중인 가까운 사이 행 열둘은 needs work(컷 꼴 work · hold — 드는 것만인 컷엔 안 나옴). 표 428행
 - lib/prompt-sam.js — 세계컷 기질 자세에 held.placed 넘김(손 자리 정한 든 것엔 손 말 없음)

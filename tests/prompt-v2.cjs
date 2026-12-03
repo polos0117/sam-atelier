@@ -210,7 +210,11 @@ let tmW = 0, tmC = 0, tmMax = 0; const heldN = {};
       TM.use({ cast: { 없는장수: CAST[k] } }); assert.equal(P.build(Dv, SF, k, w, opt), before, k + ' 기질 없는 장수는 그대로');
       TM.use({ cast: CAST }); const after = P.build(Dv, SF, k, w, opt), at = k + ' ' + w + ' ' + v + '안 기질 세계컷';
       assert.deepEqual(TM.worldFor(k, heldOf(k)), w0, at + ' — 세계 · 안이 달라도 같은 행');
-      assert.equal(after, before.replace('\nPose: ' + WS.poseDefault + '.', '\nPose: ' + pose + '.').replace(SIG0, SIG1).replace(new RegExp('\\n' + WS.expr.split('{expr}')[0] + '[^\\n]*'), ''), at + ' — 자세 줄 · 물건 줄 · 설계 표정 줄(2판 — 기질 자세가 맡는다)만\n' + after);
+      /* 4판(2026-12-03) — 쥐는 법이 붙으면 물건 글의 받침 · 수평 말(stripProp), 눈에 기대는 기질이면 얼굴 줄의 어긋나는 눈 말(worldFace)도 뺀다 */
+      const h0 = String(P.holdOf(P.card(Dv, k)) || '').trim(), h1 = TM.worldGrips(w0, hkOf(k)) ? TM.stripProp(h0) : h0;
+      let want = TM.worldFace(before.replace('\nPose: ' + WS.poseDefault + '.', '\nPose: ' + pose + '.').replace(SIG0, SIG1).replace(new RegExp('\\n' + WS.expr.split('{expr}')[0] + '[^\\n]*'), ''), w0);
+      if (h1 !== h0) want = want.split(h0).join(h1);
+      assert.equal(after, want, at + ' — 자세 줄 · 물건 줄 · 설계 표정 줄(2판 — 기질 자세가 맡는다) · 얼굴 줄 눈 말(4판)만\n' + after);
       assert(!after.includes(WS.poseDefault) && after.includes('\nPose: ' + pose + '.') && !/chin neither raised nor tucked/.test(after), at + ' 자세');
       assert(words(after) < 930, at + ' 낱말 ' + words(after)); tmMax = Math.max(tmMax, words(after)); tmW++;
       if (v === 1 && tmW % 7 === 1) { const ko = { style: SF.default, shot: { pose: 'kneel' } }, a1 = P.build(Dv, SF, k, w, ko); TM.use({ cast: {} }); assert.equal(a1, P.build(Dv, SF, k, w, ko), at + ' — 손으로 고른 자세는 그대로'); TM.use({ cast: CAST }); }
@@ -222,6 +226,13 @@ let tmW = 0, tmC = 0, tmMax = 0; const heldN = {};
     for (const st of ['api25', 'kr_mmorpg']) { const p = P.build(D, S, k, w, { style: st }); assert(p.includes(' (front or three-quarter). ' + Pose + '; the environment may be rich') && !p.includes(T.POSE_DEFAULT), k + ' ' + w + ' ' + st + ' 줄 꼴 OUTPUT 자세'); }
     const sp = P.build(D, SS, k, w, { style: 'mmorpg_cg' }); assert(sp.includes('\n\nPose: ' + pose + TB.lines.world.split('{en}')[1]) && !sp.includes(T.WORLD_SHORT.pose) && words(sp) < 810, k + ' ' + w + ' 짧은 꼴 자세 · 낱말 ' + words(sp));
     for (const st of ['kv_jp_paint', 'glossy_kr_game']) { const p = P.build(D, SX, k, w, { style: st }); assert(p.includes('\nPose: ' + pose + '.') && words(p) < 930, k + ' ' + w + ' ' + st + ' 칸 꼴 · 낱말 ' + words(p)); }
+  }
+  /* 4판(2026-12-03 다시 그리기 — 유선 잔이 엉덩이 높이로 내려왔는데 거의 안 기울었고 FACE 줄 「eyes fully open」 이 졸음과 싸웠다): 잔 입구가 땅으로 · 눈꺼풀 · 눈 말 빼기 */
+  {
+    const t = P.build(P.designWithPick(D, '유선', 'samguk', 1), SF, '유선', 'samguk', opt);
+    assert(TM.castOf('유선').base === 'drowsy' && /her cup dangling at her hip [^.]*rim tipped toward the ground[^.]*eyelids drooping half shut/.test(t) && !/eyes fully open/.test(t) && /a cool, unhurried gaze and a jaded/.test(t), '유선 세계컷 — 기울어진 잔 · 눈 말 빼기\n' + t);
+    const L = P.build(D, S, '유선', 'samguk', { style: 'api25_r2' }); assert(/^FACE — /m.test(L) && !/eyes fully open/.test(L), '유선 2.5 판 FACE 줄 — 눈 말 빼기');
+    TM.use({ cast: {} }); assert(/eyes fully open/.test(P.build(D, S, '유선', 'samguk', { style: 'api25_r2' })), '기질이 없으면 FACE 줄 그대로'); TM.use({ cast: CAST });
   }
   /* GPT 칸 채우기 틀도 같은 자세 줄(채운 글 검사가 같은 틀을 본다) */
   assert(P.worldFillTemplate(D, SF, '장비', 'samguk', opt).includes('\nPose: ' + poseOf('장비') + '.'), 'GPT 칸 채우기 틀 — 기질 자세');
@@ -358,11 +369,11 @@ console.log('PASS 기질: 세계컷 ' + tmW + '장(칸 꼴 기본 화풍 1안 ·
   assert(!other || errOf(fill(T2.hair[other]), /다른 세계 우리 설계와 헤어스타일이 같다/), '다른 세계 우리 1안 헤어스타일은 걸린다');
   console.log('PASS 우리 2안: ' + alts.length + '명 · ' + n2 + '세계 — 1안 그대로 · A1 칸 다 다르게 · 기록 variant · GPT 주문 둘 다 빼기 · 검사');
 }
-/* 놀이터(k_kids, 2026-11-25) — 노출 축을 많이(bold)로 줘도 드러내는 노출 글 · 상황 노출이 없고, 배경 아이들 · 덮인 옷 줄이 실린다(화풍 다섯 꼴) */
+/* 놀이터(k_kids, 2026-11-25) — 노출 축을 많이(bold)로 줘도 드러내는 노출 글 · 상황 노출이 없고, 빈 놀이터(2026-12-03 — 전엔 배경 아이들) · 덮인 옷 줄이 실린다(화풍 다섯 꼴) */
 { const tree = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree.json'), 'utf8')), tree2 = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree-v2.json'), 'utf8'));
   for (const [st, SJ] of [['kr_drawn_rim_dewy', SX], ['api25', SX], ['mmorpg_cg', SX], ['mmorpg_cg', S], ['kv_kmmo_23d', SX]]) {
     const p = P.casualRecord(D, SJ, '조조', { treeV: 2, era: 'now', place: 'playground', ofam: 'everyday', situ: 'wet', axes: { skin_exposure: 'bold' }, posture: 'swing_sit', frame: 'full_body' }, { world: 'samguk', style: st, tree, tree2 }, 3).prompt;
-    assert(/children may appear only as small, soft-focus background figures/.test(p) && /fully non-revealing/.test(p), st + ' 놀이터 아이들 · 덮인 옷 줄');
+    assert(/the playground is empty around her; no children or other people anywhere/.test(p) && /fully non-revealing/.test(p), st + ' 놀이터 아이들 · 덮인 옷 줄');
     assert(!/most revealing|natural cleavage|more scene-appropriate shoulder|skin clearly showing|Situation: right now/i.test(p), st + ' 놀이터 노출 글\n' + p);
   }
   /* 무기 · 갑옷 손질(2026-11-25) — 예외 줄이 실리고 무기 장신구 줄은 빠진다 */
