@@ -1,5 +1,10 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-03 · claude · 기질 쌍 배역표(장수 370)
+- data/temper-cast.json — 새 기질 체계(사용자 승인, 엔진은 포켓몬 공방에서 만든 뒤 이리로 옮긴다)의 배역표. 장수 열쇠(설계표 `generals[].key` — casual-plan · prompt-sam 과 같은 이름)마다 `base`(12) · `second`(15 + 자기 base 아닌 base) · `src`(근거 한 토막). 한 장수 한 줄 · 열쇠 정렬. 아직 아무 코드도 읽지 않는다
+- tools/temper-cast.py — 규칙 점수(사건 무리 t_* · 인상 · 표정 · 새 판 군주 기질 · 일화 낱말) 뒤 370명을 한 명씩 읽고 정한 표 `JUDGED`(몸짓 · 소품으로 보이는 쪽 먼저 — 유장 shy + gentle(t_timid · t_generous) · 장비 fiery + bravado(fierce joy · wine) · 황월영 curious + clumsy(먹 묻은 손가락) · 유선 drowsy + charming). 새 장수는 표에 없으면 규칙 값으로 들어간다. `--check` — 어휘 · base≠second · 빠진/남는 열쇠 · 정렬 · 쏠림(base 15% · 쌍 3%) · 분포 · 무작위 15, `--rules` 는 규칙 초안만
+- 분포: base 성실 50 · 도도 49 · 침착 47 · 대담 37 · 시크 36 · 장난 31 · 다혈질 29 · 다정 27 · 호기심 22 · 명랑 19 · 수줍음 13 · 나른 10(가장 큰 13.5%), 가장 많은 쌍 earnest + caring 9(2.4%). 무장 171 가운데 대담 · 다혈질은 58, 책사 · 군주 · 문관은 도도 · 시크 · 침착 · 성실 · 장난 · 호기심 · 다정으로 나뉜다. draft.html · 다른 자료는 읽기만
+
 ## 2026-12-03 · claude · 자유 칸 사건 — 거리 · 공방 안 겹침 피하기
 - lib/prompt-spec.js — 자유 설계 사건 줄에서 「삼분의 일」 문장을 뺐다(나머지 글자 그대로), 거리 줄은 「Event distance: close (chest-up, waist-up, face-only), cause and reaction both in frame, or wide; contrast this set's other events.」(사용자 「응 진행해줘」) · 자주 쓴 것 줄 틀 · 표
 - lib/prompt-sam.js — 옷 자유 최근 장면 줄 뒤에 「Used often lately in this atelier — …」(사용자 「겹치는 소품 피하기는 그 공방내에서만 피하게 하면 되지 않나?」) · 장면 칸 `often`
