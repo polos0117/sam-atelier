@@ -198,10 +198,11 @@ let tmW = 0, tmC = 0, tmMax = 0; const heldN = {};
   assert(P.cards(D).every(k => TM.castOf(k)), '장수 370명 모두 기질');
   /* 세계컷 — 칸 꼴(기본 화풍) 1안 · 2안 모두 */
   const hkOf = k => TM.heldKind(String(P.holdOf(P.card(D, k)) || '').trim(), P.isWeapon), heldOf = k => hkOf(k).kind;   /* 2판 — 무기 · 도구 · 그릇 · 작은 물건 · 빈손 */
-  const poseOf = k => { const hk = hkOf(k), r = TM.worldFor(k, hk.kind), tail = TB.lines.world.split('{en}')[1]; return TM.worldPose(r, hk.kind, false, hk.noun, hk.placed).replace(/\bher tool\b/, 'her signature item').slice(0, -tail.length); };
+  const body = t => String(t).split(/(?:[.;]\s+|,\s+)(?=(?:[Oo]ne hand|[Hh]olding|[Tt]he other))/)[0];   /* 2026-12-04 — 몸 자세는 그 꼴 기질 전 기본 자세의 몸 마디, 손 · 물건은 쥐는 법 */
+  const poseOf = (k, base) => { const hk = hkOf(k), r = TM.worldFor(k, hk.kind), tail = TB.lines.world.split('{en}')[1]; return TM.worldPose(r, hk.kind, false, hk.noun, hk.placed, body(base)).replace(/\bher tool\b/, 'her signature item').slice(0, -tail.length); };
   const SIG0 = 'She holds it at full scale: one whole object, drawn once, held in front of or beside her body;', SIG1 = 'Full scale: one whole object, drawn once;';
   for (const g of D.generals) {
-    const k = g.key, pose = poseOf(k), w0 = TM.worldFor(k, heldOf(k));
+    const k = g.key, pose = poseOf(k, WS.poseDefault), w0 = TM.worldFor(k, heldOf(k));
     heldN[heldOf(k)] = (heldN[heldOf(k)] || 0) + 1;
     assert(!/\{held\}|\{noun\}|her tool\b/.test(pose) && (heldOf(k) !== 'weapon' || pose.includes('her weapon' + (hkOf(k).placed ? '' : ' '))) && (heldOf(k) !== 'tool' || pose.includes('her signature item' + (hkOf(k).placed ? '' : ' '))) && (!hkOf(k).placed || !pose.includes(w0.grip)), k + ' 세계컷 쥔 것 — ' + pose);
     for (const w of ['samguk', 'fantasy', 'mecha']) for (const v of [1, 2]) {
@@ -215,27 +216,27 @@ let tmW = 0, tmC = 0, tmMax = 0; const heldN = {};
       let want = TM.worldFace(before.replace('\nPose: ' + WS.poseDefault + '.', '\nPose: ' + pose + '.').replace(SIG0, SIG1).replace(new RegExp('\\n' + WS.expr.split('{expr}')[0] + '[^\\n]*'), ''), w0);
       if (h1 !== h0) want = want.split(h0).join(h1);
       assert.equal(after, want, at + ' — 자세 줄 · 물건 줄 · 설계 표정 줄(2판 — 기질 자세가 맡는다) · 얼굴 줄 눈 말(4판)만\n' + after);
-      assert(!after.includes(WS.poseDefault) && after.includes('\nPose: ' + pose + '.') && !/chin neither raised nor tucked/.test(after), at + ' 자세');
+      assert(pose.startsWith(WS.poseDefault + ', ') && after.includes('\nPose: ' + pose + '.') && !/chin neither raised nor tucked/.test(after), at + ' 자세 — 기질 전 기본 자세 + 쥐는 법 · 엷은 표정');
       assert(words(after) < 930, at + ' 낱말 ' + words(after)); tmMax = Math.max(tmMax, words(after)); tmW++;
       if (v === 1 && tmW % 7 === 1) { const ko = { style: SF.default, shot: { pose: 'kneel' } }, a1 = P.build(Dv, SF, k, w, ko); TM.use({ cast: {} }); assert.equal(a1, P.build(Dv, SF, k, w, ko), at + ' — 손으로 고른 자세는 그대로'); TM.use({ cast: CAST }); }
     }
   }
   /* 다른 꼴 — 줄 꼴(OUTPUT 줄 · api25 2.5 글) · 짧은 꼴 · 칸 꼴 다른 화풍 */
   for (const k of P.cards(D).filter((x, i) => i % 11 === 0)) for (const w of ['samguk', 'fantasy', 'mecha']) {
-    const pose = poseOf(k), Pose = pose.charAt(0).toUpperCase() + pose.slice(1);
+    const pose = poseOf(k, T.WORLD_SHORT.pose), PL = poseOf(k, T.POSE_DEFAULT), Pose = PL.charAt(0).toUpperCase() + PL.slice(1);
     for (const st of ['api25', 'kr_mmorpg']) { const p = P.build(D, S, k, w, { style: st }); assert(p.includes(' (front or three-quarter). ' + Pose + '; the environment may be rich') && !p.includes(T.POSE_DEFAULT), k + ' ' + w + ' ' + st + ' 줄 꼴 OUTPUT 자세'); }
     const sp = P.build(D, SS, k, w, { style: 'mmorpg_cg' }); assert(sp.includes('\n\nPose: ' + pose + TB.lines.world.split('{en}')[1]) && !sp.includes(T.WORLD_SHORT.pose) && words(sp) < 810, k + ' ' + w + ' 짧은 꼴 자세 · 낱말 ' + words(sp));
-    for (const st of ['kv_jp_paint', 'glossy_kr_game']) { const p = P.build(D, SX, k, w, { style: st }); assert(p.includes('\nPose: ' + pose + '.') && words(p) < 930, k + ' ' + w + ' ' + st + ' 칸 꼴 · 낱말 ' + words(p)); }
+    for (const st of ['kv_jp_paint', 'glossy_kr_game']) { const p = P.build(D, SX, k, w, { style: st }); assert(p.includes('\nPose: ' + poseOf(k, WS.poseDefault) + '.') && words(p) < 930, k + ' ' + w + ' ' + st + ' 칸 꼴 · 낱말 ' + words(p)); }
   }
   /* 4판(2026-12-03 다시 그리기 — 유선 잔이 엉덩이 높이로 내려왔는데 거의 안 기울었고 FACE 줄 「eyes fully open」 이 졸음과 싸웠다): 잔 입구가 땅으로 · 눈꺼풀 · 눈 말 빼기 */
   {
     const t = P.build(P.designWithPick(D, '유선', 'samguk', 1), SF, '유선', 'samguk', opt);
-    assert(TM.castOf('유선').base === 'drowsy' && /her cup dangling at her hip [^.]*rim tipped toward the ground[^.]*eyelids drooping half shut/.test(t) && !/eyes fully open/.test(t) && /a cool, unhurried gaze and a jaded/.test(t), '유선 세계컷 — 기울어진 잔 · 눈 말 빼기\n' + t);
+    assert(TM.castOf('유선').base === 'drowsy' && /her cup held loosely at her hip, softly drowsy eyes\./.test(t) && !/eyes fully open/.test(t) && /a cool, unhurried gaze and a jaded/.test(t), '유선 세계컷 — 기울어진 잔 · 눈 말 빼기\n' + t);
     const L = P.build(D, S, '유선', 'samguk', { style: 'api25_r2' }); assert(/^FACE — /m.test(L) && !/eyes fully open/.test(L), '유선 2.5 판 FACE 줄 — 눈 말 빼기');
     TM.use({ cast: {} }); assert(/eyes fully open/.test(P.build(D, S, '유선', 'samguk', { style: 'api25_r2' })), '기질이 없으면 FACE 줄 그대로'); TM.use({ cast: CAST });
   }
   /* GPT 칸 채우기 틀도 같은 자세 줄(채운 글 검사가 같은 틀을 본다) */
-  assert(P.worldFillTemplate(D, SF, '장비', 'samguk', opt).includes('\nPose: ' + poseOf('장비') + '.'), 'GPT 칸 채우기 틀 — 기질 자세');
+  assert(P.worldFillTemplate(D, SF, '장비', 'samguk', opt).includes('\nPose: ' + poseOf('장비', WS.poseDefault) + '.'), 'GPT 칸 채우기 틀 — 기질 자세');
   /* 일상컷 — 계획기(tools/casual-plan.cjs — 기질을 적는다)의 묶음 */
   const Cp = require('../tools/casual-plan.cjs');
   for (const k of ['유장', '장비', '조조', '초선', '여포', '제갈량']) {
