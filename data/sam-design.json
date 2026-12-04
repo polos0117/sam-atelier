@@ -25789,6 +25789,11 @@
      "metal": "antique_gold",
      "accent": "ice_blue",
      "why": "동오 계열 주홍 · 옛 금 장식 · 일화 · 성정의 눈 · 얼음 · 냉정 → 얼음 파랑"
+    },
+    "pick": {
+     "samguk": 2,
+     "fantasy": 2,
+     "mecha": 2
     }
    },
    "worlds": {
