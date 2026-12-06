@@ -339,7 +339,7 @@ console.log('PASS 기질: 세계컷 ' + tmW + '장(칸 꼴 기본 화풍 1안 ·
   assert(alts.length === D.generals.length && !D.generals.some(g => Object.values(g.look.pick || {}).includes(2) && !g.look.alt), '2안 — 모든 장수에게(' + alts.length + ' — 2026-11-29 기본 화풍 2판: 옛 판 그림 장수 ' + alts.filter(g => drawn[g.key]).length + '명도, 1안은 그대로)');
   let n2 = 0;
   for (const g of alts) for (const w of ['samguk', 'fantasy', 'mecha']) {
-    const c1 = P.card(D, g.key), D1 = P.designWithPick(D, g.key, w, 1), D2 = P.designWithPick(D, g.key, w, 2), c2 = P.card(D2, g.key);
+    const D1 = P.designWithPick(D, g.key, w, 1), c1 = P.card(D1, g.key), D2 = P.designWithPick(D, g.key, w, 2), c2 = P.card(D2, g.key);   /* c1 은 1안 — 고른 안이 2인 장수(등록 워크플로가 look.pick 을 적는다)는 P.card(D) 가 이미 2안이다 */
     if ((g.look.pick || {})[w] !== 2) assert(P.build(D, SF, g.key, w, opt) === P.build(D1, SF, g.key, w, opt) && !P.record(D, SF, g.key, w, opt).variant, g.key + ' ' + w + ' 고르지 않은 세계는 1안 그대로');
     const L1 = P.lookOf(P.card(D1, g.key), w), L2 = P.lookOf(c2, w);
     for (const k of ['impression', 'skin_tone', 'face_shape', 'eyes', 'eye_color', 'brows', 'nose', 'lips', 'eye_size', 'eye_tilt', 'mark']) assert(L2.face[k] && L2.face[k] !== L1.face[k], g.key + ' ' + w + ' 2안 ' + k);
@@ -411,7 +411,7 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
   console.log('PASS 일상컷 체형 줄: 우리 설계 = 체형 글 · GPT 설계 = 그림의 몸만(줄 꼴 · 칸 꼴 · 2.5 API)');
 }
 /* 게임 코스프레 컷(2026-11-15 — 일상컷 필수 셋째) — 줄 꼴 · 칸 꼴 · 짧은 꼴 · 2.5 API 판 모두: 코스튬 줄이 들어가고, 「전설은 장신구로만 · 옷에 세력 색 금지 · 무기 장신구」 줄은 빠지고,
-   옷 색 · 데니어 · 상황은 얹지 않는다. 체형 · 식스팩 줄은 그대로(축융 — 슬림 근육형) */
+   옷 색 · 데니어는 얹지 않는다(상황은 2026-12-01 부터 성인 캐릭터에만 얹는다). 체형 · 식스팩 줄은 그대로(축융 — 슬림 근육형) */
 { const C = require('../tools/casual-plan.cjs'), tree = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree.json'), 'utf8')), tree2 = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree-v2.json'), 'utf8'));
   const GC = JSON.parse(fs.readFileSync(path.join(R, 'data/game-cosplay.json'), 'utf8'));
   const card = C.cardOf('축융'); card.world = 'samguk'; const base = C.plan(card, [1, 2, 3, 4, 5, 6, 7], [], { seed: 5, cosplayUsed: [] }).cuts.find(c => c.cosplay); const { n, ...sc0 } = base;
@@ -420,7 +420,10 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
   let nc = 0;
   for (const [st, SJ] of [['kr_drawn_rim_dewy', SX], ['api25', SX], ['mmorpg_cg', SX], ['mmorpg_cg', S], ['kv_kmmo_23d', SX]]) {
     const p = P.casualRecord(D, SJ, '축융', fixed, { world: 'samguk', style: st, tree, tree2, cosplay: GC }, 3).prompt, ol = (p.match(/^Outfit: .*$/m) || [''])[0];
-    assert(ol.startsWith('Outfit: ' + want) && !/ — in |-denier yarn|; right now — /.test(ol), st + ' 코스프레 Outfit 줄 — 색 · 데니어 · 상황 없이: ' + ol.slice(0, 160));
+    assert(ol.startsWith('Outfit: ' + want) && !/ — in |-denier yarn/.test(ol), st + ' 코스프레 Outfit 줄 — 색 · 데니어 없이: ' + ol.slice(0, 160));
+    /* 상황 노출 — 2026-12-01 「성인케릭터는 더 풀어줘」 부터 성인 코스프레 컷에도 얹는다(situFits — 재단 글로 견줌), 수위 낮춤(modest) 캐릭터는 없이 */
+    const pm = P.casualRecord(D, SJ, '축융', { ...fixed, cosplay: { ...fixed.cosplay, modest: true } }, { world: 'samguk', style: st, tree, tree2, cosplay: GC }, 3).prompt;
+    assert(ol.slice(('Outfit: ' + want).length).startsWith('; right now — ') && !/; right now — /.test((pm.match(/^Outfit: .*$/m) || [''])[0]), st + ' 코스프레 상황 — 성인은 실림 · 수위 낮춤은 없음');
     assert(p.includes(T.CASUAL.outputCosplay) || p.includes(T.CASUAL.short.cosplay), st + ' 코스튬 줄');
     assert(!/^(?:DESIGN \(accessory hints only\)|SIGNATURE ACCESSORY|Accessory: off duty|Her legend|Legend, carried)|never in the outfit's colours|faction's palette|identity belongs in accessories/m.test(p), st + ' 전설 · 세력 색 · 무기 장신구 줄 없이');
     assert(/^(?:FIGURE|Figure): /m.test(p) && /^(?:MIDRIFF|Midriff): /m.test(p), st + ' 체형 · 식스팩 줄 그대로');
@@ -439,7 +442,7 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
   const other = C.plan(card, [1, 2, 3, 4, 5, 6, 7], [], { seed: 5 }).cuts.find(c => !c.cosplay && !c.ofree), { n: n2, ...so } = other;
   const po = P.casualRecord(D, SX, '축융', so, { world: 'samguk', style: 'kr_drawn_rim_dewy', tree, tree2, cosplay: GC }, 1).prompt;
   assert(po.includes(T.CASUAL.output) && !po.includes(T.CASUAL.outputCosplay) && /never restyle the chosen outfit into her faction's palette/.test(po), '다른 컷은 일상 OUTPUT · WARDROBE 그대로');
-  console.log('PASS 게임 코스프레 컷: ' + nc + ' 꼴 — 코스튬 줄 · 전설 · 세력 색 · 무기 장신구 줄 없이 · 색 · 데니어 · 상황 없이 · 체형 · 식스팩 그대로 · 옛 1회차 pick 자리 · 정해 둔 캐릭터(assigned · again)');
+  console.log('PASS 게임 코스프레 컷: ' + nc + ' 꼴 — 코스튬 줄 · 전설 · 세력 색 · 무기 장신구 줄 없이 · 색 · 데니어 없이 · 상황은 성인만 · 체형 · 식스팩 그대로 · 옛 1회차 pick 자리 · 정해 둔 캐릭터(assigned · again)');
 }
 /* 옷 색 구체 색(shade — 2026-11-16) — 모든 꼴(칸 꼴 · 2.5 API · 짧은 꼴 · 줄 꼴)의 Outfit 줄에 shade 글 하나(묶음 글의 「such as」 예시 나열 없이), 글 틀(colorLine)은 그대로.
    shade 없는 옛 장면은 hash(카드|세계|번호)로 결정적, 색 고정 옷엔 색 줄 없음 */
