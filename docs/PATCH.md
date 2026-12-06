@@ -1,5 +1,9 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-06 · claude · core v14 — 나이 nineteen(열아홉 성인)
+- 사용자 「성인 나이 지시에 nineteen years old adult 도 만들어줘」
+- lib/prompt-spec.js — 나이 표에 nineteen(손으로 고를 때 — 자동 설계 AXES 엔 안 넣음, 있던 장수 그대로) · core v14 블록, lib/look-spec.js core v14 블록, prompt.html · promptapi.html ?v=core14
+
 ## 2026-12-04 · gpt · 정봉 새 판 30컷 등록
 - data/img.json — 사용자가 고른 삼국시대 4 · 판타지 3 · 메카 4 세계컷과 세계마다 일상 8장 · 전용 스케이터 1장(총 30장)을 `tools/register-images.py`로 더했다. 앞 화풍과 다른 장수의 등록은 보존했다. 새 그림과 기록은 sam-atelier-img-4 `c4ab2e18b399b69ebcbf186faa94dab1caea380e`에 있다.
 - 검수 — 세 세계 일상 묶음 검사 통과. 자세·소품·문양의 계획 차이는 이미지 기록 qa에 남기고 재생성하지 않았다. 전용컷의 세계 사이 장소 분류 중복은 알림으로 보존했다.
