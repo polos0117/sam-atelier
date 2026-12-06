@@ -27,6 +27,9 @@
                                                      겹친 안마다 가장 적은 칸만(child_fix — 표식 → 애교살 → 눈 크기 → 코 → 인상 → 눈 모양 → 체형). check 가 겹침을 막는다(그린 설계는 알림), alt · reface · nobaby · seed 는 만들지 않는다
                                                      --drawn 이면 그린 설계(1안 drawn_any · 2안 drawn_new)도 child_fix 가 만지는 칸만 — 겹친 세계의 세계 칸에만(다른 세계 · 다른 안 지시문은 그대로).
                                                      사용자 「설계만 고쳐줘」(CHILD_DRAWN_QUOTE — 그림은 그대로 · 다음에 다시 그릴 때 새 설계). 사용자가 부탁할 때만
+  python3 tools/sam-design.py ages [--dry]           나이 재분배(2026-12-06 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘」) — 그린 장수도.
+                                                     지금 나이 순위(어린 쪽부터, 같으면 열쇠 해시)의 분위로 nineteen 20 · baby_faced 20 · early_20s 25 · mid_20s 20 · late_20s 15%
+                                                     (AGE_SHARE). 사용자가 정한 30대(look.age_note)는 그대로 · 몫 밖. history 나이는 옛 1안과의 단계 차를 새 1안에. 두 번 돌려도 같다
   python3 tools/sam-design.py nobaby                 아기 얼굴형 빼기(2026-12-01 「아기얼굴형은 도시랑 삼국지에선 빼자」) — 1안 · 2안의 baby_face 자리마다 얼굴형을 다시 고른다(1안은 그 한 칸만),
                                                      지금 판 그림 없는 2안은 눈을 작게 하는 값이 겹치면 heavy_lids 를 뺀다. check 가 baby_face 를 막는다
 
@@ -166,8 +169,17 @@ EXPR = {
 }
 SKIN = ['fair', 'porcelain', 'warm_beige', 'olive', 'golden_tan', 'fair', 'warm_beige']
 SKIN_SOUTH = ['golden_tan', 'bronze', 'deep_brown']
+# 나이(2026-12-06 사용자 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘」, core v14 nineteen · v15 baby_faced) —
+# 돌림 다섯과 몫(%). 어린 쪽부터 — ages 가 지금 나이 순위대로 이 차례로 나눠 준다. 30대는 사용자가 콕 집은 장수(look.age_note — 2026-11-03 「미시 느낌」)만
+AGE_SHARE = [('nineteen', 20), ('baby_faced', 20), ('early_20s', 25), ('mid_20s', 20), ('late_20s', 15)]
+AGES = [a for a, _ in AGE_SHARE]
+AGE_W = [w for _, w in AGE_SHARE]
+AGE_ORDER = AGES + ['early_30s', 'late_30s']   # 순위 매김 — 어린 쪽부터(옛 값 30대도 줄 세운다)
+AGE_KO = {'nineteen': '열아홉(성인)', 'baby_faced': '동안', 'early_20s': '20대 초반', 'mid_20s': '20대 중반', 'late_20s': '20대 후반',
+          'early_30s': '30대 초반', 'late_30s': '30대 후반'}
+AGE_QUOTE = '2026-12-06 사용자 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘」'
 AXES = {
- 'age': ['early_20s', 'mid_20s', 'late_20s'],   # 2026-11-08 사용자 「장수들 기본 나이 설계를 지금보다 한단계 어리게」 — early_30s 를 뺐다(있던 장수는 한 단계씩 내림)
+ 'age': AGES,   # 2026-11-08 「한단계 어리게」 로 early_30s 를 뺐고, 2026-12-06 nineteen · baby_faced 를 더했다 — auto_look 은 AGE_W 몫으로 고른다
  'eye_size': ['small', 'medium', 'large'], 'eye_tilt': ['up', 'level', 'down'],
  'mark': ['bare', 'mole_eye', 'winged_liner', 'red_lip', 'freckles', 'blush', 'smoky', 'gloss', 'scar', 'dark_lip', 'sun_kissed', 'mole_cheek'],   # 2026-11-29 core v9 — 보조개는 없다
  'brows': ['straight_thick', 'arched_thin', 'soft_round', 'angled_sharp', 'low_heavy', 'feathered', 'straight_thin', 'high_arched', 'straight_short', 'thick_arched', 'faint'],
@@ -240,7 +252,7 @@ def auto_look(g):
     face = {'eye_color': pick(EYE_COLOR[fac], k, 2), 'impression': pick(IMPRESSION[role], k, 3), 'expr': pick(EXPR[role], k, 4),
             'skin_tone': pick(SKIN_SOUTH if k in SOUTH else SKIN, k, 5)}
     for i, (a, lst) in enumerate(AXES.items()):
-        face[a] = pick(lst, k, 11 + i)
+        face[a] = weighted(lst, AGE_W, k, 11 + i) if a == 'age' else pick(lst, k, 11 + i)   # 나이는 ages 와 같은 몫(AGE_SHARE)
     sil = {'body': weighted(BODY, BODY_W, k, 1), 'hair_color': pick(HAIR_COLOR[fac], k, 6)}
     worlds = {}
     for wi, w in enumerate(WORLDS):
@@ -594,6 +606,12 @@ def check():
     ce, cw = child_report(d)   # 각진 얼굴 + 아이 같은 값 겹침(2026-12-02) — 그림 없는 설계는 틀림 · 그린 설계는 알림
     errs += ce
     for x in cw: print('(알림) ' + x)
+    ae = age_errors(d)   # 나이(2026-12-06) — 다섯 값만, 30대는 age_note 장수만. 몫이 어긋나면(새 장수 · 손으로 고친 나이) 알림 — ages 로 맞춘다
+    errs += ae
+    if not ae:
+        G0 = {g['key']: g for g in d['generals']}
+        drift = sum(1 for k, v in age_targets(d).items() if G0[k]['look']['face']['age'] != v)
+        if drift: print('(알림) 나이 몫(AGE_SHARE)과 다른 장수 %d — python3 tools/sam-design.py ages' % drift)
     if errs:
         print('\n'.join(errs[:60]))
         print('틀림 %d' % len(errs))
@@ -1857,6 +1875,123 @@ def eyes_cmd(drawn_eye=False):
         if moved[v]: print('   ' + ', '.join(moved[v]))
 
 
+def age_kept(g):
+    """사용자가 콕 집은 나이(look.age_note — 2026-11-03 「미시 느낌」 노장 · 원로)는 몫 밖에 그대로 둔다"""
+    return bool((g.get('look') or {}).get('age_note'))
+
+
+AGE_WORD_STYLES = ['kv_kmmo_lock', 'kv_jp_paint', 'glossy_kr_game', 'mmorpg_cg']   # 낱말 한도를 보는 칸 꼴 화풍(tests/prompt-v2.cjs) — 기본 화풍은 늘
+
+
+def age_words(d, keys):
+    """장수마다 나이 다섯(AGES)을 넣어 본 세계 그림 지시문(칸 꼴 — 지금 화면이 쓰는 꼴)의 가장 긴 낱말 수 — {장수: {나이: 낱말}}.
+    검사(tests/prompt-v2.cjs)가 한도 WORD_CAP 으로 보는 것 그대로 — 기본 화풍 1안 · 2안(기질 있고 없고) · AGE_WORD_STYLES(고른 안), 세 세계.
+    동안(baby_faced) 줄이 길어 한도를 넘는 장수가 있다. 옛 짧은 꼴(칸 꼴을 끈 사본)은 화면에 없어 안 본다"""
+    import tempfile
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
+        json.dump({'D': d, 'keys': keys, 'ages': AGES, 'styles': AGE_WORD_STYLES}, f, ensure_ascii=False); tmp = f.name
+    js = "const fs=require('fs'),vm=require('vm');const ctx={window:{},console};vm.createContext(ctx);" \
+         "for(const f of ['lib/prompt-spec.js','lib/look-spec.js','lib/casual-tree.js','lib/casual-tree-v2.js','lib/prompt-sam.js','lib/temper.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);" \
+         "const P=ctx.window.AtelierPrompt,TM=ctx.window.AtelierTemper,S=JSON.parse(fs.readFileSync('data/style.json','utf8')),A=JSON.parse(fs.readFileSync(process.argv[1],'utf8')),o={};" \
+         "const TB=JSON.parse(fs.readFileSync('data/temper.json','utf8')),CAST=JSON.parse(fs.readFileSync('data/temper-cast.json','utf8'));" \
+         "const G=Object.fromEntries(A.D.generals.map(g=>[g.key,g])),n=p=>p.split(/\\s+/).length;" \
+         "for(const k of A.keys){const f=G[k].look.face,a0=f.age;o[k]={};for(const a of A.ages){f.age=a;let m=0;" \
+         "for(const w of ['samguk','fantasy','mecha'])for(const c of [CAST,{}]){TM.use({table:TB,cast:c});" \
+         "for(const v of [1,2])m=Math.max(m,n(P.build(P.designWithPick(A.D,k,w,v),S,k,w,{style:S.default})));" \
+         "for(const st of A.styles)m=Math.max(m,n(P.build(A.D,S,k,w,{style:st})));}" \
+         "o[k][a]=m;}f.age=a0;}console.log(JSON.stringify(o))"
+    try: return json.loads(subprocess.check_output(['node', '-e', js, tmp], cwd=ROOT))
+    finally: os.unlink(tmp)
+
+
+def age_targets(d, words=None, swaps=None):
+    """나이 다시 나누기 — 몫 안 장수(age_kept 아님)를 지금 나이 순(어린 쪽부터, 같으면 열쇠 해시)으로 세우고
+    순위의 분위로 AGE_SHARE 를 어린 값부터 나눠 준다. {장수: 새 나이}. 나눈 뒤 다시 돌려도 같다(같은 값끼리 한 덩어리라).
+    words(age_words)를 주면 받은 나이로 낱말 한도 WORD_CAP 을 새로 넘는 장수를 가장 가까운 순위의 다른 값 장수와 맞바꾼다 — 같은 지금 나이 무리 먼저
+    (같은 나이끼리라 순위 그대로), 무리 안에 맞는 짝이 없을 때만 무리 밖(그 한 쌍만 순위가 뒤집힌다). 몫은 그대로, 바꾼 뒤엔 넘는 장수가 없어
+    다시 돌려도 같다. swaps(목록)를 주면 맞바꾼 쌍을 적는다"""
+    gs = [g for g in d['generals'] if not age_kept(g)]
+    gs.sort(key=lambda g: (AGE_ORDER.index(g['look']['face']['age']), hkey('age|' + g['key']), g['key']))
+    n, out = len(gs), {}
+    for i, g in enumerate(gs):
+        acc = 0
+        for v, s in AGE_SHARE:
+            acc += s
+            if (2 * i + 1) * 100 < acc * 2 * n: break   # (i + 0.5) / n < 누적 몫
+        out[g['key']] = v
+    if words:
+        cur = lambda g: g['look']['face']['age']
+        now = {g['key']: words[g['key']].get(cur(g)) for g in gs}
+        # 한도 안이거나, 이미 넘던 지시문이면 지금 나이 때보다 길어지지 않을 때 — 새로 한도를 넘기지 않는다(다시 돌리면 지금 나이 = 받은 나이라 늘 맞다)
+        fits = lambda k, a: words[k][a] < WORD_CAP or (now[k] is not None and words[k][a] <= now[k])
+        for i, g in enumerate(gs):
+            k = g['key']
+            if fits(k, out[k]): continue
+            near = sorted((j for j, h in enumerate(gs) if out[h['key']] != out[k]
+                           and fits(k, out[h['key']]) and fits(h['key'], out[k])), key=lambda j: (cur(gs[j]) != cur(g), abs(j - i), j))
+            if not near: sys.exit('%s — 나이 %s 로 지시문 %d 낱말(한도 %d), 맞바꿀 장수가 없다' % (k, out[k], words[k][out[k]], WORD_CAP))
+            o = gs[near[0]]['key']; out[k], out[o] = out[o], out[k]
+            if swaps is not None:
+                swaps.append('%s(옛 %s) %s 이면 %d낱말 → %s · %s(옛 %s) → %s%s' % (k, cur(g), out[o], words[k][out[o]], out[k], o, cur(gs[near[0]]), out[o],
+                             '' if cur(gs[near[0]]) == cur(g) else ' · 무리 밖'))
+    return out
+
+
+def age_errors(d):
+    """나이 칸 — 몫 안 장수는 AGES 다섯만, 30대 따위는 age_note 가 있는 장수만"""
+    return ['%s look.face.age=%s — 나이는 %s 만(30대는 사용자가 정한 장수 · look.age_note)' % (g['key'], g['look']['face'].get('age'), ' · '.join(AGES))
+            for g in d['generals'] if not age_kept(g) and g['look']['face'].get('age') not in AGES]
+
+
+def ages_cmd(dry=False):
+    """나이 재분배(2026-12-06 AGE_QUOTE — 그린 장수도 포함, 새 화풍으로 다 다시 그린다). 몫 AGE_SHARE, 사용자가 정한 30대(age_note)는 그대로.
+    history 의 옛 설계 나이는 그 장수의 옛 1안과의 차(단계)를 새 1안에 그대로 얹는다(AGE_ORDER 다섯 안으로). 요약의 나이 말(AGE_KO)도 바꾼다.
+    두 번 돌려도 같다(바꿀 것 0)"""
+    d = load()
+    swaps = []
+    tgt = age_targets(d, age_words(d, [g['key'] for g in d['generals'] if not age_kept(g)]), swaps)   # 낱말 한도(WORD_CAP)를 넘는 나이는 가까운 순위와 맞바꾼다
+    before = {}
+    for g in d['generals']:
+        a = g['look']['face']['age']; before[a] = before.get(a, 0) + 1
+    moved, hist, summ = {}, [], []
+    for g in d['generals']:
+        k = g['key']
+        if k not in tgt: continue
+        f = g['look']['face']; old, new = f['age'], tgt[k]
+        for h in g.get('history') or []:
+            hf = ((h.get('look') or {}).get('face') or {})
+            if hf.get('age') in AGE_ORDER:
+                off = AGE_ORDER.index(hf['age']) - AGE_ORDER.index(old)
+                to = AGES[max(0, min(len(AGES) - 1, AGES.index(new) + off))]
+                if to != hf['age']:
+                    hist.append('%s %s %s → %s' % (k, h.get('date', ''), hf['age'], to)); hf['age'] = to
+        if old == new: continue
+        f['age'] = new
+        moved[(old, new)] = moved.get((old, new), 0) + 1
+        sm = g.get('summary') or {}
+        if sm.get('ko'):   # 요약에 적힌 나이 말(「30대 초반」 따위)을 새 이름으로 — 긴 말부터
+            t = sm['ko']
+            for ko in sorted(set(AGE_KO.values()), key=len, reverse=True):
+                if ko in t and ko != AGE_KO[new]:
+                    t = t.replace(ko, AGE_KO[new])
+            if t != sm['ko']:
+                summ.append(k); sm['ko'] = t
+    after = {}
+    for g in d['generals']:
+        a = g['look']['face']['age']; after[a] = after.get(a, 0) + 1
+    if (moved or hist or summ) and not dry: save(d)
+    kept = [g['key'] for g in d['generals'] if age_kept(g)]
+    fmt = lambda c: ' · '.join('%s %d' % (a, c[a]) for a in AGE_ORDER if c.get(a))
+    print('나이 재분배%s — 몫 안 %d명 · 바꿈 %d · history %d · 요약 %d · 그대로 둔 사용자 지정 %d(%s)' % (
+        ' (보기만)' if dry else '', len(tgt), sum(moved.values()), len(hist), len(summ), len(kept), ' · '.join(kept)))
+    print('  앞: ' + fmt(before)); print('  뒤: ' + fmt(after))
+    for (o, n), c in sorted(moved.items(), key=lambda x: (AGE_ORDER.index(x[0][0]), AGE_ORDER.index(x[0][1]))):
+        print('  %s → %s  %d' % (o, n, c))
+    for x in swaps: print('  낱말 한도 맞바꿈 ' + x)
+    for x in hist: print('  history ' + x)
+    for x in summ: print('  요약 ' + x)
+
+
 def status():
     d = load(); gs = d['generals']
     for st in STATES:
@@ -1880,6 +2015,8 @@ if __name__ == '__main__':
         pick_variant(*sys.argv[2:5])
     elif cmd == 'palette':
         palette_cmd('--redo' in sys.argv[2:])
+    elif cmd == 'ages':
+        ages_cmd('--dry' in sys.argv[2:])
     elif cmd == 'picks':
         ra = sys.argv[sys.argv.index('--repos') + 1].split(',') if '--repos' in sys.argv else None
         picks('--check' in sys.argv[2:], ra)

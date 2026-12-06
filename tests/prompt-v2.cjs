@@ -280,10 +280,10 @@ console.log('PASS 기질: 세계컷 ' + tmW + '장(칸 꼴 기본 화풍 1안 ·
   for (const key of P.cards(D).filter((k, i) => i % 7 === 0)) for (const w of ['samguk', 'fantasy', 'mecha']) for (const st of ['mmorpg_cg', 'kv_jp_paint', 'glossy_kr_game', 'kr_promo_hikey']) {
     const p = P.build(D, SS, key, w, { style: st });
     assert(p.startsWith('A full-body vertical 2:3 (1024×1536) character card image of ') && p.includes('no beard, moustache or facial hair') && p.includes('\n\nStyle: ' + P.shortStyle(SS, st)) && p.includes(T.WORLD_SHORT.composition) && p.includes(T.WORLD_SHORT.guard[w]), key + ' ' + w + ' ' + st + ' 짧은 세계 그림');
-    /* 무기의 세계 꼴은 설명까지(2026-11-09 「응 그것도 같이 고쳐줘」 — 룬 · 마법 빛 · 에너지 날이 잘려 나갔다). 판타지 무기 설명이 60낱말쯤 늘어 낱말 한도를 700 → 780(2026-11-30 갑옷색 변주 · 장비 글자 규칙으로 → 810) */
+    /* 무기의 세계 꼴은 설명까지(2026-11-09 「응 그것도 같이 고쳐줘」 — 룬 · 마법 빛 · 에너지 날이 잘려 나갔다). 판타지 무기 설명이 60낱말쯤 늘어 낱말 한도를 700 → 780(2026-11-30 갑옷색 변주 · 장비 글자 규칙으로 → 810, 2026-12-06 나이 재분배 — 동안(baby_faced) 줄이 열넷쯤 길어 → 830) */
     assert(w !== 'fantasy' || !/^She holds /m.test(p) || /^She holds [^\n]*engraved runes[^\n]*magical glow/m.test(p), key + ' ' + w + ' ' + st + ' 판타지 무기 룬 · 빛');
     assert(w !== 'mecha' || !/^She holds /m.test(p) || /^She holds [^\n]*energy edge/m.test(p), key + ' ' + w + ' ' + st + ' 메카 무기 에너지 날');
-    assert(p.split(/\s+/).length < 810 && !/\{\w+\}|undefined/.test(p), key + ' ' + w + ' ' + st + ' 짧고 빈 칸 없음'); nw++; }
+    assert(p.split(/\s+/).length < 830 && !/\{\w+\}|undefined/.test(p), key + ' ' + w + ' ' + st + ' 짧고 빈 칸 없음'); nw++; }
   assert(/Her legend: [^\n]*purple beard/.test(P.build(D, SS, '손권', 'samguk', {})), '손권 — 전설 줄(수염은 머리색으로)');
   assert(/EXPOSURE \(bold\): her mecha frame is cut open by design in only these places/.test(P.build(D, SS, '장료', 'mecha', {})), '메카 두 곳 노출 줄');
   /* GPT 임의 설계 주문(2026-11-09 「2장은 우리쪽 설계, 2장은 gpt 임의 설계로」) — 정해 둔 것(누구 · 세계 · 화풍 · 크기 · 노출 · 얼굴 비율 · 구도)만, 설계표 얼굴 · 옷은 없다 */
@@ -385,16 +385,17 @@ console.log('PASS 기질: 세계컷 ' + tmW + '장(칸 꼴 기본 화풍 1안 ·
 console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
 
 /* 2.5 API 판(api25, 2026-11-09 — 사용자 「A는 4~9번, B는 1~5 · 8번 … 나머지는 빼도 되잖아」) — 11-02 조조 무협 기록(kr_mmorpg v3 · gpt-image-2.5)과 견준다:
-   옛 그대로 — 11-08 전 나이 · 얼굴 머리말(윤곽 · 비율 꼬리 없음) · 눈꼬리 「sharply upward」, 더한 것 — 실루엣 줄 · 무기 한 자루 · 「중요 부위」 · 은은한 표정 */
+   옛 그대로 — (11-08 전 나이는 2026-12-06 나이 재분배로 뺐다) 얼굴 머리말(윤곽 · 비율 꼬리 없음) · 눈꼬리 「sharply upward」, 더한 것 — 실루엣 줄 · 무기 한 자루 · 「중요 부위」 · 은은한 표정 */
 {
   const v = S.styles.api25.versions.find(x => x.v === S.styles.api25.current), lg = v.legacy25;
-  assert(v.model === 'gpt-image-2.5-sunburst' && v.worldShort === false && v.casualShort === false && Object.keys(lg.ageOld).sort().join() === D.generals.filter(g => !g.extra).map(g => g.key).sort().join(), 'api25 판 칸');   /* 옛 나이는 11-08 전 장수(게임 표 279)만 — 2026-11-17 뒤 더한 공방 장수(extra)는 옛 나이가 없어 지금 나이로(lib/prompt-sam.js) */
+  assert(v.model === 'gpt-image-2.5-sunburst' && v.worldShort === false && v.casualShort === false && !lg.ageOld, 'api25 판 칸');   /* 옛 나이 표(ageOld — 11-08 전 나이)는 2026-12-06 나이 재분배(사용자 「… 기존 이미지 있는것도 포함해서 재분배 시켜줘」)로 지웠다 — 나이는 설계표 한 곳 */
   const t = P.build(D, S, '조조', 'samguk', { style: 'api25' }), f = (t.match(/^FACE — .*$/m) || [''])[0];
   assert(/^STYLE: Premium Korean MMORPG promotional character render/m.test(t) && /^OUTFIT SILHOUETTE: /m.test(t) && t.includes('It is one whole object drawn once') && /Intimate areas covered/.test(t), 'api25 세계 그림 — 더한 것');
-  assert(/^AGE: early thirties/m.test(t) && f.endsWith('.') && !/Whatever the face shape|Face proportions/.test(f) && /tilting sharply upward/.test(f), 'api25 세계 그림 — 옛 나이 · 얼굴 머리말 · 눈꼬리');
-  assert(!/^AGE: early thirties/m.test(P.build(D, S, '조조', 'samguk', { style: 'kr_mmorpg' })), '다른 판은 지금 나이 그대로');
+  const age0 = T.FACE_DESIGN.age[D.generals.find(g => g.key === '조조').look.face.age];
+  assert(t.includes('\n' + age0 + '\n') && f.endsWith('.') && !/Whatever the face shape|Face proportions/.test(f) && /tilting sharply upward/.test(f), 'api25 세계 그림 — 설계표 나이 · 옛 얼굴 머리말 · 눈꼬리');
+  assert(P.build(D, S, '조조', 'samguk', { style: 'kr_mmorpg' }).includes('\n' + age0 + '\n'), '다른 판도 같은 설계표 나이');
   assert(/two|only these places/.test((P.build(D, S, '조조', 'mecha', { style: 'api25' }).match(/^EXPOSURE.*$/m) || [''])[0]), 'api25 메카 과감 두 곳');
-  console.log('PASS 2.5 API 판(api25): 옛 나이 · 얼굴 머리말 · 눈꼬리 + 실루엣 · 무기 · 노출 · 표정, 일상컷 11-02 꼴');
+  console.log('PASS 2.5 API 판(api25): 설계표 나이 · 얼굴 머리말 · 눈꼬리 + 실루엣 · 무기 · 노출 · 표정, 일상컷 11-02 꼴');
 }
 
 /* 일상컷 체형 줄(2026-11-15) — 우리 설계 그림이면 설계표 체형 글, GPT 임의 설계 그림(refFree)이면 체형 글 없이 그림의 몸만. 줄 꼴 · 칸 꼴 · 2.5 API 판 */
