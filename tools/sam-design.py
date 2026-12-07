@@ -32,6 +32,9 @@
                                                      (AGE_SHARE). 사용자가 정한 30대(look.age_note)는 그대로 · 몫 밖. history 나이는 옛 1안과의 단계 차를 새 1안에. 두 번 돌려도 같다
   python3 tools/sam-design.py nobaby                 아기 얼굴형 빼기(2026-12-01 「아기얼굴형은 도시랑 삼국지에선 빼자」) — 1안 · 2안의 baby_face 자리마다 얼굴형을 다시 고른다(1안은 그 한 칸만),
                                                      지금 판 그림 없는 2안은 눈을 작게 하는 값이 겹치면 heavy_lids 를 뺀다. check 가 baby_face 를 막는다
+  python3 tools/sam-design.py altsil                 실루엣 열둘 더(2026-12-07 「실루엣을 많이 늘려줘」) — 새 실루엣을 2안에: 1안 · 2안을 합쳐 갈래마다 고르게(차 3 까지 — tests/prompt-v2 는 4).
+                                                     지금 판 그림이 없는 장수의 2안 옷 실루엣만(그 세계에서 2안을 골랐으면 그대로) — 역할 묶음 안 · 1안과 다르게 · 세계마다 한 번, 낱말 한도 WORD_CAP.
+                                                     새 실루엣과 부딪치는 디테일은 다시 고르고, sil-spread --rebalance 가 옮긴 1안(그림 없는 장수)의 디테일도 같이. 얼굴 · 머리 · 체형 · 색은 그대로
 
 설계 상태(사용자 2026-11-02 「손 설계가 마음에 안 들면 다시 설계」 · 「가로 진행」 — 시안 상태로도 그린다):
   auto  — 자동 설계(seed 가 세력 팔레트 · 역할 · 열쇠로 돌렸다). 그리기 전에 시안으로 올린다
@@ -1359,6 +1362,120 @@ def alt(names, redo=False):
     print('2안 — %d명(%s)' % (len(todo), '지금 판 그림 없는 장수(옛 판 그림 %d명 — 1안 그대로)' % sum(1 for g in todo if drawn_any(img, g['key'])) if not names else ' · '.join(g['key'] for g in todo)))
 
 
+ALTSIL_SPREAD = 3   # altsil 이 맞추는 차(1안 · 2안 합계) — tests/prompt-v2.cjs 는 4 까지
+
+
+def prompt_words_both(d, keys):
+    """장수마다 세계마다 기본 화풍 지시문 낱말 [1안, 2안] — {장수: {세계: [n1, n2]}} (tests/prompt-v2.cjs 의 한도 셈과 같은 길)"""
+    import tempfile
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
+        json.dump({'D': d, 'keys': keys}, f, ensure_ascii=False); tmp = f.name
+    js = "const fs=require('fs'),vm=require('vm');const ctx={window:{},console};vm.createContext(ctx);" \
+         "for(const f of ['lib/prompt-spec.js','lib/look-spec.js','lib/casual-tree.js','lib/casual-tree-v2.js','lib/prompt-sam.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);" \
+         "const P=ctx.window.AtelierPrompt,S=JSON.parse(fs.readFileSync('data/style.json','utf8')),A=JSON.parse(fs.readFileSync(process.argv[1],'utf8')),o={};" \
+         "for(const k of A.keys){o[k]={};for(const w of ['samguk','fantasy','mecha'])o[k][w]=[1,2].map(v=>P.build(P.designWithPick(A.D,k,w,v),S,k,w,{style:S.default}).split(/\\s+/).length);}console.log(JSON.stringify(o))"
+    try: return json.loads(subprocess.check_output(['node', '-e', js, tmp], cwd=ROOT))
+    finally: os.unlink(tmp)
+
+
+def altsil_pass():
+    """실루엣 열둘 더(2026-12-07 사용자 「실루엣을 많이 늘려줘. 세계컷 실루엣이 부족해서 추가해보려고 한 패치인데 실패했으니」) —
+    새 실루엣을 2안에 얹어 1안 · 2안 합계가 갈래마다 고르게(차 ALTSIL_SPREAD 까지 — 묶음 · 잠금 때문에 더 못 내리면 거기서 멈춘다). 옮기는 것은 지금 판 그림이 없는 장수(drawn_new 아님)의
+    2안 옷 실루엣뿐, 그 세계에서 2안을 골랐으면(look.pick) 그대로. 역할 묶음 안 · 1안과 다르게 · 장수마다 세계마다 한 번 · 가장 많은 갈래에서 가장 적은 갈래로
+    (같은 무리에서 덜 쓴 것 먼저, 열쇠 해시), 지시문 낱말 한도(WORD_CAP) 안. 새 실루엣과 부딪치는 디테일은 다시 고른다(다른 안 디테일과 안 겹치게) —
+    sil-spread --rebalance 가 옮긴 1안(그림 없는 장수)도 같이, 그 1안이 한도를 넘으면 글이 짧은 덜 쓴 실루엣으로. 얼굴 · 머리 · 체형 · 색(palette_personal)은 그대로 — alt --redo 는 2안 전부를 다시 짓는다"""
+    import collections
+    d = load()
+    img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
+    V, SP = vocab(), spec_lists()
+    G = d['generals']
+    grp = lambda g: (g.get('camp') or g['faction']) if g['faction'] == 'qun' else g['faction']
+    a2 = lambda g, w: g['look']['alt']['worlds'][w]
+    slot = lambda g, w, v: g['worlds'][w] if v == 1 else a2(g, w)
+    can = lambda g, w, v: (not drawn_any(img, g['key']) and g.get('designed') != 'hand') if v == 1 else (not drawn_new(img, g['key']) and (g['look'].get('pick') or {}).get(w) != 2)
+    cnt_det = det_tally(G, {})
+    Wd = prompt_words_both(d, [g['key'] for g in G])
+    cnt, gc = {}, {}
+    for w in WORLDS:
+        cnt[w], gc[w] = collections.Counter({x: 0 for x in SP['sil'][w]}), collections.Counter()
+        for g in G:
+            for v in (1, 2):
+                s = slot(g, w, v)['sil']; cnt[w][s] += 1; gc[w][(grp(g), s)] += 1
+    moved, fixed, errs = [], [], []
+    def move(g, w, v, dst, why=''):
+        src = slot(g, w, v)['sil']
+        slot(g, w, v)['sil'] = dst
+        cnt[w][src] -= 1; cnt[w][dst] += 1; gc[w][(grp(g), src)] -= 1; gc[w][(grp(g), dst)] += 1
+        Wd[g['key']][w][v - 1] += SP['silw'][w][dst] - SP['silw'][w][src]
+        moved.append('%s %s %d안%s: %s → %s' % (g['key'], w, v, why, src, dst))
+    def detfix(g, w, v):
+        R, gw = det_rows(SP, w), slot(g, w, v)
+        od, sil = gw.get('outfit_detail') or [], gw['sil']
+        if not od or not any(sil in (R[x].get('not_with') or []) for x in od): return
+        other = slot(g, w, 3 - v).get('outfit_detail') or []
+        for x in od: cnt_det['det:' + w][x] -= 1
+        nd = det_choose(SP, w, sil, other, '%s|altsil|%d|%s' % (g['key'], v, w), cnt_det)
+        if not nd: errs.append('%s %s %d안 디테일을 못 골랐다' % (g['key'], w, v)); return
+        gw['outfit_detail'] = nd
+        fixed.append('%s %s %d안 디테일 %s → %s' % (g['key'], w, v, '+'.join(od), '+'.join(nd)))
+    for w in WORLDS:
+        SW, c = SP['silw'][w], cnt[w]
+        free = [g for g in G if can(g, w, 2)]
+        for g in list(free):   # 1안이 옮겨 와 2안과 같아진 장수 먼저(sil-spread --rebalance 는 2안을 안 본다)
+            s1, src = g['worlds'][w]['sil'], a2(g, w)['sil']
+            if s1 != src: continue
+            pool = [x for x in SP['pools'][g['role']][w] if x != s1 and Wd[g['key']][w][1] - SW[src] + SW[x] < WORD_CAP]
+            move(g, w, 2, min(pool, key=lambda x: (c[x], gc[w][(grp(g), x)], hkey('%s|altsil|%s|%s' % (g['key'], w, x)))))
+            free.remove(g)
+        while max(c.values()) - min(c.values()) > ALTSIL_SPREAD:
+            hi, lo = max(c.values()), min(c.values())
+            best = None
+            for g in free:
+                src, s1 = a2(g, w)['sil'], g['worlds'][w]['sil']
+                for dst in SP['pools'][g['role']][w]:
+                    if dst in (src, s1) or c[src] - c[dst] < 2 or (c[src] != hi and c[dst] != lo): continue
+                    if Wd[g['key']][w][1] - SW[src] + SW[dst] >= WORD_CAP: continue
+                    rank = (-(c[src] - c[dst]), gc[w][(grp(g), dst)] - gc[w][(grp(g), src)], hkey('%s|altsil|%s|%s' % (g['key'], w, dst)))
+                    if best is None or rank < best[0]: best = (rank, g, src, dst)
+            if best is None: break
+            _, g, src, dst = best
+            move(g, w, 2, dst); free.remove(g)
+        for g in G:
+            for v in (1, 2):
+                if can(g, w, v): detfix(g, w, v)
+    for _ in range(4):   # 낱말 한도 — 디테일을 다시 고른 뒤의 진짜 낱말로. 넘으면 그 안 · 그 세계 실루엣을 글이 짧은 덜 쓴 것으로(다른 안과 다르게)
+        real = prompt_words_both(d, [g['key'] for g in G])
+        over = [(g, w, v, real[g['key']][w][v - 1]) for g in G for w in WORLDS for v in (1, 2) if real[g['key']][w][v - 1] >= WORD_CAP and can(g, w, v)]
+        if not over: break
+        for g, w, v, n in over:
+            SW, s0 = SP['silw'][w], slot(g, w, v)['sil']
+            pool = [x for x in SP['pools'][g['role']][w] if x not in (s0, slot(g, w, 3 - v)['sil']) and SW[x] <= SW[s0] - (n - WORD_CAP + 1)]
+            if not pool: continue
+            move(g, w, v, min(pool, key=lambda x: (cnt[w][x], gc[w][(grp(g), x)], hkey('%s|altsil|cap|%d|%s|%s' % (g['key'], v, w, x)))), '(낱말 한도)')
+            detfix(g, w, v)
+    for w in WORLDS: print('%s — 갈래 %d · 1안+2안 최소 %d · 최대 %d' % (w, len(cnt[w]), min(cnt[w].values()), max(cnt[w].values())))
+    for g in G: errs += alt_errors(g, V, SP) if not drawn_new(img, g['key']) else []
+    for g in G:
+        for w in WORLDS:
+            if not drawn_any(img, g['key']) and det1(g, w): errs += det_errors('%s %s 1안' % (g['key'], w), SP, w, det1(g, w), g['worlds'][w]['sil'])
+    real = prompt_words_both(d, [g['key'] for g in G])
+    errs += ['%s %s %d안 지시문 %d 낱말 — 한도 %d' % (k, w, i + 1, n, WORD_CAP) for k, ws in real.items() for w, ns in ws.items() for i, n in enumerate(ns) if n >= WORD_CAP]
+    if errs:
+        print('\n'.join(errs[:40])); sys.exit('규칙을 어겼다 — 쓰지 않았다(%d)' % len(errs))
+    save(d)
+    print('\n'.join(moved + fixed))
+    print('옮김 %d(2안 %d · 1안 낱말 한도 %d) · 디테일 다시 %d · 가장 긴 지시문 %s' % (len(moved), sum(' 2안' in x for x in moved), sum(' 1안' in x for x in moved), len(fixed),
+          ' · '.join('%s %d' % (w, max(max(real[k][w]) for k in real)) for w in WORLDS)))
+    return len(moved) + len(fixed)
+
+
+def altsil():
+    """altsil_pass 를 옮길 것이 없을 때까지(세 번까지) — 낱말 한도로 옮긴 뒤 남은 차를 다음 판이 다시 고른다(장수마다 세계마다 한 판에 한 번). 두 번 돌려도 같다"""
+    for i in range(3):
+        print('— %d판' % (i + 1))
+        if not altsil_pass(): break
+
+
 def pick_variant(name, world, v):
     """세계마다 고른 안 — 2 면 look.pick.<세계> = 2, 1 이면 지운다(없으면 1안)"""
     d = load(); g = next((x for x in d['generals'] if x['key'] == name), None)
@@ -2039,4 +2156,4 @@ if __name__ == '__main__':
         ra = sys.argv[sys.argv.index('--repos') + 1].split(',') if '--repos' in sys.argv else None
         picks('--check' in sys.argv[2:], ra)
     else:
-        {'seed': seed, 'check': check, 'status': status, 'rehair': rehair, 'reface': reface, 'reshape': reshape, 'nobaby': nobaby, 'child': lambda: child_cmd('--drawn' in sys.argv[2:])}[cmd]() if cmd != 'eyes' else eyes_cmd('--drawn-eye' in sys.argv[2:])
+        {'seed': seed, 'check': check, 'status': status, 'rehair': rehair, 'reface': reface, 'reshape': reshape, 'nobaby': nobaby, 'altsil': altsil, 'child': lambda: child_cmd('--drawn' in sys.argv[2:])}[cmd]() if cmd != 'eyes' else eyes_cmd('--drawn-eye' in sys.argv[2:])

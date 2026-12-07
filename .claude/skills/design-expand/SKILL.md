@@ -8,7 +8,7 @@ description: 삼국 공방 세계컷 설계를 넓힐 때 쓴다 — 새 외형 
 2026-11-29 ~ 30 커밋(얼굴 틀 core v8 `ee14503` · 외형 문구 v9 `dd2ff49` · 우리 2안 `238946d` · 가르마 · 머리 길이 v10 `0686702` · 기본 화풍 2판 · 그린 장수 2안 `d5d9392` · 세계컷 확장 v11 `b3561cb` · 갑옷색 다양화 · 룬 망토 · 글자 규칙 `95b6533`)에서 실제로 밟은 차례.
 규칙 원문은 `AGENTS.md` 3절(우리 2안 · 가르마 · 세계컷 확장 · 갑옷색)과 `tools/sam-design.py` 머리말 — 여기는 차례와 함정만. 사용자에게는 한국어 반말. `draft.html`(게임)은 읽기만.
 
-**그린 장수** 두 가지(장수 단위 — 세계마다가 아니다): 1안 잠금 = 어느 판이든 그림 있음(`drawn_any` · 지금 238명), 2안 · GPT 주문 잠금 = 지금 판(`data/style.json` `edition` 열쇠 — `kr_drawn_rim_dewy_r2` · `api25_r2`)에 그림 있음(`drawn_new` · 지금 0명). 장수 370명 × 세 세계, 모두 2안(`look.alt`)이 있다.
+**그린 장수** 두 가지(장수 단위 — 세계마다가 아니다): 1안 잠금 = 어느 판이든 그림 있음(`drawn_any` · 지금 238명), 2안 · GPT 주문 잠금 = 지금 판(`data/style.json` `edition` 열쇠 — `kr_drawn_rim_dewy_r2` · `api25_r2`)에 그림 있음(`drawn_new` · 2026-12-07 62명). 장수 370명 × 세 세계, 모두 2안(`look.alt`)이 있다.
 
 ## 0. 먼저
 
@@ -29,7 +29,7 @@ description: 삼국 공방 세계컷 설계를 넓힐 때 쓴다 — 새 외형 
 
 | 무엇 | 파일 · 자리 |
 |---|---|
-| 옷 실루엣 | `lib/prompt-spec.js` `SAMGUK_/FANTASY_/MECHA_SILHOUETTES`(무협 22 · 판타지 23 · 메카 26) · `SIL_POOLS`(역할 넷 × 세계 묶음 — 새 실루엣은 어느 역할 묶음에 넣을지 같이) |
+| 옷 실루엣 | `lib/prompt-spec.js` `SAMGUK_/FANTASY_/MECHA_SILHOUETTES`(무협 34 · 판타지 35 · 메카 38 — 2026-12-07) · `SIL_POOLS`(역할 넷 × 세계 묶음 — 새 실루엣은 어느 역할 묶음에 넣을지 같이. 무장이 반이 넘으니 새 갈래 몇은 무장 묶음에도 — 책사 · 문관 · 군주만의 갈래가 그 셋의 자리(세계마다 약 330)를 넘으면 합계가 안 고르다) · `tests/prompt-v2.cjs` 의 갈래 수 줄 |
 | 의상 디테일 | `lib/prompt-spec.js` `OUTFIT_PARTS`(세계마다 부위 여덟) · `OUTFIT_DETAILS`(부위마다 5~6, `not_with` 실루엣 · `bare` 살 디테일 — 과감 노출에서만) — 새 실루엣엔 부딪치는 디테일의 `not_with` 도 |
 | 갑옷색 | `lib/prompt-spec.js` `PALETTE`(계열 · shade · 금속 · 덧색) · 조립 `lib/prompt-sam.js` `paletteText` 한 곳 |
 | 세계 줄 · 글자 | `WORLDS` · `TEXT_RULE` · `WORLD_SHORT` · `SECTIONS.world`(칸 꼴 — 기본 화풍) — 일상컷 칸 꼴은 `SECTIONS_CASUAL` |
@@ -51,7 +51,8 @@ node tools/prompt-snapshot.cjs save /tmp/<작업>/b.json --styles default --kind
 
 `data/sam-design.json` 은 손으로 쓰지 않는다 — `python3 tools/sam-design.py <명령>`(+ `tools/sil-spread.py`)만:
 - 1안(그림이 하나도 없는 장수만 — 1안을 고치는 명령은 어느 판이든 그림이 있으면 건너뛴다): `reface`(얼굴 새 값 · 새 칸 — `look.reface`) · `rehair` · `reshape`(체형 · 헤어 일부 · 의상 디테일 둘 — `look.reshape`, 한 번만) · `python3 tools/sil-spread.py --rebalance`(새 실루엣 — 그림이 한 장이라도 있으면 안 옮긴다).
-- 2안(지금 판 그림이 없는 장수 모두 — 지금은 370명): `alt`(없는 장수에) · `alt --redo`(넓힌 목록 · 낱말 한도로 다시 — 고른 안 `look.pick` 은 그대로) · `hairdetail [--redo]`(이름 없이 — 그림 없는 장수 1안 · 2안, 옛 판 그림 장수는 2안만).
+- 2안(지금 판 그림이 없는 장수 모두 — 2026-12-07 308명, 62명은 지금 판 그림이 있다): `alt`(없는 장수에) · `alt --redo`(넓힌 목록 · 낱말 한도로 다시 — 고른 안 `look.pick` 은 그대로) · `hairdetail [--redo]`(이름 없이 — 그림 없는 장수 1안 · 2안, 옛 판 그림 장수는 2안만).
+- 새 실루엣만 2안에 퍼뜨릴 때는 `alt --redo` 대신 `python3 tools/sam-design.py altsil`(2026-12-07) — 2안 옷 실루엣만 1안 · 2안 합계로 고르게 옮기고 부딪치는 디테일 · 낱말 한도만 고친다(`--rebalance` 가 옮긴 1안 디테일도). `alt --redo` 는 2안 얼굴 · 머리 · 체형을 다시 짓고 2안 팔레트를 지워 `palette` 를 다시 돌려야 한다.
 - 갑옷색: `palette [--redo]` — 새 장수 · `alt` 뒤에 꼭 다시(2안 팔레트는 세 칸 모두 1안과 달라야 한다).
 - 그린 장수는 사용자가 시킬 때만: `alt <장수>` · `hairdetail <장수>`. 고른 안은 `pick <장수> <세계> <1|2>` 로만 — GPT 세션 길은 그림 등록 워크플로가 `picks` 로 적는다(손으로 맞출 땐 `picks`).
 - 새 장수 묶음이면 `AGENTS.md` 1절 「새 장수 묶음을 더하는 차례」(add-generals · sil-spread · `data/casual-own.json` 직업).

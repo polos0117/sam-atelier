@@ -493,7 +493,7 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
   for (const k of ['athletic_hourglass', 'soft_plush', 'long_legged_curvy', 'muscular_curvy', 'wasp_waist', 'top_heavy_slim']) assert(T.VOCAB_EN.body[k], '체형 ' + k);
   for (const k of ['high_ponytail', 'braided_pigtails', 'french_braid', 'bubble_ponytail', 'bun_tails', 'butterfly_layers', 'blunt_long', 'crimped_waves', 'bob_tails', 'wavy_bob', 'half_up_buns', 'side_shaved_braid'])
     assert(T.VOCAB_EN.hair[k] && T.WORLD_FREE.hairFamilies.some(f => f.keys.includes(k)), '헤어 ' + k + ' — 어휘 · 머리 갈래');
-  for (const [w, n] of [['samguk', 22], ['fantasy', 23], ['mecha', 26]]) { assert.equal(T.SILHOUETTES[w].length, n, w + ' 실루엣 갈래');
+  for (const [w, n] of [['samguk', 34], ['fantasy', 35], ['mecha', 38]]) { assert.equal(T.SILHOUETTES[w].length, n, w + ' 실루엣 갈래');
     for (const r of Object.keys(T.SIL_POOLS)) assert(T.SIL_POOLS[r][w].length >= 9, r + ' ' + w + ' 묶음 아홉 이상');
     const parts = T.OUTFIT_PARTS[w].map(p => p.key); assert(parts.length === 8 && T.OUTFIT_PARTS[w].every(p => p.ko && p.en), w + ' 디테일 부위 여덟');
     for (const p of parts) { const c = OD[w].filter(d => d.part === p).length; assert(c >= 5 && c <= 8, w + ' ' + p + ' 디테일 ' + c); }
@@ -534,5 +534,5 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
     const bad = rows.find(r => (r.not_with || []).includes(sk)); if (bad) { const o2 = rows.find(r => r.part !== bad.part && !(r.not_with || []).includes(sk)); assert(errs(nd(bad.en) + '; ' + nd(o2.en)).some(e => /실루엣과 부딪친다/.test(e)), '고른 실루엣과 부딪치면 걸린다'); }
     assert(P.worldFillErrors(D, SF, key, w, withDet(good), opt, withDet(good)).some(e => /두 설계의 의상 디테일 짝이 같다/.test(e)), '두 GPT 설계가 같은 짝이면 걸린다');
     const fl = P.worldFillOpts(D, key, 'samguk', { look: { exposure: 'low' } }); assert(fl.detRows.every(r => !r.bare) && P.worldFillOpts(D, key, 'samguk', opt).detRows.some(r => r.bare), '노출을 낮추면 GPT 목록에서도 살 디테일을 뺀다'); }
-  console.log('PASS 세계컷 확장: 체형 6 · 헤어 12 · 실루엣 +8×3 · 의상 디테일 ' + Object.values(OD).map(l => l.length).join('/') + ' — 2안 ' + n2 + '칸 · 그림 없는 장수 1안 ' + n1 + '칸 · 낱말 최대 ' + maxW + ' · GPT 칸 검사');
+  console.log('PASS 세계컷 확장: 체형 6 · 헤어 12 · 실루엣 ' + Object.values(T.SILHOUETTES).map(l => l.length).join('/') + ' · 의상 디테일 ' + Object.values(OD).map(l => l.length).join('/') + ' — 2안 ' + n2 + '칸 · 그림 없는 장수 1안 ' + n1 + '칸 · 낱말 최대 ' + maxW + ' · GPT 칸 검사');
 }

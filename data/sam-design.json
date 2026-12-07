@@ -3219,10 +3219,10 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "fur_mantle",
+       "sil": "tiger_pelt",
        "outfit_detail": [
-        "pleated_apron",
-        "beast_pauldrons"
+        "bracer_sleeves",
+        "ankle_trousers"
        ]
       },
       "fantasy": {
@@ -3236,10 +3236,10 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "elven_leaf",
+       "sil": "mail_hauberk",
        "outfit_detail": [
-        "laced_gauntlets",
-        "feathered_beret"
+        "hooded_capelet",
+        "sabatons"
        ]
       },
       "mecha": {
@@ -3254,7 +3254,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "heavy_assault",
+       "sil": "retro_blocky",
        "outfit_detail": [
         "hip_plate_belt",
         "hex_vambraces"
@@ -3424,10 +3424,10 @@
         "eye_tilt": "up",
         "cheeks": "lean"
        },
-       "sil": "valkyrie",
+       "sil": "druid_antler",
        "outfit_detail": [
-        "rose_pauldrons",
-        "plate_fauld"
+        "brooch_capelet",
+        "laced_sandals"
        ]
       },
       "mecha": {
@@ -3591,7 +3591,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "wanderer",
+       "sil": "rattan_armour",
        "outfit_detail": [
         "cloud_shoes",
         "bracer_sleeves"
@@ -3609,7 +3609,7 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "ranger",
+       "sil": "legionary",
        "outfit_detail": [
         "rose_pauldrons",
         "fur_boots"
@@ -3810,7 +3810,7 @@
         "eye_tilt": "up",
         "cheeks": "lean"
        },
-       "sil": "tail_unit",
+       "sil": "shoulder_cannons",
        "outfit_detail": [
         "crown_unit",
         "pod_belt"
@@ -3972,10 +3972,10 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "dark_spiked",
+       "sil": "druid_antler",
        "outfit_detail": [
         "feather_epaulettes",
-        "hooded_capelet"
+        "fringed_sash"
        ]
       },
       "mecha": {
@@ -4159,7 +4159,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "full_plate",
+       "sil": "highland_plaid",
        "outfit_detail": [
         "ram_horns",
         "chain_girdle"
@@ -4340,7 +4340,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "light_dancer",
+       "sil": "liangdang_plates",
        "outfit_detail": [
         "pearl_strands",
         "trailing_sleeves"
@@ -4359,7 +4359,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "gown_armor",
+       "sil": "highland_plaid",
        "outfit_detail": [
         "shoulder_streamers",
         "ram_horns"
@@ -4424,7 +4424,7 @@
      ]
     },
     "mecha": {
-     "sil": "sode_plates",
+     "sil": "rotor_pack",
      "outfit_detail": [
       "coat_tail_plates",
       "blade_fins"
@@ -4569,7 +4569,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "dragon_scale",
+       "sil": "landsknecht",
        "outfit_detail": [
         "vial_belt",
         "mail_cuffs"
@@ -4743,7 +4743,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "water_sleeves",
+       "sil": "loose_open_robe",
        "outfit_detail": [
         "bell_anklets",
         "tassel_cords"
@@ -4779,7 +4779,7 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "frame_exposed",
+       "sil": "scale_train",
        "outfit_detail": [
         "round_caps",
         "two_tier_skirt"
@@ -4807,7 +4807,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "quju_spiral",
+     "sil": "swallowtail_hem",
      "outfit_detail": [
       "back_ribbons",
       "cloud_shoes"
@@ -4940,10 +4940,10 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "naval_commander",
+       "sil": "tube_sleeve_armour",
        "outfit_detail": [
-        "scale_mantlet",
-        "riding_boots"
+        "riding_boots",
+        "pleated_apron"
        ]
       },
       "fantasy": {
@@ -4976,10 +4976,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "slim_suit",
+       "sil": "shoulder_cannons",
        "outfit_detail": [
         "hip_thrusters",
-        "hovering_shoulders"
+        "jaw_antennae"
        ]
       }
      },
@@ -5312,10 +5312,10 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "wanderer",
+       "sil": "nanman_feather",
        "outfit_detail": [
-        "phoenix_hairpin",
-        "armored_tassets"
+        "leg_wraps",
+        "archer_cuffs"
        ]
       },
       "fantasy": {
@@ -5331,7 +5331,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "wild_warrior",
+       "sil": "highland_plaid",
        "outfit_detail": [
         "lace_veil",
         "chain_collar"
@@ -5349,7 +5349,7 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "tail_unit",
+       "sil": "beetle_carapace",
        "outfit_detail": [
         "sensor_pods",
         "pod_belt"
@@ -5504,10 +5504,10 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "archer",
+       "sil": "nanman_feather",
        "outfit_detail": [
-        "bracer_sleeves",
-        "hook_belt"
+        "hook_belt",
+        "back_bow"
        ]
       },
       "fantasy": {
@@ -5523,10 +5523,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "desert_nomad",
+       "sil": "corsair",
        "outfit_detail": [
-        "hanging_sleeves",
-        "sweetheart"
+        "ankle_cape",
+        "mail_mantle"
        ]
       },
       "mecha": {
@@ -5700,10 +5700,10 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "naval_commander",
+       "sil": "rattan_armour",
        "outfit_detail": [
-        "layered_collar",
-        "layered_cuffs"
+        "hair_ribbons",
+        "layered_collar"
        ]
       },
       "fantasy": {
@@ -5719,7 +5719,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "dark_spiked",
+       "sil": "mail_hauberk",
        "outfit_detail": [
         "sabatons",
         "vial_belt"
@@ -5739,10 +5739,10 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "power_limbs",
+       "sil": "tread_legs",
        "outfit_detail": [
-        "swept_shoulder_fins",
-        "hover_pads"
+        "hovering_shoulders",
+        "hinged_flaps"
        ]
       }
      },
@@ -5767,10 +5767,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "half_armor",
+     "sil": "steppe_hood",
      "outfit_detail": [
       "leg_wraps",
-      "hair_ribbons"
+      "bracer_sleeves"
      ]
     },
     "fantasy": {
@@ -5781,7 +5781,7 @@
      ]
     },
     "mecha": {
-     "sil": "aero_racer",
+     "sil": "armored_cowl",
      "outfit_detail": [
       "collar_core",
       "two_tier_skirt"
@@ -5898,7 +5898,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "naval_commander",
+       "sil": "nanman_feather",
        "outfit_detail": [
         "tassel_knots",
         "back_bow"
@@ -5918,7 +5918,7 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "elven_leaf",
+       "sil": "landsknecht",
        "outfit_detail": [
         "laced_gauntlets",
         "studded_belt"
@@ -5936,7 +5936,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "knight_plate",
+       "sil": "retro_blocky",
        "outfit_detail": [
         "sensor_pods",
         "collar_core"
@@ -6118,7 +6118,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "knight_plate",
+       "sil": "high_collar_mantle",
        "outfit_detail": [
         "sensor_pods",
         "knee_spikes"
@@ -6275,10 +6275,10 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "celestial_shawl",
+       "sil": "padded_winter",
        "outfit_detail": [
-        "trailing_train",
-        "slit_sleeves"
+        "small_guan",
+        "trailing_train"
        ]
       },
       "fantasy": {
@@ -6339,7 +6339,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "veil_dancer",
+     "sil": "loose_open_robe",
      "outfit_detail": [
       "pendant_ring",
       "back_ribbons"
@@ -6353,10 +6353,10 @@
      ]
     },
     "mecha": {
-     "sil": "sub_arms",
+     "sil": "gothic_plate_dress",
      "outfit_detail": [
-      "knee_spikes",
-      "hex_vambraces"
+      "hex_vambraces",
+      "hover_pads"
      ]
     }
    }
@@ -6472,7 +6472,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "celestial_shawl",
+       "sil": "padded_winter",
        "outfit_detail": [
         "pendant_ring",
         "small_guan"
@@ -6491,10 +6491,10 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "battle_mage",
+       "sil": "hennin_lady",
        "outfit_detail": [
-        "feathered_beret",
-        "sweetheart"
+        "sweetheart",
+        "hooded_capelet"
        ]
       },
       "mecha": {
@@ -6509,10 +6509,10 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "long_coat_plate",
+       "sil": "gothic_plate_dress",
        "outfit_detail": [
-        "leg_seams",
-        "hovering_shoulders"
+        "hovering_shoulders",
+        "ear_fins"
        ]
       }
      },
@@ -6656,10 +6656,10 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "shadow_garb",
+       "sil": "rattan_armour",
        "outfit_detail": [
         "jade_belt",
-        "sheer_lower_sleeves"
+        "phoenix_hairpin"
        ]
       },
       "fantasy": {
@@ -6675,10 +6675,10 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "dragon_scale",
+       "sil": "corsair",
        "outfit_detail": [
-        "plate_tassets",
-        "mail_cuffs"
+        "mail_cuffs",
+        "hooded_capelet"
        ]
       },
       "mecha": {
@@ -6841,7 +6841,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "iron_scale_coat",
+       "sil": "douli_traveler",
        "outfit_detail": [
         "layered_collar",
         "back_ribbons"
@@ -6858,10 +6858,10 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "valkyrie",
+       "sil": "highland_plaid",
        "outfit_detail": [
-        "rose_pauldrons",
-        "fur_boots"
+        "feathered_beret",
+        "sweetheart"
        ]
       },
       "mecha": {
@@ -6876,7 +6876,7 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "skirt_plate",
+       "sil": "high_collar_mantle",
        "outfit_detail": [
         "shoulder_vents",
         "front_tassets"
@@ -7047,10 +7047,10 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "court_regalia",
+       "sil": "padded_winter",
        "outfit_detail": [
-        "shawl_loop",
-        "trailing_sleeves"
+        "layered_cuffs",
+        "shawl_loop"
        ]
       },
       "fantasy": {
@@ -7066,7 +7066,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "priestess",
+       "sil": "medici_collar",
        "outfit_detail": [
         "feather_epaulettes",
         "flower_crown"
@@ -7086,7 +7086,7 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "float_units",
+       "sil": "disc_skirt",
        "outfit_detail": [
         "hip_thrusters",
         "layered_greaves"
@@ -7125,14 +7125,14 @@
      ]
     },
     "fantasy": {
-     "sil": "witch_hat",
+     "sil": "priestess",
      "outfit_detail": [
       "dagged_hem",
       "ankle_cape"
      ]
     },
     "mecha": {
-     "sil": "glass_canopy",
+     "sil": "scale_train",
      "outfit_detail": [
       "heeled_boots",
       "spine_ridge"
@@ -7263,7 +7263,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "crane_mantle",
+       "sil": "straw_cape",
        "outfit_detail": [
         "pearl_strands",
         "trailing_sleeves"
@@ -7280,7 +7280,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "witch_hat",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "thigh_boots",
         "feather_epaulettes"
@@ -7298,7 +7298,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "ribbon_thrusters",
+       "sil": "armored_cowl",
        "outfit_detail": [
         "hip_fins",
         "compact_pack"
@@ -7337,10 +7337,10 @@
      ]
     },
     "fantasy": {
-     "sil": "rune_cloak",
+     "sil": "hennin_lady",
      "outfit_detail": [
       "fur_fold_collar",
-      "lace_veil"
+      "ankle_cape"
      ]
     },
     "mecha": {
@@ -7474,7 +7474,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "wanderer",
+       "sil": "plumed_helm",
        "outfit_detail": [
         "shoulder_streamers",
         "shawl_loop"
@@ -7493,10 +7493,10 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "valkyrie",
+       "sil": "harlequin",
        "outfit_detail": [
         "fur_boots",
-        "plate_fauld"
+        "chain_girdle"
        ]
       },
       "mecha": {
@@ -7511,7 +7511,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "power_limbs",
+       "sil": "crystal_facets",
        "outfit_detail": [
         "ring_collar",
         "pod_belt"
@@ -7700,10 +7700,10 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "hover_rings",
+       "sil": "gothic_plate_dress",
        "outfit_detail": [
-        "ring_collar",
-        "hip_pods"
+        "swept_shoulder_fins",
+        "disc_ring"
        ]
       }
      },
@@ -7847,10 +7847,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "court_regalia",
+       "sil": "steppe_hood",
        "outfit_detail": [
-        "bell_anklets",
-        "shawl_loop"
+        "slit_sleeves",
+        "armored_tassets"
        ]
       },
       "fantasy": {
@@ -8030,7 +8030,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "veil_dancer",
+       "sil": "loose_open_robe",
        "outfit_detail": [
         "tassel_knots",
         "hair_ribbons"
@@ -8048,10 +8048,10 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "battle_mage",
+       "sil": "medici_collar",
        "outfit_detail": [
-        "bell_sleeves",
-        "feather_epaulettes"
+        "feather_epaulettes",
+        "lace_veil"
        ]
       },
       "mecha": {
@@ -8066,7 +8066,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "long_coat_plate",
+       "sil": "armored_cowl",
        "outfit_detail": [
         "twin_nozzles",
         "hip_thrusters"
@@ -8216,7 +8216,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "crane_mantle",
+       "sil": "swallowtail_hem",
        "outfit_detail": [
         "small_guan",
         "back_bow"
@@ -8252,10 +8252,10 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "long_coat_plate",
+       "sil": "rotor_pack",
        "outfit_detail": [
-        "hair_light_rings",
-        "docked_drones"
+        "knee_spikes",
+        "hair_light_rings"
        ]
       }
      },
@@ -8441,7 +8441,7 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "big_backpack",
+       "sil": "retro_blocky",
        "outfit_detail": [
         "raised_visor",
         "ring_collar"
@@ -8975,10 +8975,10 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "cavalry",
+       "sil": "tube_sleeve_armour",
        "outfit_detail": [
-        "back_bow",
-        "bracer_sleeves"
+        "shawl_loop",
+        "riding_boots"
        ]
       },
       "fantasy": {
@@ -9010,7 +9010,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "slim_suit",
+       "sil": "rotor_pack",
        "outfit_detail": [
         "mic_headset",
         "hip_fins"
@@ -9049,10 +9049,10 @@
      ]
     },
     "fantasy": {
-     "sil": "riding_habit",
+     "sil": "harlequin",
      "outfit_detail": [
-      "laced_bodice",
-      "laced_gauntlets"
+      "bell_sleeves",
+      "split_cloak"
      ]
     },
     "mecha": {
@@ -9173,7 +9173,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "scholar_robe",
+       "sil": "straw_cape",
        "outfit_detail": [
         "sheer_lower_sleeves",
         "jade_belt"
@@ -9192,7 +9192,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "alchemist",
+       "sil": "orbiting_shards",
        "outfit_detail": [
         "hooded_capelet",
         "dagged_hem"
@@ -9210,7 +9210,7 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "halo_crown",
+       "sil": "crystal_facets",
        "outfit_detail": [
         "hinged_flaps",
         "cable_arms"
@@ -9910,7 +9910,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "water_sleeves",
+       "sil": "loose_open_robe",
        "outfit_detail": [
         "tassel_knots",
         "shawl_loop"
@@ -9930,10 +9930,10 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "noble_coat",
+       "sil": "orbiting_shards",
        "outfit_detail": [
         "lace_veil",
-        "lion_pauldrons"
+        "laced_gauntlets"
        ]
       },
       "mecha": {
@@ -9947,7 +9947,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "hover_rings",
+       "sil": "disc_skirt",
        "outfit_detail": [
         "sensor_pods",
         "hip_thrusters"
@@ -10096,7 +10096,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "crane_mantle",
+       "sil": "liangdang_plates",
        "outfit_detail": [
         "layered_cuffs",
         "tassel_knots"
@@ -10114,7 +10114,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "rune_cloak",
+       "sil": "orbiting_shards",
        "outfit_detail": [
         "shoulder_streamers",
         "flower_crown"
@@ -10134,7 +10134,7 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "wing_binder",
+       "sil": "radiator_crest",
        "outfit_detail": [
         "hair_light_rings",
         "ring_collar"
@@ -10651,10 +10651,10 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "iron_scale_coat",
+       "sil": "nanman_feather",
        "outfit_detail": [
-        "jade_necklace",
-        "shawl_loop"
+        "shawl_loop",
+        "sheer_lower_sleeves"
        ]
       },
       "fantasy": {
@@ -10669,7 +10669,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "winged",
+       "sil": "legionary",
        "outfit_detail": [
         "mail_cuffs",
         "vial_belt"
@@ -10686,7 +10686,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "skirt_plate",
+       "sil": "tread_legs",
        "outfit_detail": [
         "waist_light_ring",
         "collar_core"
@@ -10843,10 +10843,10 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "shadow_garb",
+       "sil": "tiger_pelt",
        "outfit_detail": [
-        "ankle_trousers",
-        "beast_pauldrons"
+        "bell_anklets",
+        "bracer_sleeves"
        ]
       },
       "fantasy": {
@@ -11052,10 +11052,10 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "elven_leaf",
+       "sil": "harlequin",
        "outfit_detail": [
-        "laced_bodice",
-        "ram_horns"
+        "vial_belt",
+        "mail_cuffs"
        ]
       },
       "mecha": {
@@ -11103,14 +11103,14 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "half_armor",
+     "sil": "liangdang_plates",
      "outfit_detail": [
-      "ankle_trousers",
-      "cloud_shoes"
+      "beast_pauldrons",
+      "jade_necklace"
      ]
     },
     "fantasy": {
-     "sil": "valkyrie",
+     "sil": "druid_antler",
      "outfit_detail": [
       "chain_girdle",
       "feather_epaulettes"
@@ -11438,7 +11438,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "riding_habit",
+       "sil": "highland_plaid",
        "outfit_detail": [
         "teardrop_circlet",
         "shoulder_streamers"
@@ -11619,7 +11619,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "half_armor",
+       "sil": "douli_traveler",
        "outfit_detail": [
         "layered_cuffs",
         "pleated_apron"
@@ -11655,7 +11655,7 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "knight_plate",
+       "sil": "tread_legs",
        "outfit_detail": [
         "raised_visor",
         "collar_core"
@@ -11806,10 +11806,10 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "layered_skirt",
+       "sil": "rattan_armour",
        "outfit_detail": [
-        "bell_anklets",
-        "back_bow"
+        "ankle_trousers",
+        "cloud_shoes"
        ]
       },
       "fantasy": {
@@ -11825,7 +11825,7 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "gown_armor",
+       "sil": "sunburst_halo",
        "outfit_detail": [
         "studded_belt",
         "slashed_cuffs"
@@ -12188,7 +12188,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "dark_spiked",
+       "sil": "landsknecht",
        "outfit_detail": [
         "shoulder_streamers",
         "fur_fold_collar"
@@ -12360,10 +12360,10 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "naval_commander",
+       "sil": "tube_sleeve_armour",
        "outfit_detail": [
-        "scale_mantlet",
-        "armored_tassets"
+        "armored_tassets",
+        "tassel_sash"
        ]
       },
       "fantasy": {
@@ -12378,10 +12378,10 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "dragon_scale",
+       "sil": "mail_hauberk",
        "outfit_detail": [
         "sabatons",
-        "feathered_beret"
+        "feather_epaulettes"
        ]
       },
       "mecha": {
@@ -12398,7 +12398,7 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "full_armor",
+       "sil": "radiator_crest",
        "outfit_detail": [
         "blade_fins",
         "crown_unit"
@@ -12430,7 +12430,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cavalry",
+     "sil": "rattan_armour",
      "outfit_detail": [
       "back_bow",
       "small_guan"
@@ -12444,10 +12444,10 @@
      ]
     },
     "mecha": {
-     "sil": "heavy_assault",
+     "sil": "beetle_carapace",
      "outfit_detail": [
-      "light_panel_cape",
-      "layered_gorget"
+      "layered_gorget",
+      "ring_bracers"
      ]
     }
    },
@@ -12975,10 +12975,10 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "winged",
+       "sil": "druid_antler",
        "outfit_detail": [
-        "sweeping_train",
-        "mail_mantle"
+        "laced_bodice",
+        "sweeping_train"
        ]
       },
       "mecha": {
@@ -13025,7 +13025,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "naval_commander",
+     "sil": "tiger_pelt",
      "outfit_detail": [
       "pearl_strands",
       "cloud_shoes"
@@ -13039,7 +13039,7 @@
      ]
     },
     "mecha": {
-     "sil": "aero_racer",
+     "sil": "armored_cowl",
      "outfit_detail": [
       "light_panel_cape",
       "hinged_flaps"
@@ -13176,7 +13176,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "heavy_general",
+       "sil": "nanman_feather",
        "outfit_detail": [
         "tassel_cords",
         "bronze_greaves"
@@ -13211,7 +13211,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "knight_plate",
+       "sil": "beetle_carapace",
        "outfit_detail": [
         "mic_headset",
         "hip_thrusters"
@@ -13247,10 +13247,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "naval_commander",
+     "sil": "tube_sleeve_armour",
      "outfit_detail": [
-      "sheer_lower_sleeves",
-      "cord_cinch"
+      "back_bow",
+      "ankle_trousers"
      ]
     },
     "fantasy": {
@@ -13596,10 +13596,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "wild_warrior",
+       "sil": "highland_plaid",
        "outfit_detail": [
-        "ankle_cape",
-        "hood_down"
+        "feathered_beret",
+        "mail_mantle"
        ]
       },
       "mecha": {
@@ -13615,7 +13615,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "power_limbs",
+       "sil": "rotor_pack",
        "outfit_detail": [
         "blade_fins",
         "crown_unit"
@@ -13654,14 +13654,14 @@
      ]
     },
     "fantasy": {
-     "sil": "desert_nomad",
+     "sil": "legionary",
      "outfit_detail": [
-      "slashed_cuffs",
-      "gem_knee_guards"
+      "rose_pauldrons",
+      "plate_fauld"
      ]
     },
     "mecha": {
-     "sil": "pressure_suit",
+     "sil": "crystal_facets",
      "outfit_detail": [
       "hover_pads",
       "hip_thrusters"
@@ -13972,7 +13972,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "half_armor",
+       "sil": "douli_traveler",
        "outfit_detail": [
         "layered_cuffs",
         "pleated_apron"
@@ -13991,10 +13991,10 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "gown_armor",
+       "sil": "harlequin",
        "outfit_detail": [
-        "lion_pauldrons",
-        "pulled_overskirt"
+        "ankle_cape",
+        "laced_gauntlets"
        ]
       },
       "mecha": {
@@ -14154,7 +14154,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "archer",
+       "sil": "rattan_armour",
        "outfit_detail": [
         "bronze_greaves",
         "archer_cuffs"
@@ -14190,10 +14190,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "slim_suit",
+       "sil": "shoulder_cannons",
        "outfit_detail": [
-        "jaw_antennae",
-        "hovering_shoulders"
+        "light_panel_cape",
+        "hair_light_rings"
        ]
       }
      },
@@ -14359,10 +14359,10 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "winged",
+       "sil": "harlequin",
        "outfit_detail": [
-        "vial_belt",
-        "sabatons"
+        "hooded_capelet",
+        "slashed_cuffs"
        ]
       },
       "mecha": {
@@ -14378,7 +14378,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "segmented_parts",
+       "sil": "armored_cowl",
        "outfit_detail": [
         "hip_pods",
         "light_panel_cape"
@@ -14543,10 +14543,10 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "desert_nomad",
+       "sil": "sunburst_halo",
        "outfit_detail": [
         "ankle_cape",
-        "gem_gorget"
+        "hood_down"
        ]
       },
       "mecha": {
@@ -15846,10 +15846,10 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "archer",
+       "sil": "straw_cape",
        "outfit_detail": [
-        "back_ribbons",
-        "bronze_greaves"
+        "bell_anklets",
+        "sheer_lower_sleeves"
        ]
       },
       "fantasy": {
@@ -15866,10 +15866,10 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "gown_armor",
+       "sil": "harlequin",
        "outfit_detail": [
-        "fur_stole",
-        "sweetheart"
+        "fur_boots",
+        "bell_sleeves"
        ]
       },
       "mecha": {
@@ -16034,10 +16034,10 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "veil_dancer",
+       "sil": "straw_cape",
        "outfit_detail": [
-        "hook_belt",
-        "cutaway_shoulders"
+        "trailing_sleeves",
+        "hook_belt"
        ]
       },
       "fantasy": {
@@ -16068,7 +16068,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "petal_bloom",
+       "sil": "crystal_facets",
        "outfit_detail": [
         "crown_unit",
         "twin_nozzles"
@@ -16218,10 +16218,10 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "ruqun_ribbon",
+       "sil": "plumed_helm",
        "outfit_detail": [
-        "tassel_knots",
-        "short_cape"
+        "beast_pauldrons",
+        "back_ribbons"
        ]
       },
       "fantasy": {
@@ -16236,10 +16236,10 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "veiled_oracle",
+       "sil": "hennin_lady",
        "outfit_detail": [
         "studded_belt",
-        "teardrop_circlet"
+        "sweetheart"
        ]
       },
       "mecha": {
@@ -16591,7 +16591,7 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "phoenix_crown",
+       "sil": "liangdang_plates",
        "outfit_detail": [
         "jade_necklace",
         "hair_flowers"
@@ -16609,10 +16609,10 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "crown_regalia",
+       "sil": "hennin_lady",
        "outfit_detail": [
-        "laced_gauntlets",
-        "plate_tassets"
+        "pulled_overskirt",
+        "fur_stole"
        ]
       },
       "mecha": {
@@ -16675,7 +16675,7 @@
      ]
     },
     "mecha": {
-     "sil": "petal_bloom",
+     "sil": "scale_train",
      "outfit_detail": [
       "round_caps",
       "layered_gorget"
@@ -16811,7 +16811,7 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "quju_spiral",
+       "sil": "liangdang_plates",
        "outfit_detail": [
         "sheer_lower_sleeves",
         "shoulder_streamers"
@@ -16830,10 +16830,10 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "crown_regalia",
+       "sil": "orbiting_shards",
        "outfit_detail": [
-        "bell_sleeves",
-        "rose_pauldrons"
+        "gem_gorget",
+        "teardrop_circlet"
        ]
       },
       "mecha": {
@@ -16849,7 +16849,7 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "ribbon_thrusters",
+       "sil": "high_collar_mantle",
        "outfit_detail": [
         "waist_light_ring",
         "hip_pods"
@@ -17022,10 +17022,10 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "quju_spiral",
+       "sil": "steppe_hood",
        "outfit_detail": [
         "slit_sleeves",
-        "trailing_train"
+        "tassel_knots"
        ]
       },
       "fantasy": {
@@ -17058,7 +17058,7 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "idol_frills",
+       "sil": "scale_train",
        "outfit_detail": [
         "raised_visor",
         "pod_belt"
@@ -17280,10 +17280,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "crane_mantle",
+     "sil": "swallowtail_hem",
      "outfit_detail": [
-      "riding_boots",
-      "hair_ribbons"
+      "short_cape",
+      "cutaway_shoulders"
      ]
     },
     "fantasy": {
@@ -17614,7 +17614,7 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "phoenix_crown",
+       "sil": "loose_open_robe",
        "outfit_detail": [
         "trailing_train",
         "bell_anklets"
@@ -17824,7 +17824,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "bard",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "laced_sandals",
         "vial_belt"
@@ -17841,7 +17841,7 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "sub_arms",
+       "sil": "disc_skirt",
        "outfit_detail": [
         "ear_fins",
         "hex_vambraces"
@@ -17994,7 +17994,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "scholar_robe",
+       "sil": "swallowtail_hem",
        "outfit_detail": [
         "fur_collar",
         "layered_cuffs"
@@ -18011,7 +18011,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "bard",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "laced_gauntlets",
         "split_cloak"
@@ -18030,7 +18030,7 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "ribbon_thrusters",
+       "sil": "disc_skirt",
        "outfit_detail": [
         "hair_light_rings",
         "flared_cuffs"
@@ -18188,7 +18188,7 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "ruqun_ribbon",
+       "sil": "steppe_hood",
        "outfit_detail": [
         "shoulder_streamers",
         "slit_sleeves"
@@ -18562,7 +18562,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "quju_spiral",
+       "sil": "loose_open_robe",
        "outfit_detail": [
         "fur_collar",
         "pendant_ring"
@@ -18598,7 +18598,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "idol_frills",
+       "sil": "armored_cowl",
        "outfit_detail": [
         "blade_fins",
         "round_caps"
@@ -18759,7 +18759,7 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "celestial_shawl",
+       "sil": "swallowtail_hem",
        "outfit_detail": [
         "hook_belt",
         "layered_cuffs"
@@ -18776,7 +18776,7 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "alchemist",
+       "sil": "medici_collar",
        "outfit_detail": [
         "laced_bodice",
         "ram_horns"
@@ -18793,7 +18793,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "frame_exposed",
+       "sil": "scale_train",
        "outfit_detail": [
         "waist_light_ring",
         "hovering_shoulders"
@@ -18962,10 +18962,10 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "bard",
+       "sil": "hennin_lady",
        "outfit_detail": [
-        "hood_down",
-        "bell_sleeves"
+        "laced_bodice",
+        "laced_gauntlets"
        ]
       },
       "mecha": {
@@ -19147,10 +19147,10 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "water_sleeves",
+       "sil": "loose_open_robe",
        "outfit_detail": [
-        "cord_cinch",
-        "tassel_knots"
+        "hair_ribbons",
+        "trailing_train"
        ]
       },
       "fantasy": {
@@ -19166,10 +19166,10 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "rune_cloak",
+       "sil": "hennin_lady",
        "outfit_detail": [
-        "lace_veil",
-        "dagged_hem"
+        "ankle_cape",
+        "vial_belt"
        ]
       },
       "mecha": {
@@ -19184,7 +19184,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "glass_canopy",
+       "sil": "retro_blocky",
        "outfit_detail": [
         "swept_shoulder_fins",
         "layered_greaves"
@@ -19350,10 +19350,10 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "naval_commander",
+       "sil": "douli_traveler",
        "outfit_detail": [
-        "phoenix_hairpin",
-        "scale_mantlet"
+        "cord_cinch",
+        "bronze_greaves"
        ]
       },
       "fantasy": {
@@ -19370,10 +19370,10 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "wild_warrior",
+       "sil": "druid_antler",
        "outfit_detail": [
-        "plate_tassets",
-        "feather_epaulettes"
+        "bell_sleeves",
+        "lace_veil"
        ]
       },
       "mecha": {
@@ -19389,7 +19389,7 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "slim_suit",
+       "sil": "crystal_facets",
        "outfit_detail": [
         "ear_sensors",
         "chest_trim"
@@ -19424,17 +19424,17 @@
      ]
     },
     "fantasy": {
-     "sil": "paladin_cape",
+     "sil": "landsknecht",
      "outfit_detail": [
-      "engraved_vambraces",
-      "ram_horns"
+      "rose_pauldrons",
+      "hood_down"
      ]
     },
     "mecha": {
-     "sil": "segmented_parts",
+     "sil": "radiator_crest",
      "outfit_detail": [
-      "cable_arms",
-      "disc_ring"
+      "docked_drones",
+      "hovering_shoulders"
      ]
     }
    }
@@ -19548,7 +19548,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "cape_general",
+       "sil": "plumed_helm",
        "outfit_detail": [
         "cloud_shoes",
         "hook_belt"
@@ -19584,7 +19584,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "skirt_plate",
+       "sil": "shoulder_cannons",
        "outfit_detail": [
         "light_panel_cape",
         "collar_core"
@@ -19732,7 +19732,7 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "layered_skirt",
+       "sil": "liangdang_plates",
        "outfit_detail": [
         "riding_boots",
         "sheer_lower_sleeves"
@@ -19750,10 +19750,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "ranger",
+       "sil": "corsair",
        "outfit_detail": [
         "gem_gorget",
-        "pulled_overskirt"
+        "bell_sleeves"
        ]
       },
       "mecha": {
@@ -19916,10 +19916,10 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "wanderer",
+       "sil": "nanman_feather",
        "outfit_detail": [
-        "hook_belt",
-        "scale_mantlet"
+        "cord_cinch",
+        "tassel_knots"
        ]
       },
       "fantasy": {
@@ -20109,7 +20109,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "veil_dancer",
+       "sil": "swallowtail_hem",
        "outfit_detail": [
         "jade_comb",
         "trailing_sleeves"
@@ -20307,10 +20307,10 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "gown_armor",
+       "sil": "legionary",
        "outfit_detail": [
-        "hood_down",
-        "split_cloak"
+        "lion_pauldrons",
+        "plate_fauld"
        ]
       },
       "mecha": {
@@ -20481,7 +20481,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "cape_general",
+       "sil": "liangdang_plates",
        "outfit_detail": [
         "slit_sleeves",
         "phoenix_hairpin"
@@ -20500,9 +20500,9 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "full_plate",
+       "sil": "landsknecht",
        "outfit_detail": [
-        "flower_crown",
+        "plate_tassets",
         "hood_down"
        ]
       },
@@ -20518,10 +20518,10 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "skirt_plate",
+       "sil": "armored_cowl",
        "outfit_detail": [
-        "ear_fins",
-        "compact_pack"
+        "disc_ring",
+        "hovering_shoulders"
        ]
       }
      },
@@ -20553,14 +20553,14 @@
      ]
     },
     "fantasy": {
-     "sil": "riding_habit",
+     "sil": "legionary",
      "outfit_detail": [
-      "fringed_sash",
-      "split_cloak"
+      "rose_pauldrons",
+      "sabatons"
      ]
     },
     "mecha": {
-     "sil": "light_agile",
+     "sil": "retro_blocky",
      "outfit_detail": [
       "stacked_pauldrons",
       "pod_belt"
@@ -20684,10 +20684,10 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "phoenix_crown",
+       "sil": "tiger_pelt",
        "outfit_detail": [
-        "short_cape",
-        "pendant_ring"
+        "pendant_ring",
+        "bronze_greaves"
        ]
       },
       "fantasy": {
@@ -20703,10 +20703,10 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "noble_coat",
+       "sil": "medici_collar",
        "outfit_detail": [
-        "slashed_cuffs",
-        "lion_pauldrons"
+        "split_cloak",
+        "ram_horns"
        ]
       },
       "mecha": {
@@ -20750,14 +20750,14 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "ruqun_ribbon",
+     "sil": "padded_winter",
      "outfit_detail": [
-      "cutaway_shoulders",
-      "fur_collar"
+      "phoenix_hairpin",
+      "hook_belt"
      ]
     },
     "fantasy": {
-     "sil": "veiled_oracle",
+     "sil": "orbiting_shards",
      "outfit_detail": [
       "chain_collar",
       "studded_belt"
@@ -20882,10 +20882,10 @@
         "eye_tilt": "up",
         "cheeks": "lean"
        },
-       "sil": "light_dancer",
+       "sil": "tube_sleeve_armour",
        "outfit_detail": [
-        "cutaway_shoulders",
-        "sheer_lower_sleeves"
+        "short_cape",
+        "phoenix_hairpin"
        ]
       },
       "fantasy": {
@@ -20900,10 +20900,10 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "gown_armor",
+       "sil": "sunburst_halo",
        "outfit_detail": [
-        "lion_pauldrons",
-        "thigh_boots"
+        "hood_down",
+        "split_cloak"
        ]
       },
       "mecha": {
@@ -21092,10 +21092,10 @@
         "eye_tilt": "up",
         "cheeks": "lean"
        },
-       "sil": "elven_leaf",
+       "sil": "landsknecht",
        "outfit_detail": [
-        "fur_hem",
-        "hanging_sleeves"
+        "lion_pauldrons",
+        "plate_tassets"
        ]
       },
       "mecha": {
@@ -21110,7 +21110,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "tail_unit",
+       "sil": "radiator_crest",
        "outfit_detail": [
         "layered_greaves",
         "shoulder_vents"
@@ -21269,10 +21269,10 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "cape_general",
+       "sil": "douli_traveler",
        "outfit_detail": [
-        "beast_pauldrons",
-        "ankle_trousers"
+        "cutaway_shoulders",
+        "sheer_lower_sleeves"
        ]
       },
       "fantasy": {
@@ -21306,7 +21306,7 @@
         "eye_tilt": "up",
         "cheeks": "lean"
        },
-       "sil": "light_agile",
+       "sil": "beetle_carapace",
        "outfit_detail": [
         "arm_light_strips",
         "knee_spikes"
@@ -21345,14 +21345,14 @@
      ]
     },
     "fantasy": {
-     "sil": "riding_habit",
+     "sil": "harlequin",
      "outfit_detail": [
-      "mail_mantle",
-      "fringed_sash"
+      "fringed_sash",
+      "engraved_vambraces"
      ]
     },
     "mecha": {
-     "sil": "pressure_suit",
+     "sil": "high_collar_mantle",
      "outfit_detail": [
       "jaw_antennae",
       "hair_light_rings"
@@ -21479,10 +21479,10 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "celestial_shawl",
+       "sil": "steppe_hood",
        "outfit_detail": [
-        "cutaway_shoulders",
-        "pheasant_plumes"
+        "ankle_trousers",
+        "slit_sleeves"
        ]
       },
       "fantasy": {
@@ -21514,7 +21514,7 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "glass_canopy",
+       "sil": "rotor_pack",
        "outfit_detail": [
         "stacked_pauldrons",
         "hinged_flaps"
@@ -21747,7 +21747,7 @@
      ]
     },
     "fantasy": {
-     "sil": "witch_hat",
+     "sil": "chaperon_liripipe",
      "outfit_detail": [
       "split_cloak",
       "sweeping_train"
@@ -21878,10 +21878,10 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "light_dancer",
+       "sil": "tube_sleeve_armour",
        "outfit_detail": [
-        "slit_sleeves",
-        "leg_wraps"
+        "leg_wraps",
+        "pheasant_plumes"
        ]
       },
       "fantasy": {
@@ -21896,10 +21896,10 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "desert_nomad",
+       "sil": "druid_antler",
        "outfit_detail": [
-        "bell_sleeves",
-        "hooded_capelet"
+        "hanging_sleeves",
+        "feather_epaulettes"
        ]
       },
       "mecha": {
@@ -21914,7 +21914,7 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "knight_plate",
+       "sil": "retro_blocky",
        "outfit_detail": [
         "chest_trim",
         "two_tier_skirt"
@@ -22516,10 +22516,10 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "paladin_cape",
+       "sil": "mail_hauberk",
        "outfit_detail": [
-        "velvet_bow",
-        "dagged_hem"
+        "dagged_hem",
+        "fringed_sash"
        ]
       },
       "mecha": {
@@ -22535,7 +22535,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "slim_suit",
+       "sil": "shoulder_cannons",
        "outfit_detail": [
         "leg_seams",
         "round_caps"
@@ -23617,7 +23617,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "phoenix_crown",
+       "sil": "swallowtail_hem",
        "outfit_detail": [
         "short_cape",
         "trailing_sleeves"
@@ -23653,7 +23653,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "hover_rings",
+       "sil": "armored_cowl",
        "outfit_detail": [
         "shoulder_vents",
         "heeled_boots"
@@ -24388,10 +24388,10 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "iron_scale_coat",
+       "sil": "tiger_pelt",
        "outfit_detail": [
         "cloud_shoes",
-        "tassel_cords"
+        "pleated_apron"
        ]
       },
       "fantasy": {
@@ -24422,10 +24422,10 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "segmented_parts",
+       "sil": "shoulder_cannons",
        "outfit_detail": [
-        "swept_shoulder_fins",
-        "layered_gorget"
+        "layered_gorget",
+        "hover_pads"
        ]
       }
      },
@@ -24773,7 +24773,7 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "riding_habit",
+       "sil": "druid_antler",
        "outfit_detail": [
         "gem_gorget",
         "brooch_capelet"
@@ -24790,7 +24790,7 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "light_agile",
+       "sil": "radiator_crest",
        "outfit_detail": [
         "layered_greaves",
         "coat_tail_plates"
@@ -24957,7 +24957,7 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "riding_habit",
+       "sil": "corsair",
        "outfit_detail": [
         "gem_gorget",
         "shoulder_streamers"
@@ -24975,7 +24975,7 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "segmented_parts",
+       "sil": "crystal_facets",
        "outfit_detail": [
         "hair_light_rings",
         "round_caps"
@@ -25125,7 +25125,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "light_dancer",
+       "sil": "liangdang_plates",
        "outfit_detail": [
         "scale_mantlet",
         "pheasant_plumes"
@@ -25142,9 +25142,9 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "gown_armor",
+       "sil": "legionary",
        "outfit_detail": [
-        "brooch_capelet",
+        "lion_pauldrons",
         "plate_fauld"
        ]
       },
@@ -25159,7 +25159,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "slim_suit",
+       "sil": "radiator_crest",
        "outfit_detail": [
         "crown_unit",
         "hover_pads"
@@ -25340,7 +25340,7 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "wild_warrior",
+       "sil": "corsair",
        "outfit_detail": [
         "laced_bodice",
         "velvet_bow"
@@ -25387,10 +25387,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "back_banners",
+     "sil": "douli_traveler",
      "outfit_detail": [
-      "ankle_trousers",
-      "hair_flowers"
+      "cutaway_shoulders",
+      "fur_collar"
      ]
     },
     "fantasy": {
@@ -25401,10 +25401,10 @@
      ]
     },
     "mecha": {
-     "sil": "shield_arms",
+     "sil": "rotor_pack",
      "outfit_detail": [
-      "calf_vents",
-      "twin_nozzles"
+      "swept_shoulder_fins",
+      "calf_vents"
      ]
     }
    },
@@ -25534,7 +25534,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "fur_mantle",
+       "sil": "rattan_armour",
        "outfit_detail": [
         "tassel_sash",
         "shoulder_streamers"
@@ -25553,7 +25553,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "dark_spiked",
+       "sil": "sunburst_halo",
        "outfit_detail": [
         "fur_boots",
         "sweeping_train"
@@ -26123,10 +26123,10 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "heavy_general",
+       "sil": "rattan_armour",
        "outfit_detail": [
-        "trailing_sleeves",
-        "trailing_train"
+        "ankle_trousers",
+        "hair_flowers"
        ]
       },
       "fantasy": {
@@ -26141,10 +26141,10 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "paladin_cape",
+       "sil": "highland_plaid",
        "outfit_detail": [
-        "brooch_capelet",
-        "spike_tiara"
+        "mail_mantle",
+        "fur_fold_collar"
        ]
       },
       "mecha": {
@@ -26305,10 +26305,10 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "iron_scale_coat",
+       "sil": "douli_traveler",
        "outfit_detail": [
-        "scale_mantlet",
-        "banded_collar"
+        "tassel_cords",
+        "cutaway_shoulders"
        ]
       },
       "fantasy": {
@@ -26322,7 +26322,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "gown_armor",
+       "sil": "legionary",
        "outfit_detail": [
         "laced_gauntlets",
         "plate_fauld"
@@ -26340,7 +26340,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "knight_plate",
+       "sil": "tread_legs",
        "outfit_detail": [
         "jaw_antennae",
         "mic_headset"
@@ -26488,7 +26488,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "fur_mantle",
+       "sil": "douli_traveler",
        "outfit_detail": [
         "sheer_lower_sleeves",
         "leg_wraps"
@@ -26506,10 +26506,10 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "paladin_cape",
+       "sil": "landsknecht",
        "outfit_detail": [
-        "ram_horns",
-        "sweeping_train"
+        "brooch_capelet",
+        "hooded_capelet"
        ]
       },
       "mecha": {
@@ -26865,7 +26865,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "scholar_robe",
+       "sil": "straw_cape",
        "outfit_detail": [
         "scalloped_hem",
         "trailing_sleeves"
@@ -26883,9 +26883,9 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "battle_mage",
+       "sil": "medici_collar",
        "outfit_detail": [
-        "rose_pauldrons",
+        "sweeping_train",
         "feathered_beret"
        ]
       },
@@ -27239,7 +27239,7 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "court_regalia",
+       "sil": "loose_open_robe",
        "outfit_detail": [
         "tassel_cords",
         "cloud_shoes"
@@ -27256,10 +27256,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "noble_coat",
+       "sil": "medici_collar",
        "outfit_detail": [
-        "engraved_vambraces",
-        "rose_pauldrons"
+        "ram_horns",
+        "sweetheart"
        ]
       },
       "mecha": {
@@ -27274,7 +27274,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "float_units",
+       "sil": "retro_blocky",
        "outfit_detail": [
         "hovering_shoulders",
         "hover_pads"
@@ -27428,7 +27428,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "water_sleeves",
+       "sil": "loose_open_robe",
        "outfit_detail": [
         "hair_ribbons",
         "bell_anklets"
@@ -27446,10 +27446,10 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "mage_robe",
+       "sil": "hennin_lady",
        "outfit_detail": [
         "pulled_overskirt",
-        "mail_cuffs"
+        "thigh_boots"
        ]
       },
       "mecha": {
@@ -27465,10 +27465,10 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "float_units",
+       "sil": "armored_cowl",
        "outfit_detail": [
-        "ear_fins",
-        "ring_collar"
+        "twin_nozzles",
+        "waist_light_ring"
        ]
       }
      },
@@ -27612,9 +27612,9 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "water_sleeves",
+       "sil": "steppe_hood",
        "outfit_detail": [
-        "hair_flowers",
+        "banded_collar",
         "pleated_apron"
        ]
       },
@@ -27630,10 +27630,10 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "priestess",
+       "sil": "druid_antler",
        "outfit_detail": [
-        "teardrop_circlet",
-        "hood_down"
+        "hood_down",
+        "pulled_overskirt"
        ]
       },
       "mecha": {
@@ -27648,7 +27648,7 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "frame_exposed",
+       "sil": "rotor_pack",
        "outfit_detail": [
         "disc_ring",
         "jaw_antennae"
@@ -27807,7 +27807,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "crane_mantle",
+       "sil": "loose_open_robe",
        "outfit_detail": [
         "sheer_lower_sleeves",
         "bell_anklets"
@@ -27844,7 +27844,7 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "idol_frills",
+       "sil": "beetle_carapace",
        "outfit_detail": [
         "shoulder_vents",
         "calf_vents"
@@ -28022,7 +28022,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "battle_mage",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "laced_gauntlets",
         "fur_stole"
@@ -28186,7 +28186,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "water_sleeves",
+       "sil": "loose_open_robe",
        "outfit_detail": [
         "cloud_shoes",
         "shawl_loop"
@@ -28223,7 +28223,7 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "frame_exposed",
+       "sil": "scale_train",
        "outfit_detail": [
         "ring_collar",
         "hip_fins"
@@ -28558,7 +28558,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "fur_mantle",
+       "sil": "nanman_feather",
        "outfit_detail": [
         "hair_ribbons",
         "leg_wraps"
@@ -28577,7 +28577,7 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "full_plate",
+       "sil": "sunburst_halo",
        "outfit_detail": [
         "fur_boots",
         "fur_hem"
@@ -28594,10 +28594,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "cape_plates",
+       "sil": "high_collar_mantle",
        "outfit_detail": [
-        "jaw_antennae",
-        "disc_ring"
+        "ear_fins",
+        "jaw_antennae"
        ]
       }
      },
@@ -28750,10 +28750,10 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "iron_scale_coat",
+       "sil": "plumed_helm",
        "outfit_detail": [
-        "ankle_trousers",
-        "tassel_cords"
+        "scale_mantlet",
+        "ankle_trousers"
        ]
       },
       "fantasy": {
@@ -28769,9 +28769,9 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "dark_spiked",
+       "sil": "harlequin",
        "outfit_detail": [
-        "fur_stole",
+        "gem_knee_guards",
         "vial_belt"
        ]
       },
@@ -28820,7 +28820,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "half_armor",
+     "sil": "nanman_feather",
      "outfit_detail": [
       "cord_cinch",
       "short_cape"
@@ -28967,10 +28967,10 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "court_regalia",
+       "sil": "steppe_hood",
        "outfit_detail": [
-        "banded_collar",
-        "trailing_sleeves"
+        "tassel_cords",
+        "banded_collar"
        ]
       },
       "fantasy": {
@@ -29003,10 +29003,10 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "big_backpack",
+       "sil": "gothic_plate_dress",
        "outfit_detail": [
-        "leg_seams",
-        "front_tassets"
+        "ring_collar",
+        "arm_light_strips"
        ]
       }
      },
@@ -29148,10 +29148,10 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "cavalry",
+       "sil": "plumed_helm",
        "outfit_detail": [
-        "jade_belt",
-        "small_guan"
+        "scale_mantlet",
+        "jade_belt"
        ]
       },
       "fantasy": {
@@ -29165,7 +29165,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "paladin_cape",
+       "sil": "harlequin",
        "outfit_detail": [
         "vial_belt",
         "dagged_hem"
@@ -29183,7 +29183,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "full_armor",
+       "sil": "beetle_carapace",
        "outfit_detail": [
         "hinged_flaps",
         "round_caps"
@@ -29408,7 +29408,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "battle_mage",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "teardrop_circlet",
         "laced_gauntlets"
@@ -29610,7 +29610,7 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "big_backpack",
+       "sil": "retro_blocky",
        "outfit_detail": [
         "ring_bracers",
         "waist_light_ring"
@@ -29786,7 +29786,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "priestess",
+       "sil": "sunburst_halo",
        "outfit_detail": [
         "split_cloak",
         "striped_stockings"
@@ -29805,7 +29805,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "idol_frills",
+       "sil": "retro_blocky",
        "outfit_detail": [
         "hip_plate_belt",
         "hovering_shoulders"
@@ -29964,7 +29964,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "phoenix_crown",
+       "sil": "straw_cape",
        "outfit_detail": [
         "cord_cinch",
         "archer_cuffs"
@@ -29982,7 +29982,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "noble_coat",
+       "sil": "druid_antler",
        "outfit_detail": [
         "slashed_cuffs",
         "sweeping_train"
@@ -30002,7 +30002,7 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "sub_arms",
+       "sil": "rotor_pack",
        "outfit_detail": [
         "spine_ridge",
         "cable_arms"
@@ -30149,7 +30149,7 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "phoenix_crown",
+       "sil": "padded_winter",
        "outfit_detail": [
         "scalloped_hem",
         "cord_cinch"
@@ -30167,7 +30167,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "priestess",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "teardrop_circlet",
         "vial_belt"
@@ -30336,7 +30336,7 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "heavy_general",
+       "sil": "tiger_pelt",
        "outfit_detail": [
         "scalloped_hem",
         "pendant_ring"
@@ -30353,7 +30353,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "desert_nomad",
+       "sil": "corsair",
        "outfit_detail": [
         "gem_knee_guards",
         "gem_gorget"
@@ -30519,10 +30519,10 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "layered_skirt",
+       "sil": "tube_sleeve_armour",
        "outfit_detail": [
-        "sheer_lower_sleeves",
-        "scale_mantlet"
+        "hair_flowers",
+        "ankle_trousers"
        ]
       },
       "fantasy": {
@@ -30704,7 +30704,7 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "archer",
+       "sil": "tube_sleeve_armour",
        "outfit_detail": [
         "hook_belt",
         "back_bow"
@@ -30721,10 +30721,10 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "winged",
+       "sil": "landsknecht",
        "outfit_detail": [
-        "plate_tassets",
-        "hanging_sleeves"
+        "rose_pauldrons",
+        "plate_tassets"
        ]
       },
       "mecha": {
@@ -30739,7 +30739,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "light_agile",
+       "sil": "radiator_crest",
        "outfit_detail": [
         "layered_greaves",
         "arm_light_strips"
@@ -30889,10 +30889,10 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "shadow_garb",
+       "sil": "rattan_armour",
        "outfit_detail": [
-        "hook_belt",
-        "armored_tassets"
+        "small_guan",
+        "hook_belt"
        ]
       },
       "fantasy": {
@@ -30907,7 +30907,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "full_plate",
+       "sil": "landsknecht",
        "outfit_detail": [
         "fur_hem",
         "engraved_vambraces"
@@ -30925,7 +30925,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "skirt_plate",
+       "sil": "shoulder_cannons",
        "outfit_detail": [
         "round_caps",
         "hip_pods"
@@ -31095,10 +31095,10 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "valkyrie",
+       "sil": "highland_plaid",
        "outfit_detail": [
         "gem_gorget",
-        "sabatons"
+        "teardrop_circlet"
        ]
       },
       "mecha": {
@@ -31112,7 +31112,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "light_agile",
+       "sil": "crystal_facets",
        "outfit_detail": [
         "raised_visor",
         "hex_vambraces"
@@ -31259,7 +31259,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "back_banners",
+       "sil": "douli_traveler",
        "outfit_detail": [
         "bell_anklets",
         "banded_collar"
@@ -31296,10 +31296,10 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "heavy_assault",
+       "sil": "armored_cowl",
        "outfit_detail": [
-        "light_panel_cape",
-        "ear_fins"
+        "front_tassets",
+        "leg_seams"
        ]
       }
      },
@@ -31817,7 +31817,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "water_sleeves",
+       "sil": "loose_open_robe",
        "outfit_detail": [
         "pleated_apron",
         "tassel_knots"
@@ -31853,7 +31853,7 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "frame_exposed",
+       "sil": "disc_skirt",
        "outfit_detail": [
         "blade_fins",
         "heeled_boots"
@@ -32392,10 +32392,10 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "heavy_general",
+       "sil": "tube_sleeve_armour",
        "outfit_detail": [
-        "trailing_sleeves",
-        "tassel_cords"
+        "tassel_cords",
+        "armored_tassets"
        ]
       },
       "fantasy": {
@@ -32456,9 +32456,9 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "wanderer",
+     "sil": "nanman_feather",
      "outfit_detail": [
-      "bracer_sleeves",
+      "sheer_lower_sleeves",
       "hair_flowers"
      ]
     },
@@ -32591,7 +32591,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "water_sleeves",
+       "sil": "straw_cape",
        "outfit_detail": [
         "small_guan",
         "layered_collar"
@@ -32611,7 +32611,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "battle_mage",
+       "sil": "orbiting_shards",
        "outfit_detail": [
         "brooch_capelet",
         "dagged_hem"
@@ -32629,7 +32629,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "wing_binder",
+       "sil": "gothic_plate_dress",
        "outfit_detail": [
         "swept_shoulder_fins",
         "hair_light_rings"
@@ -32806,9 +32806,9 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "dragon_scale",
+       "sil": "highland_plaid",
        "outfit_detail": [
-        "plate_tassets",
+        "feathered_beret",
         "engraved_vambraces"
        ]
       },
@@ -32866,7 +32866,7 @@
      ]
     },
     "mecha": {
-     "sil": "tail_unit",
+     "sil": "shoulder_cannons",
      "outfit_detail": [
       "chest_trim",
       "pod_belt"
@@ -32993,10 +32993,10 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "fur_mantle",
+       "sil": "steppe_hood",
        "outfit_detail": [
-        "pheasant_plumes",
-        "pearl_strands"
+        "pearl_strands",
+        "leg_wraps"
        ]
       },
       "fantasy": {
@@ -33013,7 +33013,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "dark_spiked",
+       "sil": "harlequin",
        "outfit_detail": [
         "hooded_capelet",
         "fringed_sash"
@@ -33060,21 +33060,21 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "iron_scale_coat",
+     "sil": "rattan_armour",
      "outfit_detail": [
-      "pleated_apron",
-      "small_guan"
+      "small_guan",
+      "bracer_sleeves"
      ]
     },
     "fantasy": {
-     "sil": "ranger",
+     "sil": "mail_hauberk",
      "outfit_detail": [
-      "rose_pauldrons",
-      "pulled_overskirt"
+      "sabatons",
+      "dagged_hem"
      ]
     },
     "mecha": {
-     "sil": "segmented_parts",
+     "sil": "high_collar_mantle",
      "outfit_detail": [
       "arm_light_strips",
       "compact_pack"
@@ -33975,10 +33975,10 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "valkyrie",
+       "sil": "harlequin",
        "outfit_detail": [
-        "sabatons",
-        "lion_pauldrons"
+        "studded_belt",
+        "engraved_vambraces"
        ]
       },
       "mecha": {
@@ -34332,10 +34332,10 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "phoenix_crown",
+       "sil": "steppe_hood",
        "outfit_detail": [
-        "bell_anklets",
-        "pendant_ring"
+        "pendant_ring",
+        "shawl_loop"
        ]
       },
       "fantasy": {
@@ -34351,10 +34351,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "witch_hat",
+       "sil": "medici_collar",
        "outfit_detail": [
-        "gem_gorget",
-        "striped_stockings"
+        "slashed_cuffs",
+        "feathered_beret"
        ]
       },
       "mecha": {
@@ -34370,7 +34370,7 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "glass_canopy",
+       "sil": "scale_train",
        "outfit_detail": [
         "leg_seams",
         "flared_cuffs"
@@ -34924,7 +34924,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "priestess",
+       "sil": "orbiting_shards",
        "outfit_detail": [
         "fringed_sash",
         "feather_epaulettes"
@@ -35100,7 +35100,7 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "celestial_shawl",
+       "sil": "swallowtail_hem",
        "outfit_detail": [
         "jade_belt",
         "banded_collar"
@@ -35119,7 +35119,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "mage_robe",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "slashed_cuffs",
         "chain_collar"
@@ -35371,9 +35371,9 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "shadow_garb",
+     "sil": "tiger_pelt",
      "outfit_detail": [
-      "beast_pauldrons",
+      "bell_anklets",
       "pendant_ring"
      ]
     },
@@ -35385,7 +35385,7 @@
      ]
     },
     "mecha": {
-     "sil": "sode_plates",
+     "sil": "shoulder_cannons",
      "outfit_detail": [
       "front_tassets",
       "docked_drones"
@@ -35529,10 +35529,10 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "wild_warrior",
+       "sil": "legionary",
        "outfit_detail": [
-        "lace_veil",
-        "bell_sleeves"
+        "rose_pauldrons",
+        "sabatons"
        ]
       },
       "mecha": {
@@ -35575,7 +35575,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "layered_skirt",
+     "sil": "liangdang_plates",
      "outfit_detail": [
       "hook_belt",
       "banded_collar"
@@ -35785,10 +35785,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cape_general",
+     "sil": "rattan_armour",
      "outfit_detail": [
-      "archer_cuffs",
-      "bell_anklets"
+      "pheasant_plumes",
+      "pearl_strands"
      ]
     },
     "fantasy": {
@@ -35799,10 +35799,10 @@
      ]
     },
     "mecha": {
-     "sil": "light_agile",
+     "sil": "radiator_crest",
      "outfit_detail": [
-      "compact_pack",
-      "ear_sensors"
+      "ear_fins",
+      "coat_tail_plates"
      ]
     }
    }
@@ -35941,7 +35941,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "wild_warrior",
+       "sil": "landsknecht",
        "outfit_detail": [
         "thigh_boots",
         "plate_tassets"
@@ -35959,10 +35959,10 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "segmented_parts",
+       "sil": "rotor_pack",
        "outfit_detail": [
         "calf_vents",
-        "docked_drones"
+        "ear_sensors"
        ]
       }
      },
@@ -35994,10 +35994,10 @@
      ]
     },
     "fantasy": {
-     "sil": "paladin_cape",
+     "sil": "druid_antler",
      "outfit_detail": [
-      "lion_pauldrons",
-      "fur_boots"
+      "bell_sleeves",
+      "gem_gorget"
      ]
     },
     "mecha": {
@@ -36143,7 +36143,7 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "desert_nomad",
+       "sil": "highland_plaid",
        "outfit_detail": [
         "slashed_cuffs",
         "gem_knee_guards"
@@ -36163,7 +36163,7 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "segmented_parts",
+       "sil": "shoulder_cannons",
        "outfit_detail": [
         "calf_vents",
         "front_tassets"
@@ -36198,21 +36198,21 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cavalry",
+     "sil": "straw_cape",
      "outfit_detail": [
       "archer_cuffs",
       "riding_boots"
      ]
     },
     "fantasy": {
-     "sil": "dragon_scale",
+     "sil": "landsknecht",
      "outfit_detail": [
-      "mail_mantle",
-      "ram_horns"
+      "lion_pauldrons",
+      "fur_boots"
      ]
     },
     "mecha": {
-     "sil": "cape_plates",
+     "sil": "crystal_facets",
      "outfit_detail": [
       "disc_ring",
       "swept_shoulder_fins"
@@ -36357,10 +36357,10 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "full_plate",
+       "sil": "mail_hauberk",
        "outfit_detail": [
-        "feathered_beret",
-        "chain_girdle"
+        "brooch_capelet",
+        "chain_collar"
        ]
       },
       "mecha": {
@@ -36376,10 +36376,10 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "segmented_parts",
+       "sil": "armored_cowl",
        "outfit_detail": [
         "cable_arms",
-        "crown_unit"
+        "light_panel_cape"
        ]
       }
      },
@@ -36411,17 +36411,17 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "archer",
+     "sil": "tube_sleeve_armour",
      "outfit_detail": [
-      "cutaway_shoulders",
-      "pearl_strands"
+      "hair_ribbons",
+      "jade_belt"
      ]
     },
     "fantasy": {
-     "sil": "winged",
+     "sil": "harlequin",
      "outfit_detail": [
-      "chain_collar",
-      "mail_mantle"
+      "bell_sleeves",
+      "velvet_bow"
      ]
     },
     "mecha": {
@@ -36544,7 +36544,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "quju_spiral",
+       "sil": "loose_open_robe",
        "outfit_detail": [
         "back_ribbons",
         "hair_flowers"
@@ -36562,7 +36562,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "priestess",
+       "sil": "orbiting_shards",
        "outfit_detail": [
         "studded_belt",
         "spike_tiara"
@@ -36579,10 +36579,10 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "float_units",
+       "sil": "gothic_plate_dress",
        "outfit_detail": [
-        "two_tier_skirt",
-        "layered_greaves"
+        "compact_pack",
+        "crown_unit"
        ]
       }
      },
@@ -36735,7 +36735,7 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "celestial_shawl",
+       "sil": "padded_winter",
        "outfit_detail": [
         "jade_comb",
         "back_ribbons"
@@ -36772,7 +36772,7 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "petal_bloom",
+       "sil": "crystal_facets",
        "outfit_detail": [
         "cable_arms",
         "heeled_boots"
@@ -36952,7 +36952,7 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "witch_hat",
+       "sil": "medici_collar",
        "outfit_detail": [
         "fur_boots",
         "sweetheart"
@@ -36970,7 +36970,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "petal_bloom",
+       "sil": "high_collar_mantle",
        "outfit_detail": [
         "raised_visor",
         "collar_core"
@@ -37121,7 +37121,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "water_sleeves",
+       "sil": "douli_traveler",
        "outfit_detail": [
         "pleated_apron",
         "tassel_sash"
@@ -37157,7 +37157,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "petal_bloom",
+       "sil": "disc_skirt",
        "outfit_detail": [
         "hair_light_rings",
         "stacked_pauldrons"
@@ -37326,7 +37326,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "priestess",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "chain_girdle",
         "feathered_beret"
@@ -37344,7 +37344,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "halo_crown",
+       "sil": "disc_skirt",
        "outfit_detail": [
         "layered_greaves",
         "spine_ridge"
@@ -37498,7 +37498,7 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "crane_mantle",
+       "sil": "straw_cape",
        "outfit_detail": [
         "jade_belt",
         "pheasant_plumes"
@@ -37516,7 +37516,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "veiled_oracle",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "slashed_cuffs",
         "fringed_sash"
@@ -37561,7 +37561,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "veil_dancer",
+     "sil": "swallowtail_hem",
      "outfit_detail": [
       "tassel_cords",
       "small_guan"
@@ -37575,7 +37575,7 @@
      ]
     },
     "mecha": {
-     "sil": "ribbon_thrusters",
+     "sil": "disc_skirt",
      "outfit_detail": [
       "collar_core",
       "raised_visor"
@@ -37692,10 +37692,10 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "fur_mantle",
+       "sil": "plumed_helm",
        "outfit_detail": [
-        "small_guan",
-        "beast_pauldrons"
+        "beast_pauldrons",
+        "bell_anklets"
        ]
       },
       "fantasy": {
@@ -37878,7 +37878,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "iron_scale_coat",
+       "sil": "liangdang_plates",
        "outfit_detail": [
         "scale_mantlet",
         "banded_collar"
@@ -37897,10 +37897,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "elven_leaf",
+       "sil": "sunburst_halo",
        "outfit_detail": [
-        "gem_gorget",
-        "plate_fauld"
+        "hanging_sleeves",
+        "fur_hem"
        ]
       },
       "mecha": {
@@ -38085,10 +38085,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "full_plate",
+       "sil": "corsair",
        "outfit_detail": [
-        "lion_pauldrons",
-        "hood_down"
+        "mail_mantle",
+        "gem_gorget"
        ]
       },
       "mecha": {
@@ -38277,10 +38277,10 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "split_tabard",
+       "sil": "druid_antler",
        "outfit_detail": [
-        "thigh_boots",
-        "lion_pauldrons"
+        "lace_veil",
+        "hood_down"
        ]
       },
       "mecha": {
@@ -38295,7 +38295,7 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "power_limbs",
+       "sil": "high_collar_mantle",
        "outfit_detail": [
         "spine_ridge",
         "blade_fins"
@@ -38323,10 +38323,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "shadow_garb",
+     "sil": "tube_sleeve_armour",
      "outfit_detail": [
-      "scale_mantlet",
-      "bronze_greaves"
+      "small_guan",
+      "hook_belt"
      ]
     },
     "fantasy": {
@@ -38337,10 +38337,10 @@
      ]
     },
     "mecha": {
-     "sil": "skirt_plate",
+     "sil": "armored_cowl",
      "outfit_detail": [
-      "raised_visor",
-      "shoulder_vents"
+      "layered_greaves",
+      "docked_drones"
      ]
     }
    },
@@ -38497,7 +38497,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "pressure_suit",
+       "sil": "crystal_facets",
        "outfit_detail": [
         "hair_light_rings",
         "stacked_pauldrons"
@@ -38649,10 +38649,10 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "back_banners",
+       "sil": "rattan_armour",
        "outfit_detail": [
-        "beast_pauldrons",
-        "bell_anklets"
+        "riding_boots",
+        "small_guan"
        ]
       },
       "fantasy": {
@@ -38685,7 +38685,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "skirt_plate",
+       "sil": "crystal_facets",
        "outfit_detail": [
         "stacked_pauldrons",
         "hip_pods"
@@ -38856,10 +38856,10 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "valkyrie",
+       "sil": "landsknecht",
        "outfit_detail": [
-        "split_cloak",
-        "plate_fauld"
+        "lion_pauldrons",
+        "mail_cuffs"
        ]
       },
       "mecha": {
@@ -39025,7 +39025,7 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "half_armor",
+       "sil": "liangdang_plates",
        "outfit_detail": [
         "scalloped_hem",
         "tassel_sash"
@@ -39211,7 +39211,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "archer",
+       "sil": "plumed_helm",
        "outfit_detail": [
         "beast_pauldrons",
         "bronze_greaves"
@@ -39247,7 +39247,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "tail_unit",
+       "sil": "tread_legs",
        "outfit_detail": [
         "mic_headset",
         "disc_ring"
@@ -39431,10 +39431,10 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "elven_leaf",
+       "sil": "harlequin",
        "outfit_detail": [
         "studded_belt",
-        "pulled_overskirt"
+        "striped_stockings"
        ]
       },
       "mecha": {
@@ -39451,7 +39451,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "cape_plates",
+       "sil": "rotor_pack",
        "outfit_detail": [
         "ring_bracers",
         "pod_belt"
@@ -39479,7 +39479,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cape_general",
+     "sil": "liangdang_plates",
      "outfit_detail": [
       "sheer_lower_sleeves",
       "phoenix_hairpin"
@@ -39642,7 +39642,7 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "desert_nomad",
+       "sil": "legionary",
        "outfit_detail": [
         "feather_epaulettes",
         "engraved_vambraces"
@@ -39661,10 +39661,10 @@
         "eye_tilt": "up",
         "cheeks": "lean"
        },
-       "sil": "aero_racer",
+       "sil": "radiator_crest",
        "outfit_detail": [
-        "hip_thrusters",
-        "disc_ring"
+        "raised_visor",
+        "shoulder_vents"
        ]
       }
      },
@@ -39689,10 +39689,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "shadow_garb",
+     "sil": "tube_sleeve_armour",
      "outfit_detail": [
-      "beast_pauldrons",
-      "back_bow"
+      "back_bow",
+      "cloud_shoes"
      ]
     },
     "fantasy": {
@@ -39703,7 +39703,7 @@
      ]
     },
     "mecha": {
-     "sil": "light_agile",
+     "sil": "crystal_facets",
      "outfit_detail": [
       "hovering_shoulders",
       "hover_pads"
@@ -39899,10 +39899,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cavalry",
+     "sil": "steppe_hood",
      "outfit_detail": [
-      "phoenix_hairpin",
-      "armored_tassets"
+      "armored_tassets",
+      "jade_necklace"
      ]
     },
     "fantasy": {
@@ -39913,7 +39913,7 @@
      ]
     },
     "mecha": {
-     "sil": "knight_plate",
+     "sil": "tread_legs",
      "outfit_detail": [
       "leg_seams",
       "hair_light_rings"
@@ -40053,10 +40053,10 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "split_tabard",
+       "sil": "harlequin",
        "outfit_detail": [
-        "flower_crown",
-        "fur_fold_collar"
+        "split_cloak",
+        "thigh_boots"
        ]
       },
       "mecha": {
@@ -40072,7 +40072,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "tail_unit",
+       "sil": "beetle_carapace",
        "outfit_detail": [
         "sensor_pods",
         "mic_headset"
@@ -40432,7 +40432,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "iron_scale_coat",
+       "sil": "nanman_feather",
        "outfit_detail": [
         "archer_cuffs",
         "shoulder_streamers"
@@ -40512,10 +40512,10 @@
      ]
     },
     "fantasy": {
-     "sil": "wild_warrior",
+     "sil": "sunburst_halo",
      "outfit_detail": [
-      "ankle_cape",
-      "ram_horns"
+      "pulled_overskirt",
+      "hood_down"
      ]
     },
     "mecha": {
@@ -40712,21 +40712,21 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "light_dancer",
+     "sil": "douli_traveler",
      "outfit_detail": [
-      "jade_necklace",
-      "cloud_shoes"
+      "bell_anklets",
+      "cutaway_shoulders"
      ]
     },
     "fantasy": {
-     "sil": "dark_spiked",
+     "sil": "highland_plaid",
      "outfit_detail": [
       "shoulder_streamers",
       "fur_boots"
      ]
     },
     "mecha": {
-     "sil": "sode_plates",
+     "sil": "retro_blocky",
      "outfit_detail": [
       "pod_belt",
       "light_panel_cape"
@@ -40848,10 +40848,10 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "layered_skirt",
+       "sil": "steppe_hood",
        "outfit_detail": [
         "back_ribbons",
-        "hair_flowers"
+        "bronze_greaves"
        ]
       },
       "fantasy": {
@@ -40868,10 +40868,10 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "elven_leaf",
+       "sil": "landsknecht",
        "outfit_detail": [
-        "split_cloak",
-        "lace_veil"
+        "lion_pauldrons",
+        "gem_gorget"
        ]
       },
       "mecha": {
@@ -40886,7 +40886,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "heavy_assault",
+       "sil": "armored_cowl",
        "outfit_detail": [
         "knee_spikes",
         "chest_trim"
@@ -41051,10 +41051,10 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "dark_spiked",
+       "sil": "corsair",
        "outfit_detail": [
-        "lion_pauldrons",
-        "sweeping_train"
+        "mail_mantle",
+        "chain_girdle"
        ]
       },
       "mecha": {
@@ -41069,10 +41069,10 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "shield_arms",
+       "sil": "shoulder_cannons",
        "outfit_detail": [
-        "calf_vents",
-        "stacked_pauldrons"
+        "disc_ring",
+        "calf_vents"
        ]
       }
      },
@@ -41263,7 +41263,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "float_units",
+       "sil": "armored_cowl",
        "outfit_detail": [
         "flared_cuffs",
         "twin_nozzles"
@@ -41602,7 +41602,7 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "celestial_shawl",
+       "sil": "straw_cape",
        "outfit_detail": [
         "layered_collar",
         "cord_cinch"
@@ -41638,7 +41638,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "float_units",
+       "sil": "scale_train",
        "outfit_detail": [
         "hex_vambraces",
         "collar_core"
@@ -41815,7 +41815,7 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "mage_robe",
+       "sil": "medici_collar",
        "outfit_detail": [
         "laced_bodice",
         "velvet_bow"
@@ -41834,10 +41834,10 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "glass_canopy",
+       "sil": "high_collar_mantle",
        "outfit_detail": [
-        "ring_collar",
-        "twin_nozzles"
+        "twin_nozzles",
+        "hip_pods"
        ]
       }
      },
@@ -41990,10 +41990,10 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "ruqun_ribbon",
+       "sil": "swallowtail_hem",
        "outfit_detail": [
-        "layered_collar",
-        "scalloped_hem"
+        "trailing_sleeves",
+        "layered_collar"
        ]
       },
       "fantasy": {
@@ -42009,7 +42009,7 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "mage_robe",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "thigh_boots",
         "pulled_overskirt"
@@ -42069,7 +42069,7 @@
      ]
     },
     "fantasy": {
-     "sil": "rune_cloak",
+     "sil": "orbiting_shards",
      "outfit_detail": [
       "laced_gauntlets",
       "vial_belt"
@@ -42272,7 +42272,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "veil_dancer",
+     "sil": "padded_winter",
      "outfit_detail": [
       "tassel_sash",
       "tassel_knots"
@@ -42286,7 +42286,7 @@
      ]
     },
     "mecha": {
-     "sil": "petal_bloom",
+     "sil": "disc_skirt",
      "outfit_detail": [
       "flared_cuffs",
       "spine_ridge"
@@ -42413,10 +42413,10 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "quju_spiral",
+       "sil": "padded_winter",
        "outfit_detail": [
-        "sheer_lower_sleeves",
-        "cord_cinch"
+        "cord_cinch",
+        "trailing_train"
        ]
       },
       "fantasy": {
@@ -42598,10 +42598,10 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "naval_commander",
+       "sil": "liangdang_plates",
        "outfit_detail": [
-        "archer_cuffs",
-        "tassel_sash"
+        "beast_pauldrons",
+        "trailing_sleeves"
        ]
       },
       "fantasy": {
@@ -42781,7 +42781,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "light_dancer",
+       "sil": "tube_sleeve_armour",
        "outfit_detail": [
         "tassel_knots",
         "ankle_trousers"
@@ -42994,10 +42994,10 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "split_tabard",
+       "sil": "corsair",
        "outfit_detail": [
-        "sabatons",
-        "lion_pauldrons"
+        "fur_stole",
+        "fur_fold_collar"
        ]
       },
       "mecha": {
@@ -43012,7 +43012,7 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "sode_plates",
+       "sil": "radiator_crest",
        "outfit_detail": [
         "blade_fins",
         "shoulder_vents"
@@ -43047,17 +43047,17 @@
      ]
     },
     "fantasy": {
-     "sil": "ranger",
+     "sil": "harlequin",
      "outfit_detail": [
       "chain_girdle",
       "slashed_cuffs"
      ]
     },
     "mecha": {
-     "sil": "cape_plates",
+     "sil": "retro_blocky",
      "outfit_detail": [
       "layered_gorget",
-      "crown_unit"
+      "stacked_pauldrons"
      ]
     }
    }
@@ -43194,10 +43194,10 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "battle_mage",
+       "sil": "hennin_lady",
        "outfit_detail": [
-        "striped_stockings",
-        "mail_mantle"
+        "ankle_cape",
+        "pulled_overskirt"
        ]
       },
       "mecha": {
@@ -43576,10 +43576,10 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "dragon_scale",
+       "sil": "druid_antler",
        "outfit_detail": [
-        "teardrop_circlet",
-        "sweeping_train"
+        "sweeping_train",
+        "lace_veil"
        ]
       },
       "mecha": {
@@ -43621,7 +43621,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "archer",
+     "sil": "douli_traveler",
      "outfit_detail": [
       "bronze_greaves",
       "shoulder_streamers"
@@ -43782,7 +43782,7 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "dark_spiked",
+       "sil": "sunburst_halo",
        "outfit_detail": [
         "sweeping_train",
         "fur_stole"
@@ -43957,7 +43957,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "scholar_robe",
+       "sil": "padded_winter",
        "outfit_detail": [
         "trailing_train",
         "layered_collar"
@@ -44163,7 +44163,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "half_armor",
+       "sil": "rattan_armour",
        "outfit_detail": [
         "jade_comb",
         "bronze_greaves"
@@ -44183,10 +44183,10 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "elven_leaf",
+       "sil": "legionary",
        "outfit_detail": [
-        "sabatons",
-        "pulled_overskirt"
+        "lion_pauldrons",
+        "sabatons"
        ]
       },
       "mecha": {
@@ -44231,24 +44231,24 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "heavy_general",
+     "sil": "steppe_hood",
      "outfit_detail": [
       "armored_tassets",
       "shawl_loop"
      ]
     },
     "fantasy": {
-     "sil": "riding_habit",
+     "sil": "corsair",
      "outfit_detail": [
       "hooded_capelet",
-      "lace_veil"
+      "mail_mantle"
      ]
     },
     "mecha": {
-     "sil": "slim_suit",
+     "sil": "high_collar_mantle",
      "outfit_detail": [
-      "ring_collar",
-      "ear_fins"
+      "ear_fins",
+      "knee_spikes"
      ]
     }
    }
@@ -44384,7 +44384,7 @@
         "eye_tilt": "up",
         "cheeks": "lean"
        },
-       "sil": "rune_cloak",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "dagged_hem",
         "gem_knee_guards"
@@ -44401,7 +44401,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "frame_exposed",
+       "sil": "scale_train",
        "outfit_detail": [
         "twin_nozzles",
         "ring_bracers"
@@ -44757,10 +44757,10 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "full_plate",
+       "sil": "mail_hauberk",
        "outfit_detail": [
-        "lion_pauldrons",
-        "hooded_capelet"
+        "hooded_capelet",
+        "sabatons"
        ]
       },
       "mecha": {
@@ -44819,14 +44819,14 @@
      ]
     },
     "fantasy": {
-     "sil": "winged",
+     "sil": "sunburst_halo",
      "outfit_detail": [
-      "spike_tiara",
-      "rose_pauldrons"
+      "sweeping_train",
+      "hanging_sleeves"
      ]
     },
     "mecha": {
-     "sil": "full_armor",
+     "sil": "shoulder_cannons",
      "outfit_detail": [
       "calf_vents",
       "flared_cuffs"
@@ -44985,7 +44985,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "power_limbs",
+       "sil": "retro_blocky",
        "outfit_detail": [
         "disc_ring",
         "raised_visor"
@@ -45020,7 +45020,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "wanderer",
+     "sil": "douli_traveler",
      "outfit_detail": [
       "short_cape",
       "pleated_apron"
@@ -45034,7 +45034,7 @@
      ]
     },
     "mecha": {
-     "sil": "shield_arms",
+     "sil": "crystal_facets",
      "outfit_detail": [
       "spine_ridge",
       "leg_seams"
@@ -45165,7 +45165,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "back_banners",
+       "sil": "tiger_pelt",
        "outfit_detail": [
         "jade_necklace",
         "cloud_shoes"
@@ -45185,10 +45185,10 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "dragon_scale",
+       "sil": "druid_antler",
        "outfit_detail": [
-        "split_cloak",
-        "dagged_hem"
+        "lace_veil",
+        "sweeping_train"
        ]
       },
       "mecha": {
@@ -45239,14 +45239,14 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cape_general",
+     "sil": "liangdang_plates",
      "outfit_detail": [
       "fur_collar",
       "tassel_knots"
      ]
     },
     "fantasy": {
-     "sil": "gown_armor",
+     "sil": "harlequin",
      "outfit_detail": [
       "shoulder_streamers",
       "fur_hem"
@@ -45380,7 +45380,7 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "half_armor",
+       "sil": "plumed_helm",
        "outfit_detail": [
         "bronze_greaves",
         "ankle_trousers"
@@ -45398,10 +45398,10 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "valkyrie",
+       "sil": "highland_plaid",
        "outfit_detail": [
-        "striped_stockings",
-        "sweetheart"
+        "ram_horns",
+        "gem_knee_guards"
        ]
       },
       "mecha": {
@@ -45416,7 +45416,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "full_armor",
+       "sil": "tread_legs",
        "outfit_detail": [
         "ear_sensors",
         "disc_ring"
@@ -45452,17 +45452,17 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cavalry",
+     "sil": "nanman_feather",
      "outfit_detail": [
-      "beast_pauldrons",
-      "short_cape"
+      "hair_flowers",
+      "sheer_lower_sleeves"
      ]
     },
     "fantasy": {
-     "sil": "dragon_scale",
+     "sil": "legionary",
      "outfit_detail": [
-      "gem_knee_guards",
-      "plate_tassets"
+      "lion_pauldrons",
+      "plate_fauld"
      ]
     },
     "mecha": {
@@ -45620,7 +45620,7 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "witch_hat",
+       "sil": "hennin_lady",
        "outfit_detail": [
         "chain_collar",
         "chain_girdle"
@@ -45674,21 +45674,21 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "crane_mantle",
+     "sil": "loose_open_robe",
      "outfit_detail": [
-      "leg_wraps",
-      "cord_cinch"
+      "scalloped_hem",
+      "layered_cuffs"
      ]
     },
     "fantasy": {
-     "sil": "bard",
+     "sil": "medici_collar",
      "outfit_detail": [
-      "lace_veil",
-      "hanging_sleeves"
+      "spike_tiara",
+      "split_cloak"
      ]
     },
     "mecha": {
-     "sil": "glass_canopy",
+     "sil": "disc_skirt",
      "outfit_detail": [
       "layered_greaves",
       "hip_fins"
@@ -45831,7 +45831,7 @@
         "eye_tilt": "up",
         "cheeks": "lean"
        },
-       "sil": "dark_spiked",
+       "sil": "landsknecht",
        "outfit_detail": [
         "rose_pauldrons",
         "plate_tassets"
@@ -46238,10 +46238,10 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "elven_leaf",
+       "sil": "legionary",
        "outfit_detail": [
-        "mail_cuffs",
-        "ankle_cape"
+        "lion_pauldrons",
+        "plate_fauld"
        ]
       },
       "mecha": {
@@ -46285,7 +46285,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cape_general",
+     "sil": "douli_traveler",
      "outfit_detail": [
       "scalloped_hem",
       "banded_collar"
@@ -46460,7 +46460,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "petal_bloom",
+       "sil": "gothic_plate_dress",
        "outfit_detail": [
         "spine_ridge",
         "hair_light_rings"
@@ -46622,9 +46622,9 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "crane_mantle",
+       "sil": "swallowtail_hem",
        "outfit_detail": [
-        "scalloped_hem",
+        "archer_cuffs",
         "pheasant_plumes"
        ]
       },
@@ -46702,7 +46702,7 @@
      ]
     },
     "mecha": {
-     "sil": "sub_arms",
+     "sil": "scale_train",
      "outfit_detail": [
       "round_caps",
       "hover_pads"
@@ -46822,10 +46822,10 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "crane_mantle",
+       "sil": "nanman_feather",
        "outfit_detail": [
-        "jade_comb",
-        "pleated_apron"
+        "short_cape",
+        "cord_cinch"
        ]
       },
       "fantasy": {
@@ -47029,7 +47029,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "riding_habit",
+       "sil": "corsair",
        "outfit_detail": [
         "ankle_cape",
         "laced_gauntlets"
@@ -47082,21 +47082,21 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "archer",
+     "sil": "liangdang_plates",
      "outfit_detail": [
-      "ankle_trousers",
-      "layered_cuffs"
+      "scale_mantlet",
+      "pleated_apron"
      ]
     },
     "fantasy": {
-     "sil": "wild_warrior",
+     "sil": "sunburst_halo",
      "outfit_detail": [
-      "laced_bodice",
-      "sabatons"
+      "striped_stockings",
+      "sweetheart"
      ]
     },
     "mecha": {
-     "sil": "shield_arms",
+     "sil": "beetle_carapace",
      "outfit_detail": [
       "round_caps",
       "twin_nozzles"
@@ -47224,10 +47224,10 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "half_armor",
+       "sil": "plumed_helm",
        "outfit_detail": [
-        "archer_cuffs",
-        "hair_ribbons"
+        "beast_pauldrons",
+        "archer_cuffs"
        ]
       },
       "fantasy": {
@@ -47297,10 +47297,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cape_general",
+     "sil": "straw_cape",
      "outfit_detail": [
-      "back_bow",
-      "scale_mantlet"
+      "scalloped_hem",
+      "trailing_sleeves"
      ]
     },
     "fantasy": {
@@ -47472,7 +47472,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "cape_plates",
+       "sil": "tread_legs",
        "outfit_detail": [
         "waist_light_ring",
         "cable_arms"
@@ -47514,17 +47514,17 @@
      ]
     },
     "fantasy": {
-     "sil": "ranger",
+     "sil": "legionary",
      "outfit_detail": [
       "lion_pauldrons",
-      "sweetheart"
+      "sabatons"
      ]
     },
     "mecha": {
-     "sil": "knight_plate",
+     "sil": "armored_cowl",
      "outfit_detail": [
-      "ear_fins",
-      "blade_fins"
+      "blade_fins",
+      "compact_pack"
      ]
     }
    }
@@ -47896,10 +47896,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "shadow_garb",
+     "sil": "nanman_feather",
      "outfit_detail": [
-      "pheasant_plumes",
-      "beast_pauldrons"
+      "back_bow",
+      "hair_flowers"
      ]
     },
     "fantasy": {
@@ -47910,7 +47910,7 @@
      ]
     },
     "mecha": {
-     "sil": "skirt_plate",
+     "sil": "high_collar_mantle",
      "outfit_detail": [
       "sensor_pods",
       "pod_belt"
@@ -48115,9 +48115,9 @@
      ]
     },
     "mecha": {
-     "sil": "sub_arms",
+     "sil": "gothic_plate_dress",
      "outfit_detail": [
-      "hinged_flaps",
+      "ring_collar",
       "ear_fins"
      ]
     }
@@ -48249,7 +48249,7 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "scholar_robe",
+       "sil": "swallowtail_hem",
        "outfit_detail": [
         "cutaway_shoulders",
         "trailing_train"
@@ -48314,7 +48314,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "quju_spiral",
+     "sil": "loose_open_robe",
      "outfit_detail": [
       "tassel_cords",
       "slit_sleeves"
@@ -48478,10 +48478,10 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "split_tabard",
+       "sil": "sunburst_halo",
        "outfit_detail": [
-        "lion_pauldrons",
-        "fur_fold_collar"
+        "ankle_cape",
+        "laced_bodice"
        ]
       },
       "mecha": {
@@ -48524,7 +48524,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cavalry",
+     "sil": "liangdang_plates",
      "outfit_detail": [
       "armored_tassets",
       "back_bow"
@@ -48538,7 +48538,7 @@
      ]
     },
     "mecha": {
-     "sil": "aero_racer",
+     "sil": "tread_legs",
      "outfit_detail": [
       "compact_pack",
       "mic_headset"
@@ -48899,7 +48899,7 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "shield_arms",
+       "sil": "rotor_pack",
        "outfit_detail": [
         "hip_plate_belt",
         "swept_shoulder_fins"
@@ -48948,7 +48948,7 @@
      ]
     },
     "mecha": {
-     "sil": "light_agile",
+     "sil": "armored_cowl",
      "outfit_detail": [
       "compact_pack",
       "blade_fins"
@@ -49262,10 +49262,10 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "archer",
+       "sil": "steppe_hood",
        "outfit_detail": [
-        "scale_mantlet",
-        "back_ribbons"
+        "back_ribbons",
+        "pleated_apron"
        ]
       },
       "fantasy": {
@@ -49280,9 +49280,9 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "elven_leaf",
+       "sil": "highland_plaid",
        "outfit_detail": [
-        "striped_stockings",
+        "lace_veil",
         "mail_cuffs"
        ]
       },
@@ -49471,10 +49471,10 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "archer",
+       "sil": "nanman_feather",
        "outfit_detail": [
-        "armored_tassets",
-        "beast_pauldrons"
+        "back_ribbons",
+        "cutaway_shoulders"
        ]
       },
       "fantasy": {
@@ -49491,10 +49491,10 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "full_plate",
+       "sil": "legionary",
        "outfit_detail": [
-        "mail_mantle",
-        "spike_tiara"
+        "rose_pauldrons",
+        "sabatons"
        ]
       },
       "mecha": {
@@ -49511,7 +49511,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "power_limbs",
+       "sil": "beetle_carapace",
        "outfit_detail": [
         "blade_fins",
         "compact_pack"
@@ -49539,7 +49539,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "wanderer",
+     "sil": "tiger_pelt",
      "outfit_detail": [
       "bracer_sleeves",
       "pearl_strands"
@@ -49553,7 +49553,7 @@
      ]
     },
     "mecha": {
-     "sil": "slim_suit",
+     "sil": "rotor_pack",
      "outfit_detail": [
       "swept_shoulder_fins",
       "pod_belt"
@@ -49676,7 +49676,7 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "back_banners",
+       "sil": "straw_cape",
        "outfit_detail": [
         "tassel_sash",
         "bell_anklets"
@@ -49695,10 +49695,10 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "desert_nomad",
+       "sil": "sunburst_halo",
        "outfit_detail": [
-        "bell_sleeves",
-        "lace_veil"
+        "pulled_overskirt",
+        "bell_sleeves"
        ]
       },
       "mecha": {
@@ -49862,7 +49862,7 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "fur_mantle",
+       "sil": "liangdang_plates",
        "outfit_detail": [
         "bell_anklets",
         "sheer_lower_sleeves"
@@ -49898,7 +49898,7 @@
         "eye_tilt": "up",
         "cheeks": "lean"
        },
-       "sil": "full_armor",
+       "sil": "tread_legs",
        "outfit_detail": [
         "hex_vambraces",
         "chest_trim"
@@ -50050,7 +50050,7 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "archer",
+       "sil": "rattan_armour",
        "outfit_detail": [
         "jade_comb",
         "bracer_sleeves"
@@ -50068,7 +50068,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "wild_warrior",
+       "sil": "highland_plaid",
        "outfit_detail": [
         "hood_down",
         "flower_crown"
@@ -50136,7 +50136,7 @@
      ]
     },
     "mecha": {
-     "sil": "shield_arms",
+     "sil": "radiator_crest",
      "outfit_detail": [
       "hovering_shoulders",
       "two_tier_skirt"
@@ -50263,7 +50263,7 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "back_banners",
+       "sil": "douli_traveler",
        "outfit_detail": [
         "cord_cinch",
         "slit_sleeves"
@@ -50335,10 +50335,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "layered_skirt",
+     "sil": "plumed_helm",
      "outfit_detail": [
-      "trailing_sleeves",
-      "jade_belt"
+      "scale_mantlet",
+      "armored_tassets"
      ]
     },
     "fantasy": {
@@ -50472,10 +50472,10 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "ruqun_ribbon",
+       "sil": "loose_open_robe",
        "outfit_detail": [
-        "riding_boots",
-        "cutaway_shoulders"
+        "jade_comb",
+        "pendant_ring"
        ]
       },
       "fantasy": {
@@ -50491,10 +50491,10 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "priestess",
+       "sil": "hennin_lady",
        "outfit_detail": [
         "striped_stockings",
-        "teardrop_circlet"
+        "hooded_capelet"
        ]
       },
       "mecha": {
@@ -50510,7 +50510,7 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "long_coat_plate",
+       "sil": "gothic_plate_dress",
        "outfit_detail": [
         "hair_light_rings",
         "hip_fins"
@@ -50679,9 +50679,9 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "paladin_cape",
+       "sil": "druid_antler",
        "outfit_detail": [
-        "sabatons",
+        "lace_veil",
         "feather_epaulettes"
        ]
       },
@@ -50863,7 +50863,7 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "naval_commander",
+       "sil": "tiger_pelt",
        "outfit_detail": [
         "layered_collar",
         "slit_sleeves"
@@ -50882,10 +50882,10 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "riding_habit",
+       "sil": "druid_antler",
        "outfit_detail": [
         "dagged_hem",
-        "ankle_cape"
+        "mail_cuffs"
        ]
       },
       "mecha": {
@@ -50900,7 +50900,7 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "pressure_suit",
+       "sil": "tread_legs",
        "outfit_detail": [
         "spine_ridge",
         "blade_fins"
@@ -50928,21 +50928,21 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "heavy_general",
+     "sil": "plumed_helm",
      "outfit_detail": [
       "armored_tassets",
       "leg_wraps"
      ]
     },
     "fantasy": {
-     "sil": "winged",
+     "sil": "landsknecht",
      "outfit_detail": [
-      "gem_gorget",
-      "teardrop_circlet"
+      "lion_pauldrons",
+      "plate_tassets"
      ]
     },
     "mecha": {
-     "sil": "aero_racer",
+     "sil": "armored_cowl",
      "outfit_detail": [
       "hover_pads",
       "shoulder_vents"
@@ -51086,7 +51086,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "gown_armor",
+       "sil": "highland_plaid",
        "outfit_detail": [
         "laced_gauntlets",
         "studded_belt"
@@ -51452,10 +51452,10 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "naval_commander",
+       "sil": "nanman_feather",
        "outfit_detail": [
         "archer_cuffs",
-        "riding_boots"
+        "back_bow"
        ]
       },
       "fantasy": {
@@ -51471,10 +51471,10 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "split_tabard",
+       "sil": "mail_hauberk",
        "outfit_detail": [
-        "mail_mantle",
-        "hooded_capelet"
+        "dagged_hem",
+        "ankle_cape"
        ]
       },
       "mecha": {
@@ -51518,10 +51518,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "shadow_garb",
+     "sil": "straw_cape",
      "outfit_detail": [
-      "shoulder_streamers",
-      "shawl_loop"
+      "trailing_sleeves",
+      "pheasant_plumes"
      ]
     },
     "fantasy": {
@@ -51681,10 +51681,10 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "valkyrie",
+       "sil": "sunburst_halo",
        "outfit_detail": [
-        "fur_stole",
-        "plate_fauld"
+        "hanging_sleeves",
+        "hooded_capelet"
        ]
       },
       "mecha": {
@@ -51734,14 +51734,14 @@
      ]
     },
     "fantasy": {
-     "sil": "dragon_scale",
+     "sil": "druid_antler",
      "outfit_detail": [
       "gem_gorget",
-      "spike_tiara"
+      "striped_stockings"
      ]
     },
     "mecha": {
-     "sil": "knight_plate",
+     "sil": "retro_blocky",
      "outfit_detail": [
       "calf_vents",
       "front_tassets"
@@ -51866,10 +51866,10 @@
         "eye_tilt": "up",
         "cheeks": "lean"
        },
-       "sil": "wanderer",
+       "sil": "plumed_helm",
        "outfit_detail": [
-        "jade_comb",
-        "bronze_greaves"
+        "beast_pauldrons",
+        "riding_boots"
        ]
       },
       "fantasy": {
@@ -51884,10 +51884,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "wild_warrior",
+       "sil": "mail_hauberk",
        "outfit_detail": [
-        "rose_pauldrons",
-        "chain_collar"
+        "sabatons",
+        "split_cloak"
        ]
       },
       "mecha": {
@@ -51946,14 +51946,14 @@
      ]
     },
     "fantasy": {
-     "sil": "ranger",
+     "sil": "legionary",
      "outfit_detail": [
-      "sabatons",
-      "pulled_overskirt"
+      "lion_pauldrons",
+      "plate_fauld"
      ]
     },
     "mecha": {
-     "sil": "full_armor",
+     "sil": "beetle_carapace",
      "outfit_detail": [
       "flared_cuffs",
       "twin_nozzles"
@@ -52101,10 +52101,10 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "ranger",
+       "sil": "harlequin",
        "outfit_detail": [
-        "rose_pauldrons",
-        "laced_sandals"
+        "laced_sandals",
+        "fringed_sash"
        ]
       },
       "mecha": {
@@ -52155,14 +52155,14 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cavalry",
+     "sil": "nanman_feather",
      "outfit_detail": [
-      "fur_collar",
-      "armored_tassets"
+      "hair_ribbons",
+      "bronze_greaves"
      ]
     },
     "fantasy": {
-     "sil": "wild_warrior",
+     "sil": "corsair",
      "outfit_detail": [
       "chain_girdle",
       "shoulder_streamers"
@@ -52325,10 +52325,10 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "ranger",
+       "sil": "mail_hauberk",
        "outfit_detail": [
-        "plate_tassets",
-        "ankle_cape"
+        "sabatons",
+        "chain_collar"
        ]
       },
       "mecha": {
@@ -52344,7 +52344,7 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "segmented_parts",
+       "sil": "armored_cowl",
        "outfit_detail": [
         "layered_greaves",
         "front_tassets"
@@ -52372,7 +52372,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "light_dancer",
+     "sil": "plumed_helm",
      "outfit_detail": [
       "scale_mantlet",
       "banded_collar"
@@ -52386,7 +52386,7 @@
      ]
     },
     "mecha": {
-     "sil": "sode_plates",
+     "sil": "beetle_carapace",
      "outfit_detail": [
       "flared_cuffs",
       "shoulder_vents"
@@ -52591,14 +52591,14 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "veil_dancer",
+     "sil": "padded_winter",
      "outfit_detail": [
       "banded_collar",
       "phoenix_hairpin"
      ]
     },
     "fantasy": {
-     "sil": "bard",
+     "sil": "orbiting_shards",
      "outfit_detail": [
       "laced_gauntlets",
       "pulled_overskirt"
@@ -52740,7 +52740,7 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "shadow_garb",
+       "sil": "tube_sleeve_armour",
        "outfit_detail": [
         "tassel_knots",
         "armored_tassets"
@@ -52814,7 +52814,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "heavy_general",
+     "sil": "tiger_pelt",
      "outfit_detail": [
       "scalloped_hem",
       "tassel_sash"
@@ -52823,12 +52823,12 @@
     "fantasy": {
      "sil": "dragon_scale",
      "outfit_detail": [
-      "gem_knee_guards",
-      "dagged_hem"
+      "teardrop_circlet",
+      "mail_mantle"
      ]
     },
     "mecha": {
-     "sil": "slim_suit",
+     "sil": "shoulder_cannons",
      "outfit_detail": [
       "disc_ring",
       "hip_thrusters"
@@ -52971,10 +52971,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "desert_nomad",
+       "sil": "legionary",
        "outfit_detail": [
-        "split_cloak",
-        "lace_veil"
+        "rose_pauldrons",
+        "dagged_hem"
        ]
       },
       "mecha": {
@@ -52990,7 +52990,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "heavy_assault",
+       "sil": "retro_blocky",
        "outfit_detail": [
         "knee_spikes",
         "hip_plate_belt"
@@ -53025,10 +53025,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "layered_skirt",
+     "sil": "douli_traveler",
      "outfit_detail": [
-      "hair_flowers",
-      "hook_belt"
+      "fur_collar",
+      "armored_tassets"
      ]
     },
     "fantasy": {
@@ -53039,7 +53039,7 @@
      ]
     },
     "mecha": {
-     "sil": "pressure_suit",
+     "sil": "high_collar_mantle",
      "outfit_detail": [
       "waist_light_ring",
       "crown_unit"
@@ -53234,21 +53234,21 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "fur_mantle",
+     "sil": "straw_cape",
      "outfit_detail": [
       "bracer_sleeves",
       "small_guan"
      ]
     },
     "fantasy": {
-     "sil": "paladin_cape",
+     "sil": "corsair",
      "outfit_detail": [
-      "sweeping_train",
-      "plate_fauld"
+      "mail_mantle",
+      "fur_fold_collar"
      ]
     },
     "mecha": {
-     "sil": "cape_plates",
+     "sil": "crystal_facets",
      "outfit_detail": [
       "hip_pods",
       "mic_headset"
@@ -53406,7 +53406,7 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "dragon_scale",
+       "sil": "landsknecht",
        "outfit_detail": [
         "fur_fold_collar",
         "feather_epaulettes"
@@ -53425,7 +53425,7 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "skirt_plate",
+       "sil": "radiator_crest",
        "outfit_detail": [
         "layered_gorget",
         "hex_vambraces"
@@ -53460,7 +53460,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "wanderer",
+     "sil": "steppe_hood",
      "outfit_detail": [
       "jade_belt",
       "jade_necklace"
@@ -53474,7 +53474,7 @@
      ]
     },
     "mecha": {
-     "sil": "shield_arms",
+     "sil": "rotor_pack",
      "outfit_detail": [
       "front_tassets",
       "waist_light_ring"
@@ -53856,14 +53856,14 @@
      ]
     },
     "fantasy": {
-     "sil": "witch_hat",
+     "sil": "chaperon_liripipe",
      "outfit_detail": [
       "fur_stole",
       "striped_stockings"
      ]
     },
     "mecha": {
-     "sil": "idol_frills",
+     "sil": "disc_skirt",
      "outfit_detail": [
       "hovering_shoulders",
       "mic_headset"
@@ -54031,7 +54031,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "heavy_assault",
+       "sil": "shoulder_cannons",
        "outfit_detail": [
         "arm_light_strips",
         "light_panel_cape"
@@ -54067,21 +54067,21 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "wanderer",
+     "sil": "rattan_armour",
      "outfit_detail": [
-      "bell_anklets",
-      "scale_mantlet"
+      "jade_comb",
+      "shoulder_streamers"
      ]
     },
     "fantasy": {
-     "sil": "paladin_cape",
+     "sil": "mail_hauberk",
      "outfit_detail": [
-      "plate_fauld",
-      "hood_down"
+      "ankle_cape",
+      "fur_stole"
      ]
     },
     "mecha": {
-     "sil": "cape_plates",
+     "sil": "beetle_carapace",
      "outfit_detail": [
       "ear_sensors",
       "jaw_antennae"
@@ -54217,7 +54217,7 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "heavy_general",
+       "sil": "douli_traveler",
        "outfit_detail": [
         "bracer_sleeves",
         "back_ribbons"
@@ -54236,10 +54236,10 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "dark_spiked",
+       "sil": "sunburst_halo",
        "outfit_detail": [
-        "ram_horns",
-        "shoulder_streamers"
+        "sweeping_train",
+        "sweetheart"
        ]
       },
       "mecha": {
@@ -54291,7 +54291,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "light_dancer",
+     "sil": "tiger_pelt",
      "outfit_detail": [
       "layered_cuffs",
       "ankle_trousers"
@@ -54300,12 +54300,12 @@
     "fantasy": {
      "sil": "gown_armor",
      "outfit_detail": [
-      "sweeping_train",
-      "flower_crown"
+      "flower_crown",
+      "mail_mantle"
      ]
     },
     "mecha": {
-     "sil": "slim_suit",
+     "sil": "tread_legs",
      "outfit_detail": [
       "collar_core",
       "hair_light_rings"
@@ -54436,7 +54436,7 @@
         "eye_tilt": "up",
         "cheeks": "lean"
        },
-       "sil": "celestial_shawl",
+       "sil": "padded_winter",
        "outfit_detail": [
         "back_bow",
         "pendant_ring"
@@ -54454,9 +54454,9 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "battle_mage",
+       "sil": "medici_collar",
        "outfit_detail": [
-        "plate_fauld",
+        "spike_tiara",
         "ankle_cape"
        ]
       },
@@ -54501,7 +54501,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "ruqun_ribbon",
+     "sil": "loose_open_robe",
      "outfit_detail": [
       "small_guan",
       "sheer_lower_sleeves"
@@ -54636,10 +54636,10 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "phoenix_crown",
+       "sil": "padded_winter",
        "outfit_detail": [
-        "cutaway_shoulders",
-        "short_cape"
+        "short_cape",
+        "pheasant_plumes"
        ]
       },
       "fantasy": {
@@ -54654,10 +54654,10 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "crown_regalia",
+       "sil": "medici_collar",
        "outfit_detail": [
-        "fringed_sash",
-        "engraved_vambraces"
+        "teardrop_circlet",
+        "split_cloak"
        ]
       },
       "mecha": {
@@ -54845,10 +54845,10 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "crown_regalia",
+       "sil": "orbiting_shards",
        "outfit_detail": [
-        "plate_tassets",
-        "rose_pauldrons"
+        "ram_horns",
+        "gem_gorget"
        ]
       },
       "mecha": {
@@ -55036,7 +55036,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "water_sleeves",
+       "sil": "padded_winter",
        "outfit_detail": [
         "jade_comb",
         "pearl_strands"
@@ -55117,14 +55117,14 @@
      ]
     },
     "fantasy": {
-     "sil": "alchemist",
+     "sil": "hennin_lady",
      "outfit_detail": [
-      "mail_cuffs",
-      "hood_down"
+      "pulled_overskirt",
+      "shoulder_streamers"
      ]
     },
     "mecha": {
-     "sil": "idol_frills",
+     "sil": "scale_train",
      "outfit_detail": [
       "hip_pods",
       "ear_sensors"
@@ -55267,7 +55267,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "veiled_oracle",
+       "sil": "orbiting_shards",
        "outfit_detail": [
         "split_cloak",
         "fur_fold_collar"
@@ -55453,7 +55453,7 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "veiled_oracle",
+       "sil": "medici_collar",
        "outfit_detail": [
         "shoulder_streamers",
         "fur_boots"
@@ -55471,7 +55471,7 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "wing_binder",
+       "sil": "scale_train",
        "outfit_detail": [
         "compact_pack",
         "two_tier_skirt"
@@ -55655,10 +55655,10 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "elven_leaf",
+       "sil": "corsair",
        "outfit_detail": [
-        "mail_mantle",
-        "ram_horns"
+        "hood_down",
+        "mail_mantle"
        ]
       },
       "mecha": {
@@ -55710,10 +55710,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "fur_mantle",
+     "sil": "rattan_armour",
      "outfit_detail": [
-      "sheer_lower_sleeves",
-      "tassel_sash"
+      "tassel_sash",
+      "leg_wraps"
      ]
     },
     "fantasy": {
@@ -55865,10 +55865,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "paladin_cape",
+       "sil": "mail_hauberk",
        "outfit_detail": [
-        "velvet_bow",
-        "lion_pauldrons"
+        "gem_knee_guards",
+        "chain_girdle"
        ]
       },
       "mecha": {
@@ -55883,10 +55883,10 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "heavy_assault",
+       "sil": "rotor_pack",
        "outfit_detail": [
-        "twin_nozzles",
-        "arm_light_strips"
+        "ring_collar",
+        "crown_unit"
        ]
       }
      },
@@ -55918,9 +55918,9 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "shadow_garb",
+     "sil": "plumed_helm",
      "outfit_detail": [
-      "phoenix_hairpin",
+      "scale_mantlet",
       "archer_cuffs"
      ]
     },
@@ -55932,7 +55932,7 @@
      ]
     },
     "mecha": {
-     "sil": "pressure_suit",
+     "sil": "retro_blocky",
      "outfit_detail": [
       "sensor_pods",
       "hair_light_rings"
@@ -56054,7 +56054,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "half_armor",
+       "sil": "douli_traveler",
        "outfit_detail": [
         "pearl_strands",
         "hook_belt"
@@ -56071,10 +56071,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "split_tabard",
+       "sil": "harlequin",
        "outfit_detail": [
-        "gem_gorget",
-        "lion_pauldrons"
+        "velvet_bow",
+        "engraved_vambraces"
        ]
       },
       "mecha": {
@@ -56089,7 +56089,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "heavy_assault",
+       "sil": "tread_legs",
        "outfit_detail": [
         "ear_sensors",
         "hip_plate_belt"
@@ -56124,21 +56124,21 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cavalry",
+     "sil": "tiger_pelt",
      "outfit_detail": [
-      "short_cape",
-      "fur_collar"
+      "sheer_lower_sleeves",
+      "bell_anklets"
      ]
     },
     "fantasy": {
-     "sil": "dragon_scale",
+     "sil": "highland_plaid",
      "outfit_detail": [
       "gem_knee_guards",
       "hood_down"
      ]
     },
     "mecha": {
-     "sil": "segmented_parts",
+     "sil": "radiator_crest",
      "outfit_detail": [
       "jaw_antennae",
       "ear_fins"
@@ -56260,10 +56260,10 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "water_sleeves",
+       "sil": "loose_open_robe",
        "outfit_detail": [
-        "tassel_knots",
-        "cord_cinch"
+        "fur_collar",
+        "tassel_knots"
        ]
       },
       "fantasy": {
@@ -56332,7 +56332,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "ruqun_ribbon",
+     "sil": "swallowtail_hem",
      "outfit_detail": [
       "back_ribbons",
       "hook_belt"
@@ -56346,7 +56346,7 @@
      ]
     },
     "mecha": {
-     "sil": "glass_canopy",
+     "sil": "gothic_plate_dress",
      "outfit_detail": [
       "hip_plate_belt",
       "hip_fins"
@@ -56487,10 +56487,10 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "full_plate",
+       "sil": "harlequin",
        "outfit_detail": [
-        "feathered_beret",
-        "mail_cuffs"
+        "mail_cuffs",
+        "fringed_sash"
        ]
       },
       "mecha": {
@@ -56669,10 +56669,10 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "mage_robe",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
-        "brooch_capelet",
-        "pulled_overskirt"
+        "ram_horns",
+        "sweeping_train"
        ]
       },
       "mecha": {
@@ -56845,7 +56845,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "archer",
+       "sil": "straw_cape",
        "outfit_detail": [
         "hair_flowers",
         "bracer_sleeves"
@@ -57038,7 +57038,7 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "layered_skirt",
+       "sil": "plumed_helm",
        "outfit_detail": [
         "armored_tassets",
         "bronze_greaves"
@@ -57057,10 +57057,10 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "riding_habit",
+       "sil": "mail_hauberk",
        "outfit_detail": [
-        "dagged_hem",
-        "mail_cuffs"
+        "feather_epaulettes",
+        "dagged_hem"
        ]
       },
       "mecha": {
@@ -57075,7 +57075,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "power_limbs",
+       "sil": "radiator_crest",
        "outfit_detail": [
         "twin_nozzles",
         "chest_trim"
@@ -57111,21 +57111,21 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "iron_scale_coat",
+     "sil": "tiger_pelt",
      "outfit_detail": [
       "pendant_ring",
       "ankle_trousers"
      ]
     },
     "fantasy": {
-     "sil": "valkyrie",
+     "sil": "landsknecht",
      "outfit_detail": [
-      "plate_fauld",
-      "feather_epaulettes"
+      "rose_pauldrons",
+      "plate_tassets"
      ]
     },
     "mecha": {
-     "sil": "pressure_suit",
+     "sil": "tread_legs",
      "outfit_detail": [
       "arm_light_strips",
       "shoulder_vents"
@@ -57248,10 +57248,10 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "light_dancer",
+       "sil": "liangdang_plates",
        "outfit_detail": [
-        "archer_cuffs",
-        "ankle_trousers"
+        "scale_mantlet",
+        "phoenix_hairpin"
        ]
       },
       "fantasy": {
@@ -57282,7 +57282,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "full_armor",
+       "sil": "crystal_facets",
        "outfit_detail": [
         "hovering_shoulders",
         "hip_fins"
@@ -57439,7 +57439,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "court_regalia",
+       "sil": "swallowtail_hem",
        "outfit_detail": [
         "short_cape",
         "layered_collar"
@@ -57475,7 +57475,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "float_units",
+       "sil": "scale_train",
        "outfit_detail": [
         "waist_light_ring",
         "two_tier_skirt"
@@ -57895,9 +57895,9 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "fur_mantle",
+     "sil": "straw_cape",
      "outfit_detail": [
-      "shoulder_streamers",
+      "archer_cuffs",
       "jade_belt"
      ]
     },
@@ -57909,7 +57909,7 @@
      ]
     },
     "mecha": {
-     "sil": "full_armor",
+     "sil": "beetle_carapace",
      "outfit_detail": [
       "knee_spikes",
       "hip_fins"
@@ -58119,7 +58119,7 @@
      ]
     },
     "mecha": {
-     "sil": "pressure_suit",
+     "sil": "shoulder_cannons",
      "outfit_detail": [
       "ear_sensors",
       "two_tier_skirt"
@@ -58273,7 +58273,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "priestess",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "slashed_cuffs",
         "ram_horns"
@@ -58466,10 +58466,10 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "celestial_shawl",
+       "sil": "steppe_hood",
        "outfit_detail": [
-        "trailing_train",
-        "layered_collar"
+        "layered_collar",
+        "cord_cinch"
        ]
       },
       "fantasy": {
@@ -58485,10 +58485,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "bard",
+       "sil": "hennin_lady",
        "outfit_detail": [
-        "gem_gorget",
-        "fur_boots"
+        "fur_boots",
+        "brooch_capelet"
        ]
       },
       "mecha": {
@@ -58690,7 +58690,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "alchemist",
+       "sil": "orbiting_shards",
        "outfit_detail": [
         "mail_cuffs",
         "shoulder_streamers"
@@ -58858,7 +58858,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "celestial_shawl",
+       "sil": "douli_traveler",
        "outfit_detail": [
         "tassel_sash",
         "tassel_knots"
@@ -58895,7 +58895,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "wing_binder",
+       "sil": "gothic_plate_dress",
        "outfit_detail": [
         "hip_plate_belt",
         "heeled_boots"
@@ -59069,10 +59069,10 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "split_tabard",
+       "sil": "mail_hauberk",
        "outfit_detail": [
-        "mail_cuffs",
-        "flower_crown"
+        "gem_gorget",
+        "dagged_hem"
        ]
       },
       "mecha": {
@@ -59273,7 +59273,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "veiled_oracle",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "laced_bodice",
         "fur_stole"
@@ -59292,7 +59292,7 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "long_coat_plate",
+       "sil": "beetle_carapace",
        "outfit_detail": [
         "leg_seams",
         "hip_pods"
@@ -59327,14 +59327,14 @@
      ]
     },
     "fantasy": {
-     "sil": "rune_cloak",
+     "sil": "hennin_lady",
      "outfit_detail": [
       "thigh_boots",
       "laced_gauntlets"
      ]
     },
     "mecha": {
-     "sil": "glass_canopy",
+     "sil": "scale_train",
      "outfit_detail": [
       "chest_trim",
       "spine_ridge"
@@ -59466,10 +59466,10 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "scholar_robe",
+       "sil": "straw_cape",
        "outfit_detail": [
-        "back_bow",
-        "riding_boots"
+        "riding_boots",
+        "archer_cuffs"
        ]
       },
       "fantasy": {
@@ -59485,10 +59485,10 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "witch_hat",
+       "sil": "sunburst_halo",
        "outfit_detail": [
-        "thigh_boots",
-        "engraved_vambraces"
+        "hood_down",
+        "pulled_overskirt"
        ]
       },
       "mecha": {
@@ -59539,7 +59539,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "ruqun_ribbon",
+     "sil": "loose_open_robe",
      "outfit_detail": [
       "pheasant_plumes",
       "pleated_apron"
@@ -59681,10 +59681,10 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "scholar_robe",
+       "sil": "padded_winter",
        "outfit_detail": [
         "jade_belt",
-        "cutaway_shoulders"
+        "short_cape"
        ]
       },
       "fantasy": {
@@ -59720,7 +59720,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "big_backpack",
+       "sil": "rotor_pack",
        "outfit_detail": [
         "blade_fins",
         "spine_ridge"
@@ -59763,14 +59763,14 @@
      ]
     },
     "fantasy": {
-     "sil": "alchemist",
+     "sil": "medici_collar",
      "outfit_detail": [
-      "sweetheart",
-      "brooch_capelet"
+      "mail_cuffs",
+      "flower_crown"
      ]
     },
     "mecha": {
-     "sil": "sub_arms",
+     "sil": "disc_skirt",
      "outfit_detail": [
       "pod_belt",
       "cable_arms"
@@ -59894,7 +59894,7 @@
         "eye_tilt": "up",
         "cheeks": "lean"
        },
-       "sil": "water_sleeves",
+       "sil": "padded_winter",
        "outfit_detail": [
         "layered_collar",
         "small_guan"
@@ -60104,7 +60104,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "scholar_robe",
+       "sil": "swallowtail_hem",
        "outfit_detail": [
         "back_bow",
         "pendant_ring"
@@ -60123,7 +60123,7 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "rune_cloak",
+       "sil": "druid_antler",
        "outfit_detail": [
         "hanging_sleeves",
         "sweetheart"
@@ -60323,7 +60323,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "heavy_general",
+       "sil": "tube_sleeve_armour",
        "outfit_detail": [
         "short_cape",
         "phoenix_hairpin"
@@ -60340,10 +60340,10 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "ranger",
+       "sil": "highland_plaid",
        "outfit_detail": [
-        "plate_fauld",
-        "sabatons"
+        "lace_veil",
+        "mail_cuffs"
        ]
       },
       "mecha": {
@@ -60393,10 +60393,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cape_general",
+     "sil": "steppe_hood",
      "outfit_detail": [
       "hook_belt",
-      "trailing_train"
+      "ankle_trousers"
      ]
     },
     "fantasy": {
@@ -60407,10 +60407,10 @@
      ]
     },
     "mecha": {
-     "sil": "pressure_suit",
+     "sil": "retro_blocky",
      "outfit_detail": [
-      "crown_unit",
-      "leg_seams"
+      "twin_nozzles",
+      "ear_fins"
      ]
     }
    }
@@ -60532,10 +60532,10 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "fur_mantle",
+       "sil": "nanman_feather",
        "outfit_detail": [
-        "ankle_trousers",
-        "beast_pauldrons"
+        "cutaway_shoulders",
+        "tassel_sash"
        ]
       },
       "fantasy": {
@@ -60550,10 +60550,10 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "ranger",
+       "sil": "corsair",
        "outfit_detail": [
-        "laced_gauntlets",
-        "fringed_sash"
+        "mail_cuffs",
+        "thigh_boots"
        ]
       },
       "mecha": {
@@ -60605,21 +60605,21 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cavalry",
+     "sil": "plumed_helm",
      "outfit_detail": [
-      "jade_comb",
+      "scale_mantlet",
       "armored_tassets"
      ]
     },
     "fantasy": {
-     "sil": "winged",
+     "sil": "landsknecht",
      "outfit_detail": [
       "dagged_hem",
       "chain_collar"
      ]
     },
     "mecha": {
-     "sil": "aero_racer",
+     "sil": "crystal_facets",
      "outfit_detail": [
       "heeled_boots",
       "disc_ring"
@@ -60747,10 +60747,10 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "back_banners",
+       "sil": "tiger_pelt",
        "outfit_detail": [
-        "scale_mantlet",
-        "layered_collar"
+        "layered_collar",
+        "ankle_trousers"
        ]
       },
       "fantasy": {
@@ -60766,7 +60766,7 @@
         "eye_tilt": "up",
         "cheeks": "lean"
        },
-       "sil": "winged",
+       "sil": "druid_antler",
        "outfit_detail": [
         "sweeping_train",
         "laced_sandals"
@@ -60812,21 +60812,21 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "naval_commander",
+     "sil": "straw_cape",
      "outfit_detail": [
-      "bronze_greaves",
-      "bracer_sleeves"
+      "bracer_sleeves",
+      "jade_comb"
      ]
     },
     "fantasy": {
-     "sil": "ranger",
+     "sil": "mail_hauberk",
      "outfit_detail": [
-      "laced_bodice",
-      "rose_pauldrons"
+      "brooch_capelet",
+      "engraved_vambraces"
      ]
     },
     "mecha": {
-     "sil": "power_limbs",
+     "sil": "radiator_crest",
      "outfit_detail": [
       "chest_trim",
       "stacked_pauldrons"
@@ -61001,7 +61001,7 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "tail_unit",
+       "sil": "shoulder_cannons",
        "outfit_detail": [
         "hip_thrusters",
         "compact_pack"
@@ -61043,7 +61043,7 @@
      ]
     },
     "mecha": {
-     "sil": "aero_racer",
+     "sil": "tread_legs",
      "outfit_detail": [
       "spine_ridge",
       "layered_gorget"
@@ -61171,10 +61171,10 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "layered_skirt",
+       "sil": "steppe_hood",
        "outfit_detail": [
-        "phoenix_hairpin",
-        "armored_tassets"
+        "armored_tassets",
+        "tassel_knots"
        ]
       },
       "fantasy": {
@@ -61188,10 +61188,10 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "wild_warrior",
+       "sil": "landsknecht",
        "outfit_detail": [
-        "teardrop_circlet",
-        "feather_epaulettes"
+        "rose_pauldrons",
+        "plate_tassets"
        ]
       },
       "mecha": {
@@ -61206,7 +61206,7 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "shield_arms",
+       "sil": "high_collar_mantle",
        "outfit_detail": [
         "twin_nozzles",
         "shoulder_vents"
@@ -61248,7 +61248,7 @@
      ]
     },
     "mecha": {
-     "sil": "knight_plate",
+     "sil": "rotor_pack",
      "outfit_detail": [
       "hinged_flaps",
       "mic_headset"
@@ -61640,10 +61640,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "iron_scale_coat",
+     "sil": "plumed_helm",
      "outfit_detail": [
-      "bracer_sleeves",
-      "pheasant_plumes"
+      "beast_pauldrons",
+      "bracer_sleeves"
      ]
     },
     "fantasy": {
@@ -61654,7 +61654,7 @@
      ]
     },
     "mecha": {
-     "sil": "sode_plates",
+     "sil": "tread_legs",
      "outfit_detail": [
       "ring_bracers",
       "collar_core"
@@ -61974,10 +61974,10 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "cape_general",
+       "sil": "tiger_pelt",
        "outfit_detail": [
-        "back_ribbons",
-        "armored_tassets"
+        "banded_collar",
+        "slit_sleeves"
        ]
       },
       "fantasy": {
@@ -61992,10 +61992,10 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "dragon_scale",
+       "sil": "landsknecht",
        "outfit_detail": [
-        "fringed_sash",
-        "spike_tiara"
+        "lion_pauldrons",
+        "plate_tassets"
        ]
       },
       "mecha": {
@@ -62039,10 +62039,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "back_banners",
+     "sil": "straw_cape",
      "outfit_detail": [
-      "archer_cuffs",
-      "shoulder_streamers"
+      "phoenix_hairpin",
+      "bracer_sleeves"
      ]
     },
     "fantasy": {
@@ -62053,10 +62053,10 @@
      ]
     },
     "mecha": {
-     "sil": "pressure_suit",
+     "sil": "high_collar_mantle",
      "outfit_detail": [
-      "docked_drones",
-      "hovering_shoulders"
+      "crown_unit",
+      "leg_seams"
      ]
     }
    }
@@ -62173,7 +62173,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "celestial_shawl",
+       "sil": "loose_open_robe",
        "outfit_detail": [
         "cutaway_shoulders",
         "scalloped_hem"
@@ -62191,7 +62191,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "alchemist",
+       "sil": "orbiting_shards",
        "outfit_detail": [
         "striped_stockings",
         "feathered_beret"
@@ -62360,9 +62360,9 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "ruqun_ribbon",
+       "sil": "padded_winter",
        "outfit_detail": [
-        "bracer_sleeves",
+        "trailing_train",
         "shoulder_streamers"
        ]
       },
@@ -62560,7 +62560,7 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "heavy_general",
+       "sil": "plumed_helm",
        "outfit_detail": [
         "armored_tassets",
         "tassel_sash"
@@ -62579,10 +62579,10 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "winged",
+       "sil": "sunburst_halo",
        "outfit_detail": [
-        "ram_horns",
-        "lion_pauldrons"
+        "laced_bodice",
+        "laced_gauntlets"
        ]
       },
       "mecha": {
@@ -62626,10 +62626,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cape_general",
+     "sil": "steppe_hood",
      "outfit_detail": [
-      "slit_sleeves",
-      "trailing_train"
+      "shoulder_streamers",
+      "bronze_greaves"
      ]
     },
     "fantasy": {
@@ -62640,7 +62640,7 @@
      ]
     },
     "mecha": {
-     "sil": "aero_racer",
+     "sil": "tread_legs",
      "outfit_detail": [
       "cable_arms",
       "disc_ring"
@@ -62777,10 +62777,10 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "winged",
+       "sil": "mail_hauberk",
        "outfit_detail": [
-        "gem_knee_guards",
-        "velvet_bow"
+        "sabatons",
+        "gem_gorget"
        ]
       },
       "mecha": {
@@ -62795,9 +62795,9 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "light_agile",
+       "sil": "retro_blocky",
        "outfit_detail": [
-        "crown_unit",
+        "docked_drones",
         "two_tier_skirt"
        ]
       }
@@ -62941,7 +62941,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "celestial_shawl",
+       "sil": "swallowtail_hem",
        "outfit_detail": [
         "cord_cinch",
         "pearl_strands"
@@ -62959,7 +62959,7 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "veiled_oracle",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "fringed_sash",
         "laced_sandals"
@@ -62977,7 +62977,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "halo_crown",
+       "sil": "gothic_plate_dress",
        "outfit_detail": [
         "coat_tail_plates",
         "docked_drones"
@@ -63134,7 +63134,7 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "veil_dancer",
+       "sil": "padded_winter",
        "outfit_detail": [
         "shawl_loop",
         "small_guan"
@@ -63151,7 +63151,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "bard",
+       "sil": "orbiting_shards",
        "outfit_detail": [
         "gem_knee_guards",
         "laced_bodice"
@@ -63357,10 +63357,10 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "ribbon_thrusters",
+       "sil": "disc_skirt",
        "outfit_detail": [
-        "two_tier_skirt",
-        "compact_pack"
+        "crown_unit",
+        "layered_gorget"
        ]
       }
      },
@@ -63520,10 +63520,10 @@
         "eye_tilt": "up",
         "cheeks": "lean"
        },
-       "sil": "light_dancer",
+       "sil": "tube_sleeve_armour",
        "outfit_detail": [
-        "riding_boots",
-        "banded_collar"
+        "armored_tassets",
+        "riding_boots"
        ]
       },
       "fantasy": {
@@ -63539,10 +63539,10 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "gown_armor",
+       "sil": "corsair",
        "outfit_detail": [
-        "flower_crown",
-        "sweetheart"
+        "sweetheart",
+        "velvet_bow"
        ]
       },
       "mecha": {
@@ -63558,7 +63558,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "tail_unit",
+       "sil": "high_collar_mantle",
        "outfit_detail": [
         "hip_thrusters",
         "layered_greaves"
@@ -63586,7 +63586,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "iron_scale_coat",
+     "sil": "rattan_armour",
      "outfit_detail": [
       "jade_belt",
       "phoenix_hairpin"
@@ -63600,7 +63600,7 @@
      ]
     },
     "mecha": {
-     "sil": "power_limbs",
+     "sil": "rotor_pack",
      "outfit_detail": [
       "blade_fins",
       "round_caps"
@@ -63716,10 +63716,10 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "phoenix_crown",
+       "sil": "tiger_pelt",
        "outfit_detail": [
         "cord_cinch",
-        "trailing_train"
+        "archer_cuffs"
        ]
       },
       "fantasy": {
@@ -63735,7 +63735,7 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "rune_cloak",
+       "sil": "orbiting_shards",
        "outfit_detail": [
         "fur_fold_collar",
         "sweeping_train"
@@ -63753,10 +63753,10 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "halo_crown",
+       "sil": "gothic_plate_dress",
        "outfit_detail": [
         "cable_arms",
-        "hinged_flaps"
+        "ear_sensors"
        ]
       }
      },
@@ -63945,7 +63945,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "hover_rings",
+       "sil": "disc_skirt",
        "outfit_detail": [
         "raised_visor",
         "round_caps"
@@ -63981,7 +63981,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "quju_spiral",
+     "sil": "padded_winter",
      "outfit_detail": [
       "jade_necklace",
       "riding_boots"
@@ -64126,10 +64126,10 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "layered_skirt",
+       "sil": "rattan_armour",
        "outfit_detail": [
-        "pleated_apron",
-        "cloud_shoes"
+        "pheasant_plumes",
+        "ankle_trousers"
        ]
       },
       "fantasy": {
@@ -64146,7 +64146,7 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "riding_habit",
+       "sil": "highland_plaid",
        "outfit_detail": [
         "bell_sleeves",
         "velvet_bow"
@@ -64165,7 +64165,7 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "knight_plate",
+       "sil": "beetle_carapace",
        "outfit_detail": [
         "front_tassets",
         "stacked_pauldrons"
@@ -64201,21 +64201,21 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "half_armor",
+     "sil": "nanman_feather",
      "outfit_detail": [
-      "pheasant_plumes",
-      "ankle_trousers"
+      "cutaway_shoulders",
+      "back_ribbons"
      ]
     },
     "fantasy": {
-     "sil": "split_tabard",
+     "sil": "corsair",
      "outfit_detail": [
-      "lion_pauldrons",
-      "chain_girdle"
+      "sweetheart",
+      "feather_epaulettes"
      ]
     },
     "mecha": {
-     "sil": "sode_plates",
+     "sil": "shoulder_cannons",
      "outfit_detail": [
       "hip_pods",
       "cable_arms"
@@ -64339,7 +64339,7 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "half_armor",
+       "sil": "rattan_armour",
        "outfit_detail": [
         "fur_collar",
         "pheasant_plumes"
@@ -64357,10 +64357,10 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "elven_leaf",
+       "sil": "corsair",
        "outfit_detail": [
         "engraved_vambraces",
-        "ram_horns"
+        "gem_knee_guards"
        ]
       },
       "mecha": {
@@ -64374,7 +64374,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "pressure_suit",
+       "sil": "tread_legs",
        "outfit_detail": [
         "swept_shoulder_fins",
         "light_panel_cape"
@@ -64547,7 +64547,7 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "noble_coat",
+       "sil": "orbiting_shards",
        "outfit_detail": [
         "chain_girdle",
         "hood_down"
@@ -64565,7 +64565,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "wing_binder",
+       "sil": "gothic_plate_dress",
        "outfit_detail": [
         "hip_fins",
         "cable_arms"
@@ -64732,9 +64732,9 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "paladin_cape",
+       "sil": "mail_hauberk",
        "outfit_detail": [
-        "mail_mantle",
+        "fringed_sash",
         "sabatons"
        ]
       },
@@ -64901,10 +64901,10 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "veil_dancer",
+       "sil": "steppe_hood",
        "outfit_detail": [
-        "trailing_train",
-        "layered_cuffs"
+        "layered_cuffs",
+        "shawl_loop"
        ]
       },
       "fantasy": {
@@ -64919,7 +64919,7 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "alchemist",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "gem_gorget",
         "fur_hem"
@@ -64938,7 +64938,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "sub_arms",
+       "sil": "scale_train",
        "outfit_detail": [
         "blade_fins",
         "crown_unit"
@@ -65125,7 +65125,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "long_coat_plate",
+       "sil": "disc_skirt",
        "outfit_detail": [
         "pod_belt",
         "disc_ring"
@@ -65273,10 +65273,10 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "light_dancer",
+       "sil": "douli_traveler",
        "outfit_detail": [
-        "hair_flowers",
-        "short_cape"
+        "short_cape",
+        "cutaway_shoulders"
        ]
       },
       "fantasy": {
@@ -65292,10 +65292,10 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "gown_armor",
+       "sil": "mail_hauberk",
        "outfit_detail": [
-        "sweetheart",
-        "studded_belt"
+        "studded_belt",
+        "split_cloak"
        ]
       },
       "mecha": {
@@ -65469,9 +65469,9 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "layered_skirt",
+       "sil": "tiger_pelt",
        "outfit_detail": [
-        "trailing_sleeves",
+        "cloud_shoes",
         "cord_cinch"
        ]
       },
@@ -65487,10 +65487,10 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "full_plate",
+       "sil": "sunburst_halo",
        "outfit_detail": [
-        "fur_stole",
-        "teardrop_circlet"
+        "sweetheart",
+        "fur_stole"
        ]
       },
       "mecha": {
@@ -65507,7 +65507,7 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "tail_unit",
+       "sil": "high_collar_mantle",
        "outfit_detail": [
         "swept_shoulder_fins",
         "two_tier_skirt"
@@ -65549,7 +65549,7 @@
      ]
     },
     "mecha": {
-     "sil": "aero_racer",
+     "sil": "radiator_crest",
      "outfit_detail": [
       "ear_fins",
       "front_tassets"
@@ -65669,10 +65669,10 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "wanderer",
+       "sil": "tube_sleeve_armour",
        "outfit_detail": [
-        "tassel_sash",
-        "scale_mantlet"
+        "hair_flowers",
+        "scalloped_hem"
        ]
       },
       "fantasy": {
@@ -65687,10 +65687,10 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "ranger",
+       "sil": "sunburst_halo",
        "outfit_detail": [
         "laced_sandals",
-        "ram_horns"
+        "velvet_bow"
        ]
       },
       "mecha": {
@@ -65858,7 +65858,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "cavalry",
+       "sil": "tiger_pelt",
        "outfit_detail": [
         "leg_wraps",
         "layered_cuffs"
@@ -65877,7 +65877,7 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "full_plate",
+       "sil": "legionary",
        "outfit_detail": [
         "fringed_sash",
         "fur_hem"
@@ -65896,7 +65896,7 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "light_agile",
+       "sil": "beetle_carapace",
        "outfit_detail": [
         "hover_pads",
         "swept_shoulder_fins"
@@ -65924,7 +65924,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "naval_commander",
+     "sil": "douli_traveler",
      "outfit_detail": [
       "tassel_sash",
       "layered_collar"
@@ -66057,10 +66057,10 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "wanderer",
+       "sil": "plumed_helm",
        "outfit_detail": [
-        "jade_comb",
-        "scalloped_hem"
+        "beast_pauldrons",
+        "hook_belt"
        ]
       },
       "fantasy": {
@@ -66075,7 +66075,7 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "split_tabard",
+       "sil": "legionary",
        "outfit_detail": [
         "chain_collar",
         "gem_knee_guards"
@@ -66095,7 +66095,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "light_agile",
+       "sil": "radiator_crest",
        "outfit_detail": [
         "jaw_antennae",
         "hex_vambraces"
@@ -66281,7 +66281,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "big_backpack",
+       "sil": "scale_train",
        "outfit_detail": [
         "sensor_pods",
         "pod_belt"
@@ -66428,10 +66428,10 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "court_regalia",
+       "sil": "tiger_pelt",
        "outfit_detail": [
-        "tassel_cords",
-        "tassel_knots"
+        "banded_collar",
+        "bracer_sleeves"
        ]
       },
       "fantasy": {
@@ -66447,7 +66447,7 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "rune_cloak",
+       "sil": "orbiting_shards",
        "outfit_detail": [
         "striped_stockings",
         "laced_gauntlets"
@@ -66621,10 +66621,10 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "court_regalia",
+       "sil": "plumed_helm",
        "outfit_detail": [
-        "back_bow",
-        "cutaway_shoulders"
+        "scale_mantlet",
+        "back_bow"
        ]
       },
       "fantasy": {
@@ -66641,10 +66641,10 @@
         "eye_tilt": "up",
         "cheeks": "lean"
        },
-       "sil": "crown_regalia",
+       "sil": "medici_collar",
        "outfit_detail": [
-        "velvet_bow",
-        "hanging_sleeves"
+        "ram_horns",
+        "sweetheart"
        ]
       },
       "mecha": {
@@ -66660,7 +66660,7 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "long_coat_plate",
+       "sil": "gothic_plate_dress",
        "outfit_detail": [
         "hip_fins",
         "arm_light_strips"
@@ -66692,14 +66692,14 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "crane_mantle",
+     "sil": "padded_winter",
      "outfit_detail": [
-      "trailing_sleeves",
-      "riding_boots"
+      "trailing_train",
+      "jade_comb"
      ]
     },
     "fantasy": {
-     "sil": "veiled_oracle",
+     "sil": "orbiting_shards",
      "outfit_detail": [
       "shoulder_streamers",
       "brooch_capelet"
@@ -66841,7 +66841,7 @@
         "eye_tilt": "up",
         "cheeks": "full"
        },
-       "sil": "court_regalia",
+       "sil": "liangdang_plates",
        "outfit_detail": [
         "slit_sleeves",
         "cloud_shoes"
@@ -66859,7 +66859,7 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "crown_regalia",
+       "sil": "hennin_lady",
        "outfit_detail": [
         "laced_bodice",
         "dagged_hem"
@@ -66878,7 +66878,7 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "halo_crown",
+       "sil": "crystal_facets",
        "outfit_detail": [
         "hip_pods",
         "hover_pads"
@@ -67053,7 +67053,7 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "phoenix_crown",
+       "sil": "swallowtail_hem",
        "outfit_detail": [
         "shoulder_streamers",
         "tassel_sash"
@@ -67072,7 +67072,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "battle_mage",
+       "sil": "hennin_lady",
        "outfit_detail": [
         "laced_sandals",
         "chain_girdle"
@@ -67090,7 +67090,7 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "big_backpack",
+       "sil": "disc_skirt",
        "outfit_detail": [
         "collar_core",
         "swept_shoulder_fins"
@@ -67129,14 +67129,14 @@
      ]
     },
     "fantasy": {
-     "sil": "alchemist",
+     "sil": "chaperon_liripipe",
      "outfit_detail": [
-      "hooded_capelet",
-      "sweetheart"
+      "ram_horns",
+      "hanging_sleeves"
      ]
     },
     "mecha": {
-     "sil": "ribbon_thrusters",
+     "sil": "scale_train",
      "outfit_detail": [
       "hip_pods",
       "calf_vents"
@@ -67269,10 +67269,10 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "back_banners",
+       "sil": "tube_sleeve_armour",
        "outfit_detail": [
-        "pendant_ring",
-        "bracer_sleeves"
+        "tassel_cords",
+        "riding_boots"
        ]
       },
       "fantasy": {
@@ -67289,10 +67289,10 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "dark_spiked",
+       "sil": "legionary",
        "outfit_detail": [
         "plate_fauld",
-        "spike_tiara"
+        "lion_pauldrons"
        ]
       },
       "mecha": {
@@ -67478,10 +67478,10 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "heavy_general",
+       "sil": "nanman_feather",
        "outfit_detail": [
-        "trailing_sleeves",
-        "cloud_shoes"
+        "shoulder_streamers",
+        "tassel_cords"
        ]
       },
       "fantasy": {
@@ -67495,10 +67495,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "gown_armor",
+       "sil": "landsknecht",
        "outfit_detail": [
-        "engraved_vambraces",
-        "plate_fauld"
+        "lion_pauldrons",
+        "hooded_capelet"
        ]
       },
       "mecha": {
@@ -67512,10 +67512,10 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "cape_plates",
+       "sil": "high_collar_mantle",
        "outfit_detail": [
-        "waist_light_ring",
-        "disc_ring"
+        "hinged_flaps",
+        "two_tier_skirt"
        ]
       }
      },
@@ -67662,7 +67662,7 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "veil_dancer",
+       "sil": "straw_cape",
        "outfit_detail": [
         "jade_comb",
         "tassel_sash"
@@ -67680,10 +67680,10 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "noble_coat",
+       "sil": "harlequin",
        "outfit_detail": [
-        "studded_belt",
-        "spike_tiara"
+        "engraved_vambraces",
+        "studded_belt"
        ]
       },
       "mecha": {
@@ -67698,7 +67698,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "hover_rings",
+       "sil": "disc_skirt",
        "outfit_detail": [
         "docked_drones",
         "sensor_pods"
@@ -67851,7 +67851,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "back_banners",
+       "sil": "liangdang_plates",
        "outfit_detail": [
         "scalloped_hem",
         "slit_sleeves"
@@ -67870,7 +67870,7 @@
         "eye_tilt": "down",
         "cheeks": "full"
        },
-       "sil": "split_tabard",
+       "sil": "highland_plaid",
        "outfit_detail": [
         "feathered_beret",
         "fur_stole"
@@ -67931,10 +67931,10 @@
      ]
     },
     "mecha": {
-     "sil": "shield_arms",
+     "sil": "rotor_pack",
      "outfit_detail": [
-      "layered_greaves",
-      "docked_drones"
+      "disc_ring",
+      "layered_greaves"
      ]
     }
    }
@@ -68087,7 +68087,7 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "aero_racer",
+       "sil": "high_collar_mantle",
        "outfit_detail": [
         "coat_tail_plates",
         "round_caps"
@@ -68454,10 +68454,10 @@
         "eye_tilt": "up",
         "cheeks": null
        },
-       "sil": "wild_warrior",
+       "sil": "mail_hauberk",
        "outfit_detail": [
         "sabatons",
-        "plate_fauld"
+        "brooch_capelet"
        ]
       },
       "mecha": {
@@ -68512,14 +68512,14 @@
      ]
     },
     "fantasy": {
-     "sil": "desert_nomad",
+     "sil": "sunburst_halo",
      "outfit_detail": [
       "hanging_sleeves",
-      "teardrop_circlet"
+      "sweetheart"
      ]
     },
     "mecha": {
-     "sil": "sode_plates",
+     "sil": "crystal_facets",
      "outfit_detail": [
       "coat_tail_plates",
       "layered_greaves"
@@ -68666,7 +68666,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "bard",
+       "sil": "chaperon_liripipe",
        "outfit_detail": [
         "pulled_overskirt",
         "studded_belt"
@@ -68724,14 +68724,14 @@
      ]
     },
     "fantasy": {
-     "sil": "witch_hat",
+     "sil": "medici_collar",
      "outfit_detail": [
-      "sweeping_train",
-      "fur_fold_collar"
+      "teardrop_circlet",
+      "sweeping_train"
      ]
     },
     "mecha": {
-     "sil": "idol_frills",
+     "sil": "gothic_plate_dress",
      "outfit_detail": [
       "hip_plate_belt",
       "round_caps"
@@ -68930,14 +68930,14 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cavalry",
+     "sil": "nanman_feather",
      "outfit_detail": [
-      "shoulder_streamers",
-      "pearl_strands"
+      "tassel_sash",
+      "tassel_knots"
      ]
     },
     "fantasy": {
-     "sil": "valkyrie",
+     "sil": "mail_hauberk",
      "outfit_detail": [
       "chain_collar",
       "fringed_sash"
@@ -69088,7 +69088,7 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "ranger",
+       "sil": "legionary",
        "outfit_detail": [
         "fur_boots",
         "fringed_sash"
@@ -69135,21 +69135,21 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "back_banners",
+     "sil": "plumed_helm",
      "outfit_detail": [
       "bronze_greaves",
       "armored_tassets"
      ]
     },
     "fantasy": {
-     "sil": "split_tabard",
+     "sil": "highland_plaid",
      "outfit_detail": [
-      "fur_hem",
-      "sabatons"
+      "spike_tiara",
+      "mail_mantle"
      ]
     },
     "mecha": {
-     "sil": "shield_arms",
+     "sil": "shoulder_cannons",
      "outfit_detail": [
       "round_caps",
       "hover_pads"
@@ -69310,7 +69310,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "skirt_plate",
+       "sil": "shoulder_cannons",
        "outfit_detail": [
         "knee_spikes",
         "docked_drones"
@@ -69489,10 +69489,10 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "winged",
+       "sil": "harlequin",
        "outfit_detail": [
-        "laced_bodice",
-        "ram_horns"
+        "fur_hem",
+        "fringed_sash"
        ]
       },
       "mecha": {
@@ -69507,7 +69507,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "cape_plates",
+       "sil": "beetle_carapace",
        "outfit_detail": [
         "shoulder_vents",
         "ring_bracers"
@@ -69543,10 +69543,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "back_banners",
+     "sil": "tube_sleeve_armour",
      "outfit_detail": [
-      "tassel_cords",
-      "trailing_sleeves"
+      "pearl_strands",
+      "cloud_shoes"
      ]
     },
     "fantasy": {
@@ -69557,7 +69557,7 @@
      ]
     },
     "mecha": {
-     "sil": "shield_arms",
+     "sil": "retro_blocky",
      "outfit_detail": [
       "waist_light_ring",
       "leg_seams"
@@ -69686,7 +69686,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "fur_mantle",
+       "sil": "liangdang_plates",
        "outfit_detail": [
         "riding_boots",
         "hair_ribbons"
@@ -69721,7 +69721,7 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "sode_plates",
+       "sil": "crystal_facets",
        "outfit_detail": [
         "hinged_flaps",
         "shoulder_vents"
@@ -69892,10 +69892,10 @@
         "eye_size": "medium",
         "eye_tilt": "up"
        },
-       "sil": "paladin_cape",
+       "sil": "legionary",
        "outfit_detail": [
-        "feather_epaulettes",
-        "feathered_beret"
+        "plate_fauld",
+        "rose_pauldrons"
        ]
       },
       "mecha": {
@@ -69912,7 +69912,7 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "tail_unit",
+       "sil": "retro_blocky",
        "outfit_detail": [
         "flared_cuffs",
         "heeled_boots"
@@ -69947,14 +69947,14 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "shadow_garb",
+     "sil": "rattan_armour",
      "outfit_detail": [
-      "banded_collar",
-      "short_cape"
+      "short_cape",
+      "pendant_ring"
      ]
     },
     "fantasy": {
-     "sil": "elven_leaf",
+     "sil": "corsair",
      "outfit_detail": [
       "fur_fold_collar",
       "mail_cuffs"
@@ -70156,10 +70156,10 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "cape_general",
+     "sil": "tube_sleeve_armour",
      "outfit_detail": [
-      "slit_sleeves",
-      "beast_pauldrons"
+      "scalloped_hem",
+      "pearl_strands"
      ]
     },
     "fantasy": {
@@ -70314,10 +70314,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "dragon_scale",
+       "sil": "druid_antler",
        "outfit_detail": [
-        "flower_crown",
-        "ankle_cape"
+        "lace_veil",
+        "laced_bodice"
        ]
       },
       "mecha": {
@@ -70368,10 +70368,10 @@
      ]
     },
     "fantasy": {
-     "sil": "desert_nomad",
+     "sil": "sunburst_halo",
      "outfit_detail": [
-      "lace_veil",
-      "hanging_sleeves"
+      "feather_epaulettes",
+      "fur_fold_collar"
      ]
     },
     "mecha": {
@@ -70509,7 +70509,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "priestess",
+       "sil": "hennin_lady",
        "outfit_detail": [
         "laced_sandals",
         "laced_bodice"
@@ -70687,7 +70687,7 @@
         "eye_tilt": "down",
         "cheeks": "lean"
        },
-       "sil": "court_regalia",
+       "sil": "swallowtail_hem",
        "outfit_detail": [
         "banded_collar",
         "shoulder_streamers"
@@ -70705,10 +70705,10 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "mage_robe",
+       "sil": "hennin_lady",
        "outfit_detail": [
         "pulled_overskirt",
-        "hanging_sleeves"
+        "ankle_cape"
        ]
       },
       "mecha": {
@@ -70724,7 +70724,7 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "hover_rings",
+       "sil": "scale_train",
        "outfit_detail": [
         "mic_headset",
         "pod_belt"
@@ -70759,7 +70759,7 @@
      ]
     },
     "fantasy": {
-     "sil": "bard",
+     "sil": "medici_collar",
      "outfit_detail": [
       "hooded_capelet",
       "feather_epaulettes"
@@ -70889,10 +70889,10 @@
         "eye_tilt": "down",
         "cheeks": "high"
        },
-       "sil": "quju_spiral",
+       "sil": "steppe_hood",
        "outfit_detail": [
         "jade_belt",
-        "pheasant_plumes"
+        "slit_sleeves"
        ]
       },
       "fantasy": {
@@ -70907,7 +70907,7 @@
         "eye_size": "small",
         "eye_tilt": "up"
        },
-       "sil": "alchemist",
+       "sil": "medici_collar",
        "outfit_detail": [
         "slashed_cuffs",
         "feathered_beret"
@@ -71115,10 +71115,10 @@
         "eye_tilt": "level",
         "cheeks": "lean"
        },
-       "sil": "frame_exposed",
+       "sil": "gothic_plate_dress",
        "outfit_detail": [
-        "light_panel_cape",
-        "two_tier_skirt"
+        "docked_drones",
+        "hip_fins"
        ]
       }
      },
@@ -71266,10 +71266,10 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "quju_spiral",
+       "sil": "straw_cape",
        "outfit_detail": [
-        "fur_collar",
-        "short_cape"
+        "trailing_sleeves",
+        "fur_collar"
        ]
       },
       "fantasy": {
@@ -71303,7 +71303,7 @@
         "eye_size": "large",
         "eye_tilt": "up"
        },
-       "sil": "hover_rings",
+       "sil": "scale_train",
        "outfit_detail": [
         "flared_cuffs",
         "sensor_pods"
@@ -71331,21 +71331,21 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "veil_dancer",
+     "sil": "loose_open_robe",
      "outfit_detail": [
       "cutaway_shoulders",
       "slit_sleeves"
      ]
     },
     "fantasy": {
-     "sil": "alchemist",
+     "sil": "hennin_lady",
      "outfit_detail": [
-      "feathered_beret",
-      "velvet_bow"
+      "velvet_bow",
+      "fur_stole"
      ]
     },
     "mecha": {
-     "sil": "ribbon_thrusters",
+     "sil": "disc_skirt",
      "outfit_detail": [
       "shoulder_vents",
       "disc_ring"
@@ -71477,9 +71477,9 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "court_regalia",
+       "sil": "padded_winter",
        "outfit_detail": [
-        "sheer_lower_sleeves",
+        "trailing_train",
         "shoulder_streamers"
        ]
       },
@@ -71514,7 +71514,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "big_backpack",
+       "sil": "rotor_pack",
        "outfit_detail": [
         "layered_gorget",
         "sensor_pods"
@@ -71556,7 +71556,7 @@
      ]
     },
     "mecha": {
-     "sil": "idol_frills",
+     "sil": "gothic_plate_dress",
      "outfit_detail": [
       "twin_nozzles",
       "hip_plate_belt"
@@ -71681,7 +71681,7 @@
         "eye_tilt": "level",
         "cheeks": null
        },
-       "sil": "crane_mantle",
+       "sil": "steppe_hood",
        "outfit_detail": [
         "banded_collar",
         "jade_belt"
@@ -71700,10 +71700,10 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "battle_mage",
+       "sil": "hennin_lady",
        "outfit_detail": [
-        "hood_down",
-        "feather_epaulettes"
+        "feather_epaulettes",
+        "slashed_cuffs"
        ]
       },
       "mecha": {
@@ -71719,7 +71719,7 @@
         "eye_size": "large",
         "eye_tilt": "level"
        },
-       "sil": "hover_rings",
+       "sil": "disc_skirt",
        "outfit_detail": [
         "flared_cuffs",
         "knee_spikes"
@@ -71747,14 +71747,14 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "quju_spiral",
+     "sil": "swallowtail_hem",
      "outfit_detail": [
-      "leg_wraps",
-      "jade_necklace"
+      "trailing_sleeves",
+      "trailing_train"
      ]
     },
     "fantasy": {
-     "sil": "bard",
+     "sil": "medici_collar",
      "outfit_detail": [
       "laced_bodice",
       "vial_belt"
@@ -71903,7 +71903,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "desert_nomad",
+       "sil": "corsair",
        "outfit_detail": [
         "hooded_capelet",
         "mail_mantle"
@@ -71920,7 +71920,7 @@
         "eye_size": "large",
         "eye_tilt": "down"
        },
-       "sil": "heavy_assault",
+       "sil": "tread_legs",
        "outfit_detail": [
         "layered_gorget",
         "front_tassets"
@@ -71955,14 +71955,14 @@
      ]
     },
     "fantasy": {
-     "sil": "split_tabard",
+     "sil": "mail_hauberk",
      "outfit_detail": [
       "fur_boots",
       "fur_hem"
      ]
     },
     "mecha": {
-     "sil": "sode_plates",
+     "sil": "beetle_carapace",
      "outfit_detail": [
       "sensor_pods",
       "hip_thrusters"
@@ -72079,10 +72079,10 @@
         "eye_size": "medium",
         "eye_tilt": "level"
        },
-       "sil": "court_regalia",
+       "sil": "nanman_feather",
        "outfit_detail": [
-        "trailing_train",
-        "tassel_cords"
+        "short_cape",
+        "sheer_lower_sleeves"
        ]
       },
       "fantasy": {
@@ -72668,7 +72668,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "valkyrie",
+       "sil": "corsair",
        "outfit_detail": [
         "chain_collar",
         "velvet_bow"
@@ -72687,7 +72687,7 @@
         "eye_tilt": "down",
         "cheeks": null
        },
-       "sil": "full_armor",
+       "sil": "beetle_carapace",
        "outfit_detail": [
         "hip_fins",
         "shoulder_vents"
@@ -72722,24 +72722,24 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "heavy_general",
+     "sil": "tube_sleeve_armour",
      "outfit_detail": [
       "riding_boots",
       "back_bow"
      ]
     },
     "fantasy": {
-     "sil": "winged",
+     "sil": "druid_antler",
      "outfit_detail": [
       "fur_fold_collar",
       "striped_stockings"
      ]
     },
     "mecha": {
-     "sil": "power_limbs",
+     "sil": "armored_cowl",
      "outfit_detail": [
-      "coat_tail_plates",
-      "layered_greaves"
+      "light_panel_cape",
+      "two_tier_skirt"
      ]
     }
    }
@@ -73049,7 +73049,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "ruqun_ribbon",
+       "sil": "tiger_pelt",
        "outfit_detail": [
         "cloud_shoes",
         "scalloped_hem"
@@ -73068,7 +73068,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "crown_regalia",
+       "sil": "hennin_lady",
        "outfit_detail": [
         "dagged_hem",
         "laced_gauntlets"
@@ -73087,7 +73087,7 @@
         "eye_size": "medium",
         "eye_tilt": "down"
        },
-       "sil": "halo_crown",
+       "sil": "high_collar_mantle",
        "outfit_detail": [
         "flared_cuffs",
         "ear_sensors"
@@ -73122,7 +73122,7 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "quju_spiral",
+     "sil": "swallowtail_hem",
      "outfit_detail": [
       "short_cape",
       "phoenix_hairpin"
@@ -73136,7 +73136,7 @@
      ]
     },
     "mecha": {
-     "sil": "petal_bloom",
+     "sil": "gothic_plate_dress",
      "outfit_detail": [
       "hip_fins",
       "raised_visor"
@@ -73262,7 +73262,7 @@
         "eye_tilt": "level",
         "cheeks": "high"
        },
-       "sil": "court_regalia",
+       "sil": "swallowtail_hem",
        "outfit_detail": [
         "tassel_cords",
         "tassel_knots"
@@ -73282,7 +73282,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "noble_coat",
+       "sil": "medici_collar",
        "outfit_detail": [
         "laced_sandals",
         "split_cloak"
@@ -73300,7 +73300,7 @@
         "eye_size": "small",
         "eye_tilt": "down"
        },
-       "sil": "halo_crown",
+       "sil": "radiator_crest",
        "outfit_detail": [
         "layered_gorget",
         "ear_sensors"
@@ -73335,14 +73335,14 @@
    },
    "worlds": {
     "samguk": {
-     "sil": "ruqun_ribbon",
+     "sil": "padded_winter",
      "outfit_detail": [
-      "bracer_sleeves",
-      "jade_comb"
+      "trailing_train",
+      "pheasant_plumes"
      ]
     },
     "fantasy": {
-     "sil": "veiled_oracle",
+     "sil": "orbiting_shards",
      "outfit_detail": [
       "teardrop_circlet",
       "striped_stockings"
@@ -73476,7 +73476,7 @@
         "eye_size": "small",
         "eye_tilt": "level"
        },
-       "sil": "shadow_garb",
+       "sil": "rattan_armour",
        "outfit_detail": [
         "layered_collar",
         "tassel_sash"
@@ -73494,7 +73494,7 @@
         "eye_tilt": "up",
         "cheeks": "high"
        },
-       "sil": "riding_habit",
+       "sil": "highland_plaid",
        "outfit_detail": [
         "vial_belt",
         "slashed_cuffs"
@@ -73513,7 +73513,7 @@
         "eye_tilt": "level",
         "cheeks": "full"
        },
-       "sil": "cape_plates",
+       "sil": "radiator_crest",
        "outfit_detail": [
         "arm_light_strips",
         "swept_shoulder_fins"
@@ -73548,10 +73548,10 @@
      ]
     },
     "fantasy": {
-     "sil": "dark_spiked",
+     "sil": "druid_antler",
      "outfit_detail": [
-      "fur_stole",
-      "hooded_capelet"
+      "hanging_sleeves",
+      "hood_down"
      ]
     },
     "mecha": {

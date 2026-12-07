@@ -1,5 +1,18 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-07 · claude · 세계컷 옷 실루엣 열둘씩 더(무협 34 · 판타지 35 · 메카 38)
+
+- 왜 — 사용자 「실루엣을 많이 늘려줘. 세계컷 실루엣이 부족해서 추가해보려고 한 패치인데 실패했으니」. 같은 날 GPT 의 마감 · 솔기 문장(세계 의상 변형)은 시험 그림에 거의 안 보여 되돌렸다 — 이번엔 전신에서 읽히는 큰 외곽(길이 · 부피 · 겹침 · 여밈 · 갑옷 덮는 자리)만 더했다. 색(PALETTE · palette_personal)은 그대로
+- lib/prompt-spec.js — 무협 열둘: 잡거수소 swallowtail_hem · 양당갑 liangdang_plates · 죽립 나그네 douli_traveler · 도롱이 은자 straw_cape · 호피 두건 tiger_pelt · 남만 깃관 nanman_feather · 등갑 rattan_armour · 누빈 솜옷 padded_winter · 위진 풍류 loose_open_robe · 볏 투구 plumed_helm · 초원 풍모 steppe_hood · 통수갑 tube_sleeve_armour
+- lib/prompt-spec.js — 판타지 열둘: 에냉 귀부인 hennin_lady · 란츠크네히트 landsknecht · 사슬 갑의 mail_hauberk · 광대 곡예사 harlequin · 해적 선장 corsair · 부채 깃 여제 medici_collar · 사슴뿔 드루이드 druid_antler · 백인대장 legionary · 떠도는 수정 술사 orbiting_shards · 샤프롱 두건 chaperon_liripipe · 햇살 후광 sunburst_halo · 하이랜드 격자 highland_plaid
+- lib/prompt-spec.js — 메카 열둘: 방열 볏 radiator_crest · 어깨 포탑 shoulder_cannons · 갑충 껍질 beetle_carapace · 결정 장갑 crystal_facets · 비늘 끌림자락 scale_train · 장갑 두건 armored_cowl · 높은 깃 판망토 high_collar_mantle · 레트로 각형 retro_blocky · 회전익 등짐 rotor_pack · 고딕 판 드레스 gothic_plate_dress · 궤도 다리 tread_legs · 원반 치마 disc_skirt
+- lib/prompt-spec.js — SIL_POOLS 역할 묶음 9~14 → 15~21 갈래(무장이 203명이라 straw_cape · druid_antler · sunburst_halo · harlequin · crystal_facets · high_collar_mantle · armored_cowl 은 무장 묶음에도 — 책사 · 문관 · 군주만의 갈래가 많으면 합계가 안 고르다), OUTFIT_DETAILS 의 not_with 에 새 실루엣과 부딪치는 디테일(무협 41 · 판타지 38 · 메카 32줄). 영문은 이웃 줄만큼(19~30 낱말)
+- tools/sam-design.py — altsil: 지금 판 그림 없는 장수의 2안 옷 실루엣만 1안 · 2안 합계로 고르게(고른 안 look.pick · 지금 판 그림 62명은 그대로), 부딪치는 디테일 다시 · 낱말 한도 930 · sil-spread --rebalance 가 옮긴 1안의 디테일 · 한도도. alt --redo 는 2안 얼굴 · 머리 · 체형 · 팔레트를 다시 지어 쓰지 않았다
+- data/sam-design.json — 1안: sil-spread --rebalance 로 그림 없는 장수 119명 216칸(무협 79 · 판타지 56 · 메카 79 — 판타지 셋은 낱말 한도로 짧은 실루엣), 2안: altsil 로 274명 515칸(무협 173 · 판타지 193 · 메카 149) — 모두 새 실루엣으로. 디테일 다시 307칸. 1안 · 2안 합계 갈래마다 무협 21~25 · 판타지 20~24 · 메카 19~22, 새 갈래는 19~21씩. 그림 있는 장수 238명의 1안 · 지금 판 그림 62명의 2안은 그대로
+- 1안 대조(prompt-snapshot 92826 지시문) — 그린 장수 1안 바뀜 0, 지금 판 그림 장수 2안 세계 그림 바뀜 0(GPT 주문 1674 개는 역할 묶음 목록이 길어져서 — 룬 망토 때와 같다). 낱말 최대 무협 871 · 판타지 929 · 메카 904
+- tests/prompt-v2.cjs — 갈래 수 34 · 35 · 38. prompt.html · promptapi.html — prompt-spec.js ?v=sil34. AGENTS.md 3절 · design-expand 스킬 한 줄
+- 검사 — sam-design.py check · sil-spread.py --check · tests/prompt-v2 · tests/patch 통과
+
 ## 2026-12-07 · claude · 세계 의상 변형 · 일상컷 의상 꾸밈 되돌림
 
 - lib/prompt-sam.js · lib/studio.js · tools/prompt-pack.cjs · prompt.html · promptapi.html · IMAGE_RULES.md — 세계 의상 변형 칸 · 묶음 --wardrobe 빼기, data/casual-tree-v2.json · lib/casual-tree-v2.js · 검사 두 개 — outfit_variations 빼고 옛 꾸밈으로
