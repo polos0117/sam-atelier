@@ -1,5 +1,12 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-07 · gpt · 코스튬 재단과 실제 의상 후보 연결
+- data/game-cosplay.json · data/anime-cosplay.json · data/casual-tree.json · data/casual-tree-v2.json — 활성 재단 21개·실제 의상 후보 65개와 특징 동기화. 일반 의상은 그대로, 이전 수영복 세 재단은 기존 기록에 유지.
+- lib/cosplay-outfits.js · lib/casual-tree-v2.js · tools/casual-plan.cjs — 실제 의상 먼저 선택해 자세·상황 검사, 씨앗과 사용 이력에 따른 후보 선택, 스냅샷 저장과 옛 기록 호환.
+- lib/prompt-sam.js · tools/casual-index.cjs — 선택한 의상 모양을 프롬프트에 사용하고 원작 색·무늬·상징 소품을 유지. 기록에 의상 후보 표시.
+- lib/studio.js · 생성기 HTML — 재단별 실제 의상 선택과 이전 선택 보존, 스크립트 캐시 갱신.
+- tests/cosplay-runtime.cjs — 활성 재단 21개 기준으로 게임·애니 캐릭터의 세 세계 계획·검사·프롬프트 확인.
+
 ## 2026-12-07 · gpt · 게임·애니 전체 코스튬의 캐릭터별 제한 해제
 - data/game-cosplay.json · data/anime-cosplay.json — 남아 있던 게임 1명·애니 20명의 modest 지정을 제거하고 게임공방 원본과 동기화. 현재 규칙과 과거 이력을 구분.
 - AGENTS.md — 모든 코스튬에 일반 규칙을 적용하는 현재 정책과 재단 분류 필드의 차이를 명시.

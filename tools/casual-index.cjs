@@ -111,11 +111,12 @@ function cosplayOf(r, gc = GC0, ac = AC0) {
   const filled = x => x && String(x.character || '').trim();
   const game = (gn && gn.game) || (sc && sc.game) || '';
   const character = filled(gn) ? String(gn.character).trim() : filled(sc) ? String(sc.character).trim() : '';
-  const cut = (gn && gn.cut) || (sc && sc.cut) || String(s.item || '').replace(/^gcm?_/, '');
+  const cut = (gn && gn.cut) || (sc && sc.cut) || String(s.item || '').replace(/^gcm?_/, '').split('__')[0];
   const srcTag = (gn && gn.source) || (sc && sc.source) || '', inG = (gc.games || []).some(g => g.key === game), inA = ((ac || {}).games || []).some(g => g.key === game);
   const source = srcTag === 'anime' || (!srcTag && !inG && inA) ? 'anime' : 'game', L = source === 'anime' && ac ? ac : gc;
   const gm = (L.games || []).find(g => g.key === game) || {};
-  return { game, gameKo: gm.ko || null, character: character || null, characterKo: character ? characterKo(L, game, character) : null,
+  const chosen = (sc && sc.outfit) || (gn && gn.outfit);
+  return { ...(chosen ? { outfit: chosen.key, outfitKo: chosen.ko } : {}), game, gameKo: gm.ko || null, character: character || null, characterKo: character ? characterKo(L, game, character) : null,
     cut: cut || null, cutKo: (by(L.cuts, cut) || {}).ko || null, by: filled(sc) ? 'planner' : 'gpt', round: Number((sc && sc.round) || 1), source };
 }
 

@@ -4,7 +4,7 @@ const C = require('../tools/casual-plan.cjs');
 const G = require('../data/game-cosplay.json');
 const A = require('../data/anime-cosplay.json');
 for (const list of [G, A]) for (const g of list.games) for (const ch of g.characters || [g]) {
-  assert.equal(C.cutsFor(list, ch).length, list.cuts.length, (ch.name || g.character) + ' 전체 재단');
+  assert.equal(C.cutsFor(list, ch).length, list.cuts.filter(c => !c.legacy).length, (ch.name || g.character) + ' 전체 재단');
 }
 for (const [source, list, game, character] of [['game', G, 'fate_grand_order', 'Tohsaka Rin'], ['anime', A, 'evangelion', 'Rei Ayanami']]) {
   const used = list.games.flatMap(g => (g.characters || [{name:g.character}]).filter(ch => g.key !== game || ch.name !== character).flatMap(ch => list.cuts.map(c => ({game:g.key, character:ch.name, cut:c.key, source}))));
