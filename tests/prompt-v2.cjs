@@ -415,6 +415,8 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
 { const C = require('../tools/casual-plan.cjs'), tree = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree.json'), 'utf8')), tree2 = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree-v2.json'), 'utf8'));
   const GC = JSON.parse(fs.readFileSync(path.join(R, 'data/game-cosplay.json'), 'utf8'));
   const card = C.cardOf('축융'); card.world = 'samguk'; const base = C.plan(card, [1, 2, 3, 4, 5, 6, 7], [], { seed: 5, cosplayUsed: [] }).cuts.find(c => c.cosplay); const { n, ...sc0 } = base;
+  // This block verifies legacy template records; modern candidates have a separate runtime suite.
+  sc0.item = 'gc_' + sc0.cosplay.cut; delete sc0.ostyle;
   const fixed = { ...sc0, color: 'vivid', denier: 'd40', situ: 'strap', cosplay: { game: 'nier_automata', character: '2B', cut: sc0.item.slice(3), round: 1 } };
   const cutEn = GC.cuts.find(x => x.key === sc0.item.slice(3)).en, want = GC.text.fixed.replace('{character}', '2B').replace('{game}', 'Nier: Automata').replace('{outfit}', GC.games.find(g => g.key === 'nier_automata').outfit).replace('{cut}', cutEn);
   let nc = 0;
