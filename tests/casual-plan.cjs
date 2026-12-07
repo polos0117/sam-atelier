@@ -1,3 +1,4 @@
+require('./cosplay-catalog.cjs');
 /* 일상컷 묶음 계획기(tools/casual-plan.cjs, 2026-11-02 element 에서 옮김) — 장수 여럿 × 세계 셋 × 씨앗 둘이 묶음 규칙을 지키고, 기록이 생성기 꼴이다.
    정해 둔 세 갈래(노출 한 장 · 세계 안 한 장 · 게임 코스프레 한 장, 서로 다른 컷 — 2026-11-15, 그 앞 셋째는 상황 노출)는 tools/casual-check.py 와 같은 판정.
    이미 있는 컷(기록) 위에 모자란 번호만 짜는 것도. node tests/casual-plan.cjs */
@@ -218,7 +219,7 @@ try {
   try {
     const card = C.cardOf('관우');
     for (const w of card.worlds) { card.world = w; for (const c of C.plan(card, [1, 2, 3, 4, 5], [], { seed: 3 }).cuts) fs.writeFileSync(path.join(rec, `${w}-casual${c.n}.${C.STYLE}-ui.json`), JSON.stringify(C.record(card, w, c))); }
-    execFileSync(process.execPath, [path.join(__dirname, '../tools/casual-plan.cjs'), '관우', '--world', 'all', '--fresh', '--seed', '5', '--records', rec, '--usage', 'none', '--out', out], { stdio: 'pipe' });
+    execFileSync(process.execPath, [path.join(__dirname, '../tools/casual-plan.cjs'), '관우', '--world', 'all', '--fresh', '--seed', '5', '--records', rec, '--usage', 'none', '--cosplay-usage', 'none', '--shade-usage', 'none', '--out', out], { stdio: 'pipe' });
     const fresh = card.worlds.map(w => ({ w, p: JSON.parse(fs.readFileSync(path.join(out, 'plan-' + w, 'plan.json'), 'utf8')) }));
     const old = card.worlds.flatMap(w => C.oldCuts(rec, { ...card, world: w }, w));
     for (const { w, p } of fresh) {
@@ -365,7 +366,9 @@ try {
         for (let i = 0; i < 200; i++) { const p = C.pickCosplay(U, rnd); assert(p.round === 1, '남은 캐릭터가 있으면 1회차'); got.add(p.character); }
         assert.deepEqual([...got], ['Ana'], '쓴 · 예약 캐릭터는 빠진다 — 남은 건 Ana 하나 ' + [...got].join(', ')); }
       assert.deepEqual(C.COSPLAY_REPOS, ['sam-atelier-img', 'sam-atelier-img-2', 'sam-atelier-img-3', 'sam-atelier-img-4'], '이 공방 그림 저장소만(2026-11-16 「공방별로 따로」)');
-      assert(C.cosplayReposOk({}) && C.cosplayReposOk({ 'cosplay-usage': 'none' }), '저장소가 있으면 통과');
+      if (C.COSPLAY_REPOS.every(r => fs.existsSync(path.join(__dirname, '../..', r, 'records')))) assert(C.cosplayReposOk({}), '저장소가 있으면 통과');
+      else assert.throws(() => C.cosplayReposOk({}), /그림 저장소가 없다/, '저장소가 없으면 명시적으로 막는다');
+      assert(C.cosplayReposOk({ 'cosplay-usage': 'none' }), '빈 시험 자료 사용 가능');
     } finally { fs.rmSync(d, { recursive: true, force: true }); } }
   /* 세계 셋을 한 번에 — 한 번에 짠 세 장은 같은 게임 · 캐릭터를 쓰지 않는다(이번에 짠 것도 쓴 것으로 센다) */
   { const card = C.cardOf('여포'), U = [], got = [];
@@ -516,7 +519,8 @@ const cosNote = [];
   assert(!AC.games.some(w => GCJ.games.some(g => g.key === w.key)), '작품 열쇠는 게임 열쇠와 안 겹친다');
   /* cutsFor — 수위 낮춤은 덮는 일곱만 */
   const modestCh = AC.games.flatMap(w => w.characters.filter(c => c.modest).map(c => ({ w, c })));
-  assert(modestCh.length >= 20 && modestCh.every(({ c }) => C.cutsFor(AC, c).every(k => covered.includes(k))) && C.cutsFor(AC, { name: 'x' }).length === 24, 'cutsFor');
+  assert.equal(modestCh.length, 0, '전체 목록에 캐릭터 제한 없음');
+  for (const list of [AC, GCJ]) for (const g of list.games) for (const ch of g.characters || [g]) assert.equal(C.cutsFor(list, ch).length, 24, '모든 캐릭터 전체 재단');
   /* 1. 번갈아 — 장수마다 그 장수의 줄(card)을 출처마다 세어 적은 쪽, 같으면 해시 + 홀짝. 40명 × 세 세계: 장수마다 2 · 1 로 갈리고, 첫 출처는 장수 사이에 반반쯤 */
   { const keys = P.cards(D).slice(0, 40), U = []; const first = { game: 0, anime: 0 }, tot = { game: 0, anime: 0 };
     for (const k of keys) { const seq = []; for (let i = 0; i < 3; i++) { const src = C.cosplaySource(k, U); seq.push(src); tot[src]++; U.push({ card: k, game: src === 'game' ? 'overwatch' : 'bleach', character: 'x' + i, cut: 'knit', source: src }); }
@@ -537,28 +541,20 @@ const cosNote = [];
     assert(covered.filter(k => k !== 'faithful').every(k => (cnt.faithful || 0) > (cnt[k] || 0)), '덮는 재단 가운데 원작 그대로가 가장 자주 ' + JSON.stringify(cnt));
     for (let i = 0; i < 500; i++) assert(covered.includes(C.chooseCut(rnd, allCuts, () => 0, true)), '수위 낮춤 — 덮는 재단만');
     cosNote.push('덮는 재단 ' + Math.round(cov / 40) + '% · 원작 그대로 ' + Math.round((cnt.faithful || 0) / 40) + '%'); }
-  /* 3. 수위 낮춤 캐릭터만 남긴 목록 — 고르면 modest · 덮는 재단 · 옷 gcm_, 계획 칸은 상황 노출 · 도발 자세 없이 · 노출 축 moderate, 지시문엔 text.modest */
-  { const U = []; for (const w of AC.games) for (const ch of w.characters) if (!ch.modest) for (const k of allCuts) U.push({ game: w.key, character: ch.name, cut: k, source: 'anime' });
-    const rnd = (() => { let x = 9; return () => (x = (x * 16807) % 2147483647) / 2147483647; })();
-    for (let i = 0; i < 300; i++) { const p = C.pickCosplay(U, rnd, () => true, 'anime'); assert(p.modest && covered.includes(p.cut) && p.source === 'anime' && C.cosItem(p) === 'gcm_' + p.cut, '수위 낮춤 고르기 ' + JSON.stringify(p)); }
-    const cd = C.cardOf('초선'); let seen = 0;
-    for (const [i, w] of cd.worlds.entries()) { cd.world = w;
-      const res = C.plan(cd, EIGHT, [], { seed: 20 + i, cosplayUsed: [...U, { card: '초선', game: 'overwatch', character: 'Tracer', cut: 'knit' }] }), c = res.cuts.find(x => x.cosplay);
-      assert.deepEqual(C.check(res.cuts, cd, []), [], '초선 ' + w + ' 수위 낮춤 묶음 규칙');
-      assert(c.cosplay.modest && /^gcm_/.test(c.item) && !c.situ && c.axes.skin_exposure === 'moderate' && !C2T.sceneFeatures(T2X, c).includes('allure') && !['lip_bite', 'heavy_lidded', 'knowing_smirk'].includes(c.expr), '초선 ' + w + ' 수위 낮춤 칸 ' + JSON.stringify({ item: c.item, situ: c.situ, axes: c.axes, preset: c.preset, expr: c.expr }));
-      const pr = C.record(cd, w, c).prompt; assert(pr.includes(AC.modest_text) && /^skin_exposure: moderate/m.test(pr) && !/daring adult|; right now — /.test(pr) && /^COSPLAY SIGNATURE: /m.test(pr), '초선 ' + w + ' 수위 낮춤 지시문');
-      if (c.cut === 'swim' || c.cosplay.cut === 'swim') assert(COSP.swim_places.includes(c.place), '수영복 버전은 물가'); seen++; }
-    assert.equal(seen, 3);
-    /* check 가 잡는다 — 수위 낮춤에 노출 재단 · 상황 노출 · bold */
-    const cd2 = C.cardOf('초선'); cd2.world = cd2.worlds[0]; const res = C.plan(cd2, EIGHT, [], { seed: 20, cosplayUsed: [...U, { card: '초선', game: 'overwatch', character: 'Tracer', cut: 'knit' }] }), cc = res.cuts.find(x => x.cosplay);
-    assert(C.check(res.cuts.map(c => c === cc ? { ...c, item: 'gc_bikini', cosplay: { ...c.cosplay, cut: 'bikini' } } : c), cd2, []).some(e => /수위 낮춤 캐릭터/.test(e)), '수위 낮춤 + 노출 재단을 잡는다');
-    assert(C.check(res.cuts.map(c => c === cc ? { ...c, axes: { ...c.axes, skin_exposure: 'bold' } } : c), cd2, []).some(e => /수위 낮춤 코스프레 컷엔/.test(e)), '수위 낮춤 + bold 를 잡는다'); }
+  /* 3. 실제 목록으로 고른 새 계획은 제한 표시나 제한 옷을 만들지 않는다. */
+  { const rnd = (() => { let x = 9; return () => (x = (x * 16807) % 2147483647) / 2147483647; })();
+    for (const src of ['anime', 'game']) for (let i = 0; i < 300; i++) {
+      const p = C.pickCosplay([], rnd, () => true, src);
+      assert(p && !p.modest && !/^gcm_/.test(C.cosItem(p)), '전체 목록 일반 코스튬');
+    }
+  }
   /* 4. 성인 — 노출 재단이 대부분 · 덮는 재단도 가끔, 상황 노출 · 도발 자세가 열린다(옷 특징 allure), 덮는 재단은 en_adult 글 */
   { assert(GCJ.cuts.filter(c => !c.modest_ok).every(c => C2T.features(T2X, 'game_cosplay', 'gc_' + c.key).includes('allure')), '노출 재단 — allure');
     assert(['street', 'winter', 'festival', 'formal', 'sporty', 'swim'].every(k => C2T.features(T2X, 'game_cosplay', 'gc_' + k).includes('allure') && !C2T.features(T2X, 'game_cosplay', 'gcm_' + k).includes('allure')), '성인 덮는 재단 gc_ — allure · 수위 낮춤 gcm_ — 없음');
     assert(!C2T.features(T2X, 'game_cosplay', 'gc_faithful').includes('allure'), '원작 그대로는 allure 없이');
     const street = GCJ.cuts.find(c => c.key === 'street'), sf = GCJ.games.find(g => g.key === 'fate_grand_order');
     const adult = { ofam: 'game_cosplay', item: 'gc_street', cosplay: { game: 'fate_grand_order', character: sf.characters.find(c => !c.modest).name, cut: 'street', round: 1, source: 'game' } };
+    assert(!P.cosplayModest({ ofam: 'game_cosplay', item: 'gc_street', cosplay: { game: 'fate_grand_order', character: 'Tohsaka Rin', cut: 'street', source: 'game' } }, GCJ), '린 목록 제한 해제');
     const rin = { ofam: 'game_cosplay', item: 'gcm_street', cosplay: { game: 'fate_grand_order', character: 'Tohsaka Rin', cut: 'street', round: 1, source: 'game', modest: true } };
     assert(street.en_adult && P.cosplayOutfit(adult, GCJ).endsWith(street.en_adult) && !P.cosplayOutfit(adult, GCJ).includes(street.en), '성인 + 일상 버전 → en_adult');
     assert(P.cosplayOutfit(rin, GCJ).includes(street.en + '; ' + GCJ.modest_text) && !P.cosplayOutfit(rin, GCJ).includes(street.en_adult) && /^a faithful cosplay of Tohsaka Rin/.test(P.cosplayOutfit(rin, GCJ)), '수위 낮춤 + 일상 버전 → en + modest_text');
