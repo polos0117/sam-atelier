@@ -1723,6 +1723,11 @@ def pal_cues(g):
     return res
 
 
+# 금속의 색 갈래(2026-12-07 신수 공방 사용자 「응 그렇게 고쳐줘」 — 공방 공통): 덧색(accent)이 금속과 같은 갈래면 한 덩어리로 읽혀 덧색이 안 보인다.
+# 금 · 놋쇠 = 노랑, 로즈골드 = 분홍, 구리 = 주황, 청동 = 갈색. 은 · 검은 쇠 · 흑강은 갈래 없음. shade · 둘째 색은 세력 갈래(F['hue'])로 이미 막는다
+METAL_HUE = {'polished_gold': 'yellow', 'antique_gold': 'yellow', 'pale_gold': 'yellow', 'brass': 'yellow', 'rose_gold': 'pink', 'copper': 'orange', 'bronze': 'brown'}
+
+
 def pal_metal_ok(PS, F, mkey, rest, accent_en):
     m = next(x for x in PS['metals'] if x['key'] == mkey)
     last = m['en'].split()[-1]
@@ -1732,7 +1737,8 @@ def pal_metal_ok(PS, F, mkey, rest, accent_en):
 
 def palette_cmd(redo=False):
     """palette — 군웅록 덧색을 지금 이력으로 다시 짓고, 장수마다 1안 · 2안 갑옷색 변주(palette_personal)를 채운다(--redo 면 모두 다시). 결정적 · 세력 안 고르게"""
-    d = load(); PS = pal_spec(); src = pal_sources(d)
+    d = load(); PS = pal_spec(); src = pal_sources(d); refit = []
+    img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
     G = {g['key']: g for g in d['generals']}
     for k, (lst, note) in HISTORY.items():   # 정사 이력(이력이 없던 장수만)
         if k in G: G[k]['palette_career'] = {'list': lst, 'career_src': 'history', 'note': note}
@@ -1764,6 +1770,20 @@ def palette_cmd(redo=False):
                 if pp:
                     triples.add((pp['shade'], pp['metal'], pp['accent']))
                     for ax in ('shade', 'metal', 'accent'): use[v][ax][pp[ax]] = use[v][ax].get(pp[ax], 0) + 1
+        for g in sorted(gs, key=lambda g: hkey(g['key'] + '|pal|metal')):   # 2안 덧색이 금속과 같은 갈래면 금속만 다시(2026-12-07 — 지금 판 그림이 있는 2안 · 1안은 그대로)
+            pp, p1 = (g['look'].get('alt') or {}).get('palette_personal'), g['look'].get('palette_personal')
+            if not pp or drawn_new(img, g['key']) or METAL_HUE.get(pp['metal']) != A[pp['accent']]['hue']: continue
+            acc_text = ((g.get('palette_accent') or {}).get('en') or '').lower()
+            ok = [x['key'] for x in PS['metals'] if pal_metal_ok(PS, F, x['key'], rest, acc_text) and x['key'] != (p1 or {}).get('metal') and METAL_HUE.get(x['key']) != A[pp['accent']]['hue']
+                  and (pp['shade'], x['key'], pp['accent']) not in triples]
+            um = use[2]['metal']
+            mt = min(ok, key=lambda m: (um.get(m, 0), hkey('%s|pal|2|metal|%s' % (g['key'], m))))
+            triples.discard((pp['shade'], pp['metal'], pp['accent'])); triples.add((pp['shade'], mt, pp['accent']))
+            um[pp['metal']] -= 1; um[mt] = um.get(mt, 0) + 1
+            old_ko, new_ko = next(x['ko'] for x in PS['metals'] if x['key'] == pp['metal']), next(x['ko'] for x in PS['metals'] if x['key'] == mt)
+            pp['why'] = pp['why'].replace(' · %s 장식 · ' % old_ko, ' · %s 장식 · ' % new_ko, 1) + ' (2026-12-07 금속을 덧색과 다른 갈래로)'
+            pp['metal'] = mt
+            refit.append('%s 2안 %s → %s(덧색 %s)' % (g['key'], old_ko, new_ko, pp['accent']))
         for v in (1, 2):
             for g in sorted(gs, key=lambda g: hkey(g['key'] + '|pal|%d' % v)):
                 s = slot(g, v)
@@ -1778,7 +1798,7 @@ def palette_cmd(redo=False):
                 ua = use[v]['accent']
                 pick_a = next(((a, why) for a, why in cands if ua.get(a, 0) < cap), None) or min(cands, key=lambda x: (ua.get(x[0], 0), hkey(g['key'] + x[0])))
                 shades = [x['key'] for x in F['shades'] if not p1 or x['key'] != p1['shade']]
-                metals = [x['key'] for x in PS['metals'] if pal_metal_ok(PS, F, x['key'], rest, acc_text) and (not p1 or x['key'] != p1['metal'])]
+                metals = [x['key'] for x in PS['metals'] if pal_metal_ok(PS, F, x['key'], rest, acc_text) and (not p1 or x['key'] != p1['metal']) and METAL_HUE.get(x['key']) != A[pick_a[0]]['hue']]   # 덧색과 같은 갈래 금속 없이(2026-12-07)
                 us, um = use[v]['shade'], use[v]['metal']
                 best = None
                 for sh in shades:
@@ -1796,6 +1816,7 @@ def palette_cmd(redo=False):
     if errs:
         print('\n'.join(errs[:40])); sys.exit('갑옷색 규칙을 어겼다 — 쓰지 않았다(%d)' % len(errs))
     save(d)
+    if refit: print('금속 다시(덧색과 같은 갈래) %d — %s' % (len(refit), ' · '.join(refit)))
     print('갑옷색 — 덧색 %d명 · 변주 1안 %d · 2안 %d · 정사 이력 %d명(여럿 거친 %d) · 비운 사람 %s' % (
         sum(1 for g in d['generals'] if g.get('palette_accent')), sum(1 for g in d['generals'] if g['look'].get('palette_personal')),
         sum(1 for g in d['generals'] if (g['look'].get('alt') or {}).get('palette_personal')), len(HISTORY), sum(1 for v in HISTORY.values() if len(v[0]) > 1),
@@ -1805,6 +1826,7 @@ def palette_cmd(redo=False):
 def palette_errors(d, PS=None):
     """갑옷색 규칙 — 어휘 · 계열 · 덧색 갈래(세력 색 · 머리색) · 세력 안 짝 겹침 · 2안은 세 칸 다르게 · shade 고르게 · 덧색이 이력과 맞나"""
     PS = PS or pal_spec(); errs = []
+    img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
     A = {x['key']: x for x in PS['accents']}; M = {x['key'] for x in PS['metals']}
     src = pal_sources(d); careers = pal_careers(d)
     triples, spread = {}, {}
@@ -1839,6 +1861,7 @@ def palette_errors(d, PS=None):
             if hue in F['hue']: errs.append('%s %d안 덧색 %s 가 세력 색 갈래(%s)와 같다' % (k, v, pp['accent'], hue))
             if hue in pal_hair_hues(g['look'], v == 2): errs.append('%s %d안 덧색 %s 가 머리색 갈래(%s)와 같다' % (k, v, pp['accent'], hue))
             if hue in pal_accent_hues(g, src, PS): errs.append('%s %d안 덧색 %s 가 군웅록 덧색의 갈래(%s)와 같다' % (k, v, pp['accent'], hue))
+            if v == 2 and METAL_HUE.get(pp['metal']) == hue and not drawn_new(img, k): errs.append('%s 2안 덧색 %s 가 금속 %s 와 같은 갈래(%s) — palette 를 돌린다' % (k, pp['accent'], pp['metal'], hue))   # 2026-12-07 — 지금 판 그림 2안 · 1안은 그대로
             t = (pp['shade'], pp['metal'], pp['accent'])
             if t in triples.setdefault(fam, {}): errs.append('%s %d안 갑옷색 짝 %s 가 %s 와 같다(%s)' % (k, v, '/'.join(t), triples[fam][t], fam))
             triples[fam][t] = '%s %d안' % (k, v)

@@ -4391,9 +4391,9 @@
      "palette_personal": {
       "family": "shu",
       "shade": "moss",
-      "metal": "polished_gold",
+      "metal": "blackened_steel",
       "accent": "saffron",
-      "why": "촉한 계열 이끼 녹색 · 윤낸 금 장식 · 통솔 76 — 가장 높은 능력치 → 사프란 노랑"
+      "why": "촉한 계열 이끼 녹색 · 흑강 장식 · 통솔 76 — 가장 높은 능력치 → 사프란 노랑 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -8640,9 +8640,9 @@
      "palette_personal": {
       "family": "shu",
       "shade": "sage",
-      "metal": "copper",
+      "metal": "polished_gold",
       "accent": "amber",
-      "why": "촉한 계열 세이지 녹색 · 구리 장식 · 일화 · 성정의 금 · 재물 → 호박색"
+      "why": "촉한 계열 세이지 녹색 · 윤낸 금 장식 · 일화 · 성정의 금 · 재물 → 호박색 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -10147,9 +10147,9 @@
      "palette_personal": {
       "family": "shu",
       "shade": "moss",
-      "metal": "copper",
+      "metal": "silver",
       "accent": "amber",
-      "why": "촉한 계열 이끼 녹색 · 구리 장식 · 일화 · 성정의 술 → 호박색"
+      "why": "촉한 계열 이끼 녹색 · 은 장식 · 일화 · 성정의 술 → 호박색 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -14203,9 +14203,9 @@
      "palette_personal": {
       "family": "wei",
       "shade": "steel_blue",
-      "metal": "bronze",
+      "metal": "silver",
       "accent": "rust_brown",
-      "why": "조위 계열 강철 파랑 · 청동 장식 · 일화 · 성정의 쇠 · 방패 → 녹슨 갈색"
+      "why": "조위 계열 강철 파랑 · 은 장식 · 일화 · 성정의 쇠 · 방패 → 녹슨 갈색 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -16447,9 +16447,9 @@
      "palette_personal": {
       "family": "wei",
       "shade": "deep_navy",
-      "metal": "pale_gold",
+      "metal": "blackened_steel",
       "accent": "saffron",
-      "why": "조위 계열 짙은 남색 · 옅은 금 장식 · 일화 · 성정의 제왕 · 황실 → 사프란 노랑"
+      "why": "조위 계열 짙은 남색 · 흑강 장식 · 일화 · 성정의 제왕 · 황실 → 사프란 노랑 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -19597,9 +19597,9 @@
      "palette_personal": {
       "family": "wei",
       "shade": "slate_blue",
-      "metal": "polished_gold",
+      "metal": "bronze",
       "accent": "saffron",
-      "why": "조위 계열 청회색 · 윤낸 금 장식 · 일화 · 성정의 흙 · 농사 · 짚신 → 사프란 노랑"
+      "why": "조위 계열 청회색 · 청동 장식 · 일화 · 성정의 흙 · 농사 · 짚신 → 사프란 노랑 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -19781,9 +19781,9 @@
      "palette_personal": {
       "family": "wei",
       "shade": "midnight_indigo",
-      "metal": "brass",
+      "metal": "silver",
       "accent": "saffron",
-      "why": "조위 계열 한밤 쪽빛 · 놋쇠 장식 · 통솔 78 — 가장 높은 능력치 → 사프란 노랑"
+      "why": "조위 계열 한밤 쪽빛 · 은 장식 · 통솔 78 — 가장 높은 능력치 → 사프란 노랑 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -25372,9 +25372,9 @@
      "palette_personal": {
       "family": "wei",
       "shade": "midnight_indigo",
-      "metal": "bronze",
+      "metal": "dark_iron",
       "accent": "rust_brown",
-      "why": "조위 계열 한밤 쪽빛 · 청동 장식 · 일화 · 성정의 쇠 · 방패 → 녹슨 갈색"
+      "why": "조위 계열 한밤 쪽빛 · 검은 쇠 장식 · 일화 · 성정의 쇠 · 방패 → 녹슨 갈색 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -30383,9 +30383,9 @@
      "palette_personal": {
       "family": "wu",
       "shade": "crimson",
-      "metal": "bronze",
+      "metal": "polished_gold",
       "accent": "rust_brown",
-      "why": "동오 계열 진홍 · 청동 장식 · 일화 · 성정의 쇠 · 방패 → 녹슨 갈색"
+      "why": "동오 계열 진홍 · 윤낸 금 장식 · 일화 · 성정의 쇠 · 방패 → 녹슨 갈색 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -30752,9 +30752,9 @@
      "palette_personal": {
       "family": "wu",
       "shade": "cinnabar",
-      "metal": "polished_gold",
+      "metal": "silver",
       "accent": "saffron",
-      "why": "동오 계열 주사 붉은색 · 윤낸 금 장식 · 통솔 78 — 가장 높은 능력치 → 사프란 노랑"
+      "why": "동오 계열 주사 붉은색 · 은 장식 · 통솔 78 — 가장 높은 능력치 → 사프란 노랑 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -39260,9 +39260,9 @@
      "palette_personal": {
       "family": "nanman",
       "shade": "madder",
-      "metal": "polished_gold",
+      "metal": "bronze",
       "accent": "saffron",
-      "why": "남만 계열 꼭두서니 빨강 · 윤낸 금 장식 · 일화 · 성정의 제왕 · 황실 → 사프란 노랑"
+      "why": "남만 계열 꼭두서니 빨강 · 청동 장식 · 일화 · 성정의 제왕 · 황실 → 사프란 노랑 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -39884,9 +39884,9 @@
      "palette_personal": {
       "family": "yanbaihu",
       "shade": "lake",
-      "metal": "bronze",
+      "metal": "copper",
       "accent": "rust_brown",
-      "why": "엄백호 계열 호수 비취 청록 · 청동 장식 · 무력 66 — 가장 높은 능력치 → 녹슨 갈색"
+      "why": "엄백호 계열 호수 비취 청록 · 구리 장식 · 무력 66 — 가장 높은 능력치 → 녹슨 갈색 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -42461,9 +42461,9 @@
      "palette_personal": {
       "family": "dong",
       "shade": "burnt_maroon",
-      "metal": "bronze",
+      "metal": "copper",
       "accent": "rust_brown",
-      "why": "동탁 계열 탄 적갈 · 청동 장식 · 일화 · 성정의 피 · 잔혹 → 녹슨 갈색"
+      "why": "동탁 계열 탄 적갈 · 구리 장식 · 일화 · 성정의 피 · 잔혹 → 녹슨 갈색 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -53641,9 +53641,9 @@
      "palette_personal": {
       "family": "court",
       "shade": "han_black",
-      "metal": "polished_gold",
+      "metal": "bronze",
       "accent": "saffron",
-      "why": "한조정 계열 한나라 검정 · 윤낸 금 장식 · 일화 · 성정의 금 · 재물 → 사프란 노랑"
+      "why": "한조정 계열 한나라 검정 · 청동 장식 · 일화 · 성정의 금 · 재물 → 사프란 노랑 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -56894,9 +56894,9 @@
      "palette_personal": {
       "family": "shu",
       "shade": "celadon",
-      "metal": "antique_gold",
+      "metal": "copper",
       "accent": "saffron",
-      "why": "촉한 계열 청자 녹색 · 옛 금 장식 · 일화 · 성정의 제왕 · 황실 → 사프란 노랑"
+      "why": "촉한 계열 청자 녹색 · 구리 장식 · 일화 · 성정의 제왕 · 황실 → 사프란 노랑 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -57295,9 +57295,9 @@
      "palette_personal": {
       "family": "shu",
       "shade": "moss",
-      "metal": "copper",
+      "metal": "antique_gold",
       "accent": "ember_orange",
-      "why": "촉한 계열 이끼 녹색 · 구리 장식 · 무력 76 — 가장 높은 능력치 → 불씨 주황"
+      "why": "촉한 계열 이끼 녹색 · 옛 금 장식 · 무력 76 — 가장 높은 능력치 → 불씨 주황 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -58908,9 +58908,9 @@
      "palette_personal": {
       "family": "jing",
       "shade": "teal",
-      "metal": "copper",
+      "metal": "antique_gold",
       "accent": "ember_orange",
-      "why": "유표 계열 청록 · 구리 장식 · 머리색 · 세력 색과 다른 갈래 → 불씨 주황"
+      "why": "유표 계열 청록 · 옛 금 장식 · 머리색 · 세력 색과 다른 갈래 → 불씨 주황 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -59100,9 +59100,9 @@
      "palette_personal": {
       "family": "jing",
       "shade": "lagoon",
-      "metal": "antique_gold",
+      "metal": "silver",
       "accent": "saffron",
-      "why": "유표 계열 짙은 석호 청록 · 옛 금 장식 · 통솔 72 — 가장 높은 능력치 → 사프란 노랑"
+      "why": "유표 계열 짙은 석호 청록 · 은 장식 · 통솔 72 — 가장 높은 능력치 → 사프란 노랑 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -63370,9 +63370,9 @@
      "palette_personal": {
       "family": "wei",
       "shade": "steel_blue",
-      "metal": "antique_gold",
+      "metal": "bronze",
       "accent": "saffron",
-      "why": "조위 계열 강철 파랑 · 옛 금 장식 · 일화 · 성정의 금 · 재물 → 사프란 노랑"
+      "why": "조위 계열 강철 파랑 · 청동 장식 · 일화 · 성정의 금 · 재물 → 사프란 노랑 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -66108,9 +66108,9 @@
      "palette_personal": {
       "family": "shu",
       "shade": "pine",
-      "metal": "pale_gold",
+      "metal": "copper",
       "accent": "saffron",
-      "why": "촉한 계열 짙은 솔빛 · 옅은 금 장식 · 통솔 78 — 가장 높은 능력치 → 사프란 노랑"
+      "why": "촉한 계열 짙은 솔빛 · 구리 장식 · 통솔 78 — 가장 높은 능력치 → 사프란 노랑 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -72902,9 +72902,9 @@
      "palette_personal": {
       "family": "liaodong",
       "shade": "larch",
-      "metal": "antique_gold",
+      "metal": "blackened_steel",
       "accent": "saffron",
-      "why": "공손도 계열 낙엽송 녹색 · 옛 금 장식 · 일화 · 성정의 제왕 · 황실 → 사프란 노랑"
+      "why": "공손도 계열 낙엽송 녹색 · 흑강 장식 · 일화 · 성정의 제왕 · 황실 → 사프란 노랑 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
@@ -73526,9 +73526,9 @@
      "palette_personal": {
       "family": "wei",
       "shade": "deep_navy",
-      "metal": "polished_gold",
+      "metal": "dark_iron",
       "accent": "saffron",
-      "why": "조위 계열 짙은 남색 · 윤낸 금 장식 · 통솔 88 — 가장 높은 능력치 → 사프란 노랑"
+      "why": "조위 계열 짙은 남색 · 검은 쇠 장식 · 통솔 88 — 가장 높은 능력치 → 사프란 노랑 (2026-12-07 금속을 덧색과 다른 갈래로)"
      }
     },
     "palette_personal": {
