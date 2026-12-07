@@ -458,9 +458,20 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
     const o1 = P.casualRecord(D, SJ, '조조', { ...sc0, color: 'pastel' }, { world: 'samguk', style: st, tree, tree2 }, 3), o2 = P.casualRecord(D, SJ, '조조', { ...sc0, color: 'pastel' }, { world: 'samguk', style: st, tree, tree2 }, 3);
     const sh = T.CASUAL.colors[0].shades.find(x => x.key === o1.scene.shade);
     assert(sh && o1.prompt === o2.prompt && o1.prompt.includes(' — in ' + sh.en + '; the outfit colour reads clearly') && !/such as/.test(o1.prompt.match(/^Outfit: .*$/m)[0]), st + ' 옛 장면 — 결정적 shade');
+    /* 여러 색 묶음(2026-12-07) — (a) 묶음 line 이 colorLine 대신 (b) 자동 shade 는 hues 에 머리 갈래가 든 것을 피한다(분홍 머리 유봉) (c) 색 고정 옷엔 안 붙는다 */
+    const ol2 = k => (P.casualRecord(D, SJ, '조조', { ...sc0, ...k }, { world: 'samguk', style: st, tree, tree2 }, 3).prompt.match(/^Outfit: .*$/m) || [''])[0];
+    const tw = ol2({ color: 'twotone', shade: 'navy_white' }), bl = ol2({ color: 'block', shade: 'block_mint' }), pp = ol2({ color: 'pop', shade: 'white_red' });
+    assert(tw.includes(' — in two clearly contrasting colours, navy blue and crisp white, each on its own piece or panel; both colours read clearly at first glance') && !tw.includes('the outfit colour reads clearly'), st + ' 투톤 줄 — ' + tw.slice(0, 200));
+    assert(bl.includes(' — colour-blocked in mint, lilac and butter yellow, bold separate panels of each; every colour reads clearly at first glance'), st + ' 컬러 블록 줄 — ' + bl.slice(0, 200));
+    assert(pp.includes(' — mostly crisp white with one bright cherry-red piece or trim; the single accent piece stands out clearly at first glance'), st + ' 포인트 줄 — ' + pp.slice(0, 200));
+    assert.equal(P.hairHue(D, '유봉', 'samguk'), 'pink');
+    for (let k = 1; k <= 8; k++) { const r = P.casualRecord(D, SJ, '유봉', { ...sc0, color: 'twotone' }, { world: 'samguk', style: st, tree, tree2 }, k), x = P.shadesOf('twotone').find(y => y.key === r.scene.shade);
+      assert(x && !x.hues.includes('pink') && r.prompt.includes(' — in two clearly contrasting colours, ' + x.en + ','), st + ' 분홍 머리 — 투톤 자동 shade 가 분홍을 피한다 ' + r.scene.shade); }
+    const fx = ol2({ outfit: 'a classic black maid dress with a white apron', color: 'twotone', shade: 'navy_white' });
+    assert(!/contrasting colours|navy blue and crisp white/.test(fx), st + ' 색 고정 옷엔 여러 색 줄 없음 — ' + fx.slice(0, 160));
     nc++;
   }
-  console.log('PASS 옷 색 shade: ' + nc + ' 꼴 — Outfit 줄에 shade 글 하나 · 옛 장면은 결정적');
+  console.log('PASS 옷 색 shade: ' + nc + ' 꼴 — Outfit 줄에 shade 글 하나 · 옛 장면은 결정적 · 여러 색 묶음 line · hues 머리색 피함 · 색 고정 옷');
 }
 /* 가르마 · 머리 길이(2026-11-29 사용자 「머리길이, 가르마는 설계에서 안들어갔구나」 → 「둘 다 넣어주고」, core v10) — 그림 없는 장수의 1안 · 2안 세계 실루엣에만,
    옛 판 그림이 있는 장수는 2안에만(같은 날 「2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」 — 기본 화풍 2판).

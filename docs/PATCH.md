@@ -1,5 +1,17 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-07 · claude · 일상컷 옷 색 여러 색 조합 — 투톤 · 톤온톤 · 포인트 · 컬러 블록
+
+- 왜 — 사용자 「일상컷에 단색 의상이 많은데 이걸 여러 색상을 조합하는 것도 검토해줘」 → 「응 진행해줘」(공통 명세 MULTICOLOR_SPEC). 새 계획에서 옷 색이 붙는 컷의 45~50% 가 여러 색(무늬 포함)이 되게. 그림 API 안 부름, 이미 그린 기록 · 있는 계획 파일은 그대로
+- lib/prompt-spec.js — CASUAL.colors 끝에 묶음 넷(twotone 8 · tonal 6 · pop 7 · block 5 = shade 26, 모두 70 → 96) — 칸 multi · weight 2 · line(이 묶음일 때 colorLine 대신 붙는 글) · shade 의 hues(든 색 갈래 전부, hue 는 첫 색). 무늬(pattern)에도 multi · weight 2(line 없이 colorLine 그대로). 기존 열둘 묶음 · shade 글은 그대로
+- lib/prompt-sam.js — Outfit 줄이 묶음 line 이 있으면 그 글(`col.line || colorLine`, {color} = shade 글 + 무늬 덧말), shadeHues(x) — 자동 shade(shadeAuto)의 머리색 피하기를 hues 로(없으면 [hue] — 기존 shade 는 같은 결과)
+- tools/casual-plan.cjs — colorize: 남은 pool 안에서 weight 가중(pickWeighted), 「이미 쓴 묶음은 뒤로」 는 쓴 수 ≥ weight 일 때(weight 1 은 예전 그대로). 한 번 쓰면 뒤로만으로는 묶음 열여섯에 세 세계 색 컷이 열넷쯤이라 거의 모든 묶음이 한 번씩 돌아 weight 가 안 들었다(같은 가중으로 31~35%). shadeize: 머리색 · 묶음 안 같은 hue 피하기를 hues 로. COLOR_WEIGHT · MULTI 내보냄
+- lib/studio.js — 생성기 「색」 칸의 머리색 알림을 hues 로(목록은 표에서 읽어 새 묶음 · shade 가 ko 이름으로 저절로). prompt.html · promptapi.html `?v=multicolor1`(prompt-spec · prompt-sam · studio)
+- 비율 — 계획기 plan() 직접 호출(파일 · 그림 없음, 빈 기록 · 세 세계 이어 짜기 · shade 쓴 수 이어 셈): 장수 68 × 세계 셋 = 204 묶음, 옷 색 컷 875 중 여러 색 422 = **48.2%**(묶음마다 무늬 80 · 투톤 86 · 톤온톤 80 · 포인트 90 · 컬러 블록 86 · 단색 35~49), 머리색 갈래 든 shade 0
+- 대조 — 그림 저장소 넷의 일상컷 기록 · 계획 파일 17025 컷을 지금 조립부로 다시 지은 지시문(+ 자동 shade) 바뀜 0
+- tests/casual-plan.cjs — 묶음 16 · shade 96 · multi · weight · line · hues 표, (a) 여러 색 line 이 colorLine 대신 (b) hues 에 머리 갈래 든 shade 피함(계획기 · 조립부) · 묶음 안 hues 겹침 피함 (c) 색 고정 옷엔 안 붙음, 가중 비율 40~55%, 본 묶음 색 줄 단언을 line 으로. tests/prompt-v2.cjs — 다섯 꼴에서 투톤 · 컬러 블록 · 포인트 줄, 분홍 머리(유봉) 자동 shade 가 분홍 피함, 색 고정 옷
+- 검사 — tests/prompt-v2 통과 · tests/casual-expand 통과(색 묶음 16) · tests/patch. tests/casual-plan · tests/screen(ONLY=prompt)은 이 변경 전부터 코스프레 칸(2026-12-07 코스튬 의상 구조 — `gc_<재단>__<옷>` 열쇠)과 화면 지시문 = 조립기 단언에서 멈춘다 — 옷 색 몫만 떼어 돌려 통과(구체 색 블록 · 본 묶음 색 줄 79 중 여러 색 34 · 생성기 옷 색 17 · 투톤 shade 9 · 투톤 줄), 하후연 머리 갈래가 지금 yellow 라 그 단언만 분홍 머리 유봉으로 바꿔 돌림
+
 ## 2026-12-07 · claude · 머리를 덮던 새 실루엣 다섯 — 머리가 보이게
 
 - 왜 — 검토(조정 세션): 새 실루엣 가운데 머리를 통째로 덮는 글이 머리 설계(헤어스타일 · 앞머리 · 머리색)를 가린다. 옛 줄(valkyrie 투구 · witch_hat — 얼굴과 머리가 보이는 꼴)에 맞춘다. 갈래가 무엇으로 읽히는지는 그대로

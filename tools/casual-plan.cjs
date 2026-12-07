@@ -646,37 +646,43 @@ function check(cuts, card, base = [], others = []) {
 /* 옷 색 갈래(2026-11-08 「일상컷 생성 옵션에 의상색 관련 다양성은 없었나?」 → 「응 넣어줘」) — 색이 박히지 않은 옷마다 서로 다른 갈래를 준다.
    이미 있는 컷 · 다른 세계 묶음이 쓴 갈래는 뒤로(다 쓰면 다시 처음부터). 장면 고르기(씨앗 r)와 따로 굴려 옛 씨앗의 장면이 그대로다 */
 const COLORS = (T.CASUAL.colors || []).map(c => c.key);
+/* 묶음 가중치(2026-12-07 사용자 「일상컷에 단색 의상이 많은데 이걸 여러 색상을 조합하는 것도 검토해줘」 → 「응 진행해줘」) — 표의 weight(없으면 1). 여러 색(multi) 묶음이 옷 색 컷의 약 45~50% 가 되게.
+   「이미 쓴 묶음은 뒤로」 차례는 그대로(뒤로 가는 때만 쓴 수 ≥ weight 로), 남은 pool 안에서 고르는 것도 가중. MULTI — 여러 색 묶음 열쇠(비율 셈 · 검사) */
+const COLOR_WEIGHT = Object.fromEntries((T.CASUAL.colors || []).map(c => [c.key, c.weight || 1])), MULTI = new Set((T.CASUAL.colors || []).filter(c => c.multi).map(c => c.key));
 function outfitEn(c) { const it = C2.item(T2, c.ofam, c.item), fm = C2.family(T2, c.ofam); return (c.outfit || '').trim() || (it && it.en) || (fm && fm.en) || ''; }
 function colorize(cuts, old = [], others = [], rc = Math.random) {
-  const used = new Set([...old, ...others].map(c => c.color).filter(Boolean)), mine = new Set();
+  /* 「이미 쓴 묶음은 뒤로」 — 쓴 수가 그 묶음 weight 에 닿으면 뒤로(weight 1 이면 예전 그대로 한 번 쓰면 뒤로). 2026-12-07: 묶음 열여섯에 세 세계 색 컷이 열넷쯤이라
+     한 번 쓰면 뒤로만으로는 거의 모든 묶음이 한 번씩 돌아 weight 가 듣지 않았다(여러 색 31~35%) — weight 2 묶음은 장수 하나에 두 번까지 앞에 남는다 */
+  const cnt = {}; [...old, ...others].forEach(c => { if (c.color) cnt[c.color] = (cnt[c.color] || 0) + 1; });
+  const used = new Set(COLORS.filter(k => (cnt[k] || 0) >= (COLOR_WEIGHT[k] || 1))), mine = new Set();
   for (const c of cuts) {
     if (P.colorFixed(outfitEn(c)) || requiredType(c) === 'cosplay') { delete c.color; delete c.shade; continue; }   /* 게임 코스프레 컷은 코스튬 제 색(2026-11-15) */
     let pool = COLORS.filter(k => !used.has(k) && !mine.has(k));
     if (!pool.length) pool = COLORS.filter(k => !mine.has(k));
     if (!pool.length) pool = COLORS.slice();
-    c.color = pool[Math.floor(rc() * pool.length)]; mine.add(c.color);
+    c.color = pickWeighted(pool, k => COLOR_WEIGHT[k] || 1, rc); mine.add(c.color);   /* 남은 pool 안에서 weight 가중(2026-12-07 여러 색 묶음 — 무늬 · 투톤 · 톤온톤 · 포인트 · 컬러 블록) */
   }
   return cuts;
 }
 /* ══ 구체 색(shade — 2026-11-16 사용자 「수영복 중에 색이 분홍색으로 지정되어 있는게 있어?」 → 「응 너무 많아」 → 「응 그렇게 진행해줘」) ══
    묶음(color)을 고른 뒤 그 묶음 안 shade 하나(T.CASUAL.colors[].shades — 지시문엔 그 색 하나의 글). 묶음 글의 「such as」 예시를 GPT 가 맨 앞 것만 골라 분홍 · 체리 레드 · 카멜로 쏠렸다.
    고르는 차례: ① 한 묶음(그 세계의 이미 있는 컷 + 이번 칸) 안에서 같은 shade 두 번 금지 ② 그 장수 그 세계의 머리색 갈래(hue)는 피한다(P.hairHue — 못 읽으면 안 피함) ③ 묶음 안 같은 hue 는 되도록 피한다
-   (각 단계에서 남는 게 없으면 그 단계는 건너뛴다) ④ 이 공방에서 쓴 수(shadeUsage — 그린 기록 + 예약 + 이번 배치)가 가장 적은 것, 같으면 무작위. 장면 · 색 묶음과 따로 된 난수 */
+   (각 단계에서 남는 게 없으면 그 단계는 건너뛴다 — ② ③ 은 여러 색 shade(2026-12-07)면 든 색 갈래 hues 하나라도 걸리면 뒤로) ④ 이 공방에서 쓴 수(shadeUsage — 그린 기록 + 예약 + 이번 배치)가 가장 적은 것, 같으면 무작위. 장면 · 색 묶음과 따로 된 난수 */
 const SHADE_KEYS = (T.CASUAL.colors || []).flatMap(g => (g.shades || []).map(x => x.key));
 function shadeize(cuts, old = [], hue = '', used = {}, rs = Math.random) {
   const mine = new Set(old.map(c => c.shade).filter(Boolean)), hues = new Set();
-  const hueOf = k => { for (const g of T.CASUAL.colors || []) { const x = (g.shades || []).find(y => y.key === k); if (x) return x.hue; } return ''; };
-  mine.forEach(k => hues.add(hueOf(k)));
+  const huesOf = k => { for (const g of T.CASUAL.colors || []) { const x = (g.shades || []).find(y => y.key === k); if (x) return P.shadeHues(x); } return []; };   /* 여러 색 shade(2026-12-07)는 든 색 갈래 hues 전부 */
+  mine.forEach(k => huesOf(k).forEach(h => hues.add(h)));
   const narrow = (list, f) => { const l = list.filter(f); return l.length ? l : list; };
   for (const c of cuts) {
     const all = P.shadesOf(c.color);
     if (!c.color || !all.length) { delete c.shade; continue; }
     let pool = narrow(all, x => !mine.has(x.key));
-    pool = narrow(pool, x => !hue || x.hue !== hue);
-    pool = narrow(pool, x => !hues.has(x.hue));
+    pool = narrow(pool, x => !hue || !P.shadeHues(x).includes(hue));
+    pool = narrow(pool, x => !P.shadeHues(x).some(h => hues.has(h)));
     const n = x => used[x.key] || 0, lo = Math.min(...pool.map(n)), best = pool.filter(x => n(x) === lo);
     const got = best[Math.floor(rs() * best.length)];
-    c.shade = got.key; mine.add(got.key); hues.add(got.hue);
+    c.shade = got.key; mine.add(got.key); P.shadeHues(got).forEach(h => hues.add(h));
   }
   return cuts;
 }
@@ -1443,5 +1449,5 @@ function main(argv) {
   }
   return 0;
 }
-module.exports = { reposeEvents, temperCuts, TM, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, AC, COS_LISTS, cosListOf, cosGame, cosSourceOf, cutsFor, cosChar, cosModest, adultCos, cosItem, chooseCut, COVER_RATE, COVER_WEIGHT, COVERED, cosplaySource, MODEST_EXPOSURE, actTier, actFits, ACT_ITEM_RATE, ACT_FAM_RATE, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, reqLike, isCosplayCut, isCloseEvent, evCosplayOk, SITU_MOMENT_RATE, MOMENT_MAX, momentNotSitu, momentize, CASUAL_N_OLD, SET_N, SIZE, nOf, charEventPossible, TYPE_EVENT_MIN, eventize, eventAmbient, evRow, evKind, evFamily, evWorldOk, evElig, subjectOf, EVENT_MIN, EVENT_N, EVENT_TOTAL, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT_SKIP, refVariant, designFor, aspectOf, cosplayReposOk, recosplay, recosplayList, planCosplay, recordKeyOf, CHAR_WEIGHT, cosplayUsage, cosplayRow, cosplayTally, pickCosplay, cosplayAgain, withAgain, againScene, cosCutOk, SITU_RATE, cosplayPaths, cosplayDirs, COSPLAY_REPOS, GC, COS_FAM, refFree, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, shadeize, shadeUsage, SHADE_KEYS, denierize, situate, freeOutfit, recentize, recentScenes, sceneEn, blockScene, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES };
+module.exports = { reposeEvents, temperCuts, TM, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, AC, COS_LISTS, cosListOf, cosGame, cosSourceOf, cutsFor, cosChar, cosModest, adultCos, cosItem, chooseCut, COVER_RATE, COVER_WEIGHT, COVERED, cosplaySource, MODEST_EXPOSURE, actTier, actFits, ACT_ITEM_RATE, ACT_FAM_RATE, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, reqLike, isCosplayCut, isCloseEvent, evCosplayOk, SITU_MOMENT_RATE, MOMENT_MAX, momentNotSitu, momentize, CASUAL_N_OLD, SET_N, SIZE, nOf, charEventPossible, TYPE_EVENT_MIN, eventize, eventAmbient, evRow, evKind, evFamily, evWorldOk, evElig, subjectOf, EVENT_MIN, EVENT_N, EVENT_TOTAL, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT_SKIP, refVariant, designFor, aspectOf, cosplayReposOk, recosplay, recosplayList, planCosplay, recordKeyOf, CHAR_WEIGHT, cosplayUsage, cosplayRow, cosplayTally, pickCosplay, cosplayAgain, withAgain, againScene, cosCutOk, SITU_RATE, cosplayPaths, cosplayDirs, COSPLAY_REPOS, GC, COS_FAM, refFree, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, COLOR_WEIGHT, MULTI, shadeize, shadeUsage, SHADE_KEYS, denierize, situate, freeOutfit, recentize, recentScenes, sceneEn, blockScene, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES };
 if (require.main === module) process.exit(main(process.argv.slice(2)));
