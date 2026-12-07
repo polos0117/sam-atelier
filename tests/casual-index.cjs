@@ -100,7 +100,7 @@ assert.equal(row('samguk', 3)[0].shade, null); assert.equal(row('samguk', 3)[0].
 assert.equal(c3.source, 'game', '옛 기록(출처 없음)은 게임'); assert.equal(row('samguk', 3)[0].requiredKo, '게임 코스프레');
 /* 애니 · 만화 — 작품 · 캐릭터 한글은 애니 목록에서(2026-12-01), 수위 낮춤 옷 gcm_ 의 재단 한글 · 출처 없는 줄도 작품 열쇠로 */
 const a3 = row('mecha', 3)[0].cosplay, a4 = row('mecha', 4)[0].cosplay;
-assert.deepEqual([a3.source, a3.gameKo, a3.characterKo, a3.cut, a3.cutKo, a3.by], ['anime', '장송의 프리렌', '프리렌', 'swim', '수영복 버전', 'planner']);
+assert.deepEqual([a3.source, a3.gameKo, a3.characterKo, a3.cut, a3.cutKo, a3.by], ['anime', '장송의 프리렌', '프리렌', 'swim', '수영복', 'planner']);
 assert.deepEqual([a4.source, a4.gameKo, a4.characterKo, a4.cutKo], ['anime', '원피스', '나미', '코르셋'], '출처 없는 작품 열쇠 · 이름 대소문자 무시');
 assert.equal(X.requiredKo('cosplay', { cosplay: { source: 'anime' } }), '애니 · 만화 코스프레');
 /* 자유 설계 — 갈래 자유는 큰 갈래만, 옷은 GPT 영어 그대로 */
