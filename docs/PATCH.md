@@ -1,5 +1,15 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-07 · claude · 일상컷 계획 검사를 코스튬 의상 후보(f8b0326)에 맞춤
+- 왜 — f8b0326 뒤 코스프레 옷 열쇠가 gc_<재단>__<후보>, 지시문이 text.variant(「reinterpreted as <옷>」), 고르는 재단이 스물하나(옛 수영복 셋 bikini · one_piece · micro_bikini 는 기록용, 셈은 swim)가 됐는데 검사는 옛 꼴로 봤다
+- tests/casual-plan.cjs 묶음 코스프레 칸 — 재단은 __ 앞, 활성 재단, 후보 있는 재단은 cosplay.outfit = 그 재단 후보 · 옷 열쇠 = 후보 열쇠, 후보 없는 재단(원작 그대로)은 gc_<재단>. Outfit 줄은 후보가 있으면 text.variant(캐릭터 · 게임 · 후보 옷 글)
+- tests/casual-plan.cjs 코스프레 고르기 — 재단 목록을 활성 스물하나로, 고른 칸마다 의상 후보 확인, 1회차 · 2회차 글은 후보가 있으면 variant, 기록 generation.cosplay 에 outfit 스냅샷. 옛 bikini 기록은 swim 으로 센다는 단언 더함(마리오 · 춘리 · 쓴 기록 읽기)
+- tests/casual-plan.cjs 다시 짜기(--recosplay) · 세계 셋 — 옛 pick 칸은 옛 꼴(gc_<재단>, 후보 없음)으로 만들고, 새 칸은 의상 후보 · cosItem · variant 글로 본다. 재단은 cosplay.cut 으로
+- tests/casual-plan.cjs 재단 수 — 목록 스물넷(옛 셋 포함) · 고르는 스물하나 · 덮는 일곱, cutsFor 는 고르는 스물하나 그대로
+- 옛 기록 · 옛 pick 칸 지시문(text.assigned · pick · again, 재단 글)은 그대로임을 확인 — 바뀐 지시문 없음
+- 남은 것 — 물가 다시 짜기 단언(426줄)은 코드 버그로 아직 멈춘다: tools/casual-plan.cjs recosplay 의 cutOk 가 items 에 gc_<재단> · gcm_<재단> 이 있는지 보는데 그 열쇠가 이제 다 legacy(choices 에서 빠짐)라 원작 그대로와 그 칸의 지금 재단만 남고, 물가에선 하나도 없어 「고를 코스프레가 없다」로 멈춘다. 코드는 아직 안 고쳤다
+- tests/screen.cjs(ONLY=prompt) 「화면 지시문 = 조립기」는 다른 원인 — 화면은 lib/temper.js 와 data/temper.json · temper-cast.json 을 읽어 기질 세계컷 자세를 쓰는데, 검사의 노드 조립기는 기질 없이 짓는다(69a3c5d 기질 엔진 뒤). 안 고쳤다
+
 ## 2026-12-07 · claude · 일상컷 색 검사 — 분홍 머리 단언을 유봉으로
 
 - 왜 — tests/casual-plan.cjs 의 「분홍 머리 장수 계획에 분홍 shade 없음」 단언이 하후연을 썼는데, 머리색 새 판에서 하후연 무협 · 판타지가 노랑 갈래(hairHue yellow)가 돼 단언이 틀렸다
