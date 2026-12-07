@@ -1,5 +1,13 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-07 · claude · 사건 행동 ↔ 기질 반응 · 계획 자세 충돌 고침
+- 사용자 타이베이 판타지 2판 검수 — 일상컷 5번(바닥에서 미끄러지며 문틀을 잡는 사건인데 반응은 「꼼짝 않고 고개만」, 계획 자세 sit_lean) · 4번(고양이에게 쪼그려 손 내밀기인데 계획 자세 sit_floor). 사건 행동과 기질 반응 · 계획 자세가 부딪히지 않게.
+- lib/temper.js · data/temper.json — 기질 5판(네 공방 같은 사본): 「가만히 · 굳음 · 고개만」 반응(tags.still)은 움직이는 사건 컷(busy — 쪼그림 · 무릎 · 미끄러짐 · 뛰기 … 낱말 넓힘)에 못 붙는다. 사건 컷 REACTION 줄은 「사건이 시키는 행동은 그대로, 기질은 그 행동을 물들일 뿐 멈추거나 대신하지 않는다」(lines.reaction_event).
+- lib/casual-tree-v2.js — eventPose(사건 글에서 그녀 몸의 자세 갈래 — 서기 · 움직임 · 쪼그림 · 무릎 · 앉기 · 눕기 · 헤엄 · 떠 있음, 사물 · 남의 동작은 빼고) · eventRepose(계획 자세가 그 갈래가 아니면 같은 장소 · 옷 · 프레이밍에서 되는 자세로 바꾸고, 사건이 정하는 칸 — 손 · 다리 · 시선 · 몸 돌림 — 을 비우고 poseBy: 'event' · eventPose 를 적는다).
+- tools/casual-plan.cjs — reposeEvents(기질 앞). lib/prompt-sam.js — 계획 칸에 poseBy · eventPose. prompt.html · promptapi.html ?v=eventpose1.
+- docs/IMAGE_AUTOMATION.md — 사건 컷 검수 기준(EVENT · ACTION · 자세 갈래, 반응은 표정 · 태도).
+- 알림: tests/casual-plan.cjs 하후연 분홍 머리 줄은 이번 일 전부터 걸린다(데이터의 하후연 머리색이 yellow) — 그 줄만 뺀 사본으로 나머지(기질 포함) 통과 확인.
+
 ## 2026-12-06 · claude · 앞서부터 걸리던 prompt-v2 검사 둘 고침
 - 사용자 「실패하던 검사들도 다 고쳐줘」 — 두 곳 모두 오늘 나이 작업 전 커밋에서도 걸렸다. 조립부 · 설계표는 그대로, 검사의 기대가 낡았다
 - tests/prompt-v2.cjs — 「우리 2안」: 1안 카드를 P.card(D) 로 잡아, 등록 워크플로가 look.pick 에 2를 적은 장수(마초 · 제갈량 … 26명)는 1안 자리에 2안이 와 실루엣이 같다고 걸렸다. 1안은 designWithPick(…, 1) 카드로(얼굴 · 머리 칸 견주기와 같은 자리)
