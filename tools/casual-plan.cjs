@@ -646,21 +646,24 @@ function check(cuts, card, base = [], others = []) {
 /* 옷 색 갈래(2026-11-08 「일상컷 생성 옵션에 의상색 관련 다양성은 없었나?」 → 「응 넣어줘」) — 색이 박히지 않은 옷마다 서로 다른 갈래를 준다.
    이미 있는 컷 · 다른 세계 묶음이 쓴 갈래는 뒤로(다 쓰면 다시 처음부터). 장면 고르기(씨앗 r)와 따로 굴려 옛 씨앗의 장면이 그대로다 */
 const COLORS = (T.CASUAL.colors || []).map(c => c.key);
-/* 묶음 가중치(2026-12-07 사용자 「일상컷에 단색 의상이 많은데 이걸 여러 색상을 조합하는 것도 검토해줘」 → 「응 진행해줘」) — 표의 weight(없으면 1). 여러 색(multi) 묶음이 옷 색 컷의 약 45~50% 가 되게.
-   「이미 쓴 묶음은 뒤로」 차례는 그대로(뒤로 가는 때만 쓴 수 ≥ weight 로), 남은 pool 안에서 고르는 것도 가중. MULTI — 여러 색 묶음 열쇠(비율 셈 · 검사) */
-const COLOR_WEIGHT = Object.fromEntries((T.CASUAL.colors || []).map(c => [c.key, c.weight || 1])), MULTI = new Set((T.CASUAL.colors || []).filter(c => c.multi).map(c => c.key));
+/* 여러 색 묶음(2026-12-07 사용자 「일상컷에 단색 의상이 많은데 이걸 여러 색상을 조합하는 것도 검토해줘」 → 「응 진행해줘」) — 표의 multi(무늬 · 투톤 · 톤온톤 · 포인트 · 컬러 블록).
+   한 묶음(한 장수 한 세계) 안에서 여러 색 · 단색 컷이 반반 되게 쪽을 먼저 정한다(colorize). MULTI · SINGLE — 그 쪽 묶음 열쇠 */
+const MULTI = new Set((T.CASUAL.colors || []).filter(c => c.multi).map(c => c.key)), SINGLE = COLORS.filter(k => !MULTI.has(k));
 function outfitEn(c) { const it = C2.item(T2, c.ofam, c.item), fm = C2.family(T2, c.ofam); return (c.outfit || '').trim() || (it && it.en) || (fm && fm.en) || ''; }
 function colorize(cuts, old = [], others = [], rc = Math.random) {
-  /* 「이미 쓴 묶음은 뒤로」 — 쓴 수가 그 묶음 weight 에 닿으면 뒤로(weight 1 이면 예전 그대로 한 번 쓰면 뒤로). 2026-12-07: 묶음 열여섯에 세 세계 색 컷이 열넷쯤이라
-     한 번 쓰면 뒤로만으로는 거의 모든 묶음이 한 번씩 돌아 weight 가 듣지 않았다(여러 색 31~35%) — weight 2 묶음은 장수 하나에 두 번까지 앞에 남는다 */
-  const cnt = {}; [...old, ...others].forEach(c => { if (c.color) cnt[c.color] = (cnt[c.color] || 0) + 1; });
-  const used = new Set(COLORS.filter(k => (cnt[k] || 0) >= (COLOR_WEIGHT[k] || 1))), mine = new Set();
+  /* 쪽 먼저(2026-12-07 공통 명세 2판 — 도시에서 묶음 가중이 「이미 쓴 묶음 뒤로」 순서 탓에 세계별로 쏠렸다): 이 묶음(옛 컷 포함)에서 지금까지 여러 색 컷이 단색보다 적으면 여러 색,
+     많으면 단색, 같으면 반반(rc). 그 쪽 안에서는 예전 규칙 그대로 — 이미 있는 컷 · 다른 세계 묶음 · 이번 묶음이 쓴 묶음은 뒤로(다 쓰면 다시 처음부터), 그 쪽이 비면 다른 쪽 */
+  const used = new Set([...old, ...others].map(c => c.color).filter(Boolean)), mine = new Set();
+  let m = old.filter(c => MULTI.has(c.color)).length, s = old.filter(c => c.color && !MULTI.has(c.color)).length;
+  const from = keys => { let pool = keys.filter(k => !used.has(k) && !mine.has(k)); if (!pool.length) pool = keys.filter(k => !mine.has(k)); return pool; };
   for (const c of cuts) {
     if (P.colorFixed(outfitEn(c)) || requiredType(c) === 'cosplay') { delete c.color; delete c.shade; continue; }   /* 게임 코스프레 컷은 코스튬 제 색(2026-11-15) */
-    let pool = COLORS.filter(k => !used.has(k) && !mine.has(k));
-    if (!pool.length) pool = COLORS.filter(k => !mine.has(k));
+    const side = m < s ? [...MULTI] : m > s ? SINGLE : rc() < 0.5 ? [...MULTI] : SINGLE, other = side === SINGLE ? [...MULTI] : SINGLE;
+    let pool = from(side);
+    if (!pool.length) pool = from(other);
     if (!pool.length) pool = COLORS.slice();
-    c.color = pickWeighted(pool, k => COLOR_WEIGHT[k] || 1, rc); mine.add(c.color);   /* 남은 pool 안에서 weight 가중(2026-12-07 여러 색 묶음 — 무늬 · 투톤 · 톤온톤 · 포인트 · 컬러 블록) */
+    c.color = pool[Math.floor(rc() * pool.length)]; mine.add(c.color);
+    if (MULTI.has(c.color)) m++; else s++;
   }
   return cuts;
 }
@@ -1449,5 +1452,5 @@ function main(argv) {
   }
   return 0;
 }
-module.exports = { reposeEvents, temperCuts, TM, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, AC, COS_LISTS, cosListOf, cosGame, cosSourceOf, cutsFor, cosChar, cosModest, adultCos, cosItem, chooseCut, COVER_RATE, COVER_WEIGHT, COVERED, cosplaySource, MODEST_EXPOSURE, actTier, actFits, ACT_ITEM_RATE, ACT_FAM_RATE, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, reqLike, isCosplayCut, isCloseEvent, evCosplayOk, SITU_MOMENT_RATE, MOMENT_MAX, momentNotSitu, momentize, CASUAL_N_OLD, SET_N, SIZE, nOf, charEventPossible, TYPE_EVENT_MIN, eventize, eventAmbient, evRow, evKind, evFamily, evWorldOk, evElig, subjectOf, EVENT_MIN, EVENT_N, EVENT_TOTAL, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT_SKIP, refVariant, designFor, aspectOf, cosplayReposOk, recosplay, recosplayList, planCosplay, recordKeyOf, CHAR_WEIGHT, cosplayUsage, cosplayRow, cosplayTally, pickCosplay, cosplayAgain, withAgain, againScene, cosCutOk, SITU_RATE, cosplayPaths, cosplayDirs, COSPLAY_REPOS, GC, COS_FAM, refFree, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, COLOR_WEIGHT, MULTI, shadeize, shadeUsage, SHADE_KEYS, denierize, situate, freeOutfit, recentize, recentScenes, sceneEn, blockScene, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES };
+module.exports = { reposeEvents, temperCuts, TM, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, AC, COS_LISTS, cosListOf, cosGame, cosSourceOf, cutsFor, cosChar, cosModest, adultCos, cosItem, chooseCut, COVER_RATE, COVER_WEIGHT, COVERED, cosplaySource, MODEST_EXPOSURE, actTier, actFits, ACT_ITEM_RATE, ACT_FAM_RATE, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, reqLike, isCosplayCut, isCloseEvent, evCosplayOk, SITU_MOMENT_RATE, MOMENT_MAX, momentNotSitu, momentize, CASUAL_N_OLD, SET_N, SIZE, nOf, charEventPossible, TYPE_EVENT_MIN, eventize, eventAmbient, evRow, evKind, evFamily, evWorldOk, evElig, subjectOf, EVENT_MIN, EVENT_N, EVENT_TOTAL, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT_SKIP, refVariant, designFor, aspectOf, cosplayReposOk, recosplay, recosplayList, planCosplay, recordKeyOf, CHAR_WEIGHT, cosplayUsage, cosplayRow, cosplayTally, pickCosplay, cosplayAgain, withAgain, againScene, cosCutOk, SITU_RATE, cosplayPaths, cosplayDirs, COSPLAY_REPOS, GC, COS_FAM, refFree, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, MULTI, SINGLE, shadeize, shadeUsage, SHADE_KEYS, denierize, situate, freeOutfit, recentize, recentScenes, sceneEn, blockScene, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES };
 if (require.main === module) process.exit(main(process.argv.slice(2)));
