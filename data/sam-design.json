@@ -16278,6 +16278,10 @@
      "metal": "bronze",
      "accent": "jade_green",
      "why": "조위 계열 짙은 남색 · 청동 장식 · 일화 · 성정의 글 · 학문 → 비취"
+    },
+    "pick": {
+     "samguk": 2,
+     "mecha": 2
     }
    },
    "worlds": {
