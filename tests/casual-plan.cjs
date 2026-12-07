@@ -309,6 +309,12 @@ try {
     const p1 = C.pickCosplay(U, r0); assert.deepEqual([p1.game, p1.character, p1.cut, p1.round, p1.source], ['super_mario_bros', 'Mario', cuts[LAST], 1, 'game'], '주인공 하나 — 안 입은 재단 ' + JSON.stringify(p1));
     assert(outfitOk(p1), '주인공 하나 — 그 재단의 의상 후보 ' + JSON.stringify(p1.outfit));
     assert.equal(C.pickCosplay([...U, { game: 'super_mario_bros', character: 'Mario', cut: 'bikini' }], Math.random), null, '옛 기록의 수영복 재단(bikini)은 swim 으로 센다 — 마리오가 다 입었다');
+    /* 칸에 드는 옷만(outfitOk — 다시 짜기, 2026-12-07): 후보는 그 안에서, 하나도 안 맞으면 원작 그대로(후보 없음), 그것도 못 받으면 null */
+    { const only = 'gc_swim__halter_bikini', ps = C.pickCosplay([], lcg(5), k => k === 'swim', 'game', o => o.key === only);
+      assert(ps.cut === 'swim' && ps.outfit.key === only && C.cosItem(ps) === only, '칸에 드는 후보만 ' + JSON.stringify(ps.outfit));
+      const pf = C.pickCosplay([], lcg(5), k => k === 'swim' || k === 'faithful', 'game', () => false);
+      assert(pf.cut === 'faithful' && !pf.outfit && C.cosItem(pf) === 'gc_faithful', '맞는 후보가 없으면 원작 그대로 ' + JSON.stringify(pf));
+      assert.equal(C.pickCosplay([], lcg(5), k => k === 'swim', 'game', () => false), null, '원작 그대로도 못 받으면 null'); }
     U.push({ game: 'super_mario_bros', character: ' mario', cut: cuts[LAST] });   /* 이름은 큰 · 작은 글자 · 빈칸을 가리지 않는다 */
     assert.equal(C.pickCosplay(U, Math.random), null, '다 찬 게임은 빠진다(다른 게임도 다 차 있어 고를 게 없다)'); }
   /* 주인공 하나 게임은 기록 이름이 달라도 그 주인공 — 「Geralt」 로 입은 재단은 「Geralt of Rivia」 가 다시 안 입는다(2026-11-16) */

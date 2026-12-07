@@ -17,7 +17,9 @@ const D = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/sam-design.json'), 'u
 const S = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/style.json'), 'utf8'));
 /* 조립기를 노드에서도 — 화면의 지시문과 글자 그대로 같아야 한다 */
 const ctx0 = { window: {}, console }; vm.createContext(ctx0);
-for (const f of ['lib/words.js', 'lib/prompt-spec.js', 'lib/look-spec.js', 'lib/prompt-sam.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx0);
+for (const f of ['lib/words.js', 'lib/prompt-spec.js', 'lib/look-spec.js', 'lib/temper.js', 'lib/prompt-sam.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx0);
+/* 기질 표(2026-12-03 기질 세계컷) — 화면(lib/studio.js)처럼 data/temper.json · temper-cast.json 을 싣는다. 안 실으면 조립기가 기질 없는 자세로 지어 화면과 어긋난다 */
+ctx0.window.AtelierTemper.use({ table: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/temper.json'), 'utf8')), cast: JSON.parse(fs.readFileSync(path.join(ROOT, 'data/temper-cast.json'), 'utf8')) });
 const P = ctx0.window.AtelierPrompt;
 /* ONLY=dex(또는 battle · styles · prompt, 쉼표로 여럿) — 바꾼 화면 몫만 돌린다. 없으면 전부 */
 const part = k => !process.env.ONLY || process.env.ONLY.split(',').includes(k);
@@ -301,10 +303,11 @@ function W0(k) { return ctx0.window.W(k); }
       if (!(await pg.locator('#panel .opt[data-pick="home_living"]').count()) && mob) await pg.click('#panel [data-gtab=""]');
       await pg.click('#panel .opt[data-pick="home_living"]');
       await pg.click('[data-open="ofam"]'); await pg.click('#panel .opt[data-pick="game_cosplay"]'); assert.equal(await openOf(pg), 'item', '코스프레 계열 다음 옷(재단)');
-      { const cuts = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game-cosplay.json'), 'utf8')).cuts;   /* 재단 스물넷(2026-12-01) + 수위 낮춤 덮는 재단 gcm_ 일곱 */
-        assert.equal(await pg.locator('#panel .opt[data-pick^="gc_"]').count(), cuts.length, '재단 — 목록의 수');
-        assert.equal(await pg.locator('#panel .opt[data-pick^="gcm_"]').count(), cuts.filter(c => c.modest_ok).length, '수위 낮춤 덮는 재단'); }
-      await pg.click('#panel .opt[data-pick="gc_bikini"]'); assert.equal(await openOf(pg), 'cosplay', '옷 다음 게임');
+      /* 2026-12-07 재단 → 실제 의상 후보 — 옷은 고르는 재단(옛 수영복 셋 빼고 스물하나)의 후보(gc_<재단>__<후보>), 후보 없는 원작 그대로는 gc_faithful. 옛 gc_<재단> · gcm_<재단> 옷은 기록용이라 목록에 없다 */
+      { const cuts = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game-cosplay.json'), 'utf8')).cuts.filter(c => !c.legacy), want = cuts.flatMap(c => (c.outfits || []).length ? c.outfits.map(o => o.key) : ['gc_' + c.key]).sort();
+        assert.deepEqual((await pg.$$eval('#panel .opt[data-pick^="gc_"]', os => os.map(o => o.dataset.pick))).sort(), want, '재단 — 고르는 재단의 의상 후보(원작 그대로는 재단 그대로)');
+        assert.equal(await pg.locator('#panel .opt[data-pick^="gcm_"]').count(), 0, '수위 낮춤 옷 gcm_ 은 기록용 — 목록에 없다'); }
+      await pg.click('#panel .opt[data-pick="gc_bunny__bunny"]'); assert.equal(await openOf(pg), 'cosplay', '옷 다음 게임');
       assert.equal(await pg.locator('#panel .opt[data-pick]').count(), JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game-cosplay.json'), 'utf8')).games.length + 1, '목록의 게임 + 안 고름');   /* 게임 수는 목록에서(2026-11-17 — 열아홉 → 스물넷, 박아 둔 20 이 깨졌다) */
       await pg.click('#panel .opt[data-pick="legend_of_zelda"]'); assert.equal(await openOf(pg), 'hair', '게임 다음은 머리 — 옷 색 · 데니어 · 상황 칸이 없다');
       assert.equal(await pg.locator('.hchip[data-open="color"], .hchip[data-open="denier"], .hchip[data-open="situ"]').count(), 0, '코스프레엔 옷 색 · 데니어 · 상황 칩이 없다');
@@ -312,10 +315,11 @@ function W0(k) { return ctx0.window.W(k); }
       assert.equal((await state(pg)).scene.cosplay.game, 'legend_of_zelda', '랜덤이 고른 게임을 지킨다');
       assert((await state(pg)).scene.frame !== 'face_close', '코스프레엔 얼굴 클로즈업이 없다');
       const tc = await promptOf(pg);
-      assert(lineOf(tc, 'Outfit: ').startsWith('Outfit: a daring adult cosplay of Link from The Legend of Zelda — ') && /^(?:OUTPUT: [^\n]*game cosplay|Cosplay: in this cut)/m.test(tc) && !/SIGNATURE ACCESSORY|faction's palette/.test(tc), '코스프레 지시문 ' + lineOf(tc, 'Outfit: ').slice(0, 100));
+      const bunny = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/game-cosplay.json'), 'utf8')).cuts.find(c => c.key === 'bunny').outfits.find(o => o.key === 'gc_bunny__bunny');
+      assert(lineOf(tc, 'Outfit: ').startsWith('Outfit: a daring adult cosplay of Link from The Legend of Zelda, reinterpreted as ' + bunny.en + ';') && /^(?:OUTPUT: [^\n]*game cosplay|Cosplay: in this cut)/m.test(tc) && !/SIGNATURE ACCESSORY|faction's palette/.test(tc), '코스프레 지시문 ' + lineOf(tc, 'Outfit: ').slice(0, 100));
       await pg.click('[data-open="cosplay"]'); await pg.click('#panel .opt[data-pick="overwatch"]'); await toDone(pg);
       assert(lineOf(await promptOf(pg), 'Outfit: ').startsWith('Outfit: … (a daring adult cosplay of one character of your choice from Overwatch'), '등장인물 많은 게임은 「…」 자리');
-      assert.equal((await state(pg)).scene.cosplay.cut, 'bikini', '장면의 코스프레 재단 = 옷');
+      { const cs = (await state(pg)).scene.cosplay; assert(cs.cut === 'bunny' && cs.outfit && cs.outfit.key === 'gc_bunny__bunny' && cs.outfit.design === bunny.design, '장면의 코스프레 재단 = 옷 · 의상 후보 스냅샷 ' + JSON.stringify(cs)); }
       checks += 11;
       /* 옷 색 구체 색(2026-11-16) — 옷 색 묶음을 고르면 그 아래 「색」 칸(자동 + 묶음 shade), 자동은 조립부 결정 규칙 · 고르면 그 shade 글, 다른 묶음으로 바꾸면 shade 를 뗀다 */
       await pg.click('[data-open="ofam"]'); await pg.click('#panel .opt[data-pick="homewear"]'); await toDone(pg);

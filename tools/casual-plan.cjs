@@ -268,7 +268,15 @@ const CHAR_WEIGHT = { female: 2, male: 1 };
 /* cutOk — 고를 수 있는 재단(옛 계획 다시 짜기에서 그 장소가 받는 재단만 — 물가면 수영복 재단). 기본은 열하나 다 */
 /* source — 'game'(기본) | 'anime'(2026-12-01 애니 · 만화 목록 — 꼴이 같아 고르는 규칙도 같다). 돌려주는 칸에 source, 수위 낮춤 캐릭터면 modest: true.
    재단은 그 캐릭터가 입을 것(cutsFor)에서 chooseCut — 성인은 노출 쪽 무게 · 덮는 재단 가끔(원작 그대로가 가장 자주), 수위 낮춤은 덮는 재단만 */
-function pickCosplay(used, rnd = Math.random, cutOk = () => true, source = 'game') { return CO.choose(GC, pickCosplayBase(CO.history(GC, used), rnd, cutOk, source), used, rnd); }
+/* outfitOk(후보) — 그 칸에서 고를 수 있는 옷만(2026-12-07 다시 짜기 — 칸의 items). 그 재단 후보가 하나도 안 맞으면 원작 그대로(후보 없음), 그것도 못 받으면 null.
+   outfitOk 가 없으면 전처럼 모든 후보(새 계획은 칸을 다시 뽑아 맞춘다) */
+function pickCosplay(used, rnd = Math.random, cutOk = () => true, source = 'game', outfitOk = null) {
+  const base = pickCosplayBase(CO.history(GC, used), rnd, cutOk, source);
+  if (!base || !outfitOk) return CO.choose(GC, base, used, rnd);
+  const cu = CO.active(GC).find(c => c.key === base.cut);
+  if (cu && (cu.outfits || []).length && !cu.outfits.some(outfitOk)) return cutOk('faithful') ? { ...base, cut: 'faithful' } : null;
+  return CO.choose(GC, base, used, rnd, outfitOk);
+}
 function pickCosplayBase(used, rnd = Math.random, cutOk = () => true, source = 'game') {
   const L = COS_LISTS[source] || GC, U = cosplayTally(used), cuts = CO.active(L).map(c => c.key).filter(k => cutOk(k)), opts = [];
   if (!cuts.length) return null;
@@ -1316,15 +1324,17 @@ function recosplay(card, planFile, { used = [], seed = Date.now() % 1e9, recDir 
   const todo = (doc.cuts || []).filter(c => c.cosplay && requiredType(c) === 'cosplay' && !drawnN(c.n));
   const pool = ownReserved(used, card.key, world, todo.map(c => c.n), style), rnd = rng(seed >>> 0), changed = [];
   for (const c of todo) {
-    const items = C2.choices(T2, c, 'item', card.g), cutOk = k => cosCutOk(k, c.place) && (items.includes('gc_' + k) || items.includes('gcm_' + k));
-    const cos = pickCosplay(pool, rnd, cutOk, cosSourceOf(c.cosplay));
+    /* 재단 → 옷(2026-12-07) — 옛 gc_<재단> · gcm_<재단> 옷은 legacy 라 choices 에서 빠진다. 그 재단의 의상 후보(gc_<재단>__…)가 칸에 하나라도 들어가면 그 재단을 받고, 후보는 칸에 드는 것만 */
+    const items = C2.choices(T2, c, 'item', card.g), candOf = k => items.some(i => i.startsWith('gc_' + k + '__') || i.startsWith('gcm_' + k + '__'));
+    const cutOk = k => cosCutOk(k, c.place) && (items.includes('gc_' + k) || items.includes('gcm_' + k) || candOf(k));
+    const cos = pickCosplay(pool, rnd, cutOk, cosSourceOf(c.cosplay), o => items.includes(o.key));
     if (!cos) throw new Error(`칸 ${c.n}: 장소 ${c.place} 에서 고를 코스프레가 없다(목록이 다 찼다)`);
     const next = { ...c, item: cosItem(cos), cosplay: cos };
     const errs = check([next], card, [], []).filter(e => /코스프레|트리에서 못 고른다/.test(e) && !/컷이 없다/.test(e));
     if (errs.length) throw new Error(errs.join(' · '));
     changed.push({ n: c.n, from: { ...c.cosplay, item: c.item }, to: { ...cos } });
     Object.assign(c, next);
-    pool.push({ game: cos.game, character: cos.character, cut: cos.cut, source: cos.source, card: card.key, world });
+    pool.push({ game: cos.game, character: cos.character, ...(cos.outfit ? { outfit: cos.outfit } : {}), cut: cos.cut, source: cos.source, card: card.key, world });
   }
   if (changed.length) {
     doc.required = String(doc.required || '').replace(/cosplay:[^ ]+/g, () => { const c = (doc.cuts || []).find(x => x.cosplay && requiredType(x) === 'cosplay'); return c ? 'cosplay:' + c.cosplay.game + '/' + String(c.item).replace(/^gcm?_/, '').split('__')[0] : ''; });

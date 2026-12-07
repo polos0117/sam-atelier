@@ -1,5 +1,13 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-07 · claude · 코스프레 다시 짜기를 의상 후보에 맞춤 · 화면 검사에 기질 표
+- 왜 — 다시 짜기(--recosplay)의 재단 거름(cutOk)이 칸의 옷에 gc_<재단> · gcm_<재단> 이 있는지만 봤는데 그 옷이 이제 다 기록용(legacy)이라, 원작 그대로와 그 칸의 지금 재단만 남고 물가에선 하나도 없어 멈췄다
+- tools/casual-plan.cjs recosplay — 재단의 의상 후보(gc_<재단>__… · gcm_<재단>__…)가 칸에 하나라도 들면 그 재단을 받고, 후보는 칸에 드는 옷 안에서만 고른다. 쓴 줄(pool)에 의상 후보도 적는다
+- tools/casual-plan.cjs pickCosplay — outfitOk(칸에 드는 후보) 인자. 그 재단 후보가 하나도 안 맞으면 원작 그대로(후보 없음), 그것도 못 받으면 null. 인자가 없으면(새 계획) 전과 같다 — 새 계획은 칸에 안 드는 후보면 그 칸을 버리고 다시 뽑아(469 · 472줄) 칸에 못 드는 옷이 나오지 않는다. 코스프레 장소 × 후보 1066쌍 모두 장소 단계에서 고를 수 있음도 확인
+- tests/casual-plan.cjs — 칸에 드는 후보만 · 맞는 후보 없으면 원작 그대로 · 그것도 없으면 null 단언 더함. 물가 다시 짜기 단언 통과
+- tests/screen.cjs — 노드 조립기가 화면처럼 lib/temper.js 와 data/temper.json · temper-cast.json 을 싣는다(「화면 지시문 = 조립기」 단언은 그대로). 코스프레 칸은 옷 목록 = 고르는 재단의 의상 후보(원작 그대로는 gc_faithful) · gcm_ 없음, 고른 옷 gc_bunny__bunny 로 Outfit 줄 variant 글 · 장면의 의상 후보 스냅샷 확인
+- 지시문 조립기(lib/prompt-sam.js · record)는 안 건드렸다 — 옛 기록 · 계획의 지시문은 그대로
+
 ## 2026-12-07 · claude · 일상컷 계획 검사를 코스튬 의상 후보(f8b0326)에 맞춤
 - 왜 — f8b0326 뒤 코스프레 옷 열쇠가 gc_<재단>__<후보>, 지시문이 text.variant(「reinterpreted as <옷>」), 고르는 재단이 스물하나(옛 수영복 셋 bikini · one_piece · micro_bikini 는 기록용, 셈은 swim)가 됐는데 검사는 옛 꼴로 봤다
 - tests/casual-plan.cjs 묶음 코스프레 칸 — 재단은 __ 앞, 활성 재단, 후보 있는 재단은 cosplay.outfit = 그 재단 후보 · 옷 열쇠 = 후보 열쇠, 후보 없는 재단(원작 그대로)은 gc_<재단>. Outfit 줄은 후보가 있으면 text.variant(캐릭터 · 게임 · 후보 옷 글)
