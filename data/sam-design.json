@@ -27111,6 +27111,10 @@
      "metal": "silver",
      "accent": "lapis",
      "why": "동오 계열 주사 붉은색 · 은 장식 · 일화 · 성정의 글 · 학문 → 청금석 파랑"
+    },
+    "pick": {
+     "samguk": 2,
+     "mecha": 2
     }
    },
    "worlds": {
