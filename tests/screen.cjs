@@ -169,6 +169,9 @@ function W0(k) { return ctx0.window.W(k); }
     await v.page.click('.dx-sheet [data-only="none"]'); await v.page.waitForFunction(() => !document.querySelector('.dx-row[data-art="1"]'));
     assert.equal(await v.page.locator('.dx-row').count(), D.generals.filter(g => C.dexKey(DEXSRC, g) === 'shu' && noWorldArt(g)).length, '그림 없는 것만(고른 화풍)'); assert.match(v.page.url(), /only=none/);
     await v.page.click('.dx-sheet [data-only="none"]'); await rows(countDex('shu'));
+    assert.equal(await v.page.getAttribute('.dx-sheet [data-only="all"]', 'aria-pressed'), 'true', '거르기 없으면 전체 보기가 눌린 단추');
+    await v.page.click('.dx-sheet [data-only="none"]'); await v.page.waitForFunction(() => !document.querySelector('.dx-row[data-art="1"]'));
+    await v.page.click('.dx-sheet [data-only="all"]'); await rows(countDex('shu')); assert.doesNotMatch(v.page.url(), /only=/, '전체 보기 — 거르기를 끈다');
     /* 보기 갈래 · 세계 — 일상컷 보기는 줄마다 펼쳐 두고, 세계를 고르면 그 세계 칸만 */
     await v.page.click('.dx-sheet [data-view="all"]'); await v.page.waitForFunction(() => document.querySelectorAll('.dx-row[data-open="1"]').length === document.querySelectorAll('.dx-row').length); assert.match(v.page.url(), /view=all/);
     await v.page.click('.dx-sheet [data-view="world"]'); await v.page.click('.dx-sheet [data-wf="mecha"]'); await v.page.waitForFunction(() => document.querySelector('.dx-row').querySelectorAll('.dx-slots .dx-slot').length === 1); assert.match(v.page.url(), /w=mecha/);
