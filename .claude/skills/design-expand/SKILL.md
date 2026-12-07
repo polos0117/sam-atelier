@@ -108,3 +108,7 @@ node tools/prompt-snapshot.cjs diff before.json after.json --undrawn            
 - 글자: 세계컷 무기 · 장비 새김은 되고(삼국 한자 몇 자 · 판타지 룬 · 메카 부대 표식) 캡션 · 떠 있는 글 · 로고는 없다(`TEXT_RULE` · `WORLD_SHORT.guard`). 일상컷 `CHARS` 는 따로.
 - 손으로 정한 장수 몫 색(초선 — `palette` 에 why 없음)은 변주하지 않는다. 남방 피부(`SOUTH`)는 새 장수를 끼우기 전에 이름을 더해야 자동 외형이 받는다.
 - 지시문에 말 · 짐승 · 둘째 인물 없음(ONE FIGURE ONLY). 새 화풍 판(`_r2`)은 옛 줄을 글자 그대로 — 화풍 판 글은 건드리지 않는다(`tests/prompt-v2.cjs` 가 옛 열쇠와 견준다).
+
+## 어두운 피부 입술
+
+어두운 피부엔 도톰한 입술 · 붉은 립 없음(2026-12-07 사용자 「어두운톤 계열 피부일때는 도톰한입술과 붉은 립스틱 느낌은 안하는게 좋을거 같아 … 다른 곳도 마찬가지」): 피부 `bronze` · `deep_brown` 이면 입술은 `full_wide` · `heart_full` · `plush_pout` · `m_lip` 말고, 표시(mark)는 `red_lip` · `dark_lip` 말고. 1안 · 2안 모두 — 새 값 · 2안을 지을 때도 지킨다. 규칙은 `tools/sam-design.py` 의 `DARK_SKIN` · `DARK_NO_LIPS` · `DARK_NO_MARK`, 검사기가 막는다.

@@ -8954,7 +8954,7 @@
       "brows": "arched_thin",
       "nose": "aquiline",
       "lips": "cat_mouth",
-      "mark": "dark_lip",
+      "mark": "gloss",
       "eye_spacing": null
      },
      "silhouette": {
@@ -39322,7 +39322,7 @@
      "mark": "gloss",
      "brows": "arched_thin",
      "nose": "snub",
-     "lips": "plush_pout",
+     "lips": "thin_bow",
      "eye_detail": "heavy_lids"
     },
     "silhouette": {
@@ -39384,7 +39384,7 @@
       "brows": "feathered",
       "nose": "small_button",
       "lips": "small_bow",
-      "mark": "dark_lip",
+      "mark": "bare",
       "eye_spacing": "close",
       "eye_detail": "long_lashes"
      },
@@ -39538,7 +39538,7 @@
      "mark": "smoky",
      "brows": "straight_thick",
      "nose": "upturned",
-     "lips": "heart_full",
+     "lips": "thin_bow",
      "eye_spacing": "wide"
     },
     "silhouette": {
@@ -40564,7 +40564,7 @@
      "mark": "bare",
      "brows": "angled_sharp",
      "nose": "straight_narrow",
-     "lips": "m_lip",
+     "lips": "thin_long",
      "eye_spacing": "close"
     },
     "silhouette": {
@@ -40768,7 +40768,7 @@
      "age": "mid_20s",
      "eye_size": "large",
      "eye_tilt": "level",
-     "mark": "dark_lip",
+     "mark": "gloss",
      "brows": "angled_sharp",
      "nose": "aquiline",
      "lips": "thin_long"
@@ -41010,7 +41010,7 @@
       "eye_color": "chestnut_brown",
       "brows": "feathered",
       "nose": "snub",
-      "lips": "m_lip",
+      "lips": "small_bow",
       "mark": "mole_eye"
      },
      "silhouette": {
@@ -46134,7 +46134,7 @@
      "mark": "scar",
      "brows": "faint",
      "nose": "straight_narrow",
-     "lips": "full_wide",
+     "lips": "small_bow",
      "eye_spacing": "close"
     },
     "silhouette": {

@@ -247,12 +247,26 @@ def fix_eye_clash(look):
     return out
 
 
+# 어두운 피부엔 도톰한 입술 · 붉은 립 없음(2026-12-07 사용자 「어두운톤 계열 피부일때는 도톰한입술과 붉은 립스틱 느낌은 안하는게 좋을거 같아 … 다른 곳도 마찬가지」) — 네 공방 같은 규칙
+DARK_SKIN = ('bronze', 'deep_brown')
+DARK_NO_LIPS = ('full_wide', 'heart_full', 'plush_pout', 'm_lip')
+DARK_NO_MARK = ('red_lip', 'dark_lip')
+
+
+def dark_lip_errs(face):
+    if (face or {}).get('skin_tone') not in DARK_SKIN: return []
+    return (['도톰한 입술(%s)' % face['lips']] if face.get('lips') in DARK_NO_LIPS else []) + (['붉은 립(%s)' % face['mark']] if face.get('mark') in DARK_NO_MARK else [])
+
+
 def auto_look(g):
     k, fac, role = g['key'], g['faction'], g['role']
     face = {'eye_color': pick(EYE_COLOR[fac], k, 2), 'impression': pick(IMPRESSION[role], k, 3), 'expr': pick(EXPR[role], k, 4),
             'skin_tone': pick(SKIN_SOUTH if k in SOUTH else SKIN, k, 5)}
     for i, (a, lst) in enumerate(AXES.items()):
         face[a] = weighted(lst, AGE_W, k, 11 + i) if a == 'age' else pick(lst, k, 11 + i)   # 나이는 ages 와 같은 몫(AGE_SHARE)
+    if face['skin_tone'] in DARK_SKIN:   # 어두운 피부 — 도톰한 입술 · 붉은 립 빼고 다시
+        if face.get('lips') in DARK_NO_LIPS: face['lips'] = pick([x for x in AXES['lips'] if x not in DARK_NO_LIPS], k, 41)
+        if face.get('mark') in DARK_NO_MARK: face['mark'] = pick([x for x in AXES['mark'] if x not in DARK_NO_MARK], k, 42)
     sil = {'body': weighted(BODY, BODY_W, k, 1), 'hair_color': pick(HAIR_COLOR[fac], k, 6)}
     worlds = {}
     for wi, w in enumerate(WORLDS):
@@ -559,6 +573,10 @@ def check():
         for a in ('eye_color', 'impression', 'skin_tone', 'age', 'expr'):
             if not (lk.get('face') or {}).get(a):
                 errs.append('%s look.face.%s' % (k, a))
+        for v, fc in ((1, lk.get('face') or {}), (2, dict(lk.get('face') or {}, **(((lk.get('alt') or {}).get('face')) or {})))):
+            if v == 2 and not lk.get('alt'): continue
+            for e in dark_lip_errs(fc):
+                errs.append('%s %d안 어두운 피부(%s)에 %s — 보통 · 얇은 입술, 누드 · 연한 입술로' % (k, v, fc.get('skin_tone'), e))
         if (lk.get('face') or {}).get('lips') == 'wide_smile':   # 2026-11-03 「호탕하게 웃는 얼굴은 빼자」 — 돌림 목록만 빼서 넷이 남았다(2026-11-04)
             errs.append('%s look.face.lips=wide_smile — 크게 웃는 입은 뺐다' % k)
         if (lk.get('silhouette') or {}).get('body') and lk['silhouette']['body'] not in BODY:
@@ -989,7 +1007,7 @@ def alt_look(g, V, SP, cnt):
     face['skin_tone'] = choose('skin_tone', [x for x in (SKIN_SOUTH if k in SOUTH else ALT_SKIN) if x != f1.get('skin_tone')])
     face['eye_color'] = choose('eye_color', [x for x in V['eye_color'] if x != f1.get('eye_color')], weight=lambda v: 0.25 if v in EYE_YELLOW else 1.5 if v in EYE_BROWN else 1)   # 노란 계열은 덜, 갈색은 더(2026-12-02)
     for a in ('brows', 'nose', 'lips', 'mark'):
-        face[a] = choose(a, [x for x in AXES[a] if x != f1.get(a)])
+        face[a] = choose(a, [x for x in AXES[a] if x != f1.get(a) and not (face['skin_tone'] in DARK_SKIN and x in (DARK_NO_LIPS + DARK_NO_MARK))])
     sil = {'body': choose('body', [x for x in BODY if x != s1.get('body')], weight=lambda v: BODY_W[BODY.index(v)]),   # 체형은 돌림 무게(BODY_W)에 맞춰 — 드문 체형만 몰리지 않게
            'hair_color': choose('hair_color', [x for x in V['hair_color'] if x != s1.get('hair_color')])}
     worlds, hairs1 = {}, {eff(lk, w)[1].get('hair') for w in WORLDS}
