@@ -38,7 +38,7 @@ const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 const DEFS = (T.PARAM_DEFS || []).filter(d => T.IDENTITY_GROUPS.includes(d.group) && !T.IDENTITY_EXCLUDED.includes(d.key));
 const keys = rows => rows.map(r => Array.isArray(r) ? r[0] : r.key).filter(v => v && v !== '__custom__');
 const TEXT = T.NOTES.map(n => n.id);
-const SHOT = { wardrobe: null, scene: null, time: T.WORLD_TIMES, pose: T.WORLD_POSES, expr: Object.keys(T.EXPRESSION_DETAIL || {}).map(k => [k]), frame: [].concat(...Object.values(T.SILHOUETTES)) };   /* frame — 실루엣(세계마다 제 갈래 — 다른 세계 열쇠면 표에 없다고 나온다) */
+const SHOT = { scene: null, time: T.WORLD_TIMES, pose: T.WORLD_POSES, expr: Object.keys(T.EXPRESSION_DETAIL || {}).map(k => [k]), frame: [].concat(...Object.values(T.SILHOUETTES)) };   /* frame — 실루엣(세계마다 제 갈래 — 다른 세계 열쇠면 표에 없다고 나온다) */
 const FIXED = { overall_intensity: 'strong', skin_exposure: 'bold' };
 
 function cardOf(key) { return PLAN.cardOf(key); }
@@ -64,7 +64,7 @@ function initSettings(card, planPaths) {
   return {
     _: 'tools/prompt-pack.cjs 의 설정 — 고칠 수 있는 칸만 있다. 직접 입력(글 칸 · 표에 없는 외형)엔 why 에 까닭을 적는다. 고친 뒤 build',
     card: card.key, style: STYLE, plans: plans.map(p => p.path),
-    worlds: Object.fromEntries(card.worlds.map(w => [w, { variant: P.variantOf(card.c, w), notes: {}, look: { params: {}, faceDesignOn: true, silhouetteOn: true, exposure: T.EXPOSURE_DEFAULT }, shot: { wardrobe: 'auto' }, why: '' }])),
+    worlds: Object.fromEntries(card.worlds.map(w => [w, { variant: P.variantOf(card.c, w), notes: {}, look: { params: {}, faceDesignOn: true, silhouetteOn: true, exposure: T.EXPOSURE_DEFAULT }, shot: {}, why: '' }])),
     casual: Object.fromEntries(slots(card, plans).filter(s => s.kind === 'casual').map(s => [s.slot, { scene: '', outfit: '', custom: '', gloss: '', color: '', denier: '', situ: '', why: '' }]))
   };
 }
@@ -121,18 +121,14 @@ function validate(set, card, plans) {
       for (const k of C2.ORDER) if ((fixed[k] || '') !== (sc[k] || '')) errs.push(`계획 ${p.world} 컷 ${n} 의 ${k}=${sc[k]} 가 트리에 안 맞는다`);
     }
   }
-  if (!errs.length) for (const slot of list.filter(s => s.kind === 'world')) {
-    try { recordOf(card, set, slot); if (P.hasAlt(card.c.general)) recordOf(card, set, slot, 2); }
-    catch (e) { errs.push(slot.slot + '.shot.wardrobe: ' + e.message); }
-  }
   return errs;
 }
 
 /* 생성기 저장값(lib/studio.js 의 save() 꼴) — 그 카드 · 세계 · 자리 하나 */
-function storageOf(card, s, x, scene, variant) {
+function storageOf(card, s, x, scene) {
   const nk = card.key + '|' + (s.kind === 'casual' ? 'casual' : s.world);
   const st = { card: card.key, out: s.kind === 'casual' ? 'casual' : 'world', world: s.world, style: STYLE, notes: {}, looks: {}, shots: {}, walked: {}, casualN: s.cut ? s.cut.n : 1, scenes: {} };
-  if (s.kind === 'world') { if (variant) st.variants = { [nk]: variant }; st.notes[nk] = x.notes || {}; st.looks[nk] = x.look; st.shots[nk] = P.normShot(D, card.key, s.world, x.shot); }
+  if (s.kind === 'world') { st.notes[nk] = x.notes || {}; st.looks[nk] = x.look; st.shots[nk] = P.normShot(D, card.key, s.world, x.shot); }
   if (scene) st.scenes[card.key] = scene;
   return st;
 }
@@ -141,8 +137,7 @@ const designOf = (card, set, w, v) => P.designWithPick(D, card.key, w, v || ((se
 function recordOf(card, set, s, v) {
   if (s.kind === 'world') {   /* 세계 그림 — v 1 이면 <세계>-prompt.txt(1안), 2 면 <세계>-prompt2.txt(2안) */
     const x = set.worlds[s.world], opts = { style: STYLE, notes: x.notes || {}, look: x.look, shot: P.normShot(D, card.key, s.world, x.shot) };
-    const rec = P.record(P.designWithPick(D, card.key, s.world, v || 1), S, card.key, s.world, opts);
-    return { ...rec, record: `records/${card.key}/${s.world}.${STYLE}-ui.json`, storage: storageOf(card, s, { ...x, shot: rec.shot }, null, v || 1) };
+    return { ...P.record(P.designWithPick(D, card.key, s.world, v || 1), S, card.key, s.world, opts), record: `records/${card.key}/${s.world}.${STYLE}-ui.json`, storage: storageOf(card, s, x) };
   }
   const { n, ...cut } = s.cut, x = set.casual[s.slot];
   const scene = { ...cut, axes: { ...FIXED, ...(cut.axes || {}) }, aspect: cut.aspect || '2:3', unlocked: cut.unlocked || [] };   /* 화면비는 계획대로(2026-11-23 — 옛 계획은 2:3) */
