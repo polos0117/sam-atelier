@@ -27,6 +27,10 @@
                                                      겹친 안마다 가장 적은 칸만(child_fix — 표식 → 애교살 → 눈 크기 → 코 → 인상 → 눈 모양 → 체형). check 가 겹침을 막는다(그린 설계는 알림), alt · reface · nobaby · seed 는 만들지 않는다
                                                      --drawn 이면 그린 설계(1안 drawn_any · 2안 drawn_new)도 child_fix 가 만지는 칸만 — 겹친 세계의 세계 칸에만(다른 세계 · 다른 안 지시문은 그대로).
                                                      사용자 「설계만 고쳐줘」(CHILD_DRAWN_QUOTE — 그림은 그대로 · 다음에 다시 그릴 때 새 설계). 사용자가 부탁할 때만
+  python3 tools/sam-design.py chest                  세계컷 가슴 재단(2026-12-09 「… 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」) — 그림 없는 설계(1안 drawn_any ·
+                                                     2안 drawn_new 아님)의 worlds.<세계>.chest · look.alt.worlds.<세계>.chest 를 다섯에 하나 underboob · sideboob 로(난수 없이).
+                                                     메카는 노출이 가슴 창을 여는 장수만, sweetheart 디테일 설계 · 바꾸면 낱말 한도(CHEST_CAPS)를 넘는 설계는 빼고.
+                                                     check 가 값 · 1안 2안 같은 재단을 본다
   python3 tools/sam-design.py ages [--dry]           나이 재분배(2026-12-06 「설계표에 19세랑 동안 값도 같이 넣고 기존 이미지 있는것도 포함해서 재분배 시켜줘」) — 그린 장수도.
                                                      지금 나이 순위(어린 쪽부터, 같으면 열쇠 해시)의 분위로 nineteen 20 · baby_faced 20 · early_20s 25 · mid_20s 20 · late_20s 15%
                                                      (AGE_SHARE). 사용자가 정한 30대(look.age_note)는 그대로 · 몫 밖. history 나이는 옛 1안과의 단계 차를 새 1안에. 두 번 돌려도 같다
@@ -620,6 +624,7 @@ def check():
     SP = spec_lists()
     for g in d.get('generals', []):   # 우리 2안(2026-11-29) — 1안과 다 다르게 · 어휘 · 설계 규칙 · 고른 안
         errs += alt_errors(g, V, SP)
+    errs += chest_errors(d, SP)   # 세계컷 가슴 재단(2026-12-09) — 값 · 1안 2안 같은 재단 · 메카 가슴 창 · 부딪치는 디테일
     errs += palette_errors(d)   # 갑옷색 다양화(2026-11-30) — 덧색 이력 · 변주 어휘 · 짝 겹침 · 머리색
     ew, ee = eye_yellow_report(d)   # 눈 색 노란 계열 몫(2026-12-02)
     errs += ee
@@ -962,7 +967,7 @@ def det_tally(gs, cnt):
 def spec_lists():
     js = "global.window=global;require('./lib/prompt-spec.js');require('./lib/look-spec.js');const T=window.AtelierSpec;" \
          "const sil={};for(const w in T.SILHOUETTES)sil[w]=T.SILHOUETTES[w].map(x=>x.key);" \
-         "console.log(JSON.stringify({pools:T.SIL_POOLS,sil,fam:T.WORLD_FREE.hairFamilies.map(f=>f.keys),det:T.OUTFIT_DETAILS||{},parts:T.OUTFIT_PARTS||{},silw:Object.fromEntries(Object.entries(T.SILHOUETTES).map(([w,l])=>[w,Object.fromEntries(l.map(x=>[x.key,x.en.split(/\\s+/).length]))]))}))"
+         "console.log(JSON.stringify({pools:T.SIL_POOLS,sil,fam:T.WORLD_FREE.hairFamilies.map(f=>f.keys),det:T.OUTFIT_DETAILS||{},parts:T.OUTFIT_PARTS||{},chest:Object.keys(T.CHEST||{}),mopen:((T.WORLDS.filter(w=>w.key==='mecha')[0]||{}).exposureOpen||[]).map(o=>o.key),mopenN:(T.WORLDS.filter(w=>w.key==='mecha')[0]||{}).exposureOpenN||2,silw:Object.fromEntries(Object.entries(T.SILHOUETTES).map(([w,l])=>[w,Object.fromEntries(l.map(x=>[x.key,x.en.split(/\\s+/).length]))]))}))"
     return json.loads(subprocess.check_output(['node', '-e', js], cwd=ROOT))
 
 
@@ -2150,6 +2155,124 @@ def ages_cmd(dry=False):
     for x in summ: print('  요약 ' + x)
 
 
+# ── 세계컷 가슴 재단(2026-12-09 사용자 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」) ──
+# 설계마다 chest 하나 — 1안 worlds.<세계>.chest · 2안 look.alt.worlds.<세계>.chest. 비우면 cleavage(노출 글 그대로). 글은 lib/prompt-spec.js CHEST,
+# 바꾸는 곳은 lib/prompt-sam.js chestCut(노출 줄의 「natural cleavage」 마디). 나누기: 그림이 있는 설계(1안 drawn_any · 2안 drawn_new — 고른 그림의 설계)는 두고,
+# 나머지를 장수(설계표 차례) · 안 순으로 세계마다 따로 세며 CHEST_CYCLE 로 돌린다(난수 없이 — 다시 돌려도 같다). 1안 · 2안이 이웃 칸이라 같은 non-cleavage 가 안 된다.
+CHEST_KEYS = ['cleavage', 'underboob', 'sideboob']
+CHEST_CYCLE = ['cleavage', 'underboob', 'cleavage', 'sideboob', 'cleavage']   # 다섯에 하나씩 언더붑 · 사이드붑
+CHEST_CLASH = {'sweetheart'}   # 가슴 재단과 부딪치는 의상 디테일(판타지 「sweetheart neckline」 — 「no cleavage line」 과 어긋난다)
+
+
+def fnv32(s):
+    """lib/prompt-sam.js hash32 와 같다(FNV-1a, UTF-16 낱자 — 장수 열쇠는 BMP)"""
+    h = 2166136261
+    for ch in s:
+        h ^= ord(ch)
+        h = (h * 16777619) & 0xffffffff
+    return h
+
+
+def mecha_chest_open(SP, key):
+    """메카 과감 노출이 그 장수에게 가슴 창을 여나 — lib/prompt-sam.js exposureOpenOf 와 같은 셈(열쇠 해시로 네 곳 중 둘)"""
+    keys = sorted(SP.get('mopen') or [], key=lambda k: fnv32('%s|mecha|%s' % (key, k)))[:SP.get('mopenN') or 2]
+    return 'chest' in keys
+
+
+def chest_slot(g, w, v):
+    """그 안 · 세계의 설계 칸(dict) — 2안이 없으면 None"""
+    if v == 1:
+        return (g.get('worlds') or {}).get(w)
+    a = (g.get('look') or {}).get('alt')
+    return ((a or {}).get('worlds') or {}).get(w) if a else None
+
+
+def chest_fits(SP, g, w, v):
+    """그 설계에 언더붑 · 사이드붑을 줄 수 있나 — 노출 글에 「natural cleavage」 가 있고(메카는 가슴 창이 열린 장수만) 부딪치는 디테일이 없을 때"""
+    sl = chest_slot(g, w, v)
+    if sl is None: return False
+    if w == 'mecha' and not mecha_chest_open(SP, g['key']): return False
+    return not (set(sl.get('outfit_detail') or []) & CHEST_CLASH)
+
+
+CHEST_CAPS = [('sections', ['', 'mmorpg_cg', 'kv_jp_paint', 'glossy_kr_game', 'kv_kmmo_lock'], WORD_CAP),   # 칸 꼴('' = 기본 화풍) — tests/prompt-v2.cjs 930
+              ('short', ['kv_jp_paint', 'glossy_kr_game', 'kr_promo_hikey'], 830),                       # 짧은 꼴 — tests/prompt-v2.cjs 830
+              ('short', ['mmorpg_cg'], 810)]                                                              # 짧은 꼴 mmorpg_cg 자세 검사 — 810
+
+
+def chest_words(d, slots):
+    """[(장수, 세계, 안)] 마다 낱말이 한도를 넘는 꼴이 있나 — {"장수|세계|안": [꼴, 화풍, 낱말] 또는 None}. d 의 그 안 chest 로 짓는다"""
+    import tempfile
+    with tempfile.NamedTemporaryFile('w', suffix='.json', delete=False, encoding='utf-8') as f:
+        json.dump({'D': d, 'slots': slots, 'caps': CHEST_CAPS}, f, ensure_ascii=False); tmp = f.name
+    js = "const fs=require('fs'),vm=require('vm');const ctx={window:{},console};vm.createContext(ctx);" \
+         "for(const f of ['lib/prompt-spec.js','lib/look-spec.js','lib/casual-tree.js','lib/casual-tree-v2.js','lib/prompt-sam.js'])vm.runInContext(fs.readFileSync(f,'utf8'),ctx);" \
+         "const P=ctx.window.AtelierPrompt,S0=JSON.parse(fs.readFileSync('data/style.json','utf8')),A=JSON.parse(fs.readFileSync(process.argv[1],'utf8')),o={};" \
+         "const cfg={sections:S0,short:Object.assign({},S0,{sections:false})};" \
+         "for(const [k,w,v] of A.slots){const Dv=P.designWithPick(A.D,k,w,v);let bad=null;" \
+         "for(const [c,sts,cap] of A.caps){for(const st of sts){const n=P.build(Dv,cfg[c],k,w,{style:st||S0.default}).split(/\\s+/).length;if(n>=cap&&!bad)bad=[c,st||S0.default,n];}}o[k+'|'+w+'|'+v]=bad;}" \
+         "console.log(JSON.stringify(o))"
+    try: return json.loads(subprocess.check_output(['node', '-e', js, tmp], cwd=ROOT))
+    finally: os.unlink(tmp)
+
+
+def chest_errors(d, SP):
+    errs, ok = [], set(SP.get('chest') or []) | {'cleavage'}
+    if sorted(ok) != sorted(CHEST_KEYS): errs.append('CHEST 열쇠(%s)가 CHEST_KEYS 와 다르다' % ' · '.join(sorted(ok)))
+    for g in d['generals']:
+        for w in WORLDS:
+            got = {}
+            for v in (1, 2):
+                sl = chest_slot(g, w, v)
+                c = (sl or {}).get('chest')
+                if c is None: continue
+                where = '%s %d안 %s chest=%s' % (g['key'], v, w, c)
+                if c not in ok: errs.append(where + ' — %s 만' % ' · '.join(CHEST_KEYS)); continue
+                if c == 'cleavage': continue
+                got[v] = c
+                if w == 'mecha' and not mecha_chest_open(SP, g['key']): errs.append(where + ' — 메카 노출이 가슴 창을 열지 않아 바꿀 「natural cleavage」 가 없다')
+                if set(sl.get('outfit_detail') or []) & CHEST_CLASH: errs.append(where + ' — 의상 디테일 %s 와 부딪친다' % ' · '.join(sorted(set(sl['outfit_detail']) & CHEST_CLASH)))
+            if got.get(1) and got.get(1) == got.get(2): errs.append('%s %s 1안 · 2안이 같은 가슴 재단 %s' % (g['key'], w, got[1]))
+    return errs
+
+
+def chest_cmd():
+    """그림 없는 설계(1안 drawn_any 아님 · 2안 drawn_new 아님)에 가슴 재단을 고르게 — 맞는 칸만 CHEST_CYCLE 로 돌린다. 그린 설계 칸은 그대로"""
+    d = load(); SP = spec_lists()
+    img = json.load(open(os.path.join(ROOT, 'data', 'img.json'))).get('img', {})
+    # 낱말 한도(같은 날 — 바꾼 지시문이 한도를 넘는 설계는 cleavage): 맞는 칸마다 더 긴 언더붑 글로 지어 본다
+    import copy
+    dt, cand = copy.deepcopy(d), []
+    for g in dt['generals']:
+        lock = {1: drawn_any(img, g['key']), 2: drawn_new(img, g['key'])}
+        for w in WORLDS:
+            for v in (1, 2):
+                if not lock[v] and chest_fits(SP, g, w, v): chest_slot(g, w, v)['chest'] = 'underboob'; cand.append([g['key'], w, v])
+    over = {k: x for k, x in chest_words(dt, cand).items() if x}
+    for k, x in sorted(over.items()): print('(알림) %s — 가슴 재단이면 %s %s %d 낱말, 그대로 둔다' % (k, x[0], x[1], x[2]))
+    n, cnt, keep, changed = {w: 0 for w in WORLDS}, {k: 0 for k in CHEST_KEYS}, 0, 0
+    for g in d['generals']:
+        lock = {1: drawn_any(img, g['key']), 2: drawn_new(img, g['key'])}
+        for w in WORLDS:
+            for v in (1, 2):
+                sl = chest_slot(g, w, v)
+                if sl is None: continue
+                if lock[v]: keep += 1; continue
+                old = sl.get('chest')
+                if chest_fits(SP, g, w, v) and '%s|%s|%d' % (g['key'], w, v) not in over:
+                    c = CHEST_CYCLE[n[w] % len(CHEST_CYCLE)]; n[w] += 1   # 세계마다 따로 센다 — 세계 안에서도 고르게
+                else:
+                    c = 'cleavage'
+                cnt[c] += 1
+                if c == 'cleavage': sl.pop('chest', None)
+                else: sl['chest'] = c
+                if sl.get('chest') != old: changed += 1
+    errs = chest_errors(d, SP)
+    if errs: print('\n'.join(errs[:30])); sys.exit('가슴 재단 틀림 %d — 쓰지 않았다' % len(errs))
+    save(d)
+    print('가슴 재단 — 언더붑 %d · 사이드붑 %d · 그대로(cleavage) %d · 그린 설계라 둔 칸 %d · 바뀐 칸 %d' % (cnt['underboob'], cnt['sideboob'], cnt['cleavage'], keep, changed))
+
+
 def status():
     d = load(); gs = d['generals']
     for st in STATES:
@@ -2179,4 +2302,4 @@ if __name__ == '__main__':
         ra = sys.argv[sys.argv.index('--repos') + 1].split(',') if '--repos' in sys.argv else None
         picks('--check' in sys.argv[2:], ra)
     else:
-        {'seed': seed, 'check': check, 'status': status, 'rehair': rehair, 'reface': reface, 'reshape': reshape, 'nobaby': nobaby, 'altsil': altsil, 'child': lambda: child_cmd('--drawn' in sys.argv[2:])}[cmd]() if cmd != 'eyes' else eyes_cmd('--drawn-eye' in sys.argv[2:])
+        {'seed': seed, 'check': check, 'status': status, 'rehair': rehair, 'reface': reface, 'reshape': reshape, 'nobaby': nobaby, 'altsil': altsil, 'child': lambda: child_cmd('--drawn' in sys.argv[2:]), 'chest': chest_cmd}[cmd]() if cmd != 'eyes' else eyes_cmd('--drawn-eye' in sys.argv[2:])

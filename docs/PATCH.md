@@ -1,5 +1,17 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-09 · claude · 세계컷 가슴 재단(언더붑 · 사이드붑) — 우리 설계 1안 · 2안
+
+- 왜 — 사용자 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」. 세계컷 노출 글이 거의 다 「deep neckline with natural cleavage」 한 가지였다
+- lib/prompt-spec.js — CHEST 칸(underboob · sideboob, 공방 공통 짧은 글 그대로)과 내보내기
+- lib/prompt-sam.js — chestOf(고른 안의 chest — 1안 worlds.<세계>.chest · 2안 look.alt.worlds.<세계>.chest) · chestCut(노출 줄의 「(natural )cleavage」 가 든 첫 마디만 바꾸고 꼬리는 살린다). 줄 꼴(api25 포함) · kv 꼴 노출 줄에 걸고, 칸 꼴 · 짧은 꼴 · GPT 주문 틀은 그 줄을 받아 쓴다. 기록 design.chest
+- data/sam-design.json — `python3 tools/sam-design.py chest` 로 언더붑 207 · 사이드붑 207칸. 그림 있는 설계 933칸(1안 drawn_any · 2안 drawn_new)은 그대로, 메카는 가슴 창이 열린 장수만, 바꾸면 낱말 한도를 넘는 설계는 cleavage. 다른 칸은 한 글자도 안 바꿨다
+- tools/sam-design.py — chest 명령(세계마다 다섯에 하나씩 돌림, 난수 없이 — 다시 돌려도 같다) · check 에 값 · 1안 2안 같은 재단 · 메카 가슴 창 · sweetheart 디테일 부딪침
+- tests/prompt-v2.cjs — 글 그대로 · chestCut 마디 · 재단 있는 설계마다 칸 꼴 · 줄 꼴 노출 줄이 바뀌었나 · 낱말 한도 · GPT 주문 틀 · 그린 설계 그대로. 메카 노출 단언은 바뀐 가슴 창 글로
+- lib/studio.js · lib/words.js — 생성기 설계 칸 의상 디테일 목록에 「가슴 재단 · 언더붑/사이드붑」 한 줄
+- AGENTS.md — 3절에 가슴 재단 한 단락
+- prompt.html · promptapi.html · 다른 화면 — 캐시 열쇠 ?v=chest1(바뀐 words · prompt-spec · prompt-sam · studio)
+- 확인 — tests/prompt-v2.cjs 통과 · sam-design.py check 맞음 · 1안 대조(--drawn --variant 1 --expect-none) 바뀜 0 · ONLY=prompt tests/screen.cjs 통과. 일상컷 옷 목록(casual-tree*.json)은 안 건드렸다
 ## 2026-12-08 · gpt · 손권 2.5 API 2판 세계컷 2·2·3 및 일상·직업컷 27장
 
 - 그림 저장소 sam-atelier-img-4 — api25_r2 세계컷 셋과 세계마다 일상컷 여덟 장·전용 직업컷 90번, 기록·계획 셋. 사용자가 고른 무협 2·판타지 2(우리 1안), 메카 3(우리 2안)을 참고해 생성했다. 옛 판 그림은 보존한다.

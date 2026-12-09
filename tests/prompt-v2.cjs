@@ -44,12 +44,12 @@ assert.equal(S.styles.kr_mmorpg.current, 'v4', 'kr_mmorpg 는 옛 그림(v1~v4) 
 { for (const key of P.cards(D)) for (const w of ['samguk', 'fantasy', 'mecha']) { const p = P.build(D, S, key, w, { style: 'kr_promo_hikey' });
     assert(!/strong rim light|high contrast/.test(p) && /\n\nSKIN COLOUR AND RENDERING:\nHer own skin tone — /.test(p) && /\n\nLIGHTING AND COLOUR:\n/.test(p) && /\n\nCAMERA AND COMPOSITION:\n/.test(p) && !/\{\w+\}|undefined/.test(p), key + ' ' + w + ' 프로모 v6'); }
   assert(/Her own skin tone — bronze-brown skin —/.test(P.build(D, S, '맹획', 'samguk', { style: 'kr_promo_hikey' })), '프로모 v6 맹획 피부색'); }
-/* 메카 과감 노출은 네 곳 가운데 장수마다 두 곳만(2026-11-08 「랜덤적으로 몇 군데만」) — 같은 장수는 늘 같은 두 곳, 조합 여섯이 다 쓰인다 */
+/* 메카 과감 노출은 네 곳 가운데 장수마다 두 곳만(2026-11-08 「랜덤적으로 몇 군데만」) — 같은 장수는 늘 같은 두 곳, 조합 여섯이 다 쓰인다. 가슴 창은 고른 안의 가슴 재단으로 바뀐 글(2026-12-09) */
 { const MW = T.WORLDS.find(w => w.key === 'mecha'), combos = new Set();
   for (const key of P.cards(D)) { const op = P.exposureOpenOf(key, 'mecha'); assert.equal(op.length, 2, key + ' 메카 열린 곳 둘');
     assert.deepEqual(P.exposureOpenOf(key, 'mecha'), op, key + ' 같은 장수는 같은 곳'); combos.add(op.map(o => o.key).join('+'));
     const ex = (P.build(D, S, key, 'mecha', { style: 'kr_promo_hikey' }).match(/^EXPOSURE \(bold\):.*$/m) || [''])[0];
-    assert(ex.includes('in only these places') && op.every(o => ex.includes(o.en)) && MW.exposureOpen.filter(o => !op.includes(o)).every(o => !ex.includes(o.en)), key + ' 메카 노출 줄 — 고른 두 곳만'); }
+    assert(ex.includes('in only these places') && op.every(o => ex.includes(P.chestCut(o.en, P.chestOf(D, key, 'mecha')))) && MW.exposureOpen.filter(o => !op.includes(o)).every(o => !ex.includes(o.en)), key + ' 메카 노출 줄 — 고른 두 곳만'); }
   assert.equal(combos.size, 6, '메카 열린 곳 조합 여섯이 다 쓰인다'); }
 /* 군웅 무리별 세력색(2026-11-05) — 무리 palette · 메카 설계가 지시문에. 무리 색이 없으면(그 밖의 제후) 군웅 색 */
 { const qun = D.factions.find(f => f.key === 'qun');
@@ -547,3 +547,36 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
     const fl = P.worldFillOpts(D, key, 'samguk', { look: { exposure: 'low' } }); assert(fl.detRows.every(r => !r.bare) && P.worldFillOpts(D, key, 'samguk', opt).detRows.some(r => r.bare), '노출을 낮추면 GPT 목록에서도 살 디테일을 뺀다'); }
   console.log('PASS 세계컷 확장: 체형 6 · 헤어 12 · 실루엣 ' + Object.values(T.SILHOUETTES).map(l => l.length).join('/') + ' · 의상 디테일 ' + Object.values(OD).map(l => l.length).join('/') + ' — 2안 ' + n2 + '칸 · 그림 없는 장수 1안 ' + n1 + '칸 · 낱말 최대 ' + maxW + ' · GPT 칸 검사');
 }
+/* 세계컷 가슴 재단(2026-12-09 사용자 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 「모든 공방」) — 설계마다 chest(1안 worlds.<세계>.chest ·
+   2안 look.alt.worlds.<세계>.chest), 조립부 chestCut 이 노출 줄의 「(natural )cleavage」 마디만 바꾼다. 줄 꼴(api25_r2) · 칸 꼴(기본 화풍) · GPT 주문이 다 바뀐 글을 싣는다 */
+{ const SD = JSON.parse(fs.readFileSync(path.join(R, 'data/style.json'), 'utf8')), img = JSON.parse(fs.readFileSync(path.join(R, 'data/img.json'), 'utf8')).img || {};
+  const NEW = Object.keys((SD.edition || {}).styles || {}), drawnAny = k => !!img[k], drawnNew = k => NEW.some(st => !!(((img[k] || {}).byStyle || {})[st]));
+  assert.deepEqual(Object.keys(T.CHEST).sort(), ['sideboob', 'underboob'], '가슴 재단 열쇠');
+  assert.equal(T.CHEST.underboob.en, 'the top cut short at the underbust, the soft lower curve of her bust showing beneath its edge, no cleavage line', '언더붑 글 그대로');
+  assert.equal(T.CHEST.sideboob.en, 'the top open at both sides from the underarm, showing the side curve of her bust, no cleavage line', '사이드붑 글 그대로');
+  /* chestCut — 마디 경계 , ; — · 앞 공백 · 맞은 말 뒤 꼬리 · 「with cleavage」 도 */
+  assert.equal(P.chestCut('a, b with natural cleavage and bare shoulders; c', 'underboob'), 'a, ' + T.CHEST.underboob.en + ' and bare shoulders; c', '마디 앞만 바꾸고 꼬리는 살린다');
+  assert.equal(P.chestCut('open — a deep chest window with cleavage framed by the chest plates; x', 'sideboob'), 'open — ' + T.CHEST.sideboob.en + ' framed by the chest plates; x', '줄표 경계 · natural 없는 cleavage');
+  for (const t of ['x, a deep neckline with natural cleavage, y', 'no such word here']) { assert.equal(P.chestCut(t, ''), t); assert.equal(P.chestCut(t, 'cleavage'), t); assert.equal(P.chestCut(t, undefined), t); }
+  assert.equal(P.chestCut('no such word here', 'underboob'), 'no such word here', 'cleavage 가 없으면 그대로');
+  for (const W of T.WORLDS) for (const c of Object.keys(T.CHEST)) { const o = P.chestCut(W.exposureBold, c), m = W.exposureBold.match(/[^,;—]*?(\s*)[^,;—]*(natural )?cleavage/);
+    assert(o.includes(T.CHEST[c].en) && !o.includes('natural cleavage') && o.length - T.CHEST[c].en.length === W.exposureBold.length - m[0].length + m[1].length, W.key + ' ' + c + ' 노출 표 글 한 마디만'); }
+  const exOf = p => (p.match(/^(?:EXPOSURE|Exposure) \(bold\):.*$/m) || [''])[0], words = p => p.split(/\s+/).length;
+  let n = { underboob: 0, sideboob: 0 }, nb = 0, maxW = 0;
+  for (const g of D.generals) for (const w of ['samguk', 'fantasy', 'mecha']) { const got = {};
+    for (const v of [1, 2]) { const sl = v === 1 ? (g.worlds || {})[w] : ((((g.look || {}).alt || {}).worlds || {})[w]); if (!sl || sl.chest == null) continue;
+      assert(['cleavage', 'underboob', 'sideboob'].includes(sl.chest), g.key + ' ' + v + '안 ' + w + ' chest 값 ' + sl.chest); if (sl.chest === 'cleavage') continue;
+      got[v] = sl.chest; n[sl.chest]++;
+      assert(!(v === 1 ? drawnAny(g.key) : drawnNew(g.key)), g.key + ' ' + v + '안 ' + w + ' — 그림이 있는 설계는 가슴 재단을 건드리지 않는다');
+      const Dv = P.designWithPick(D, g.key, w, v), en = T.CHEST[sl.chest].en;
+      assert.equal(P.chestOf(Dv, g.key, w), sl.chest, g.key + ' ' + v + '안 ' + w + ' chestOf');
+      assert(/cleavage/.test(P.exposureLine({ exposure: 'bold' }, w, g.key)), g.key + ' ' + v + '안 ' + w + ' 가슴 재단 — 노출 글에 바꿀 「cleavage」 가 없다(메카 가슴 창이 닫힌 장수)');
+      for (const st of [SD['default'], 'api25_r2']) { const p = P.build(Dv, SD, g.key, w, { style: st }), e = exOf(p);
+        assert(e.includes(en) && !e.includes('natural cleavage'), g.key + ' ' + v + '안 ' + w + ' ' + st + ' 노출 줄에 가슴 재단: ' + e); nb++;
+        if (st === SD['default']) { assert(words(p) < 930, g.key + ' ' + v + '안 ' + w + ' 가슴 재단 지시문 낱말 ' + words(p)); maxW = Math.max(maxW, words(p)); } }
+      if (v === 1 && !drawnNew(g.key) && !(g.look.pick || {})[w]) { const tpl = P.worldFillTemplate(D, SD, g.key, w, {}); assert(exOf(tpl).includes(en), g.key + ' ' + w + ' GPT 주문 틀 — 고정 노출에 가슴 재단'); } }
+    assert(!(got[1] && got[1] === got[2]), g.key + ' ' + w + ' 1안 · 2안이 같은 가슴 재단 ' + got[1]); }
+  assert(n.underboob > 0 && n.sideboob > 0, '가슴 재단이 설계에 있다');
+  const plain = D.generals.find(g => !g.worlds.samguk.chest && !drawnAny(g.key) && !(g.look.pick || {}).samguk);
+  assert(exOf(P.build(D, SD, plain.key, 'samguk', { style: SD['default'] })).includes('natural cleavage'), '가슴 재단이 빈 설계는 노출 글 그대로');
+  console.log('PASS 가슴 재단: 언더붑 ' + n.underboob + ' · 사이드붑 ' + n.sideboob + '칸 — 지시문 ' + nb + '장 · 기본 화풍 낱말 최대 ' + maxW + ' / 930'); }
