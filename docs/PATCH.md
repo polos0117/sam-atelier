@@ -1,5 +1,12 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-09 · claude · 가슴 재단 메카 줄 다듬기 — 가슴 창은 창 자리만 바꾼다
+
+- 왜 — 사용자 「응 메카 줄 다듬어줘」. 「…no cleavage line framed by the chest plates」 · 「open by design only at the top cut short…」 처럼 어색하게 이어졌다.
+- lib/prompt-spec.js — CHEST 에 window(가슴 창 자리 명사구 — 언더붑 「an underbust opening, …」 · 사이드붑 「side openings from the underarm, …」).
+- lib/prompt-sam.js — chestCut 이 「… window with (natural) cleavage (framed by the chest plates)」 를 만나면 창 자리만 window 글로 바꿔 「in only these places — … , and <창>, and …」 가 그대로 이어진다. 그 밖엔 꼬리 「framed by …」 · 「and …」 를 쉼표로(다섯 공방 같은 규칙).
+- tests/prompt-v2.cjs — chestCut 기대 글 · 바뀐 노출 줄에 en 이나 window(낱말 최대 928 / 930 그대로).
+
 ## 2026-12-09 · claude · 일상컷 옷에 언더붑 · 사이드붑 아홉 벌
 
 - 왜 — 사용자 「세계컷, 일상컷 공통 의상중에 언더붑이나 사이드붑의상도 있음 좋겠는데」 → 범위 「모든 공방」. 신수 · 도시 · 삼국 · 원소 · 포켓몬 다섯 공방에 같은 옷을 넣었다.
