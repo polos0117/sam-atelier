@@ -30,7 +30,7 @@ const CO = require('../lib/cosplay-outfits.js');
    --fresh: 옛 묶음은 그대로 두고 그 뒤 번호로 새 묶음(묶음 크기만큼 — 옛 묶음과도 겹치지 않게). --others a.json,b.json: 아직 안 올린 다른 계획도 겹침에 넣는다.
    세계끼리 · 묶음끼리: 같은 장소는 안 되고(세계 안 장소는 세계마다 다른 곳이라 옷 · 자세까지 같을 때만), 같은 옷 계열로 같은 자세 추천도 안 된다(2026-11-02 — 네 장수가 세 세계에 같은 장면 한 벌을 썼다) */
 'use strict';
-const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
+const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm'), os = require('node:os');
 const ROOT = path.join(__dirname, '..'), REPOS = require('./img-repos.cjs');
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const ctx = { window: {}, console }; vm.createContext(ctx);
@@ -1425,6 +1425,52 @@ function recosplayList(dirs = REPOS.recordDirs()) {
   return out;
 }
 const FLAGS = new Set(['fresh', 'recosplay-list']);
+/* 다른 세계의 컷 — --records 를 어디로 주든 그림 저장소의 그 카드 기록 · 계획 폴더(--out, plan-<세계>)까지 합친다. 같은 번호는 앞 폴더 것
+   (2026-12-09 사용자 「중복 조사」 — 신수 공방에서 --records 로 준 폴더에 다른 세계 기록이 없어 같은 카드 다른 세계가 같은 추천을 다시 골랐다. 이 공방 새 판도 같은 꼴) */
+function otherWorldCuts(dirs, card, w) {
+  const seen = new Map();
+  for (const d of dirs) for (const c of oldCuts([d], { ...card, world: w }, w)) if (!seen.has(c.n)) seen.set(c.n, c);
+  return [...seen.values()];
+}
+/* 아직 안 그린 다른 카드 계획(2026-12-09 — 여러 카드를 이어 짜면 다 같은 쓴 횟수를 보고 「가장 덜 쓴」 추천 · 옷으로 몰렸다).
+   계획 폴더 뿌리(기본 pack/ · --out 의 두 칸 위, --pending 으로 바꾼다 · none)를 네 칸까지 훑어 이 화풍 계획 기록 가운데 그림 저장소에 같은 장면으로 없는 것을 쓴 횟수에 더한다. 지금 짜는 카드는 뺀다 */
+const PEND_RE = /^(.+)-casual(\d+)\.([a-z0-9_]+)-ui\.json$/;
+function pendingRoots(opt) {
+  if (opt.pending === 'none' || opt.usage === 'none') return [];
+  if (opt.pending) return String(opt.pending).split(',').filter(Boolean).map(d => path.resolve(d));
+  const bad = new Set(['/', path.resolve(os.homedir()), path.resolve(ROOT, '..')]), out = [path.join(ROOT, 'pack')];
+  if (opt.out) out.push(path.dirname(path.dirname(path.resolve(opt.out))));
+  return [...new Set(out)].filter(d => !bad.has(d) && !path.resolve(ROOT).startsWith(d + path.sep) && fs.existsSync(d));
+}
+function pendingPlans(roots, key, imgRoots) {
+  const got = new Map(), same = (a, b) => ['place', 'preset', 'item', 'posture'].every(k => (a[k] || '') === (b[k] || ''));
+  const walk = (d, depth) => {
+    let es; try { es = fs.readdirSync(d, { withFileTypes: true }); } catch (e) { return; }
+    for (const e of es) {
+      const f = path.join(d, e.name);
+      if (e.isDirectory()) { if (depth < 4 && !['.git', 'node_modules', 'img', 'history'].includes(e.name)) walk(f, depth + 1); continue; }
+      const m = PEND_RE.exec(e.name); if (!m || m[3] !== STYLE) continue;
+      let r; try { r = JSON.parse(fs.readFileSync(f, 'utf8')); } catch (err) { continue; }
+      if (!r || !r.scene || !r.card || r.card === key) continue;
+      if (imgRoots.some(root => { try { return same(JSON.parse(fs.readFileSync(path.join(root, r.card, e.name), 'utf8')).scene || {}, r.scene); } catch (err) { return false; } })) continue;   /* 그렸다 — 기록이 센다 */
+      const pk = r.card + '|' + m[1] + '|' + Number(m[2]), t = fs.statSync(f).mtimeMs, was = got.get(pk);
+      if (!was || t > was.t) got.set(pk, { t, f, card: r.card, name: e.name });
+    }
+  };
+  for (const r of roots) walk(r, 0);
+  return [...got.values()];
+}
+/* 안 그린 계획의 쓴 횟수 — 임시 폴더에 <카드>/<기록> 꼴로 두고 sceneUsage 로 센 뒤 더한다 */
+function pendingUsage(pend, key) {
+  if (!pend.length) return null;
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'casual-pending-'));
+  try {
+    for (const x of pend) { fs.mkdirSync(path.join(tmp, x.card), { recursive: true }); fs.copyFileSync(x.f, path.join(tmp, x.card, x.name)); }
+    return sceneUsage([tmp], key);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+}
+const mergeUsage = (a, b) => { if (b) for (const k of Object.keys(b)) if (b[k] && typeof b[k] === 'object' && !Array.isArray(b[k])) { a[k] = a[k] || {}; for (const [x, n] of Object.entries(b[k])) a[k][x] = (a[k][x] || 0) + n; } return a; };
+
 function main(argv) {
   if (argv[0] === '--recosplay-list') {
     const list = recosplayList();
@@ -1464,7 +1510,11 @@ function main(argv) {
   if (!worlds.every(w => card.worlds.includes(w))) { console.error(`${key} 는 ${card.worlds.join(' · ')} 에 산다 — --world 로 하나 또는 all`); return 2; }
   const fresh = 'fresh' in opt, seed0 = Number(opt.seed || Date.now() % 1e9);
   const usageDir = opt.usage === 'none' ? [] : opt.usage ? opt.usage.split(',') : REPOS.recordDirs();
+  /* 그림 저장소 기록이 없으면 멈춘다(2026-12-09) — 일부러 비우려면 --usage none */
+  if (opt.usage !== 'none' && !dirList(usageDir).length) { console.error(`그림 저장소 기록이 없다(${[].concat(usageDir).join(' · ') || '옆 sam-atelier-img*'}) — 받고 git pull 한 뒤 다시. 일부러 비우려면 --usage none`); return 2; }
   const extra = (opt.others || '').split(',').filter(Boolean).flatMap(f => JSON.parse(fs.readFileSync(f, 'utf8')).cuts || []);
+  const roots = pendingRoots(opt), pend = usageDir.length ? pendingPlans(roots, key, REPOS.recordDirs()) : [], pendU = pendingUsage(pend, key);
+  const readDirs = w => [...new Set([...[].concat(recDir), ...REPOS.recordDirs(key), ...(opt.out ? [path.resolve(opt.out), path.join(path.resolve(opt.out), 'plan-' + w)] : [])])];
   const planned = [];
   /* 게임 코스프레 쓴 기록 — 세 공방 그림 저장소(2026-11-15). 이번에 짠 세계 · --others 계획의 것도 더한다(같은 게임 · 재단이 한 번에 겹치지 않게) */
   cosplayReposOk(opt); const cosUsed = cosplayUsage(opt['cosplay-usage'] === 'none' ? [] : opt['cosplay-usage'] ? opt['cosplay-usage'].split(',') : null);
@@ -1482,9 +1532,9 @@ function main(argv) {
     /* (옛 판 여섯 장을 다 그린 세계면 일곱째 — 갈래 자유 컷 — 하나만 짜인다) */
     const old = fresh ? [] : mine.filter(c => !slots.includes(c.n));
     { const lost = registered(card, world).filter(n => !mine.some(c => c.n === n)); if (lost.length && !fresh) console.log(`  ! ${world} 등록된 일상컷 ${lost.join(',')} 의 기록이 ${recDir.join(' · ') || '그림 저장소 records/' + key} 에 없다 — 그림 저장소를 pull 한 뒤 다시(기록 없이는 필수 갈래 · 자유 설계 칸을 셀 수 없다)`); }
-    const others = [...card.worlds.filter(w => w !== world).flatMap(allOld), ...(fresh ? mine : []), ...extra, ...planned];
+    const others = [...card.worlds.filter(w => w !== world).flatMap(w => otherWorldCuts(readDirs(w), card, w)), ...(fresh ? mine : []), ...extra, ...planned];
     const seed = seed0 + worlds.indexOf(world);
-    const res = plan(card, slots, old, { seed, required: opt.required || '', usage: sceneUsage(usageDir, key), others, recent: recentScenes(usageDir), often: freeOften(usageDir), cosplayUsed: ownReserved(cosUsed, key, world, slots), shadeUsed });   /* 다시 짜는 칸의 옛 예약은 빼고 */
+    const res = plan(card, slots, old, { seed, required: opt.required || '', usage: mergeUsage(sceneUsage(usageDir, key), pendU), others, recent: recentScenes(usageDir), often: freeOften(usageDir), cosplayUsed: ownReserved(cosUsed, key, world, slots), shadeUsed });   /* 다시 짜는 칸의 옛 예약은 빼고 */
     planned.push(...res.cuts);
     res.cuts.filter(c => c.cosplay).forEach(c => cosUsed.push({ game: c.cosplay.game, character: c.cosplay.character, outfit: c.cosplay.outfit, cut: String(c.item).replace(/^gcm?_/, '').split('__')[0], source: cosSourceOf(c.cosplay), card: key, world }));   /* card — 다음 세계의 출처 번갈아(2026-12-01) */
     res.cuts.forEach(useShade);
@@ -1499,7 +1549,9 @@ function main(argv) {
         fs.writeFileSync(path.join(out, `${world}-casual${c.n}-prompt.txt`), rec.prompt);
         const ag = againScene(c); if (ag) fs.writeFileSync(path.join(out, `${world}-casual${c.n}-again-prompt.txt`), record(card, world, ag).prompt);   /* 코스프레 1회차의 2회차 몫 */
       }
-      fs.writeFileSync(path.join(out, 'plan.json'), JSON.stringify({ card: key, world, seed, tree: 2, style: STYLE, size: SET_N, required: res.required, slots, fresh, cosplayRead: opt['cosplay-usage'] || COSPLAY_REPOS.join(','), cuts: res.cuts }, null, 1) + '\n');
+      fs.writeFileSync(path.join(out, 'plan.json'), JSON.stringify({ card: key, world, seed, tree: 2, style: STYLE, size: SET_N, required: res.required, slots, fresh, cosplayRead: opt['cosplay-usage'] || COSPLAY_REPOS.join(','),
+        read: { otherWorlds: Object.fromEntries(card.worlds.filter(w => w !== world).map(w => [w, otherWorldCuts(readDirs(w), card, w).length])), pending: { roots: roots.map(d => path.relative(path.join(ROOT, '..'), d) || '.'), cuts: pend.length } },   /* 무엇을 읽고 짰나(2026-12-09) */
+        cuts: res.cuts }, null, 1) + '\n');
       console.log('→ ' + out);
     }
     ownStep(card, world, seed, opt, recDir, worlds, [...old, ...res.cuts]);
