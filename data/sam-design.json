@@ -24917,6 +24917,11 @@
      "metal": "copper",
      "accent": "sky_blue",
      "why": "동오 계열 주사 붉은색 · 구리 장식 · 일화 · 성정의 물 · 강 · 수군 → 하늘색"
+    },
+    "pick": {
+     "samguk": 2,
+     "fantasy": 2,
+     "mecha": 2
     }
    },
    "worlds": {
