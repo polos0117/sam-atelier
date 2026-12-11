@@ -30346,6 +30346,11 @@
      "metal": "blackened_steel",
      "accent": "wisteria",
      "why": "동오 계열 진홍 · 흑강 장식 · 일화 · 성정의 음악 · 춤 → 등꽃 연보라"
+    },
+    "pick": {
+     "samguk": 2,
+     "fantasy": 2,
+     "mecha": 2
     }
    },
    "worlds": {
