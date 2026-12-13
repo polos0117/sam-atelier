@@ -10006,6 +10006,10 @@
      "metal": "bronze",
      "accent": "ink_black",
      "why": "촉한 계열 세이지 녹색 · 청동 장식 · 일화 · 성정의 글 · 학문 → 먹 검정"
+    },
+    "pick": {
+     "samguk": 2,
+     "mecha": 2
     }
    },
    "worlds": {
