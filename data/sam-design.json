@@ -60322,6 +60322,10 @@
      "metal": "pale_gold",
      "accent": "jade_green",
      "why": "유표 계열 녹청 · 옅은 금 장식 · 역할의 기본 → 비취"
+    },
+    "pick": {
+     "fantasy": 2,
+     "mecha": 2
     }
    },
    "extra": {
