@@ -385,6 +385,8 @@ const POSE_WEIGHT = 0.4, ACT_MOST = 2;
 const BACK_WEIGHT = 0.3;   /* 완전 뒷모습(body back) 추천 무게(2026-11-27 사용자 「뒷태구도도 완전 뒤로 나오는 비율을 줄이고, 살짝 틀은 뒷태가 더 많이 나오게」 — 살짝 튼 뒷태 rear_3q 는 그대로) */
 /* 어색한 조합(⚠ — 표 awkward: 수영복으로 작업 자리, 휴양지 차림으로 현장 …)인 의상 계열은 덜 고른다(2026-11-13 — 새 장소 · 새 계열이 새 모순이 되지 않게). 묶음마다 한 장까지는 여전히 된다 */
 const AWKWARD_WEIGHT = 0.15;
+/* 필수 칸(노출 · 세계 안 갈래)의 길(장소 · 계열)도 같은 감점(2026-12-14 사용자 「응 순서대로 진행해줘」 — 수영복 필수 434장 중 82장이 물 없는 잔도 · 낙봉파 · 차밭이었다. 일반 칸만 덜 골랐다) */
+const awkW = x => C2.awkward(T2, x.ofam, x.place).length ? AWKWARD_WEIGHT : 1;
 const wOf = n => n ? 1 / Math.pow(1 + n, 3) : WEIGHT_UNUSED;
 /* 자세 · 몸 방향 · 카메라 높이 짝(2026-11-18 사용자 C) — 셋을 따로 세면 고르게 퍼져도 「서서 · 정면 · 눈높이」 짝이 34% 로 몰렸다. 짝 횟수(전체 기록 + 묶음)로 덜고, 그 짝은 반으로 */
 const comboKey = c => [c.posture || '', c.body || '', c.camera || ''].join('|');
@@ -477,7 +479,7 @@ function slot(r, card, reqType, { frame = '', wantSig = false, era: wantEra = ''
     const okPl = new Map(), placeOk = x => { if (!okPl.has(x.era)) okPl.set(x.era, new Set(C2.choices(T2, { era: x.era }, 'place', g))); return okPl.get(x.era).has(x.place); };
     const paths = requiredPaths(reqType).filter(x => (!wantEra || x.era === wantEra) && placeOk(x) && !(prune && !prune.placeOk(x.place, x.ofam))); if (!paths.length) return null;
     const nS = paths.filter(x => SCENE_PL.has(x.place)).length, nO = paths.length - nS, wS = nS && nO ? (REQ_SCENE_SHARE / (1 - REQ_SCENE_SHARE)) * nO / nS : 1;
-    sc = { ...lean(r, paths, U.place, x => x.place, x => famW(x) * (SCENE_PL.has(x.place) ? wS : 1)) }; }
+    sc = { ...lean(r, paths, U.place, x => x.place, x => famW(x) * (SCENE_PL.has(x.place) ? wS : 1) * awkW(x)) }; }
   else {
     const era = wantEra || weighted(r, ERA_WEIGHT), pls0 = C2.choices(T2, { era }, 'place', g).filter(pl => !(prune && !prune.placeOk(pl, '')) && (!sport || (venue ? sportVenue(pl, g) : sportItemsAt(pl, g)).length > 0)), zgs = zgOnly ? pls0.filter(pl => ZG_PLACES.has(pl)) : [], place = lean(r, zgs.length ? zgs : pls0, U.place, x => x, pl => ZG_PLACES.has(pl) ? ZG_BOOST : 1);   /* 세계 특징 칸(zgOnly)은 먼저 정거장에서만 */
     if (!place) return null;

@@ -1,5 +1,8 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-14 · claude · 필수 칸도 어색한 조합(물 없는 곳의 수영복) 덜 고르기
+- tools/casual-plan.cjs — 사용자 「응 순서대로 진행해줘」(일상컷 검토 1번): 노출 · 세계 안 필수 칸이 길(장소 · 계열)을 고를 때 어색한 조합 감점(AWKWARD_WEIGHT 0.15)을 안 받아, 수영복 필수 컷이 잔도 · 낙봉파 · 차밭 같은 물 없는 곳으로 갔다(삼국 수영복 434장 중 82장). 일반 칸과 같은 감점(awkW)을 곱한다 — 어색한 길 몫 31% → 6%(쓴 횟수 같을 때)
+
 ## 2026-12-14 · claude · 그림 저장소 다섯째 sam-atelier-img-5 연결 — 새 그림은 다섯째, 넷째는 교체만
 - 사용자 「원소, 신수, 삼국지 공방의 그림 저장소 윗 버전으로 올려줘. pages랑 secret  작업은 다 해놨어.」 — 새 그림은 다섯째 sam-atelier-img-5(4 번)에, 넷째는 이제 닫힘(이미 있는 이름의 교체만). 기록 · 잠금 자리는 그대로. 다섯째 저장소엔 README · .nojekyll · 썸네일 워크플로(img-4 와 같은 꼴) · img/thumb · records 뼈대를 올렸다(5c408a3). 넷째 연결(2026-11-30)과 같은 꼴
 - tools/img-repos.cjs · tools/register-images.py(SHARDS · EXTRA_DIRS img-5) · tools/casual-check.py · tools/casual-plan.cjs(COSPLAY_REPOS) · tools/sam-design.py(IMG_REPOS) — 저장소 차례 끝에 sam-atelier-img-5(4 번, 열림). 3 번은 닫힘(교체만)
