@@ -449,7 +449,7 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
 /* 옷 색 구체 색(shade — 2026-11-16) — 모든 꼴(칸 꼴 · 2.5 API · 짧은 꼴 · 줄 꼴)의 Outfit 줄에 shade 글 하나(묶음 글의 「such as」 예시 나열 없이), 글 틀(colorLine)은 그대로.
    shade 없는 옛 장면은 hash(카드|세계|번호)로 결정적, 색 고정 옷엔 색 줄 없음 */
 { const C = require('../tools/casual-plan.cjs'), tree = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree.json'), 'utf8')), tree2 = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree-v2.json'), 'utf8'));
-  const card = C.cardOf('조조'); card.world = 'samguk'; const base = C.plan(card, [1, 2, 3, 4, 5, 6, 7], [], { seed: 5, cosplayUsed: [] }).cuts.find(c => c.color && !c.ofree); const { n, ...sc0 } = base;
+  const card = C.cardOf('조조'); card.world = 'samguk'; const base = [5, 6, 7, 8, 9].map(seed => C.plan(card, [1, 2, 3, 4, 5, 6, 7], [], { seed, cosplayUsed: [] }).cuts.find(c => c.color && !c.ofree)).find(Boolean); const { n, ...sc0 } = base;
   if (sc0.ostyle) { sc0.ostyle = { ...sc0.ostyle }; delete sc0.ostyle.pattern; }   /* 무늬(2026-11-29)는 이 검사 밖 — shade 글만 본다 */
   let nc = 0;
   for (const [st, SJ] of [['kr_drawn_rim_dewy', SX], ['api25', SX], ['mmorpg_cg', SX], ['mmorpg_cg', S], ['kv_kmmo_23d', SX]]) {

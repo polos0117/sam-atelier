@@ -1,5 +1,16 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-14 · claude · 일상컷 세계컷 색(원소 · 도시 · 신수에서 옮김)
+
+사용자 「응 순서대로 진행해줘」(검토 1c — 네온 라임처럼 세계와 먼 색이 늘 묶음 색에서만 나오던 것).
+
+- tools/casual-plan.cjs — 세계 묶음의 장면 컷 가운데 셋(WCOL_N)은 옷 색 묶음 · shade · 무늬 대신 세계컷 색(wcol). 코스프레 · 자유 설계 · 옷 자유 칸 · 색 고정 옷은 빼고 갈래를 돌려 가며, 장면 · 색과 따로 된 난수. 묶음 규칙(셋까지 · 맞는 컷에만 · 옷 색과 같이 없음) · 계획 줄 표시
+- lib/prompt-sam.js — 세계컷 색 컷은 옷 색 줄 대신 「World colours:」 줄(고른 세계컷 디자인의 팔레트, GPT 자유 설계면 팔레트 없는 글) · 긴 판엔 WARDROBE 뒤 예외 줄. 장면 목록(SCENE_V2) · 단락 판 정규식에 wcol
+- lib/prompt-spec.js — CASUAL.worldCut(colour · colourFree · long) 글
+- prompt.html · promptapi.html — prompt-spec.js · prompt-sam.js ?v=wcol1
+- tests/casual-plan.cjs — 세계컷 색 컷은 옷 색 줄 대신 World colours 줄 · 묶음에 셋까지
+- tests/prompt-v2.cjs — 색 묶음 컷을 찾는 시험이 씨앗 몇 개를 돌아본다(세계컷 색이 색 컷 셋을 가져가서)
+
 ## 2026-12-14 · claude · 필수 칸도 어색한 조합(물 없는 곳의 수영복) 덜 고르기
 - tools/casual-plan.cjs — 사용자 「응 순서대로 진행해줘」(일상컷 검토 1번): 노출 · 세계 안 필수 칸이 길(장소 · 계열)을 고를 때 어색한 조합 감점(AWKWARD_WEIGHT 0.15)을 안 받아, 수영복 필수 컷이 잔도 · 낙봉파 · 차밭 같은 물 없는 곳으로 갔다(삼국 수영복 434장 중 82장). 일반 칸과 같은 감점(awkW)을 곱한다 — 어색한 길 몫 31% → 6%(쓴 횟수 같을 때)
 

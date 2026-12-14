@@ -12,7 +12,7 @@ const P = (() => { const vm = require('node:vm'), ctx = { window: {}, console };
 const keys = P.cards(D), pickKeys = keys.filter((k, i) => i % Math.max(1, Math.floor(keys.length / 6)) === 0).slice(0, 6);
 const TS = (() => { const vm = require('node:vm'), ctx = { window: {}, console }; vm.createContext(ctx); vm.runInContext(fs.readFileSync(path.join(__dirname, '../lib/prompt-spec.js'), 'utf8'), ctx); return ctx.window.AtelierSpec; })();
 const SJ = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/style.json'), 'utf8')), SR = SJ.styles[C.STYLE], KIT = (SR.versions.find(v => v.v === SR.current) || {}).casualKit, SHORT = !!(SR.versions.find(v => v.v === SR.current) || {}).casualShort, LEG = !!((SR.versions.find(v => v.v === SR.current) || {}).legacy25 || (SR.versions.find(v => v.v === SR.current) || {}).casualLegacy);   /* casualLegacy — 일상컷만 2.5 글 긴 꼴(kr_drawn_rim_dewy 2026-11-11) */   /* 기본 화풍에 일상컷 묶음이 있으면(kr_mmorpg v5~, 2026-11-08 기본) 그 글로 */
-let n = 0, charSets = 0, cosSitu = 0; const cosSrc = { game: 0, anime: 0 }; const dn = { fit: 0, set: 0 }, situSeen = new Set(), famSeen = new Set(), cosSeen = new Set(); let situN = 0;
+let n = 0, charSets = 0, cosSitu = 0, wcolN = 0; const cosSrc = { game: 0, anime: 0 }; const dn = { fit: 0, set: 0 }, situSeen = new Set(), famSeen = new Set(), cosSeen = new Set(); let situN = 0;
 const GCJ = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/game-cosplay.json'), 'utf8')), ACJ = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/anime-cosplay.json'), 'utf8')), COSP = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/casual-tree.json'), 'utf8')).cosplay;
 const SIX = [1, 2, 3, 4, 5, 6], SEVEN = [1, 2, 3, 4, 5, 6, 7], EIGHT = [1, 2, 3, 4, 5, 6, 7, 8];   /* 2026-11-30 새 판 여덟 장(옛 판 일곱 장 — 카드 setN 7 로 본다) · 2026-11-11 일곱 장 — 여섯 칸 계획은 옛 묶음 꼴(자유 설계 칸 없이) */
 const FD = TS.FREE_DESIGN, TREE1 = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/casual-tree.json'), 'utf8'));
@@ -114,7 +114,11 @@ for (const key of pickKeys) {
       /* 옷 색 갈래(2026-11-08) — 색이 박히지 않은 옷엔 갈래 한 줄, 박힌 옷엔 없음 */
       const CL = TS.CASUAL.colors.find(x => x.key === c.color), ol = (rec.prompt.match(/^Outfit: .*$/m) || [''])[0];
       if (c.ofree || C.requiredType(c) === 'cosplay') continue;   /* 자유 설계 컷 · 코스프레 컷 — 위에서 */
-      if (P.colorFixed(C.outfitEn(c))) assert(!c.color && !c.shade && !/the outfit colour reads clearly/.test(ol), key + ' 색이 박힌 옷엔 색 줄 · shade 없음');
+      if (P.colorFixed(C.outfitEn(c))) assert(!c.color && !c.shade && !c.wcol && !/the outfit colour reads clearly/.test(ol), key + ' 색이 박힌 옷엔 색 줄 · shade · 세계컷 색 없음');
+      else if (c.wcol) {   /* 세계컷 색(2026-12-14) — 옷 색 묶음 · shade 대신 고른 세계컷 옷의 색 조합 한 줄 */
+        wcolN++;
+        assert(!c.color && !c.shade && rec.scene.wcol && /^World colours: /m.test(rec.prompt) && !/the outfit colour reads clearly/.test(ol), key + ' ' + w + ' 세계컷 색 컷 — 옷 색 줄 대신 World colours 줄');
+      }
       else {   /* 구체 색(2026-11-16) — 계획에 그 묶음 안 shade, 지시문엔 그 shade 글 하나(「such as」 예시 나열 없이) */
         const SH = CL && (CL.shades || []).find(x => x.key === c.shade);
         assert(SH && ol.includes(colorLineOf(CL, SH.en, c)) && !/such as/.test(ol) && !ol.includes(CL.en), key + ' ' + w + ' 옷 색 줄 — shade ' + c.shade + ' — ' + ol.slice(0, 100));
@@ -129,9 +133,12 @@ for (const key of pickKeys) {
       if (c.situ) { const SI = TS.CASUAL.situations.find(x => x.key === c.situ); assert(ol.includes('; right now — ' + SI.en) || (!!SI.enIn && ol.includes('; right now — ' + SI.enIn)), key + ' 상황 줄(실내면 물 튐 글 enIn — 2026-11-13) — ' + ol.slice(0, 80)); }
       else assert(!/; right now — /.test(ol), key + ' 상황 없는 컷엔 상황 줄 없음');
     }
+    assert(res.cuts.filter(c => c.wcol).length <= C.WCOL_N && !res.cuts.some(c => c.wcol && !C.wcolOk(c)), key + ' ' + w + ' 세계컷 색은 묶음에 셋까지 · 맞는 컷에만');
     n++;
   }
 }
+assert(wcolN > 0, '세계컷 색 컷이 하나도 없다');
+console.log('PASS 세계컷 색 컷 ' + wcolN + '장');
 /* 짧은 일상컷 — 무기 장신구 꼴이 장마다 갈린다(머리꽂이 고정 아님), 전설은 옷 · 장신구에 드러나도 된다(2026-11-08) */
 if (SHORT) { const card = C.cardOf('조조'), forms = new Set(); let legend = 0;
   for (const w of card.worlds) { card.world = w; for (const c of C.plan(card, SIX, [], { seed: 21 }).cuts) { const p = C.record(card, w, c).prompt, m = p.match(/appears only as (.+?) modelled on its shape/); assert(m, '조조 무기 장신구 줄'); forms.add(m[1]); if (/may show in the outfit's details/.test(p)) legend++; } }
@@ -485,7 +492,7 @@ try {
     for (const g of G) { const v = g.shades.map(x => used[x.key] || 0); assert(Math.max(...v) - Math.min(...v) <= 3, '쓴 수가 묶음 안에서 고르게(덜 쓴 것 먼저) ' + g.key + ' ' + JSON.stringify(v)); }
     globalThis.__swim = out; }
   /* 옛 장면(색 묶음만, shade 없음) — 조립부가 결정적으로: 같은 입력 같은 색, 머리색 갈래 피함, 기록 장면에 적힌다. 색 묶음도 없으면 그대로(색 줄 없음) */
-  { const cd = C.cardOf('엄안'); cd.world = 'samguk'; const base = C.plan(cd, EIGHT, [], { seed: 3 }).cuts.find(c => c.color && !c.ofree);
+  { const cd = C.cardOf('엄안'); cd.world = 'samguk'; const base = [3, 4, 5, 6, 7, 8, 9].map(seed => C.plan(cd, EIGHT, [], { seed }).cuts.find(c => c.color && !c.ofree)).find(Boolean);   /* 세계컷 색(2026-12-14)이 색 컷 셋을 가져가 씨앗 하나엔 없을 수 있다 */
     const { shade: _s, ...oldSc } = base, r1 = C.record(cd, 'samguk', oldSc), r2 = C.record(cd, 'samguk', oldSc), ol = r1.prompt.match(/^Outfit: .*$/m)[0];
     assert.equal(r1.prompt, r2.prompt, '옛 장면 — 같은 입력 같은 지시문'); const sh = P.shadesOf(base.color).find(x => x.key === r1.scene.shade);
     assert(sh && ol.includes(colorLineOf(G.find(g => g.key === base.color), sh.en, base)) && !/such as/.test(ol) && sh.hue !== 'pink', '옛 장면 — 결정 shade ' + r1.scene.shade + ' · ' + ol.slice(0, 120));

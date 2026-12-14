@@ -628,6 +628,13 @@ function check(cuts, card, base = [], others = []) {
   for (const c of cuts) if (c.shade && (!c.color || !P.shadesOf(c.color).some(x => x.key === c.shade))) errs.push(`칸 ${c.n || '?'}: 옷 색 ${c.shade} 는 색 묶음 ${c.color || '(없음)'} 안 것이 아니다`);
   for (const c of cuts) if (c.shade && !c.ofree && P.colorFixed(outfitEn(c))) errs.push(`칸 ${c.n || '?'}: 색이 박힌 옷엔 옷 색(shade)을 얹지 않는다`);
   over('옷 색(shade)', c => c.shade, 1, ALL, base);
+  /* 세계컷 색(2026-12-14) — 묶음에 셋까지, 코스프레 · 자유 설계 · 옷 자유 칸 · 색 고정 옷엔 없고 옷 색 묶음 · shade · 무늬와 같이 안 붙는다 */
+  over('세계컷 색', c => c.wcol && 'wcol', WCOL_N);
+  for (const c of cuts) {
+    if (c.wcol && !worldOk(c)) errs.push(`칸 ${c.n || '?'}: 세계컷 색은 코스프레 · 자유 설계 · 옷 자유 칸에 두지 않는다`);
+    else if (c.wcol && !wcolOk(c)) errs.push(`칸 ${c.n || '?'}: 세계컷 색 — 색 고정 옷(${outfitEn(c).slice(0, 40)})엔 두지 않는다`);
+    if (c.wcol && (c.color || c.shade || (c.ostyle && c.ostyle.pattern))) errs.push(`칸 ${c.n || '?'}: 세계컷 색 컷에 옷 색 묶음 · shade · 무늬가 같이 있다`);
+  }
   for (const c of cuts) if (c.situ && requiredType(c) && !adultCos(c)) errs.push(`칸 ${c.n || '?'}: 상황 노출은 노출 · 세계 안 갈래 컷과 다른 컷에(코스프레 컷은 성인 캐릭터만 — 2026-12-01)`);
   for (const c of cuts) if (c.situ && SITU_NO_FRAME.includes(c.frame)) errs.push(`칸 ${c.n || '?'}: 상황 노출은 얼굴 클로즈업에 두지 않는다`);
   /* 상황 노출 컷의 순간(2026-11-30 「상황 노출 컷에도 작은 사건 넣어줘」) — 상황과 겹치거나 부딪히는 순간(표 not_situ — 젖음 · 눈 · 비 · 바람 · 옷 · 신발)은 없이 */
@@ -819,6 +826,25 @@ const EVENT_MIN = 2, EVENT_N = 3, EVENT_TOTAL = 4, REQ_EVENT_MAX = 2, TYPE_EVENT
 /* 필수 갈래처럼 세는 컷 — 필수 둘(노출 · 세계 안) + 게임 코스프레(2026-11-30 「코스프레컷도 다른 필수컷처럼」 — 셋이 REQ_EVENT_MAX 두 장을 같이 쓴다, 먼저 받는 차례도 같다) */
 const reqLike = c => CT.isRequired(tree, c) || requiredType(c) === 'cosplay';
 const isCosplayCut = c => !!c && (requiredType(c) === 'cosplay' || !!c.cosplay);
+/* 세계컷 색(2026-12-14 원소 · 도시 · 신수에서 옮김 — 사용자 「응 순서대로 진행해줘」). 한 세계 묶음의 장면 컷 가운데 셋은 옷 색 묶음 대신 고른 세계컷 옷의 색 조합(wcol)을 입는다 —
+   네온 라임 같은 세계와 먼 색이 늘 묶음 색에서만 나오던 것을 덜려고. 코스프레 · 자유 설계 · 옷 자유 칸과 색 고정 옷(colorFixed)은 빼고, 갈래(정해 둔 갈래 · 운동 · 먼 컷 · 가까운 컷)를 돌려 가며.
+   세계컷 색 컷은 옷 색 묶음 · shade · 무늬를 지운다(Outfit 줄에 색 두 벌이 안 붙게). 장면 · 색과 따로 된 난수라 옛 씨앗의 장면 · 색 고르기는 그대로다. 디테일(wdet)은 옮기지 않았다 */
+const WCOL_N = 3;
+const worldOk = c => !!c && !c.sfree && !c.ofree && !isCosplayCut(c);
+const wcolOk = c => worldOk(c) && !P.colorFixed(outfitEn(c));
+const worldKind = c => requiredType(c) || (c.sport ? 'sport' : FAR.includes(c.frame) ? 'far' : 'near');
+function worldPick(pool, n, rw) {
+  const xs = pool.slice(); for (let i = xs.length - 1; i > 0; i--) { const j = Math.floor(rw() * (i + 1)); [xs[i], xs[j]] = [xs[j], xs[i]]; }
+  const groups = []; for (const c of xs) { const g = groups.find(x => x.k === worldKind(c)); if (g) g.cuts.push(c); else groups.push({ k: worldKind(c), cuts: [c] }); }
+  const out = []; while (out.length < n && groups.some(g => g.cuts.length)) for (const g of groups) if (g.cuts.length && out.length < n) out.push(g.cuts.shift());
+  return out;
+}
+function worldColor(c) { c.wcol = true; delete c.color; delete c.shade; if (c.ostyle && c.ostyle.pattern) { delete c.ostyle.pattern; if (!Object.keys(c.ostyle).length) delete c.ostyle; } return c; }
+function worldize(cuts, old = [], rw = Math.random) {
+  for (const c of cuts) delete c.wcol;
+  worldPick(cuts.filter(wcolOk), Math.max(0, WCOL_N - old.filter(c => !c.ofree && c.wcol).length), rw).forEach(worldColor);
+  return cuts;
+}
 const isCloseEvent = c => !!(c && c.event && CLOSE_EVENT_FRAMES.includes(c.frame));
 /* 게임 코스프레 컷의 사건(2026-11-30) — 옷을 덮거나 바꾸거나 벗기거나 망치는 사건 · 무기 · 모자 · 갑옷(표 not_cosplay)과, 다른 게임 물건으로 읽힐 소품의 틀 사건(표 cosplay_event_prop_skip)은 뺀다 */
 const COS_EV_SKIP = tree2.cosplay_event_prop_skip ? new RegExp(tree2.cosplay_event_prop_skip, 'i') : null;
@@ -1248,6 +1274,7 @@ function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, 
       recentize(cuts, old, recent, card.world || '', often);
       cuts.forEach(c => { c.aspect = aspectOf(c); });   /* 화면비 — 자유 설계 칸(ofree)은 칸을 정한 뒤라 여기서 다시(2:3) */
       cuts.forEach(c => { if (c.cosplay) c.cosplay = withAgain(c.cosplay, cosplayUsed || [], c.place, rng((seed ^ mix ^ 0x68e31da4) >>> 0)); });   /* 1회차의 2회차 몫 */
+      if (card.world) worldize(cuts, old, rng((seed ^ mix ^ 0x3b9aca07) >>> 0));   /* 세계컷 색(2026-12-14) — 묶음이 다 정해진 뒤, 따로 된 난수 */
       temperCuts(card.key, cuts, [seed, card.key, card.world || '', 'temper'].join('|'), old);   /* 기질 반응(2026-12-03 — data/temper-cast.json 에 있는 장수만) */
       return { cuts, attempt: phase * 800 + attempt, prune, required: [...[...old, ...cuts].filter(c => !c.ofree).map(c => requiredType(c) === 'cosplay' ? 'cosplay:' + (c.cosplay || {}).game + '/' + String(c.item).replace(/^gcm?_/, '').split('__')[0] : requiredType(c)).filter(Boolean), ...[...old, ...cuts].filter(c => c.situ).map(c => 'situ:' + c.situ), ...[...old, ...cuts].filter(c => c.ofreeFamily).map(c => 'free:' + c.ofreeFamily + '+' + c.ofreeSitu)].join(' · ') };
     }
@@ -1346,7 +1373,7 @@ function line(c) {
   const p = C2.place(T2, c.place) || {}, f = CT.family(tree, c.ofam) || {}, it = CT.item(tree, c.ofam, c.item), u = C2.use(T2, c.use), pr = by(tree2.presets, c.preset);
   const ko = (list, k) => (by(list, k) || {}).ko || k || '—', hand = k => k === 'prop' ? '소품' : ko(tree2.hands, k);
   return `${c.old ? '  (있음)' : '  '} ${c.n} ${requiredType(c) ? '★' : ' '}${C2.awkward(T2, c.ofam, c.place).length ? '⚠' : ' '} ${(CT.era(tree, c.era) || {}).ko} · ${p.ko} · ${f.ko}${it ? '(' + it.ko + ')' : ''} │ ${pr ? pr.ko : '—'} │ ` +
-    `${ko(tree2.postures, c.posture)} · ${c.frame} ${c.aspect || '2:3'} · ${ko(tree2.body, c.body)} · ${ko(tree2.head, c.head)} · 오른손 ${hand(c.right)} · 왼손 ${hand(c.left)}${u ? ' · ' + ko(tree2.props, u.prop) + ' ' + u.ko : ''}${c.legs ? ' · ' + ko(tree2.legs, c.legs) : ''}${c.gaze ? ' · 시선 ' + ko(tree2.gaze, c.gaze) : ''}${c.color ? ' · 옷 색 ' + ko(T.CASUAL.colors, c.color) + (c.shade ? '(' + ko(P.shadesOf(c.color), c.shade) + ')' : '') : ''}${c.situ ? ' · 상황 ' + ko(T.CASUAL.situations, c.situ) : ''}${requiredType(c) === 'cosplay' ? ' · 코스프레 ' + cosplayKo(c) : ''}${c.ofree ? (c.ofreeFamily ? ` · 갈래 자유(장면 자유 설계 — ${c.ofreeFamily} + ${c.ofreeSitu === 'free' ? '상황 자유' : '상황 ' + ko(T.CASUAL.situations, c.ofreeSitu)})` : ' · 옷 자유(장면 자유 설계)') : ''}${c.event ? ' · 사건 ' + ((evRow(c.event) || {}).ko || c.event) : ''}${c.evkind ? ' · 사건 종류 ' + ko(tree2.event_kinds, c.evkind) : ''}${c.reaction ? ' · 기질 ' + c.reaction.sit + ' · ' + (c.reaction.lead === 'second' ? '둘째' : '기본') + ' — ' + c.reaction.ko : ''}`;
+    `${ko(tree2.postures, c.posture)} · ${c.frame} ${c.aspect || '2:3'} · ${ko(tree2.body, c.body)} · ${ko(tree2.head, c.head)} · 오른손 ${hand(c.right)} · 왼손 ${hand(c.left)}${u ? ' · ' + ko(tree2.props, u.prop) + ' ' + u.ko : ''}${c.legs ? ' · ' + ko(tree2.legs, c.legs) : ''}${c.gaze ? ' · 시선 ' + ko(tree2.gaze, c.gaze) : ''}${c.color ? ' · 옷 색 ' + ko(T.CASUAL.colors, c.color) + (c.shade ? '(' + ko(P.shadesOf(c.color), c.shade) + ')' : '') : ''}${c.wcol ? ' · 세계컷 색' : ''}${c.situ ? ' · 상황 ' + ko(T.CASUAL.situations, c.situ) : ''}${requiredType(c) === 'cosplay' ? ' · 코스프레 ' + cosplayKo(c) : ''}${c.ofree ? (c.ofreeFamily ? ` · 갈래 자유(장면 자유 설계 — ${c.ofreeFamily} + ${c.ofreeSitu === 'free' ? '상황 자유' : '상황 ' + ko(T.CASUAL.situations, c.ofreeSitu)})` : ' · 옷 자유(장면 자유 설계)') : ''}${c.event ? ' · 사건 ' + ((evRow(c.event) || {}).ko || c.event) : ''}${c.evkind ? ' · 사건 종류 ' + ko(tree2.event_kinds, c.evkind) : ''}${c.reaction ? ' · 기질 ' + c.reaction.sit + ' · ' + (c.reaction.lead === 'second' ? '둘째' : '기본') + ' — ' + c.reaction.ko : ''}`;
 }
 
 /* 게임 코스프레 한 줄(한국어) — 게임 · 캐릭터(1회차는 「고르기」) · 재단 · 회차 */
@@ -1560,5 +1587,5 @@ function main(argv) {
   }
   return 0;
 }
-module.exports = { reposeEvents, temperCuts, TM, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, AC, COS_LISTS, cosListOf, cosGame, cosSourceOf, cutsFor, cosChar, cosModest, adultCos, cosItem, chooseCut, COVER_RATE, COVER_WEIGHT, COVERED, cosplaySource, MODEST_EXPOSURE, actTier, actFits, ACT_ITEM_RATE, ACT_FAM_RATE, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, reqLike, isCosplayCut, isCloseEvent, evCosplayOk, SITU_MOMENT_RATE, MOMENT_MAX, momentNotSitu, momentize, CASUAL_N_OLD, SET_N, SIZE, nOf, charEventPossible, TYPE_EVENT_MIN, eventize, eventAmbient, evRow, evKind, evFamily, evWorldOk, evElig, subjectOf, EVENT_MIN, EVENT_N, EVENT_TOTAL, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT_SKIP, refVariant, designFor, aspectOf, cosplayReposOk, recosplay, recosplayList, planCosplay, recordKeyOf, CHAR_WEIGHT, cosplayUsage, cosplayRow, cosplayTally, pickCosplay, cosplayAgain, withAgain, againScene, cosCutOk, SITU_RATE, cosplayPaths, cosplayDirs, COSPLAY_REPOS, GC, COS_FAM, refFree, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, MULTI, SINGLE, shadeize, shadeUsage, SHADE_KEYS, denierize, situate, freeOutfit, recentize, recentScenes, sceneEn, blockScene, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES };
+module.exports = { worldize, worldPick, worldColor, worldOk, wcolOk, worldKind, WCOL_N, reposeEvents, temperCuts, TM, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, AC, COS_LISTS, cosListOf, cosGame, cosSourceOf, cutsFor, cosChar, cosModest, adultCos, cosItem, chooseCut, COVER_RATE, COVER_WEIGHT, COVERED, cosplaySource, MODEST_EXPOSURE, actTier, actFits, ACT_ITEM_RATE, ACT_FAM_RATE, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, reqLike, isCosplayCut, isCloseEvent, evCosplayOk, SITU_MOMENT_RATE, MOMENT_MAX, momentNotSitu, momentize, CASUAL_N_OLD, SET_N, SIZE, nOf, charEventPossible, TYPE_EVENT_MIN, eventize, eventAmbient, evRow, evKind, evFamily, evWorldOk, evElig, subjectOf, EVENT_MIN, EVENT_N, EVENT_TOTAL, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT_SKIP, refVariant, designFor, aspectOf, cosplayReposOk, recosplay, recosplayList, planCosplay, recordKeyOf, CHAR_WEIGHT, cosplayUsage, cosplayRow, cosplayTally, pickCosplay, cosplayAgain, withAgain, againScene, cosCutOk, SITU_RATE, cosplayPaths, cosplayDirs, COSPLAY_REPOS, GC, COS_FAM, refFree, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, MULTI, SINGLE, shadeize, shadeUsage, SHADE_KEYS, denierize, situate, freeOutfit, recentize, recentScenes, sceneEn, blockScene, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES };
 if (require.main === module) process.exit(main(process.argv.slice(2)));
