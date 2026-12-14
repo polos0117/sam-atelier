@@ -1,5 +1,10 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-14 · claude · 코스튬 고르기 캐릭터 위주(사용자 「케릭터 위주로 변경해줘」)
+- tools/casual-plan.cjs — 게임 · 작품을 남은 인원의 제곱근 무게로 먼저 뽑던 것(11-15 B)을 캐릭터 한 줄(cosplayPool)에서 바로: 안 입은 캐릭터 가운데 여자 2 · 남자 1, 다 입었으면 덜 입은 캐릭터. 목록 없는 옛 꼴 빈자리는 한 자리씩(pick). cosplayWeight 뺌
+- data/game-cosplay.json — 게임공방 원본 사본(주인공 female)
+- tests/casual-plan.cjs — 무게 고르기 검사를 캐릭터 위주로(게임이 나오는 비율 = 캐릭터 무게 합 비율)
+
 ## 2026-12-14 · claude · GPT 구조형이 의상 디테일 줄을 옮기게 · api-draw 검사 코스프레 재단 열쇠(사용자 「응 그 둘도 고쳐줘」)
 - lib/prompt-gpt.js — COSTUME DETAILS(Costume details) 줄을 Costume 칸 「Details: …」 로 — 11-29 의상 디테일 칸 뒤로 GPT 세션 묶음에서 이 줄이 빠지고 못 옮긴 줄로 남았다(도겸 samguk)
 - tests/prompt-gpt.cjs — 디테일 글이 Costume 칸에 들어갔는지까지 본다

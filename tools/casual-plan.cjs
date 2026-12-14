@@ -254,17 +254,8 @@ function cosplayAgain(tg, rnd = Math.random, cutOk = () => true, prefer = '', U 
 }
 /* 한 칸의 코스프레 — used(쓴 줄 목록, cosplayUsage + 이번에 짠 것), rnd(난수). 돌려주는 것 { game, character, cut, round(, used) } — 다 찬 목록이면 null.
    1회차의 2회차 몫(again)은 장소가 정해진 뒤 withAgain 이 단다 */
-/* 게임 고르기 무게(2026-11-15 사용자 「케릭터 수 많은 게임일수록 더 많이 선택되게 해줘」 → 「B로해줘」) — 남은 인원의 제곱근으로 무게를 둔 무작위.
-   주인공 하나 게임은 1(남은 재단 비율), 등장인물 많은 게임은 1회차 √(roster − 쓴 캐릭터 수), 2회차 √(남은 「캐릭터 + 재단」 / 재단 수). 처음엔 LoL 약 19% · 주인공 하나 게임 각 약 1.5% */
 /* 등장인물 많은 게임의 목록 캐릭터 가운데 아직 안 쓰고 예약도 안 된 것(2026-11-16 — 이름은 normName 으로 견준다) */
 const freshChars = (gm, g) => (gm.characters || []).filter(ch => !((g || {}).chars || {})[normName(ch.name)]);
-function cosplayWeight(gm, g, cuts) {
-  const chars = Object.values((g || {}).chars || {}), N = cuts.length;
-  if (!gm.many) { const w = ((g && g.chars || {})[normName(gm.character)] || { cuts: {} }).cuts; return Math.sqrt(cuts.filter(k => !w[k]).length / N); }
-  if ((gm.characters || []).length) { const f = freshChars(gm, g).length; if (f) return Math.sqrt(f); }   /* 1회차 — 남은 목록 캐릭터 수 */
-  else if (chars.length < gm.roster) return Math.sqrt(gm.roster - chars.length);   /* 목록 없는 옛 꼴 */
-  const open = chars.reduce((s, ch) => s + cuts.filter(k => !ch.cuts[k]).length, 0); return Math.sqrt(open / N);
-}
 const pickWeighted = (list, w, rnd) => { const ws = list.map(w), sum = ws.reduce((a, b) => a + b, 0); let x = rnd() * sum; for (let i = 0; i < list.length; i++) { x -= ws[i]; if (x < 0) return list[i]; } return list[list.length - 1]; };
 /* 캐릭터 무게 — 여자 2 · 남자 1(남자 캐릭터는 크로스플레이, 2026-11-16) */
 const CHAR_WEIGHT = { female: 2, male: 1 };
@@ -280,30 +271,32 @@ function pickCosplay(used, rnd = Math.random, cutOk = () => true, source = 'game
   if (cu && (cu.outfits || []).length && !cu.outfits.some(outfitOk)) return cutOk('faithful') ? { ...base, cut: 'faithful' } : null;
   return CO.choose(GC, base, used, rnd, outfitOk);
 }
-function pickCosplayBase(used, rnd = Math.random, cutOk = () => true, source = 'game') {
-  const L = COS_LISTS[source] || GC, U = cosplayTally(used), cuts = CO.active(L).map(c => c.key).filter(k => cutOk(k)), opts = [];
-  if (!cuts.length) return null;
-  const canWear = ch => cutsFor(L, ch).some(k => cuts.includes(k));
+/* 캐릭터 위주(2026-12-14 사용자 「케릭터 위주로 변경해줘」 — 그 앞은 게임 · 작품을 남은 인원의 제곱근 무게로 먼저 뽑아(2026-11-15 B) 큰 작품 캐릭터는 덜, 주인공 하나 게임은 5~6배 자주 나왔다).
+   그 목록의 모든 캐릭터(주인공 하나 게임은 그 주인공 — 표 female)를 한 줄로 두고 바로 뽑는다: 아직 안 입은 캐릭터가 어디든 남았으면 그 가운데(1회차 — 여자 2 · 남자 1),
+   다 입었으면 입은 캐릭터 가운데 덜 입은 쪽(2회차 — 그 캐릭터가 아직 안 입은 재단이 있는 것). 목록 없는 옛 꼴의 빈자리는 1회차 한 자리씩(그리는 쪽이 고른다 — pick) */
+function cosplayPool(L, U, cuts) {
+  const out = [], wOf = row => row && row.female ? CHAR_WEIGHT.female : CHAR_WEIGHT.male;
   for (const gm of L.games) {
     const g = U.games[gm.key] || EMPTY_TALLY();
-    if (!gm.many) { const w = ((g.chars || {})[normName(gm.character)] || { cuts: {} }).cuts, free = cuts.filter(k => !w[k]); if (free.length) opts.push({ gm, g, free }); continue; }
+    if (!gm.many) { const w = ((g.chars || {})[normName(gm.character)] || { cuts: {} }).cuts, free = cuts.filter(k => !w[k]); if (free.length) out.push({ gm, g, name: gm.character, free, worn: Object.keys(w).length, w: wOf(gm) }); continue; }
     const names = Object.values(g.chars || {});
-    if ((gm.characters || []).length) { const fresh = freshChars(gm, g).filter(canWear); if (fresh.length) { opts.push({ gm, g, round: 1, fresh }); continue; } }   /* 1회차 — 계획기가 캐릭터를 정한다 */
-    else if (names.length < gm.roster) { opts.push({ gm, g, round: 1, names }); continue; }   /* 목록 없는 옛 꼴 — 그리는 쪽이 고른다(pick) */
-    if (names.some(ch => cutsFor(L, cosChar(gm, ch.name)).some(k => cuts.includes(k) && !ch.cuts[k]))) opts.push({ gm, g, round: 2 });
+    if ((gm.characters || []).length) for (const ch of freshChars(gm, g)) { const free = cutsFor(L, ch).filter(k => cuts.includes(k)); if (free.length) out.push({ gm, g, name: ch.name, row: ch, free, worn: 0, w: wOf(ch) }); }
+    else for (let i = names.length; i < (gm.roster || 0); i++) out.push({ gm, g, name: '', free: cuts, worn: 0, w: CHAR_WEIGHT.female, pick: true, names });
+    for (const ch of names) { const row = cosChar(gm, ch.name), free = cutsFor(L, row).filter(k => cuts.includes(k) && !ch.cuts[k]); if (free.length) out.push({ gm, g, name: ch.name, row, free, worn: Object.keys(ch.cuts).length, w: wOf(row) }); }
   }
-  if (!opts.length) return null;
-  const o = pickWeighted(opts, x => cosplayWeight(x.gm, x.g, cuts), rnd);   /* 남은 인원이 많은 게임일수록 자주(cosplayWeight) */
+  return out;
+}
+function pickCosplayBase(used, rnd = Math.random, cutOk = () => true, source = 'game') {
+  const L = COS_LISTS[source] || GC, U = cosplayTally(used), cuts = CO.active(L).map(c => c.key).filter(k => cutOk(k));
+  if (!cuts.length) return null;
+  const pool = cosplayPool(L, U, cuts);
+  if (!pool.length) return null;
+  const fresh = pool.filter(x => !x.worn), lo = Math.min(...pool.map(x => x.worn));
+  const o = fresh.length ? pickWeighted(fresh, x => x.w, rnd) : (l => l[Math.floor(rnd() * l.length)])(pool.filter(x => x.worn === lo).sort((a, b) => (a.gm.key + '|' + a.name).localeCompare(b.gm.key + '|' + b.name)));
   const cutScore = k => (o.g.cuts[k] || 0) * 1000 + (U.cuts[k] || 0);   /* 그 게임에서 덜 쓴 재단 → 세 공방 통틀어 덜 쓴 재단 */
-  const src = { source: L === AC ? 'anime' : 'game' };
-  if (!o.gm.many) return { game: o.gm.key, character: o.gm.character, cut: chooseCut(rnd, o.free, cutScore, false, o.g.cuts, U.cuts), round: 1, ...src };
-  if (o.round === 1 && o.fresh) {
-    const ch = pickWeighted(o.fresh, x => x.female ? CHAR_WEIGHT.female : CHAR_WEIGHT.male, rnd), mine = cutsFor(L, ch).filter(k => cuts.includes(k));
-    return { game: o.gm.key, character: ch.name, cut: chooseCut(rnd, mine, cutScore, !!ch.modest, o.g.cuts, U.cuts), round: 1, ...src, ...(ch.modest ? { modest: true } : {}) };
-  }
-  if (o.round === 1) return { game: o.gm.key, character: '', cut: leastOf(rnd, cuts, cutScore), round: 1, used: o.names.map(ch => ch.name).sort((a, b) => a.localeCompare(b)), ...src };
-  const a = cosplayAgain(o.g, rnd, k => cutOk(k), '', U, o.gm.key);
-  return { game: o.gm.key, character: a.character, cut: a.cut, round: 2, ...src, ...(a.modest ? { modest: true } : {}) };
+  const src = { source: L === AC ? 'anime' : 'game' }, modest = !!(o.row && o.row.modest);
+  if (o.pick) return { game: o.gm.key, character: '', cut: leastOf(rnd, cuts, cutScore), round: 1, used: o.names.map(ch => ch.name).sort((a, b) => a.localeCompare(b)), ...src };
+  return { game: o.gm.key, character: o.name, cut: chooseCut(rnd, o.free, cutScore, modest, o.g.cuts, U.cuts), round: o.gm.many && o.worn ? 2 : 1, ...src, ...(modest ? { modest: true } : {}) };
 }
 /* 출처 번갈아(2026-12-01 사용자 「A안으로 해줘」) — 그 장수의 코스프레 줄(그린 기록 + 예약 + 이번 배치의 앞 세계 — row.card)을 출처마다 세어 적은 쪽,
    같으면 장수 이름 해시 + 그 수의 홀짝 — 한 장수의 묶음(세계 셋 · 묶음 차례)이 게임 · 애니 · 게임 … 으로 번갈고, 장수 사이에선 첫 출처가 반반. 결정적(난수 없음) */

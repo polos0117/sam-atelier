@@ -151,9 +151,12 @@ if (SHORT) { const card = C.cardOf('조조'), forms = new Set(); let legend = 0;
 /* 상황은 일반 컷에 가끔(열에 셋) · 새 계열 모험가 · 신화 드레이프도 뽑힌다(2026-11-09) · 게임 코스프레는 여러 게임에 고루(2026-11-15) */
 assert(situN >= n * 0.8 && situN <= n, '상황 노출 — 일반 컷에 늘 한 장(맞는 옷이 없으면 빠짐, 2026-11-16) ' + situN + '/' + n + ' · ' + [...situSeen].join(' · '));
 assert(famSeen.has('adventure') && famSeen.has('drape'), '새 계열 — ' + [...famSeen].join(' · '));
-assert(cosSeen.size >= 4, '코스프레 게임이 여럿 — ' + [...cosSeen].join(' · '));   /* 2026-11-15 무게 고르기(인원 많은 게임이 자주) — 예전엔 고루 여덟 이상 */
-{ let x = 123; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280, cnt = {}; for (let i = 0; i < 4000; i++) { const k = C.pickCosplay([], rnd).game; cnt[k] = (cnt[k] || 0) + 1; }
-  assert((cnt.league_of_legends || 0) > 5 * (cnt.legend_of_zelda || 0) && (cnt.legend_of_zelda || 0) > 0 && (cnt.league_of_legends || 0) > (cnt.street_fighter_2 || 0), '무게 고르기(남은 인원의 제곱근) ' + JSON.stringify(cnt)); }
+assert(cosSeen.size >= 4, '코스프레 게임이 여럿 — ' + [...cosSeen].join(' · '));   /* 2026-11-15 무게 고르기 · 2026-12-14 캐릭터 위주(캐릭터 많은 게임이 자주) — 예전엔 고루 여덟 이상 */
+/* 캐릭터 위주(2026-12-14 사용자 「케릭터 위주로 변경해줘」) — 빈 기록에서 게임이 나오는 비율 = 그 게임 캐릭터 무게(여자 2 · 남자 1) 합의 비율 */
+{ let x = 123; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280, cnt = {}, N = 20000; for (let i = 0; i < N; i++) { const k = C.pickCosplay([], rnd).game; cnt[k] = (cnt[k] || 0) + 1; }
+  const G = C.GC.games, wOf = g => g.many ? g.characters.reduce((s, c) => s + (c.female ? 2 : 1), 0) : (g.female ? 2 : 1), W = G.reduce((s, g) => s + wOf(g), 0);
+  for (const k of ['league_of_legends', 'street_fighter_2', 'tomb_raider']) { const want = wOf(G.find(g => g.key === k)) / W, got = (cnt[k] || 0) / N; assert(Math.abs(got - want) < Math.max(0.01, want * 0.25), `캐릭터 위주 ${k} ${(got * 100).toFixed(2)}% · 기대 ${(want * 100).toFixed(2)}%`); }
+  assert(G.every(g => g.many || typeof g.female === 'boolean'), '주인공 하나 게임에 female'); }
 { const cd = C.cardOf('조조'); cd.world = 'samguk'; cd.setN = C.CASUAL_N_OLD;   /* 여섯 장 — 옛 판 일곱 장 꼴에서 셋째(코스프레)를 보는 크기(2026-11-30 새 판은 일곱 장부터) */
   const cuts = C.plan(cd, SIX, [], { seed: 4 }).cuts.map(c => { const x = { ...c }; delete x.situ; return x; });
   const cc = cuts.find(c => C.requiredType(c) === 'cosplay'), plain = TREE1.outfits.find(o => o.key === 'everyday').items.find(i => !i.low && P.situsFor(i.en).includes('strap'));
@@ -328,10 +331,10 @@ try {
   { const U = busy(['witcher_3']); for (const k of cuts.slice(0, LAST)) U.push({ game: 'witcher_3', character: k === cuts[0] ? 'Geralt' : 'Geralt of Rivia', cut: k });
     const T = C.cosplayTally(U).games.witcher_3; assert(Object.keys(T.chars).length === 1 && T.chars['geralt of rivia'].cuts[cuts[0]] === 1, '주인공 이름 하나로 ' + JSON.stringify(T.chars));
     assert.equal(C.pickCosplay(U, r0).cut, cuts[LAST], '「Geralt」 로 입은 재단도 빠진다'); }
-  /* 무게 고르기(2026-11-15 「케릭터 수 많은 게임일수록 더 많이」 → B) — 남은 인원의 제곱근: 오버워치(남은 37 → √37 ≈ 6.1)가 툼레이더(1)보다 훨씬 자주, 툼레이더도 나온다 */
+  /* 캐릭터 위주(2026-12-14) — 남은 캐릭터 한 명 한 명이 같은 몫(여자 2 · 남자 1): 오버워치(남은 캐릭터 여럿)가 툼레이더(라라 하나)보다 훨씬 자주, 툼레이더도 나온다 */
   { const U = busy(['tomb_raider', 'overwatch']); U.push({ game: 'overwatch', character: 'Tracer', cut: 'bikini' });
     let ow = 0, tr = 0; for (let i = 0; i < 600; i++) { const g = C.pickCosplay(U, Math.random).game; if (g === 'overwatch') ow++; else if (g === 'tomb_raider') tr++; }
-    assert(ow > 3 * tr && tr > 0 && ow + tr === 600, '무게 고르기 오버워치 ' + ow + ' · 툼레이더 ' + tr); }
+    assert(ow > 3 * tr && tr > 0 && ow + tr === 600, '캐릭터 위주 오버워치 ' + ow + ' · 툼레이더 ' + tr); }
   /* 1회차 — 계획기가 목록에서 아직 안 쓴 캐릭터를 정한다(assigned), 재단은 그 게임에서 덜 쓴 것. 빈 기록에서 오버워치 스무 번 — 캐릭터가 겹치지 않는다 */
   { const U = [], seen = []; const rnd = lcg(7);
     while (seen.length < 20) { const p = C.pickCosplay(U, rnd); U.push({ game: p.game, character: p.character, cut: p.cut }); if (p.game === 'overwatch') { assert(p.round === 1 && p.character && !p.used, '오버워치 1회차 assigned ' + JSON.stringify(p)); seen.push(p.character); } }
