@@ -388,7 +388,7 @@ try {
       { const ow = GCJ.games.find(g => g.key === 'overwatch'), keep = ['Sombra', 'Widowmaker', 'Pharah', 'D.Va', 'Ana'], U = [...busy(['overwatch']), ...rows, ...ow.characters.filter(ch => !keep.includes(ch.name)).map(ch => ({ game: 'overwatch', character: ch.name, cut: 'knit' }))], rnd = lcg(3), got = new Set();
         for (let i = 0; i < 200; i++) { const p = C.pickCosplay(U, rnd); assert(p.round === 1, '남은 캐릭터가 있으면 1회차'); got.add(p.character); }
         assert.deepEqual([...got], ['Ana'], '쓴 · 예약 캐릭터는 빠진다 — 남은 건 Ana 하나 ' + [...got].join(', ')); }
-      assert.deepEqual(C.COSPLAY_REPOS, ['sam-atelier-img', 'sam-atelier-img-2', 'sam-atelier-img-3', 'sam-atelier-img-4'], '이 공방 그림 저장소만(2026-11-16 「공방별로 따로」)');
+      assert.deepEqual(C.COSPLAY_REPOS, ['sam-atelier-img', 'sam-atelier-img-2', 'sam-atelier-img-3', 'sam-atelier-img-4', 'sam-atelier-img-5'], '이 공방 그림 저장소만(2026-11-16 「공방별로 따로」)');
       if (C.COSPLAY_REPOS.every(r => fs.existsSync(path.join(__dirname, '../..', r, 'records')))) assert(C.cosplayReposOk({}), '저장소가 있으면 통과');
       else assert.throws(() => C.cosplayReposOk({}), /그림 저장소가 없다/, '저장소가 없으면 명시적으로 막는다');
       assert(C.cosplayReposOk({ 'cosplay-usage': 'none' }), '빈 시험 자료 사용 가능');

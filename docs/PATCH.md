@@ -1,5 +1,15 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-14 · claude · 그림 저장소 다섯째 sam-atelier-img-5 연결 — 새 그림은 다섯째, 넷째는 교체만
+- 사용자 「원소, 신수, 삼국지 공방의 그림 저장소 윗 버전으로 올려줘. pages랑 secret  작업은 다 해놨어.」 — 새 그림은 다섯째 sam-atelier-img-5(4 번)에, 넷째는 이제 닫힘(이미 있는 이름의 교체만). 기록 · 잠금 자리는 그대로. 다섯째 저장소엔 README · .nojekyll · 썸네일 워크플로(img-4 와 같은 꼴) · img/thumb · records 뼈대를 올렸다(5c408a3). 넷째 연결(2026-11-30)과 같은 꼴
+- tools/img-repos.cjs · tools/register-images.py(SHARDS · EXTRA_DIRS img-5) · tools/casual-check.py · tools/casual-plan.cjs(COSPLAY_REPOS) · tools/sam-design.py(IMG_REPOS) — 저장소 차례 끝에 sam-atelier-img-5(4 번, 열림). 3 번은 닫힘(교체만)
+- lib/img.js — BASES 다섯째 주소, html 여덟의 img.js ?v=5
+- .github/workflows/register-images.yml — 다섯째 받기(img-repo-5 · img-5 잇기), 일상컷 색인 · 고른 안 --repos 에 img-repo-5
+- .gitignore — /img-5 · /img-repo-5
+- tools/api-draw.cjs — --img 기본이 다섯째(설명 글)
+- IMAGE_RULES.md 3 · 4절(표에 4 번 줄) · AGENTS.md · README.md · docs/IMAGE_AUTOMATION.md · .claude/skills/api25/SKILL.md — 새 그림은 sam-atelier-img-5
+- tests/api-draw.cjs · tests/casual-plan.cjs · tests/register-images.py — 다섯째
+
 ## 2026-12-13 · claude · 공방 공통 일상컷 장소 16 · 옷 20 넣기
 - data/casual-tree.json — 공통 장소 16(라벤더 들판 · 벚꽃 길 · 은행나무 길 · 과수원 · 포도밭 · 등대 절벽 · 항구 잔교 · 갯바위 · 도예 공방 · 피아노 연습실 · 레코드 가게 · 빈티지 옷가게 · 옥상 영화관 · 천문관 · 와인 셀러 · 향초 공방)을 같은 묶음 뒤에, 하는 일 places 에 그 장소, 옷 갈래 끝에 공통 옷(작업복 · 실내복 · 평상복 — 비옷 둘 · 계절 넷). 사용자 「공통 배경이랑 의상도 다른 공방에 넣어줘」. 원본은 화풍공방 shared/data/casual-common.json, node shared/sync-casual.cjs 가 쓴다 — 손으로 고치지 않는다
 - data/casual-tree-v2.json — 그 장소의 장소 특징(places), 옷의 손 · 활동 특징(outfit_features.add)

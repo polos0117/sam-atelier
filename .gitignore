@@ -1,7 +1,7 @@
 __pycache__/
 *.pyc
 node_modules/
-# 그림은 sam-atelier-img · sam-atelier-img-2 · sam-atelier-img-3 · sam-atelier-img-4 저장소에 둔다. 여기 img/ · img-2/ · img-3/ · img-4/ 는 화면 검사 · 등록용 임시 자리다(그림 저장소로 잇는 링크) — 올리지 않는다.
+# 그림은 sam-atelier-img · sam-atelier-img-2 · sam-atelier-img-3 · sam-atelier-img-4 · sam-atelier-img-5 저장소에 둔다. 여기 img/ · img-2/ · img-3/ · img-4/ · img-5/ 는 화면 검사 · 등록용 임시 자리다(그림 저장소로 잇는 링크) — 올리지 않는다.
 /img
 /img-2
 /img-repo
@@ -10,3 +10,5 @@ node_modules/
 /img-repo-3
 /img-4
 /img-repo-4
+/img-5
+/img-repo-5

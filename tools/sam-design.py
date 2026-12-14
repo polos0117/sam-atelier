@@ -1496,7 +1496,7 @@ def pick_variant(name, world, v):
     save(d); print('%s %s — %s안' % (name, world, v))
 
 
-IMG_REPOS = ['sam-atelier-img', 'sam-atelier-img-2', 'sam-atelier-img-3', 'sam-atelier-img-4']   # tools/img-repos.cjs 와 같은 차례
+IMG_REPOS = ['sam-atelier-img', 'sam-atelier-img-2', 'sam-atelier-img-3', 'sam-atelier-img-4', 'sam-atelier-img-5']   # tools/img-repos.cjs 와 같은 차례
 
 
 def picks(check=False, repos=None):
