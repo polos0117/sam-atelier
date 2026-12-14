@@ -40106,6 +40106,11 @@
      "metal": "brass",
      "accent": "deep_crimson",
      "why": "엄백호 계열 짙은 물빛 · 놋쇠 장식 · 무력 66 — 가장 높은 능력치 → 짙은 진홍"
+    },
+    "pick": {
+     "samguk": 2,
+     "fantasy": 2,
+     "mecha": 2
     }
    },
    "worlds": {
