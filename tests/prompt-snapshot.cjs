@@ -43,9 +43,11 @@ for (const who of [undrawn, drawn]) {
   assert.equal(guard.status, who === drawn ? 1 : 0, who + ' --drawn --variant 1 --expect-none\n' + guard.stdout); n++;
   if (who === drawn) {
     assert.match(guard.stdout, new RegExp('바뀜 ' + who + '\\|'));
-    assert.match(guard.stdout, /그린\(옛 판만\) · v1 · world: 바뀜 [1-9]/, '묶음 셈 — 그린 상태');
+    /* 그 장수가 새 판 그림을 받으면 「그린(새 판)」(2026-12-14 — 유비가 새 판 그림을 받아 옛 판만 가정이 깨졌다, 도구 stateOf 와 같은 판정) */
+    const st = (A.drawn[who] || {}).now ? '그린\\(새 판\\)' : '그린\\(옛 판만\\)';
+    assert.match(guard.stdout, new RegExp(st + ' · v1 · world: 바뀜 [1-9]'), '묶음 셈 — 그린 상태');
     assert.equal(run(['diff', a, f, '--drawn', '--variant', '1', '--except', who, '--expect-none']).status, 0, '--except 로 그 장수를 빼면 같다');
-    assert.equal(run(['diff', a, f, '--undrawn', '--expect-none']).status, changed.some(k => k.split('|')[3] !== 'v1') ? 1 : 0, '안 잠긴 쪽(새 판 그림이 없어 2안 · GPT 주문)');
+    assert.equal(run(['diff', a, f, '--undrawn', '--expect-none']).status, changed.some(k => k.split('|')[3] !== 'v1' && !(A.drawn[who] || {}).now) ? 1 : 0, '안 잠긴 쪽(새 판 그림이 없으면 2안 · GPT 주문 — 새 판 그림이 있으면 그것도 잠김, 도구 lockedBy)');
     n++;
   } else { const s = ok(['diff', a, f, '--kind', 'world', '--variant', '1']); assert.match(s, /안 그린 · v1 · world: 바뀜 [1-9]/, '묶음 셈'); n++; }
 }

@@ -477,11 +477,12 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
    옛 판 그림이 있는 장수는 2안에만(같은 날 「2안을 추가 했으니 1안은 그대로 두고, 2안만 설계쪽에 추가하는걸로 하자」 — 기본 화풍 2판).
    헤어 칸 「<헤어스타일>[, <길이>] with <앞머리>[ and <가르마>]」, 그린 장수의 1안은 칸이 없어 글자 그대로. 생성기에서 직접 고른 머리 길이 · 앞머리 · 가르마가 이긴다. GPT 칸 틀은 길이 · 가르마까지 비운다 */
 { const SF = JSON.parse(fs.readFileSync(path.join(__dirname, '../data/style.json'), 'utf8')), opt = { style: SF.default }, drawn = JSON.parse(fs.readFileSync(path.join(R, 'data/img.json'), 'utf8')).img, FD = T.FACE_DESIGN;
+  const NEWST = Object.keys((SF.edition || {}).styles || {}), nowSt = NEWST.length ? NEWST : [SF.default], oldOnly = k => !!drawn[k] && !nowSt.some(st => !!((drawn[k].byStyle || {})[st]));
   let np = 0, nl = 0;
   for (const g of D.generals) for (const w of ['samguk', 'fantasy', 'mecha']) for (const v of [1, 2]) {
     if (v === 2 && !g.look.alt) continue;
     const DD = P.designWithPick(D, g.key, w, v), s = P.lookOf(P.card(DD, g.key), w).silhouette;
-    if (drawn[g.key] && v === 1) { assert(!s.parting && !s.hair_length, g.key + ' 그린 장수의 1안엔 가르마 · 길이 없음'); continue; }
+    if (oldOnly(g.key) && v === 1) { assert(!s.parting && !s.hair_length, g.key + ' 옛 판 그림만 있는 장수의 1안엔 가르마 · 길이 없음'); continue; }   /* 지금 판 그림이 있으면 그 그림이 가르마 · 길이까지 든 설계로 그려졌다(2026-12-14 — 진도가 12-13 지금 판으로 그려져 「그린 장수」 가정이 깨졌다, tools/sam-design.py drawn_new 와 같은 판정) */
     if (!s.parting && !s.hair_length) continue;
     const p = P.build(DD, SF, g.key, w, opt), hd = T.VOCAB_EN.hair[s.hair] + (s.hair_length ? ', ' + FD.hair_length[s.hair_length] : '') + ' with ' + FD.bangs[s.bangs] + (s.parting ? ' and ' + FD.parting[s.parting] : '');
     assert(p.includes(hd), g.key + ' ' + w + ' ' + v + '안 헤어 칸 — ' + hd);
@@ -509,20 +510,20 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
     const parts = T.OUTFIT_PARTS[w].map(p => p.key); assert(parts.length === 8 && T.OUTFIT_PARTS[w].every(p => p.ko && p.en), w + ' 디테일 부위 여덟');
     for (const p of parts) { const c = OD[w].filter(d => d.part === p).length; assert(c >= 5 && c <= 8, w + ' ' + p + ' 디테일 ' + c); }
     for (const d of OD[w]) { assert(d.ko && d.en && parts.includes(d.part) && (d.not_with || []).every(k => T.SILHOUETTES[w].some(x => x.key === k)), w + ' 디테일 ' + d.key); assert(w !== 'mecha' || !d.bare, '메카 맨살 디테일 없음'); assert(d.en.split(' ').length <= 6, w + ' 디테일 글 짧게 ' + d.key); } }
-  let n1 = 0, n2 = 0, nb = 0, maxW = 0;
+  let n1 = 0, nu = 0, n2 = 0, nb = 0, maxW = 0;
   for (const g of D.generals) for (const w of ['samguk', 'fantasy', 'mecha']) {
     const d1 = ((g.worlds || {})[w] || {}).outfit_detail, d2 = (((g.look.alt || {}).worlds || {})[w] || {}).outfit_detail, row = k => OD[w].find(d => d.key === k);
-    if (drawn[g.key]) assert(!d1, g.key + ' 그린 장수 1안엔 디테일 없음');
+    if (drawn[g.key] && !(Object.keys((SF.edition || {}).styles || {}).length ? Object.keys(SF.edition.styles) : [SF.default]).some(st => !!((drawn[g.key].byStyle || {})[st]))) assert(!d1, g.key + ' 옛 판 그림만 있는 장수 1안엔 디테일 없음');   /* 지금 판 그림이 있으면 디테일까지 든 설계로 그려졌다(2026-12-14 진도, drawn_new) */
     for (const [dd, sil] of [[d1, g.worlds[w].sil], [d2, g.look.alt.worlds[w].sil]]) if (dd) { assert(dd.length === 2 && row(dd[0]) && row(dd[1]) && row(dd[0]).part !== row(dd[1]).part && dd.every(k => !(row(k).not_with || []).includes(sil)), g.key + ' ' + w + ' 디테일 ' + dd); }
     assert(d2 && !(d1 || []).some(k => d2.includes(k)), g.key + ' ' + w + ' 2안 디테일 — 있고 1안과 안 겹친다');
     const D2 = P.designWithPick(D, g.key, w, 2), p2 = P.build(D2, SF, g.key, w, opt), L = p2.split('\n'), si = L.findIndex(l => l.startsWith('Silhouette: ')), txt = P.detailText(D2, g.key, w, opt);
     assert(txt && L[si + 1] === 'Costume details: ' + txt + '.' && !/the details are free/.test(L[si]), g.key + ' ' + w + ' 2안 — 실루엣 줄 뒤 디테일 한 줄');
     const p1 = P.build(P.designWithPick(D, g.key, w, 1), SF, g.key, w, opt); assert(!!d1 === /\nCostume details: /.test(p1), g.key + ' ' + w + ' 1안 — 디테일이 있을 때만 그 줄');
-    maxW = Math.max(maxW, p1.split(/\s+/).length, p2.split(/\s+/).length); n1 += !!d1; n2++;
+    maxW = Math.max(maxW, p1.split(/\s+/).length, p2.split(/\s+/).length); n1 += !!d1; nu += !drawn[g.key] && !!d1; n2++;
     if (d2.some(k => row(k).bare)) { nb++; assert(P.detailText(D2, g.key, w, Object.assign({ look: { exposure: 'low' } }, opt)).split('; ').length === 1, g.key + ' ' + w + ' 노출을 낮추면 살이 드러나는 디테일은 빠진다'); }
   }
   assert(maxW < 930, '기본 화풍 1안 · 2안 지시문 낱말 한도 930(2026-11-30 갑옷색 변주 · 장비 글자 규칙으로 900 → 930) — ' + maxW);
-  assert(n1 === D.generals.filter(g => !drawn[g.key]).length * 3 && nb > 0, '그림 없는 장수 1안 디테일 ' + n1 + ' · 살 디테일 ' + nb);
+  assert(nu === D.generals.filter(g => !drawn[g.key]).length * 3 && nb > 0, '그림 없는 장수 1안 디테일 ' + nu + ' · 살 디테일 ' + nb);   /* 그림 없는 장수는 세 세계 다 — 지금 판으로 그린 장수(디테일 든 설계로 그림)는 n1 에만 센다(2026-12-14) */
   /* 생성기에서 고른 실루엣이 부딪치면 그 디테일은 빠진다 · 기록 · 긴 꼴(api25_r2) · kv */
   { const g = D.generals.find(x => !drawn[x.key]), w = 'samguk', dd = g.worlds[w].outfit_detail, clash = T.SILHOUETTES[w].find(x => dd.some(k => (OD[w].find(d => d.key === k).not_with || []).includes(x.key)));
     if (clash) assert(P.detailText(D, g.key, w, { shot: { frame: clash.key } }).split('; ').length < 2, '고른 실루엣과 부딪치는 디테일은 빠진다');
@@ -567,7 +568,7 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
     for (const v of [1, 2]) { const sl = v === 1 ? (g.worlds || {})[w] : ((((g.look || {}).alt || {}).worlds || {})[w]); if (!sl || sl.chest == null) continue;
       assert(['cleavage', 'underboob', 'sideboob'].includes(sl.chest), g.key + ' ' + v + '안 ' + w + ' chest 값 ' + sl.chest); if (sl.chest === 'cleavage') continue;
       got[v] = sl.chest; n[sl.chest]++;
-      assert(!(v === 1 ? drawnAny(g.key) : drawnNew(g.key)), g.key + ' ' + v + '안 ' + w + ' — 그림이 있는 설계는 가슴 재단을 건드리지 않는다');
+      assert(!(v === 1 && drawnAny(g.key) && !drawnNew(g.key)), g.key + ' ' + v + '안 ' + w + ' — 옛 판 그림만 있는 1안엔 가슴 재단이 없다');   /* 지금 판 그림은 가슴 재단(12-09) 뒤에 그 설계로 그려질 수 있다(2026-12-14 황월영 2안 — 12-13 지금 판). 그린 설계를 안 건드리는 건 도구 chest_cmd 의 lock(drawn_any · drawn_new) 몫 */
       const Dv = P.designWithPick(D, g.key, w, v), en = T.CHEST[sl.chest].en, win = T.CHEST[sl.chest].window, hasCut = e => e.includes(en) || e.includes(win);
       assert.equal(P.chestOf(Dv, g.key, w), sl.chest, g.key + ' ' + v + '안 ' + w + ' chestOf');
       assert(/cleavage/.test(P.exposureLine({ exposure: 'bold' }, w, g.key)), g.key + ' ' + v + '안 ' + w + ' 가슴 재단 — 노출 글에 바꿀 「cleavage」 가 없다(메카 가슴 창이 닫힌 장수)');
