@@ -26,12 +26,13 @@ const keys = P.cards(D), pick = keys.filter((k, i) => i % Math.max(1, Math.floor
   assert.equal(P.normShot(D, k0, 'samguk', { frame: 'gown_armor' }).frame, '', '다른 세계 갈래는 버린다');
   const gs = G.world(sg); assert.deepEqual(gs.unknown, []); assert(gs.text.includes('Silhouette: layered laced lamellar'));
   const g = G.world(on); assert.deepEqual(g.unknown, []); assert(g.text.includes('Silhouette: separate armor pieces'), '구조형 옷 칸에 실루엣'); }
-let nw = 0, nc = 0;
+let nw = 0, nc = 0, ndet = 0;
 for (const key of pick) {
   const card = C.cardOf(key);
   for (const w of card.worlds) {
     const wp = P.build(D, S, key, w, { style: STYLE }), g = G.world(wp);
     assert.deepEqual(g.unknown, [], key + ' ' + w + ' 세계 그림 — 못 옮긴 줄');
+    { const dt = (wp.match(/^COSTUME DETAILS: (.+)$/m) || [])[1]; if (dt) { assert(g.text.includes(' Details: ' + dt), key + ' ' + w + ' — 의상 디테일이 Costume 칸에'); ndet++; } }   /* 2026-12-14 도겸 — 디테일 줄을 못 옮겼다 */
     assert(!/Extremely intricate|Luxurious, high-detail/.test(g.text), key + ' — API 화풍 줄이 남았다');
     for (const s of ['OUTPUT SPEC: one vertical 2:3 image (1024×1536)', '00 NEGATIVE', 'muted, soft, low saturation', '2. CHARACTER LOOK', '4. COORDINATION', '5. SCENE', 'Keep it subtle and natural'])
       assert(g.text.includes(s), key + ' ' + w + ' 세계 그림에 ' + s);
@@ -93,4 +94,5 @@ try {
     const bad = run0('build', '--dir', p0); assert(bad.status === 1 && /2안\(look\.alt\)이 없다/.test(bad.stderr), '2안 없는 장수에 variant 2 면 멈춘다 ' + bad.stderr);
     assert(!fs.existsSync(path.join(p0, 'samguk-prompt2.txt')) && /이 장수는 2안이 없다/.test(fs.readFileSync(path.join(p0, 'INDEX.md'), 'utf8')), '2안 없는 장수 — prompt2 없음 · INDEX 알림'); }
 } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
-console.log(`PASS GPT 구조형: 세계 그림 ${nw} · 일상컷 ${nc} — 못 옮긴 줄 없음 · 고정 화풍 칸 · 세력 팔레트 · 손에 든 것 · 일상은 화풍 칸 없이 첨부 그림 · 작은 턱 · 체형 볼륨 · 묶음 도구가 <자리>-gpt.md · 우리 2안(<세계>-prompt2.txt · 여섯 장 번호 · variant)`);
+assert(ndet > 0, '의상 디테일 든 세계 그림이 표본에 있다');
+console.log(`PASS GPT 구조형: 세계 그림 ${nw} (의상 디테일 ${ndet}) · 일상컷 ${nc} — 못 옮긴 줄 없음 · 고정 화풍 칸 · 세력 팔레트 · 손에 든 것 · 일상은 화풍 칸 없이 첨부 그림 · 작은 턱 · 체형 볼륨 · 묶음 도구가 <자리>-gpt.md · 우리 2안(<세계>-prompt2.txt · 여섯 장 번호 · variant)`);

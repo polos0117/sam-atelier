@@ -1,5 +1,10 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-14 · claude · GPT 구조형이 의상 디테일 줄을 옮기게 · api-draw 검사 코스프레 재단 열쇠(사용자 「응 그 둘도 고쳐줘」)
+- lib/prompt-gpt.js — COSTUME DETAILS(Costume details) 줄을 Costume 칸 「Details: …」 로 — 11-29 의상 디테일 칸 뒤로 GPT 세션 묶음에서 이 줄이 빠지고 못 옮긴 줄로 남았다(도겸 samguk)
+- tests/prompt-gpt.cjs — 디테일 글이 Costume 칸에 들어갔는지까지 본다
+- tests/api-draw.cjs — 재단 열쇠를 lib cosplayCut 과 같게(gc_<재단>__<옷> 의 __ 앞) — 12-07 코스튬 목록 뒤로 재단을 못 찾아 en_adult TypeError
+
 ## 2026-12-14 · claude · 그린 장수 검사가 지금 판 그림을 알게(사용자 「원래 실패하던 검사 셋도 고쳐줘」)
 - tests/prompt-snapshot.cjs — 묶음 셈의 그린 상태를 그 장수 실제 상태(새 판 · 옛 판만)로, 안 잠긴 쪽 기대도 도구 lockedBy 와 같게 — 유비가 지금 판 그림을 받아 「옛 판만」 가정이 깨졌다
 - tests/prompt-v2.cjs — 1안 가르마 · 길이 · 디테일 · 가슴 재단 「없음」 은 옛 판 그림만 있는 장수에만(진도 · 황월영이 12-13 지금 판으로 그 설계 그대로 그려졌다 — drawn_new), 그림 없는 장수 디테일 수는 따로 센다
