@@ -68141,6 +68141,11 @@
      "metal": "bronze",
      "accent": "jade_green",
      "why": "동오 계열 꼭두서니 빨강 · 청동 장식 · 일화 · 성정의 옥 · 인덕 → 비취"
+    },
+    "pick": {
+     "samguk": 2,
+     "fantasy": 2,
+     "mecha": 2
     }
    },
    "worlds": {
