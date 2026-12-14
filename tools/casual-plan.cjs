@@ -633,7 +633,7 @@ function check(cuts, card, base = [], others = []) {
   for (const c of cuts) {
     if (c.wcol && !worldOk(c)) errs.push(`칸 ${c.n || '?'}: 세계컷 색은 코스프레 · 자유 설계 · 옷 자유 칸에 두지 않는다`);
     else if (c.wcol && !wcolOk(c)) errs.push(`칸 ${c.n || '?'}: 세계컷 색 — 색 고정 옷(${outfitEn(c).slice(0, 40)})엔 두지 않는다`);
-    if (c.wcol && (c.color || c.shade || (c.ostyle && c.ostyle.pattern))) errs.push(`칸 ${c.n || '?'}: 세계컷 색 컷에 옷 색 묶음 · shade · 무늬가 같이 있다`);
+    if (c.wcol && (c.color || c.shade || (c.ostyle && (c.ostyle.pattern || c.ostyle.placement)))) errs.push(`칸 ${c.n || '?'}: 세계컷 색 컷에 옷 색 묶음 · shade · 무늬가 같이 있다`);
   }
   for (const c of cuts) if (c.situ && requiredType(c) && !adultCos(c)) errs.push(`칸 ${c.n || '?'}: 상황 노출은 노출 · 세계 안 갈래 컷과 다른 컷에(코스프레 컷은 성인 캐릭터만 — 2026-12-01)`);
   for (const c of cuts) if (c.situ && SITU_NO_FRAME.includes(c.frame)) errs.push(`칸 ${c.n || '?'}: 상황 노출은 얼굴 클로즈업에 두지 않는다`);
@@ -839,7 +839,7 @@ function worldPick(pool, n, rw) {
   const out = []; while (out.length < n && groups.some(g => g.cuts.length)) for (const g of groups) if (g.cuts.length && out.length < n) out.push(g.cuts.shift());
   return out;
 }
-function worldColor(c) { c.wcol = true; delete c.color; delete c.shade; if (c.ostyle && c.ostyle.pattern) { delete c.ostyle.pattern; if (!Object.keys(c.ostyle).length) delete c.ostyle; } return c; }
+function worldColor(c) { c.wcol = true; delete c.color; delete c.shade; if (c.ostyle && (c.ostyle.pattern || c.ostyle.placement)) { delete c.ostyle.pattern; delete c.ostyle.placement; if (!Object.keys(c.ostyle).length) delete c.ostyle; } return c; }   /* 배색 위치(2026-12-14)도 옷 색 줄 몫 */
 function worldize(cuts, old = [], rw = Math.random) {
   for (const c of cuts) delete c.wcol;
   worldPick(cuts.filter(wcolOk), Math.max(0, WCOL_N - old.filter(c => !c.ofree && c.wcol).length), rw).forEach(worldColor);
@@ -1002,7 +1002,7 @@ function eventAmbient(cuts) {
   }
   return cuts;
 }
-function ambient(cuts, old = [], ra = Math.random, usage = null, hairKey = '') {
+function ambient(cuts, old = [], ra = Math.random, usage = null, hairKey = '', world = '') {
   /* 전체 기록 비율(2026-11-18 사용자 A) — 그림 저장소의 다른 장수 · 카드 컷에서 센 횟수를 0 ~ 1 로(가장 많이 쓴 값이 1). 묶음 안 횟수 다음으로 본다 */
   const U0 = usage ? usageOf(usage) : null, global = {};
   if (U0) for (const k of ['time', 'light', 'weather']) { const m = U0[k] || {}, top = Math.max(1, ...Object.values(m)); global[k] = Object.fromEntries(Object.entries(m).map(([x, n]) => [x, n / top])); }
@@ -1021,7 +1021,8 @@ function ambient(cuts, old = [], ra = Math.random, usage = null, hairKey = '') {
   /* 고개 · 몸 좌우(2026-11-20 — 공용 모듈 spreadTurns): 한 묶음 안에서 정면 · 왼쪽 · 오른쪽을 덜 쓴 쪽으로. 자유 설계 칸은 맡은 쪽이 짓는다 */
   if (C2.spreadTurns) C2.spreadTurns(T2, cuts.filter(c => !(c.sfree || c.ofree)), ra, old);
   /* 옷 꾸밈(2026-11-23 — 공용 모듈 spreadStyles, 사용자 「1,3,4,5,6번까지해서 공통으로 해줘」): 소재 · 입은 모양 · 핏 · 겹쳐 입기 · 장신구를 묶음 안에서 덜 쓴 것부터. 코스프레 · 자유 설계 · 직접 쓴 옷 글은 모듈이 뺀다. 두꺼운 겉옷 · 장갑은 눈 · 겨울일 때만 */
-  if (C2.spreadStyles) C2.spreadStyles(T2, cuts.filter(c => !(c.sfree || c.ofree)), ra, old, { cold: sc => /snow|winter|cold|frost|freez/.test([sc.season, sc.weather, sc.cityWeather].join(' ')) });
+  /* 세계 원단(2026-12-14 사용자 「재질은 100% 다 그 세계쪽으로 몰기보다는 일정 비로 적용하는게 나을거 같아」): 세계 안 컷(나라 안 · 판타지 시대)만 소재 축의 그 세계 값이 world_rate 몫으로 — 지금 · 유산 장소 컷은 0 */
+  if (C2.spreadStyles) C2.spreadStyles(T2, cuts.filter(c => !(c.sfree || c.ofree)), ra, old, { world, inWorld: sc => !['now', 'heritage'].includes(sc.era), cold: sc => /snow|winter|cold|frost|freez/.test([sc.season, sc.weather, sc.cityWeather].join(' ')) });
   return cuts;
 }
 /* 상황 — 상황 칸(at)에 그 옷에 맞는 것 하나. 이미 있는 컷 · 다른 세계 묶음이 쓴 상황은 뒤로. 장면과 따로 된 난수.
@@ -1267,7 +1268,7 @@ function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, 
     /* 묶음 규칙(자유 설계 칸 전) → 색 · 데니어 · 상황 · 갈래 자유를 나눈 뒤 다시 한 번 */
     if (cuts.length === slots.length && !check(cuts, card, old, others).filter(e => !/^갈래 자유 컷이 없다|^게임 코스프레 컷이 없다|^인물 사건이 없다/.test(e)).length) {
       const real = cuts.filter(c => !c.ofree);
-      colorize(real, old, others, rng((seed ^ mix ^ 0x27d4eb2f) >>> 0)); shadeize(real, old, P.hairHue(designFor(card.key, card.world || ''), card.key, card.world || ''), shadeUsed || {}, rng((seed ^ mix ^ 0x4cf5ad43) >>> 0)); denierize(real, rng((seed ^ mix ^ 0x165667b1) >>> 0)); situate(cuts, null, old, others, rng((seed ^ mix ^ 0x3c6ef372) >>> 0)); eventize(cuts, old, others, card, rng((seed ^ mix ^ 0x5f356495) >>> 0), usage); ambient(cuts, old, rng((seed ^ mix ^ 0x7f4a7c15) >>> 0), usage, P.hairKey(designFor(card.key, card.world || ''), card.key, card.world || '')); eventAmbient(cuts); momentize(cuts, old, rng((seed ^ mix ^ 0x2545f491) >>> 0), usage);
+      colorize(real, old, others, rng((seed ^ mix ^ 0x27d4eb2f) >>> 0)); shadeize(real, old, P.hairHue(designFor(card.key, card.world || ''), card.key, card.world || ''), shadeUsed || {}, rng((seed ^ mix ^ 0x4cf5ad43) >>> 0)); denierize(real, rng((seed ^ mix ^ 0x165667b1) >>> 0)); situate(cuts, null, old, others, rng((seed ^ mix ^ 0x3c6ef372) >>> 0)); eventize(cuts, old, others, card, rng((seed ^ mix ^ 0x5f356495) >>> 0), usage); ambient(cuts, old, rng((seed ^ mix ^ 0x7f4a7c15) >>> 0), usage, P.hairKey(designFor(card.key, card.world || ''), card.key, card.world || ''), card.world || ''); eventAmbient(cuts); momentize(cuts, old, rng((seed ^ mix ^ 0x2545f491) >>> 0), usage);
       if (!freeOutfit(cuts, old, rng((seed ^ mix ^ 0x1b873593) >>> 0), others) || check(cuts, card, old, others).length) { cuts.forEach(c => { delete c._fam; }); continue; }
       /* 상황 노출 늘 한 장(2026-11-16 「늘 1장은 나오게」) — 일반 컷이 있는데 맞는 옷이 없어 못 얹었으면 다른 묶음으로(그 세계에 이미 상황 컷이 있으면 그대로) */
       if (SITU_RATE >= 1 && (cuts.some(c => !c.ofree && !requiredType(c) && !sigProp(c)) || attempt <= SITU_TRY) && !old.some(c => c.situ && !c.ofree) && !cuts.some(c => c.situ && !c.ofree)) { cuts.forEach(c => { delete c._fam; }); continue; }   /* 일반 컷이 필수 갈래 · 그 장수의 물건으로 다 덮여도 처음 SITU_TRY 번은 다른 묶음으로(2026-11-26 — 세계 장면 장소 · 노출 계열이 일반 칸을 먹어 상황 컷이 18 중 14 로 줄었다) */

@@ -670,6 +670,7 @@ console.log('PASS 코스프레(2026-12-01): 게임 / 애니 · 만화 번갈아 
         if (!c.event && bd.face_hidden && !hd.look_back) { assert(!c.temper && !c.reaction, at + '얼굴이 안 보이면 반응 없음'); continue; }
         assert(c.temper && c.temper.base === cast.base && c.temper.second === cast.second, at + 'temper');
         if (c.reaction === null && c.reactionWhy === 'rate') { nskip++; continue; }   /* 몫 0.7 밖(2026-12-03 2판) */
+        if (c.reaction === null && c.reactionWhy === 'pose_expr') { assert(['pout', 'pout_kiss'].includes(c.expr), at + '입술 내밀기 자세 컷만 반응을 비운다'); nskip++; continue; }   /* 입술 내밀기 컷 — 표정 줄이 남게(2026-12-09 temperCuts) */
         assert(c.reaction && TM.compose(c.reaction.id) && ['base', 'second'].includes(c.reaction.lead) && typeof c.reaction.gap === 'boolean' && /[가-힣]/.test(c.reaction.ko) && !/\{hand\}|\{other\}|\{held\}/.test(c.reaction.en), at + 'reaction ' + JSON.stringify(c.reaction));
         assert(TM.forScene(c, key), at + '조립부가 그 반응을 다시 짓는다');
         if (c.event) assert(/^ev\./.test(c.reaction.sit) && !TM.compose(c.reaction.id).hands, at + '사건 컷은 몸만 된 행');
