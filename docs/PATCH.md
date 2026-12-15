@@ -1,5 +1,14 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-15 · claude · 자세 모순 고치기 3 — 직업컷 글 · 소품 동작(C-3 · C-4 · C-5) · 재발 방지 검사와 일하는 법(H-1 · H-3 · H-4)(사용자 작업 지시문 「자세-모순-고치기」)
+- lib/casual-tree-v2.js · data/casual-tree-v2.json — 공용 원본 동기화: 소품 동작 sig_work(「works with {prop}」 · 손 자리는 직업컷 장면 메모가 정한다, own_only — 직업컷만), useFits 가 own_only 동작은 ownProp 있는 컷만
+- data/casual-own.json — (C-4) sig_both 인데 두 손으로 일하는 글(연주 · 깎기 · 크랭크 …) 84줄 → sig_work, (C-5) tool_fix 인데 드라이버 일이 아닌 줄 21 → sig_work + prop 「the piece in front of her」
+- data/casual-tree-v2.json — 추천 한글 이름에 방향 더함(mg_isle 「(뒷모습)」, 어깨 너머 돌아보기 추천 uw_glass_side · sp_balloon · cp_roof_rail · curtain_open_waist · conduct_beat_three 「(어깨 너머 돌아보기)」), kneel_clasp note(열쇠 이름은 옛 뜻)
+- tests/own-check.cjs — 새 검사(공용 원본): 직업컷 활동 글 × 자세 추천 · 소품 동작(두 손 모음 · 두 손 · 허리 손 · 무릎 · 앉기 · 웅크림 · 걷기 · 돌아보기 · 도구인데 소품 동작 없음) + 추천 한글 이름의 방향(H-3)
+- tests/casual-tree-v2.cjs — signature 소품 동작 4 → 5(sig_work)
+- AGENTS.md — 「자세 · 손 · 직업컷 글을 같이 본다」 절(H-4), CLAUDE.md — 검사는 바꾼 만큼만 목록에 own-check · pose-scan 한 줄
+- prompt.html · promptapi.html · api.html — casual-tree-v2.js ?v=pose3
+
 ## 2026-12-15 · claude · 자세 모순 고치기 2 — 뒷모습 상황(D) · 옆모습 카메라 쪽 소품(E) · 이것만 든다 × 반응 물건(F) · 조립 지시문 검사(H-2)(사용자 작업 지시문 「자세-모순-고치기」)
 - lib/casual-tree-v2.js — 공용 원본 동기화: (D) situOk — 상황 표 front 줄(앞에서만 보이는 상황)은 뒤쪽 몸(뒤 3/4 · 등) 컷에 안, (E) useFits — 「toward / at the camera」 소품 동작(건배 · 내밀기 · 전단 · 물총 · 의자 돌리기)은 옆모습 컷에 안
 - lib/temper.js · data/temper.json — 공용 원본 동기화: (F) tags.gives — 다른 물건을 쥐여 주는 행 · 덧손 25(폰 · 페이스트리 · 물 한 잔 · 수첩 · 동전 · 찻잔 …)은 소품을 든 컷(hold · work)에 안
