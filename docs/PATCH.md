@@ -1,5 +1,10 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-15 · claude · 지시문 검토 2묶음 — 눈 · 손 · 기질 반응(사용자 「2번 묶음 진행」)
+- lib/temper.js · data/temper.json — 화풍공방 공용 원본(shared)에서 동기화: 「her own thing(s)」 반응은 소품을 들거나 쓰는 컷만(tags.own_things), 장면 메모(직업컷 activity)가 손을 말하면 손을 대신하지 않음, 물건을 머리에 얹는 반응(mischievous.familiar.1)은 두 손 찬 컷 금지 — 검토 P044 · P001 · 101건(pkm 직업컷 20,500 재현: P044 꼴 397→0, P001 꼴 509→0)
+- lib/prompt-spec.js — 표정 꼬리 「눈을 뜬다」 를 heavy_lidded · pout_kiss 에선 뺀다(exprTailSkip)
+- prompt.html · promptapi.html — prompt-spec.js ?v=audit2
+
 ## 2026-12-15 · claude · 지시문 검토 1묶음 — 작은 확실한 수정(사용자 「1번부터 시작」)
 - tools/casual-plan.cjs — 직업컷(ownCut) 표정에서 입술 내밀기(EXPR_PRESET_ONLY)를 뺀다 — 자세의 시선 줄과 「눈 감고 입술」 이 부딪혔다(검토 S202 · E024)
 - data/casual-tree-v2.json — 손 hip 글 「rests on her hip」 → 「rests at her waist, elbow out」(허리 위 컷의 「골반은 화면 밖」 과 부딪혔다)
