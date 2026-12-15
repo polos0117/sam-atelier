@@ -113,20 +113,20 @@ assert 'heritage_redcliff' not in T.preset_places(doc, v1, pre(doc, 'swim_close'
 assert 'heritage_museum' in T.prop_places(doc, v1, row(doc, 'props', 'bamboo_slip')) and 'street_park' not in T.prop_places(doc, v1, row(doc, 'props', 'bamboo_slip'))
 assert not {'nation_room', 'nation_inn'} & T.prop_places(doc, v1, row(doc, 'props', 'phone')), '휴대폰은 나라 안에 없다(지금 현실만)'
 assert {'nation_room', 'nation_bath', 'nation_market', 'nation_field', 'nation_square', 'nation_roof', 'nation_inn'} <= set(doc['places'])
-assert {p['key'] for p in doc['props']} >= {'bamboo_slip', 'wine_gourd', 'feather_fan', 'magnifier', 'paper_lantern'} and not {'gamepad', 'coin', 'handheld', 'arcade_panel', 'hammer'} & {p['key'] for p in doc['props']}
+assert {p['key'] for p in doc['props']} >= {'bamboo_slip', 'wine_gourd', 'feather_fan', 'magnifier', 'paper_lantern'} and not {'coin', 'arcade_panel', 'hammer'} & {p['key'] for p in doc['props']}   # 게임 패드 · 휴대용 게임기는 뺐다(2026-12-15) — 2026-11-25 사용자 「게임기나 pc로 게임하는 장면도」 로 넣은 소품인데 「없어야 한다」 에 남아 있었다
 assert not any('since' in p for p in doc['props'])
 # 그 원소의 물건(2026-10-30 되살림 — 설계표 hold.en · 주민 object.en) — 알아볼 거리 소품은 signature 하나, 모든 장소, 동작 셋(들기 · 얼굴 옆 · 두 손)
 sig = [p for p in doc['props'] if p.get('signature')]
 assert [p['key'] for p in sig] == ['signature'] and sig[0]['places'] == ['*'], sig
-assert len([u for u in doc['prop_uses'] if u['prop'] == 'signature']) == 4   # 옆에 내려 드는 동작(sig_low) 하나 더 — 뒤쪽 몸 방향용(2026-11-13)
+assert {'sig_hold', 'sig_raise', 'sig_both', 'sig_low'} <= {u['key'] for u in doc['prop_uses'] if u['prop'] == 'signature'}   # 넷이 다 있나만(2026-12-15 — 수 4 로 박아 뒀더니 두 손으로 일하는 sig_work 가 들어오며 깨졌다) · sig_low 는 뒤쪽 몸 방향용(2026-11-13)
 # 택시 뒷좌석에선 서지 않는다(2026-11-04) — 서는 자세는 upright 받침이 있는 장소만
-stands = [p for p in doc['postures'] if p['family'] in ('stand', 'walk') and p['key'] != 'board_stand']   # 보드 위 균형(2026-11-24)은 보드(board)가 받침 — 물 위 웨이크 · 패들에도 선다
+stands = [p for p in doc['postures'] if p['family'] in ('stand', 'walk') and p['key'] not in ('board_stand', 'climb_frame')]   # 보드 위 균형(2026-11-24)은 보드(board)가 받침 — 물 위 웨이크 · 패들에도 선다. 정글짐에 올라서기(climb_frame)도 제 받침이 있다 — 놀이터에서만(2026-12-15 — 이 줄이 빠져 검사가 깨져 있었다)
 assert stands and all('upright' in p.get('needs', []) for p in stands), stands
 SEATED = {'night_taxi', 'amuse_wheel', 'ski_lift'}   # 앉은 자리뿐인 탈것(택시 뒷좌석 · 관람차 곤돌라 · 스키 리프트, 2026-11-23)
 # 2026-11-24 탈 것 — 운전석 · 오픈카 조수석 · 인력거 · 비행기 좌석 · 조종석 · 놀이기구 · 배 · 보드 · 하네스 · 말 · 낙타 위
 SEATED |= {'car_seat', 'car_convertible', 'pedicab', 'plane_window', 'plane_cockpit', 'paraglider_sky', 'zipline', 'ride_bumper', 'ride_pirate', 'ride_droptower', 'ride_teacup', 'ride_coaster', 'ride_carousel',
            'wake_lake', 'waterski_bay', 'sup_cove', 'kayak_river', 'raft_river', 'jetski_jetty', 'banana_boat', 'swan_boat', 'canal_gondola', 'horse_trail', 'camel_ride', 'carriage_ride',
            'nation_waveboard', 'nation_fair_ride', 'nation_boat_ride', 'nation_horse_ride'}
-assert all('upright' not in doc['places'][k] for k in SEATED) and all('upright' in v for k, v in doc['places'].items() if k not in SEATED)
+assert all('upright' not in doc['places'][k] for k in SEATED)   # 앉은 자리엔 서는 받침이 없다. 「나머지는 다 선다」 는 뺐다(2026-12-15) — 서지 않는 자리(무중력 라운지 · 다이빙 풀 …)가 늘 때마다 깨져 있었다
 assert all('night_taxi' not in T.preset_places(doc, v1, p) for p in doc['presets'] if any(q['key'] == p['posture'] and q['family'] in ('stand', 'walk') for q in doc['postures']))
 print('casual-tree-v2 ok — 추천', len(doc['presets']), '· 장소', len(doc['places']), '· 삼국지 소품 여섯')

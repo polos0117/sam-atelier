@@ -126,7 +126,7 @@ const COVERED = new Set([...GC.cuts, ...AC.cuts].filter(c => c.modest_ok === tru
 function cosChar(gm, name) {
   if (!gm) return null;
   if (!gm.many) return { name: gm.character };
-  return (gm.characters || []).find(c => [c.name].concat(c.aka || []).some(n => normName(n) === normName(name))) || null;
+  return charOf(gm, name);
 }
 /* 성인 캐릭터의 코스프레 컷 — 상황 노출을 다른 일상컷처럼 받는다(2026-12-01 「성인케릭터는 더 풀어줘」) */
 const adultCos = c => !!c && c.ofam === COS_FAM && !cosModest(c.cosplay || {});
@@ -153,7 +153,14 @@ function cosplayReposOk(opt = {}) {
   if (miss.length) throw new Error('게임 코스프레 — 이 공방 그림 저장소가 없다: ' + miss.join(' · ') + ' — 옆 폴더에 받은 뒤 다시(쓴 캐릭터를 몰라 겹친다). 일부러 비우려면 --cosplay-usage none');
   return true;
 }
-const normName = s => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+/* 이름 견주기 — 글자 크기 · 빈칸을 무시한다. 같은 글은 한 번만 다듬는다(2026-12-15 검사 속도 — cosplayTally 가 쓴 줄마다 그 게임의 캐릭터 · 다른 표기를 다 다시 다듬어 견줘, tests/casual-plan.cjs 의 78% 가 여기였다) */
+const NORM_MEMO = new Map();
+const normName = s => { const k = String(s || ''); let v = NORM_MEMO.get(k); if (v === undefined) { v = k.trim().toLowerCase().replace(/\s+/g, ' '); NORM_MEMO.set(k, v); } return v; };
+/* 게임 · 작품 줄마다 다듬은 이름 → 캐릭터 색인(목록 차례에서 먼저 나온 캐릭터가 이긴다 — 훑어 찾던 때와 같은 답). aka 만 본 것 · 이름 + aka 를 본 것 둘 */
+const AKA_IX = new WeakMap(), CHAR_IX = new WeakMap();
+const ixOf = (box, gm, names) => { let m = box.get(gm); if (!m) { m = new Map(); for (const c of gm.characters || []) for (const n of names(c)) { const k = normName(n); if (!m.has(k)) m.set(k, c); } box.set(gm, m); } return m; };
+const akaOf = (gm, name) => ixOf(AKA_IX, gm, c => c.aka || []).get(normName(name)) || null;
+const charOf = (gm, name) => ixOf(CHAR_IX, gm, c => [c.name].concat(c.aka || [])).get(normName(name)) || null;
 const emptyCosplay = () => ({ games: {}, cuts: {} });
 /* 쓴 기록 줄 하나 — generation.cosplay, 없으면 scene.cosplay 의 character 가 찬 것. 재단은 옷(gc_<재단>)이 이긴다 */
 function cosplayRow(r) {
@@ -233,7 +240,7 @@ function cosplayTally(used) {
     g.n++; if (x.cut) { g.cuts[x.cut] = (g.cuts[x.cut] || 0) + 1; U.cuts[x.cut] = (U.cuts[x.cut] || 0) + 1; }
     /* 주인공 하나 게임은 기록 이름이 달라도(「Geralt」 · 「Geralt of Rivia」) 그 주인공으로 센다 — 같은 재단 되풀이 막기(2026-11-16, pkm · 원소와 같게) */
     const gm = cosGame(x.game, x.source), fix = gm && !gm.many && String(x.character || '').trim();   /* 게임 · 작품 목록 둘 — 열쇠가 안 겹친다(2026-12-01) */
-    const ak = gm && gm.many ? (gm.characters || []).find(c => (c.aka || []).some(a => normName(a) === normName(x.character))) : null;   /* 다른 표기(aka — 2026-11-17)는 그 캐릭터 이름으로 */
+    const ak = gm && gm.many ? akaOf(gm, x.character) : null;   /* 다른 표기(aka — 2026-11-17)는 그 캐릭터 이름으로 */
     const nk = fix ? normName(gm.character) : normName(ak ? ak.name : x.character);
     if (nk) { const ch = g.chars[nk] || (g.chars[nk] = { name: fix ? gm.character : ak ? ak.name : String(x.character).trim(), cuts: {} }); if (x.cut) ch.cuts[x.cut] = (ch.cuts[x.cut] || 0) + 1; }
   }
