@@ -318,7 +318,7 @@
      "job_ko": "천문 · 기상 관측관",
      "base": "nation_roof",
      "place": "an observation terrace on a Han-era rooftop — a bronze wind vane, star charts weighted with stones and a railing over the river",
-     "activity": "she is a court weather-reader watching the wind turn",
+     "activity": "she is a court weather-reader holding up her little bronze vane, eyes on it as it swings with the turning wind",
      "preset": "light_check",
      "outfit": {
       "bold": "a scholar look fitted to her body — a sleeveless cross-collared robe opened into a deep neckline, a high side slit and a silk sash",
@@ -818,7 +818,7 @@
      "job_ko": "극장 영사 기사",
      "base": "nation_study",
      "place": "a Han-era old cinema projection booth — a big film projector, reels stacked on shelves, a small window over the dark hall and a silver screen glowing beyond",
-     "activity": "she is a projectionist kneeling with one hand resting on her knee, watching the film through the little booth window",
+     "activity": "she is a projectionist kneeling with one hand resting on her knee, the film flickering through the little booth window behind her, looking straight at the camera",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a cinema projectionist look fitted to her body — a fitted sleeveless knit top, short shorts, a cardigan tied at the waist and sneakers, all cut as Han-era Chinese dress — cross-collared wraps, sashes, silk and hemp",
@@ -1112,7 +1112,7 @@
      "job_ko": "시계 가게 주인",
      "base": "nation_inn",
      "place": "a Han-era clock shop — shelves of small water clocks and hourglasses, a tall carved clock against the wall and a work lamp",
-     "activity": "she is a shopkeeper sitting quietly with her ankles crossed, watching the clocks tick",
+     "activity": "she is a shopkeeper sitting quietly with her ankles crossed among the ticking clocks, looking straight at the camera",
      "preset": "ankles_sit",
      "outfit": {
       "bold": "a clock shop owner look fitted to her body — a short fitted vest over a bandeau top, a short skirt, bare shoulders and a small key on a chain, all cut as Han-era Chinese dress — cross-collared wraps, sashes, silk and hemp",
@@ -3207,7 +3207,7 @@
      "job_ko": "상수도 기술자",
      "base": "nation_harbor",
      "place": "a high-fantasy water works site — a new canal channel cut into the slope, a sluice gate, measuring poles and a water tower",
-     "activity": "she is a water engineer sitting on the edge of the canal wall, hands braced, watching the water flow in",
+     "activity": "she is a water engineer sitting on the edge of the canal wall, hands braced, the water flowing in below her, looking straight at the camera",
      "preset": "edge_brace",
      "outfit": {
       "bold": "a water-works engineer look fitted to her body — a fitted sleeveless work top, short shorts, work gloves and boots, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -3321,7 +3321,7 @@
      "job_ko": "해머던지기 선수",
      "base": "nation_square",
      "place": "a far-future throwing field — a caged throwing circle, a measuring tape across the grass, distance flags and a scoreboard",
-     "activity": "she is a hammer thrower standing with a hand on her hip, eyeing the distance flags",
+     "activity": "she is a hammer thrower standing with a hand on her hip, the distance flags out on the field behind her, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a hammer thrower look fitted to her body — a fitted sleeveless athletic top, short athletic shorts, a wrist wrap and throwing shoes, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -4594,7 +4594,7 @@
      "job_ko": "무용 학원 원장",
      "base": "nation_study",
      "place": "a high-fantasy dance studio — a mirrored wall, a wooden barre, ribbons on hooks and small dance shoes lined up by the door",
-     "activity": "she is a dance academy director standing with her hands folded, calmly watching her students",
+     "activity": "she is a dance academy director standing with her hands folded, her students practising behind her, calmly looking at the camera",
      "preset": "clasp_low",
      "outfit": {
       "bold": "a dance academy director look fitted to her body — a fitted sleeveless leotard, a short wrap skirt and dance shoes, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -7225,7 +7225,7 @@
      "job_ko": "전력 분석관",
      "base": "nation_harbor",
      "place": "a high-fantasy scouting room — a wall of opponent roster cards with names, a tactics board, binoculars on a hook and stacks of notebooks",
-     "activity": "she is a scouting analyst sitting on the edge of a bench by the window, hands braced, watching the field",
+     "activity": "she is a scouting analyst sitting on the edge of a bench by the window over the field, hands braced, looking straight at the camera",
      "preset": "edge_brace",
      "outfit": {
       "bold": "a sports scouting analyst look fitted to her body — a fitted sleeveless team polo, short shorts, a lanyard and sneakers, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -8038,7 +8038,7 @@
      "job_ko": "연회장 주인",
      "base": "nation_workshop",
      "place": "a Han-era banquet hall — long tables with gold dishes, hanging lamps, tall flower vases and a red carpet",
-     "activity": "she is a banquet hall owner surveying her guests with pride",
+     "activity": "she is a banquet hall owner among her guests, looking at the camera with pride",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a banquet hostess look fitted to her body — a fitted off-shoulder gown with a high slit and a long sash, wrist cuffs and heeled sandals, all cut as Han-era Chinese dress — cross-collared wraps, sashes, silk and hemp",
@@ -13614,7 +13614,7 @@
      "job_ko": "급식소 봉사자",
      "base": "nation_square",
      "place": "a high-fantasy free kitchen yard — a big iron pot over a low fire, stacked bowls, a long plank table and a canvas awning",
-     "activity": "she is a kitchen volunteer standing with a hand on her hip, watching the big pot simmer",
+     "activity": "she is a kitchen volunteer standing with a hand on her hip beside the big simmering pot, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a soup-kitchen volunteer look fitted to her body — a sleeveless wrap blouse tied at the front over a fitted bandeau, a short apron skirt, a headscarf and sandals, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -13847,7 +13847,7 @@
      "job_ko": "갑문지기",
      "base": "nation_harbor",
      "place": "a Han-era canal lock — heavy wooden gates across the water, a winding wheel with a chain, a keeper's hut and mooring posts",
-     "activity": "she is a lock keeper leaning on the lock railing, watching the water level rise",
+     "activity": "she is a lock keeper leaning on the lock railing as the water level rises below, looking straight at the camera",
      "preset": "edge_brace",
      "outfit": {
       "bold": "a lock keeper look fitted to her body — a fitted sleeveless work top, short shorts, a wide leather belt and waterproof boots, all cut as Han-era Chinese dress — cross-collared wraps, sashes, silk and hemp",
@@ -13975,7 +13975,7 @@
      "job_ko": "수상 안전요원",
      "base": "nation_square",
      "place": "a far-future riverside swimming bank — a tall watch chair, a rescue float on a rope, marker buoys on the water and a signal board",
-     "activity": "she is a lifeguard standing with a hand on her hip, scanning the water",
+     "activity": "she is a lifeguard standing with a hand on her hip at the water's edge, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a lifeguard look fitted to her body — a fitted one-piece swimsuit with a short open jacket and sandals, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -14698,7 +14698,7 @@
      "job_ko": "나룻배 사공",
      "base": "nation_square",
      "place": "a high-fantasy ferry landing — a wooden pier, coiled ropes, a moored flat boat and a reedy riverbank",
-     "activity": "she is a ferry pilot standing on the pier with a hand on her hip, watching the river",
+     "activity": "she is a ferry pilot standing on the pier by the river with a hand on her hip, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a ferry pilot look fitted to her body — a sleeveless wrap top tied at the waist over a bandeau, short trousers, a waist cloth and bare calves with sandals, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -15251,7 +15251,7 @@
      "job_ko": "도예가",
      "base": "nation_workshop",
      "place": "a far-future pottery studio — a spinning wheel, shelves of drying bowls and jars, a bucket of water and a clay-dusted bench",
-     "activity": "she is a potter standing with a hand on her hip, looking over the shelves of drying bowls",
+     "activity": "she is a potter standing with a hand on her hip before the shelves of drying bowls, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a potter look fitted to her body — a sleeveless fitted top under a short clay-stained apron, short skirt-shorts, a headband and bare feet in sandals, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -15784,7 +15784,7 @@
      "job_ko": "석공",
      "base": "nation_workshop",
      "place": "a far-future stone workshop — blocks of rough granite, a carved slab, a mallet rack and a pile of stone chips",
-     "activity": "she is a stonemason standing with a hand on her hip, looking over a carved slab",
+     "activity": "she is a stonemason standing with a hand on her hip beside a carved slab, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a stonemason look fitted to her body — a sleeveless leather apron over a bandeau top, a short slit skirt, gloves and tall boots, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -15829,7 +15829,7 @@
      "job_ko": "극장주",
      "base": "nation_workshop",
      "place": "a far-future theatre lobby — heavy curtains, a velvet rope, a grand doorway, hanging chandeliers and a red carpet",
-     "activity": "she is a theatre owner standing on the red carpet with a hand on her hip, looking over the lobby",
+     "activity": "she is a theatre owner standing on the red carpet of her lobby with a hand on her hip, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a theatre owner look fitted to her body — a fitted sleeveless gown with a short slit skirt, a gem sash and heels, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -15864,7 +15864,7 @@
      "job_ko": "시험 감독관",
      "base": "nation_study",
      "place": "a high-fantasy exam hall — rows of desks with papers, a tall clock, a raised proctor's desk and a sealed answer box",
-     "activity": "she is an exam proctor standing with her hands folded at the front, watching the room",
+     "activity": "she is an exam proctor standing with her hands folded at the front of the room, looking straight at the camera",
      "preset": "clasp_low",
      "outfit": {
       "bold": "an exam proctor look fitted to her body — a fitted sleeveless blouse, a short pencil skirt, a lanyard badge and low heels, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -15913,7 +15913,7 @@
      "job_ko": "산불 감시원",
      "base": "nation_harbor",
      "place": "a high-fantasy fire lookout tower — a high wooden cabin with windows on all sides, a map table with a sighting ring, binocular hooks and forested hills below",
-     "activity": "she is a fire lookout sitting on the edge of the cabin bench, hands braced, watching the ridge",
+     "activity": "she is a fire lookout sitting on the edge of the cabin bench, hands braced, the ridge behind her, looking straight at the camera",
      "preset": "edge_brace",
      "outfit": {
       "bold": "a fire lookout look fitted to her body — a fitted sleeveless ranger top, short shorts, a wide belt and hiking boots, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -16058,7 +16058,7 @@
      "job_ko": "수영 교사",
      "base": "nation_square",
      "place": "a high-fantasy swimming cove — a wooden dock, a rope line of floats, a stone bank, clear shallow water and reeds",
-     "activity": "she is a swimming teacher standing on the wooden dock with a hand on her hip, watching the water",
+     "activity": "she is a swimming teacher standing on the wooden dock with a hand on her hip, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a swimming teacher look fitted to her body — a fitted sleeveless wrap top, a short wrap skirt over fitted shorts, a hair tie and bare feet, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -16201,7 +16201,7 @@
      "job_ko": "성벽 순찰꾼",
      "base": "nation_square",
      "place": "a high-fantasy wall walk of an old fortress — a worn stone parapet, a signal brazier, a coiled rope and a wide river valley below",
-     "activity": "she is a sentry standing on the wall walk with a hand on her hip, watching the river valley",
+     "activity": "she is a sentry standing on the wall walk above the river valley with a hand on her hip, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a wall sentry look fitted to her body — a fitted sleeveless wrap top under an open sea cloak, a short split skirt and tall boots, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -16660,7 +16660,7 @@
      "job_ko": "댐 공사 감독",
      "base": "nation_square",
      "place": "a far-future dike building site — an earth embankment rising by a lake, stacked baskets of soil, survey poles and a plan board on a trestle",
-     "activity": "she is a dam site foreman standing with a hand on her hip, looking over the embankment",
+     "activity": "she is a dam site foreman standing with a hand on her hip before the embankment, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a dam site foreman look fitted to her body — a fitted sleeveless work top, short shorts, work gloves and boots, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -16756,7 +16756,7 @@
      "job_ko": "산장지기",
      "base": "nation_square",
      "place": "a far-future mountain hut yard — a log cabin, a stack of firewood, a stone fire ring, snowy pines and a hanging kettle",
-     "activity": "she is a hut keeper standing with a hand on her hip, watching the snow fall on the pines",
+     "activity": "she is a hut keeper standing with a hand on her hip as snow falls on the pines, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a mountain hut keeper look fitted to her body — a fitted sleeveless top under an open fur-trimmed vest, a short skirt, tall boots and gloves, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -18027,7 +18027,7 @@
      "job_ko": "간판장이",
      "base": "nation_workshop",
      "place": "a far-future sign shop — blank wooden boards leaning on the wall, pots of lacquer and gold paint, big brushes and a half-painted shop sign",
-     "activity": "she is a sign painter standing with a hand on her hip, looking over the finished sign",
+     "activity": "she is a sign painter standing with a hand on her hip beside the finished sign, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a sign painter look fitted to her body — a fitted sleeveless work top, short overalls with one strap down, paint smudges and canvas shoes, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -18225,7 +18225,7 @@
      "job_ko": "선박 모형 제작자",
      "base": "nation_workshop",
      "place": "a far-future ship model workshop — a bench with tiny masts and sails, a big model tower ship, coiled thread and a river-view window",
-     "activity": "she is a model shipwright standing back from the bench with a hand on her hip, looking over the big model tower ship",
+     "activity": "she is a model shipwright standing back from the bench and the big model tower ship with a hand on her hip, looking straight at the camera",
      "preset": "hip_contra",
      "outfit": {
       "bold": "a model shipwright look fitted to her body — a fitted sleeveless top under a short work apron, a short skirt, a tool belt and boots, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
