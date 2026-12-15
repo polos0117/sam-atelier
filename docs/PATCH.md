@@ -1,5 +1,11 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-15 · claude · 검사 고르개 — 바꾼 파일에 걸린 검사만(사용자 「검사 비율 줄여줘」)
+- tools/check.cjs — 새 도구(화풍공방 `shared/tools/` 사본). `node tools/check.cjs` 한 줄이 바꾼 파일(origin/main 과 견줘 커밋한 것 + 아직 안 한 것)에 걸린 검사만 골라 돌린다. 걸린 파일은 검사 글에 적힌 파일 이름을 따라가 찾고(실제로 읽는 파일과 견줘 놓친 것 없음), 같은 입력으로 이미 통과한 검사는 건너뛰고(`.git/atelier-check.json` — 커밋 안 됨), 무거운 검사는 바뀐 파일의 짝일 때만 돌고 나머지는 「미룸」 으로 이름만 알린다(`--heavy` · `--all` · `--list` · `--why`). 전체 36개 490초 — 트리 표(data/casual-tree-v2.json) 하나를 바꾸면 26개 473초 → 16개 57초, 조립기(lib/prompt-sam.js) 20개 433초 → 13개 100초
+- tests/check.json — 이 공방 설정: 무거운 검사(10초 넘는 것) 13개와 잰 시간 · 짝(pair) — lib/prompt-*.js → prompt-* · *.html → screen.cjs · lib/*.css → screen.cjs · lib/tianxia* → tianxia-screen.cjs · lib/draft2/** → draft2-* · 환경 변수가 없으면 건너뛸 검사 — draft2-screen.cjs(PHASER_JS) · 폴더를 통째로 읽는 검사 — words.cjs(*.html lib/*.js)
+- AGENTS.md — 「검사」 절 머리에 규칙: 검사는 이 한 줄로 일 한 묶음 끝에 한 번, 고치는 중간마다 돌리지 않고 아래 목록을 줄줄이 돌리지 않는다(「바꾼 만큼만」 이 CLAUDE.md 에만 있어 GPT 세션이 읽는 이 문서에는 검사 목록만 있었다)
+- CLAUDE.md — 같은 규칙 한 줄
+
 ## 2026-12-15 · claude · 검사 손질 — 느린 곳 셋 · 낡은 단언(사용자 「검사 수정 실제로 진행해줘」)
 - lib/casual-tree-v2.js — 공용 원본(화풍공방 shared/) 맞춤: `by()` 가 표 배열을 처음 볼 때 열쇠 색인을 지어 둔다(줄 하나 찾을 때마다 배열을 훑던 것 — 계획 · 지시문은 고치기 전과 글자 그대로, 계획 시간은 절반쯤). `freeCheck` 의 틀린 것 글은 영어로 — 화면이 싣는 모듈에 한글 문장이 들어가 tests/words.cjs 가 깨져 있었다
 - tools/casual-plan.cjs — 코스프레 이름 견주기(`normName` · `cosChar` · `cosplayTally` 의 다른 표기 찾기)를 게임 줄마다 색인으로. 쓴 줄마다 그 게임의 캐릭터 · 다른 표기를 다 다시 견줘 tests/casual-plan.cjs 의 78% 가 여기였다 — 509초 → 138초, 출력 그대로

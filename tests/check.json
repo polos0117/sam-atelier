@@ -1,0 +1,7 @@
+{
+ "note": "검사 고르개(tools/check.cjs) 설정 — heavy: 무거운 검사와 걸리는 시간(초, 어림 — 2026-12-15 잰 값). 바뀐 파일의 짝일 때만 돌고 나머지는 「미룸」 으로 알린다 · pair: 이 꼴의 파일이 바뀌면 이 꼴의 무거운 검사도 · needs: 그 환경 변수가 없으면 건너뜀 · skip: 혼자 안 도는 도우미 · more: 글자로 안 잡히는 걸린 파일(폴더를 통째로 읽는 검사). 새 검사가 10초를 넘기면 heavy 에 적는다",
+ "heavy": {"api-draw.cjs": 16, "casual-events.cjs": 35, "casual-plan.cjs": 165, "casual-tree-v2.cjs": 19, "draft2-rules.cjs": 10, "fill-view.cjs": 10, "image-claim.cjs": 14, "prompt-gpt.cjs": 17, "prompt-snapshot.cjs": 33, "prompt-v2.cjs": 32, "screen.cjs": 58, "tianxia-screen.cjs": 32, "casual-tree-v2.py": 15},
+ "pair": {"lib/prompt-*.js": ["prompt-*"], "*.html": ["screen.cjs"], "lib/*.css": ["screen.cjs"], "lib/tianxia*": ["tianxia-screen.cjs"], "lib/draft2/**": ["draft2-*"]},
+ "needs": {"draft2-screen.cjs": ["PHASER_JS"]},
+ "more": {"words.cjs": ["*.html", "lib/*.js"]}
+}
