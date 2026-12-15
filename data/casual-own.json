@@ -815,7 +815,7 @@
      "job_ko": "극장 영사 기사",
      "base": "nation_study",
      "place": "a Han-era old cinema projection booth — a big film projector, reels stacked on shelves, a small window over the dark hall and a silver screen glowing beyond",
-     "activity": "she is a projectionist kneeling with her hands clasped, watching the film through the little booth window",
+     "activity": "she is a projectionist kneeling with one hand resting on her knee, watching the film through the little booth window",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a cinema projectionist look fitted to her body — a fitted sleeveless knit top, short shorts, a cardigan tied at the waist and sneakers, all cut as Han-era Chinese dress — cross-collared wraps, sashes, silk and hemp",
@@ -892,7 +892,7 @@
      "job_ko": "보드게임 가게 주인",
      "base": "nation_study",
      "place": "a far-future game parlor — a low table with a lined board and bowls of black and white stones, a tea pot and rows of cushions along the wall",
-     "activity": "she is a game-parlor owner kneeling at the low table with her hands together before the first move",
+     "activity": "she is a game-parlor owner kneeling at the low table with one hand resting on her knee before the first move",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a game parlor owner look fitted to her body — a short wrap jacket open over a bandeau top, a short skirt, bare shoulders and a cord belt with a stone pouch, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -1088,7 +1088,7 @@
      "job_ko": "불씨지기",
      "base": "nation_temple",
      "place": "a far-future camp hearth — a ring of stones around a bright fire, a stack of split logs, a hanging kettle and a quiet night field",
-     "activity": "she is a fire-keeper kneeling with her hands together, resting before the fire",
+     "activity": "she is a fire-keeper kneeling with one hand resting on her knee, resting before the fire",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a fire keeper look fitted to her body — a fitted hooded wrap top with open shoulders, a short skirt, fingerless gloves and boots, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -1332,7 +1332,7 @@
      "job_ko": "그림자 인형극 연희자",
      "base": "nation_study",
      "place": "a far-future puppet theater — a lit paper screen on a small stage, a rack of cut puppets, a stool and soft lamps behind the screen",
-     "activity": "she is a puppeteer kneeling with her hands together before the paper screen",
+     "activity": "she is a puppeteer kneeling with one hand resting on her knee before the paper screen",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a puppeteer look fitted to her body — a fitted dark wrap top with open shoulders, a short layered skirt, long thin gloves and a sash, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -1513,7 +1513,7 @@
      "job_ko": "도장 조각가",
      "base": "nation_inn",
      "place": "a high-fantasy seal-carver's shop — a stone bench with chisels and a little mallet, blocks of soft stone on a shelf and red paste in a dish",
-     "activity": "she is a seal-carver sitting with her hands in her lap, resting her eyes beside the stone bench",
+     "activity": "she is a seal-carver sitting with one hand in her lap, resting her eyes beside the stone bench",
      "preset": "ankles_sit",
      "outfit": {
       "bold": "a seal carver look fitted to her body — a short work apron over a fitted bandeau top, a short skirt, bare shoulders and a cloth over one forearm, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -2376,7 +2376,7 @@
      "job_ko": "발명가",
      "base": "nation_inn",
      "place": "a far-future inventor's workshop — a cluttered bench with gears and springs, a wooden automaton on a shelf, blueprints pinned to the wall and a small lamp",
-     "activity": "she is an inventor sitting with her hands in her lap, thinking over her next invention beside the cluttered bench",
+     "activity": "she is an inventor sitting with one hand in her lap, thinking over her next invention beside the cluttered bench",
      "preset": "ankles_sit",
      "outfit": {
       "bold": "an inventor look fitted to her body — a short leather vest over a bandeau top, a short skirt, bare shoulders, goggles pushed up and a tool belt, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -3116,7 +3116,7 @@
      "job_ko": "사서",
      "base": "nation_inn",
      "place": "a far-future library — tall shelves of bound volumes, a ladder on a rail, a long reading table with lamps and a quiet window",
-     "activity": "she is a librarian sitting quietly with her hands in her lap, resting at the long reading table",
+     "activity": "she is a librarian sitting quietly with one hand in her lap, resting at the long reading table",
      "preset": "ankles_sit",
      "outfit": {
       "bold": "a librarian look fitted to her body — a short sleeveless wrap vest over a bandeau top, a short pleated skirt, bare shoulders and a ribbon belt, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -3507,7 +3507,7 @@
      "job_ko": "씨름 선수",
      "base": "nation_temple",
      "place": "a far-future wrestling ring — a circle of packed sand, a rope fence, a bucket of water and a bench with towels",
-     "activity": "she is a wrestler kneeling on the packed sand with her hands together before the bout",
+     "activity": "she is a wrestler kneeling on the packed sand with one hand resting on her knee before the bout",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a wrestler look fitted to her body — a short fitted wrestling top with a knotted front, short fitted shorts, bare shoulders and a wide belt, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -3707,7 +3707,7 @@
      "job_ko": "천문 관측자",
      "base": "nation_temple",
      "place": "a far-future observatory deck — a round open terrace with a bronze ring instrument, a chart table and a starry sky",
-     "activity": "she is a stargazer kneeling with her hands together beside the bronze ring instrument",
+     "activity": "she is a stargazer kneeling with one hand resting on her knee beside the bronze ring instrument",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a stargazer look fitted to her body — a short dark wrap top with open shoulders, a short skirt, long thin gloves and a sash with star patterns, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -4151,7 +4151,7 @@
      "job_ko": "역사 강연자",
      "base": "nation_study",
      "place": "a far-future lecture hall — tiered benches, a long timeline scroll across the wall, a lectern and a slate board",
-     "activity": "she is a history lecturer kneeling with her hands clasped, listening closely to a question",
+     "activity": "she is a history lecturer kneeling with one hand resting on her knee, listening closely to a question",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a history lecturer look fitted to her body — a fitted sleeveless blouse, a short pencil skirt and low heels, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -5922,7 +5922,7 @@
      "job_ko": "씨름 선수",
      "base": "nation_temple",
      "place": "a high-fantasy wrestling ring — a circle of sand, a rope boundary, a bucket of water and a bench with folded sashes",
-     "activity": "she is a wrestler kneeling with her hands together at the edge of the ring before a bout",
+     "activity": "she is a wrestler kneeling with one hand resting on her knee at the edge of the ring before a bout",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a wrestler look fitted to her body — a fitted cropped bout top with a wide waist sash, short fitted shorts and wrist tapes, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -6036,7 +6036,7 @@
      "job_ko": "침술사",
      "base": "nation_study",
      "place": "a far-future healing room — a padded table, jars of dried herbs, a small brazier of warm stones and a hanging cloth screen",
-     "activity": "she is an acupuncturist kneeling beside the padded table with her hands together",
+     "activity": "she is an acupuncturist kneeling beside the padded table with one hand resting on her knee",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "an acupuncturist look fitted to her body — a fitted cropped wrap tunic with a sash, a short skirt and soft slippers, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -6877,7 +6877,7 @@
      "job_ko": "낚시 강사",
      "base": "nation_temple",
      "place": "a far-future lake pier — a wooden jetty, buckets and a tackle box, reeds and a still water",
-     "activity": "she is a fishing teacher kneeling beside the tackle box with her hands together",
+     "activity": "she is a fishing teacher kneeling beside the tackle box with one hand resting on her knee",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a fishing teacher look fitted to her body — a cropped fishing vest over a bandeau top, short trousers with a belt, wrist wraps and sandals, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -7063,7 +7063,7 @@
      "job_ko": "서예 교사",
      "base": "nation_study",
      "place": "a high-fantasy calligraphy classroom — a long low table with ink stones, rolls of paper, brush holders and a hanging scroll with only brush strokes",
-     "activity": "she is a calligraphy teacher kneeling at the low table with her hands together",
+     "activity": "she is a calligraphy teacher kneeling at the low table with one hand resting on her knee",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a calligraphy teacher look fitted to her body — a fitted off-shoulder robe-top with a short wrap skirt, a wide sash and slippers, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -7563,7 +7563,7 @@
      "job_ko": "현악기 연주자",
      "base": "nation_study",
      "place": "a far-future music parlor — a low rug, a stand of lutes, a screen painted with blossoms and a hanging lantern",
-     "activity": "she is a string player kneeling on the low rug with her hands folded",
+     "activity": "she is a string player kneeling on the low rug with one hand resting on her knee",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a string player look fitted to her body — a fitted off-shoulder blouse with a short layered skirt, arm bands and slippers, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -8594,7 +8594,7 @@
      "job_ko": "점술가",
      "base": "nation_study",
      "place": "a far-future fortune teller's tent — a small round table with a smooth stone, hanging yellow cloth, a tray of incense and two cushions",
-     "activity": "she is a fortune teller kneeling on a cushion with her hands together",
+     "activity": "she is a fortune teller kneeling on a cushion with one hand resting on her knee",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a fortune teller look fitted to her body — a fitted off-shoulder blouse with a yellow headscarf, a short layered skirt and beaded bracelets, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -9094,7 +9094,7 @@
      "job_ko": "옹기 장인",
      "base": "nation_study",
      "place": "a far-future pottery yard — rows of big glazed storage jars, a kick wheel, a wood-fired kiln and clay on a plank",
-     "activity": "she is a potter kneeling with her hands clasped, waiting for the kiln to cool",
+     "activity": "she is a potter kneeling with one hand resting on her knee, waiting for the kiln to cool",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "an earthenware jar potter look fitted to her body — a fitted sleeveless work top, short shorts, a clay-stained apron and sandals, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -10135,7 +10135,7 @@
      "job_ko": "탈출 마술사",
      "base": "nation_study",
      "place": "a far-future small stage — a curtained platform, a trunk wrapped in chains, a spotlight lamp and a pile of loose ropes",
-     "activity": "she is an escape artist kneeling with her hands together on the stage after the escape",
+     "activity": "she is an escape artist kneeling with one hand resting on her knee on the stage after the escape",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "an escape artist look fitted to her body — a sparkling short bodice with bare shoulders, a short skirt with a long sash and tall boots, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -11927,7 +11927,7 @@
      "job_ko": "요가 강사",
      "base": "nation_study",
      "place": "a high-fantasy yoga studio — a wooden floor with rolled mats, a tall window, a row of cushions and a small bell",
-     "activity": "she is a yoga teacher kneeling on the floor with her hands together",
+     "activity": "she is a yoga teacher kneeling on the floor with one hand resting on her knee",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a yoga teacher look fitted to her body — a fitted cropped top, short fitted shorts and bare feet, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -12627,7 +12627,7 @@
      "job_ko": "향 가게 주인",
      "base": "nation_study",
      "place": "a far-future incense shop — bundles of incense sticks, a drifting curl of smoke, small burners and wooden drawers of resin",
-     "activity": "she is an incense shopkeeper kneeling with her hands together before the small burners",
+     "activity": "she is an incense shopkeeper kneeling with one hand resting on her knee before the small burners",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "an incense shopkeeper look fitted to her body — a short wrap robe with bare shoulders, a sash and a short skirt with soft sandals, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -12674,7 +12674,7 @@
      "job_ko": "연극 배우",
      "base": "nation_study",
      "place": "a far-future small playhouse — a painted throne prop on a stage, red curtains, footlights and a rack of costume crowns",
-     "activity": "she is a stage actor kneeling with her hands together in a dramatic plea",
+     "activity": "she is a stage actor kneeling with one hand resting on her knee in a dramatic plea",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a stage actor look fitted to her body — a short royal-style bodice with bare shoulders, a short flared skirt, a paper crown and boots, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -13693,7 +13693,7 @@
      "job_ko": "필적 감정사",
      "base": "nation_study",
      "place": "a high-fantasy document lab — a light table, a magnifying lamp, letter samples pinned side by side and an ink chart",
-     "activity": "she is a handwriting examiner kneeling with her hands clasped, thinking over a signature",
+     "activity": "she is a handwriting examiner kneeling with one hand resting on her knee, thinking over a signature",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a handwriting examiner look fitted to her body — a fitted sleeveless lab top, a short skirt, a lab coat worn open and gloves, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -14042,7 +14042,7 @@
      "job_ko": "자물쇠 가게 주인",
      "base": "nation_workshop",
      "place": "a high-fantasy lock shop — a counter, boards of keys on hooks, drawers of brass locks and a small vise",
-     "activity": "she is a locksmith with one hand at her waist, looking down at a padlock she is testing",
+     "activity": "she is a locksmith with her free hand tucked in her pocket, looking down at a padlock she is testing",
      "preset": "pocket_look",
      "outfit": {
       "bold": "a locksmith look fitted to her body — a fitted sleeveless vest with a keyring at the hip over a bandeau top, a short skirt, a leather apron and boots, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -14091,7 +14091,7 @@
      "job_ko": "저울 가게 주인",
      "base": "nation_workshop",
      "place": "a high-fantasy scale shop — shelves of weights and balances, a counter with grain sacks and a sunlit window",
-     "activity": "she is a scale maker with one hand at her waist, looking down at a balance as she adjusts it",
+     "activity": "she is a scale maker with her free hand tucked in her pocket, looking down at a balance as she adjusts it",
      "preset": "pocket_look",
      "outfit": {
       "bold": "a scale merchant look fitted to her body — a fitted wrap vest with a short bolero sleeve over a bandeau top, a short pleated skirt, a sash and low boots, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -14237,7 +14237,7 @@
      "job_ko": "옷 수선사",
      "base": "nation_workshop",
      "place": "a high-fantasy mending shop — a worktable of thread spools, racks of altered coats, a dressmaker form and a lamp",
-     "activity": "she is a seamstress with one hand at her waist, looking down at a spool of thread and choosing a color",
+     "activity": "she is a seamstress with her free hand tucked in her pocket, looking down at a spool of thread and choosing a color",
      "preset": "pocket_look",
      "outfit": {
       "bold": "a seamstress look fitted to her body — a sleeveless wrap top with a pincushion band at the wrist, a short skirt with a side slit, an apron and sandals, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -14447,7 +14447,7 @@
      "job_ko": "통학 버스 기사",
      "base": "nation_study",
      "place": "a far-future school pick-up stop — a long shuttle carriage with open doors, a stop sign, a row of small backpacks on a bench and a crossing",
-     "activity": "she is a school-bus driver kneeling with her hands together to greet a child at eye level",
+     "activity": "she is a school-bus driver kneeling with one hand resting on her knee to greet a child at eye level",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a school-bus driver look fitted to her body — a fitted sleeveless uniform top, a short skirt, a whistle cord and sneakers, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -14629,7 +14629,7 @@
      "job_ko": "수납 정리사",
      "base": "nation_workshop",
      "place": "a high-fantasy pantry storeroom — tall shelves of labeled jars, woven baskets, neat stacks of linen and a step stool",
-     "activity": "she is a home organizer with one hand at her waist, looking down into a woven basket",
+     "activity": "she is a home organizer with her free hand tucked in her pocket, looking down into a woven basket",
      "preset": "pocket_look",
      "outfit": {
       "bold": "a home organizer look fitted to her body — a sleeveless fitted wrap top that rides up as she reaches, a short skirt, an apron with pockets and flat shoes, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -15067,7 +15067,7 @@
      "job_ko": "안장 공방 장인",
      "base": "nation_workshop",
      "place": "a high-fantasy saddlery workshop — hanging empty saddles and bridles, rolls of leather, an awl and stitching clamp on the bench",
-     "activity": "she is a saddler with one hand at her waist, looking down at an awl in her hand",
+     "activity": "she is a saddler with her free hand tucked in her pocket, looking down at an awl in her hand",
      "preset": "pocket_look",
      "outfit": {
       "bold": "a saddle maker look fitted to her body — a sleeveless leather vest tied at the front over a bandeau top, a short split skirt, fingerless gloves and boots, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -15275,7 +15275,7 @@
      "job_ko": "보육 교사",
      "base": "nation_study",
      "place": "a far-future nursery room — low tables, tiny cushions, a rack of wooden blocks, paper decorations and a bright window",
-     "activity": "she is a nursery teacher kneeling with her hands together beside the low tables",
+     "activity": "she is a nursery teacher kneeling with one hand resting on her knee beside the low tables",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a nursery teacher look fitted to her body — a fitted sleeveless wrap top with a ribbon tie, a short flared skirt, a bright apron and sandals, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -15714,7 +15714,7 @@
      "job_ko": "건강 체조 교사",
      "base": "nation_study",
      "place": "a far-future stretching hall — a wide wooden floor, soft mats, a rack of wooden staves, a sunny window",
-     "activity": "she is a stretching teacher kneeling on a soft mat with her hands together, calm after the session",
+     "activity": "she is a stretching teacher kneeling on a soft mat with one hand resting on her knee, calm after the session",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a stretching teacher look fitted to her body — a fitted sleeveless top, short fitted trousers, a sash and bare feet in sandals, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -15941,7 +15941,7 @@
      "job_ko": "나침반 장인",
      "base": "nation_square",
      "place": "a high-fantasy market stall by a crossroad — trays of brass instruments, a striped awning, a rolled map and a worn path",
-     "activity": "she is a compass maker with one hand at her waist, looking down at a compass needle settling",
+     "activity": "she is a compass maker with her free hand tucked in her pocket, looking down at a compass needle settling",
      "preset": "pocket_look",
      "outfit": {
       "bold": "a compass maker look fitted to her body — a cropped wrap jacket over a bandeau top, a short split skirt, tall boots and a belt of tools, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -16215,7 +16215,7 @@
      "job_ko": "초 공방 장인",
      "base": "nation_study",
      "place": "a Han-era candle workshop — rows of dipped candles, a pot of melted wax, wicks hanging from a rack and a small shrine niche",
-     "activity": "she is a candle maker kneeling with hands together before a freshly lit candle",
+     "activity": "she is a candle maker kneeling with one hand resting on her knee before a freshly lit candle",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a candle maker look fitted to her body — a fitted sleeveless wrap top over a bandeau, a short layered skirt, a wax-spotted apron and sandals, all cut as Han-era Chinese dress — cross-collared wraps, sashes, silk and hemp",
@@ -16278,7 +16278,7 @@
      "job_ko": "관문 매표원",
      "base": "nation_workshop",
      "place": "a high-fantasy gatehouse booth — a narrow counter with a little window, a barrier pole, a rack of paper tickets and a lamp",
-     "activity": "she is a gate ticket clerk with one hand at her waist, looking down at a paper ticket",
+     "activity": "she is a gate ticket clerk with her free hand tucked in her pocket, looking down at a paper ticket",
      "preset": "pocket_look",
      "outfit": {
       "bold": "a gate ticket clerk look fitted to her body — a fitted sleeveless short coat over a bandeau top, a short pleated skirt, a sash and boots, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -16576,7 +16576,7 @@
      "job_ko": "과학 수사관",
      "base": "nation_study",
      "place": "a high-fantasy forensic lab — evidence bags, a magnifier on a jointed arm, sample jars, a light table and a case board",
-     "activity": "she is a forensic investigator kneeling with her hands clasped, thinking through the case",
+     "activity": "she is a forensic investigator kneeling with one hand resting on her knee, thinking through the case",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a forensic investigator look fitted to her body — a fitted sleeveless lab top, a short skirt, a lab coat worn open and gloves, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -16756,7 +16756,7 @@
      "job_ko": "간호사",
      "base": "nation_workshop",
      "place": "a Han-era infirmary ward — a row of white beds, a cabinet of bottles, a basin and bundles of clean bandages",
-     "activity": "she is a nurse with one hand on her hip, reading the dose on a small vial",
+     "activity": "she is a nurse with her free hand tucked in her pocket, reading the dose on a small vial",
      "preset": "pocket_look",
      "use": "sig_hold",
      "prop": "a small tonic vial",
@@ -16933,7 +16933,7 @@
      "job_ko": "서예 교사",
      "base": "nation_study",
      "place": "a far-future calligraphy studio — a low desk with a stone ink slab, rolls of blank paper, a water pot and hanging brushes",
-     "activity": "she is a calligraphy teacher kneeling with her hands together beside the low desk, calm before writing",
+     "activity": "she is a calligraphy teacher kneeling with one hand resting on her knee beside the low desk, calm before writing",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a calligraphy teacher look fitted to her body — a fitted sleeveless wrap top with wide open shoulders, a short layered skirt, an ink-stained sash and slippers, all made as sleek far-future wear — smooth technical fabric, glossy panels and thin glowing trim",
@@ -17066,7 +17066,7 @@
      "job_ko": "창고 관리인",
      "base": "nation_workshop",
      "place": "a high-fantasy storehouse — high stacks of sacks and crates, rows of barrels, hanging scales and a tall window",
-     "activity": "she is a warehouse keeper with one hand at her waist, looking down at a tally board",
+     "activity": "she is a warehouse keeper with her free hand tucked in her pocket, looking down at a tally board",
      "preset": "pocket_look",
      "outfit": {
       "bold": "a warehouse keeper look fitted to her body — a fitted sleeveless work vest over a bandeau top, a short skirt, a belt with a key ring and boots, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -17113,7 +17113,7 @@
      "job_ko": "요가 교사",
      "base": "nation_study",
      "place": "a high-fantasy practice hall — a wooden floor with rolled mats, tall windows, a row of small bells and a screen",
-     "activity": "she is a yoga teacher kneeling on a mat with her hands together, breathing slowly",
+     "activity": "she is a yoga teacher kneeling on a mat with one hand resting on her knee, breathing slowly",
      "preset": "kneel_clasp",
      "outfit": {
       "bold": "a yoga teacher look fitted to her body — a fitted cropped sleeveless top, short fitted shorts, a hair tie, a sash and bare feet, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -17452,7 +17452,7 @@
      "job_ko": "환전상",
      "base": "nation_workshop",
      "place": "a high-fantasy money changer's shop — a counter with stacks of coins, a balance, a strongbox and a lattice window",
-     "activity": "she is a money changer with one hand at her waist, looking down at a coin in her palm",
+     "activity": "she is a money changer with her free hand tucked in her pocket, looking down at a coin in her palm",
      "preset": "pocket_look",
      "outfit": {
       "bold": "a money changer look fitted to her body — a fitted sleeveless vest over a bandeau top, a short slit skirt, a coin-pouch belt and low boots, all styled as high-fantasy dress — laced leather, embroidered cloth and metal clasps",
@@ -17882,7 +17882,7 @@
      "job_ko": "진주 상인",
      "base": "nation_workshop",
      "place": "a Han-era pearl shop — trays of shells and pearls, a scale, a hanging fishing net and a sea-facing window",
-     "activity": "she is a pearl merchant with a hand on her hip, studying a string of pearls from the southern sea",
+     "activity": "she is a pearl merchant with her free hand tucked in her pocket, studying a string of pearls from the southern sea",
      "preset": "pocket_look",
      "use": "sig_hold",
      "prop": "a string of pearls",

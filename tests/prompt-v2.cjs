@@ -256,7 +256,7 @@ let tmW = 0, tmC = 0, tmMax = 0; const heldN = {};
         const rx = after.match(/^REACTION: .*$/gm) || [];
         assert(rx.length === 1 && rx[0].endsWith(TB.lines.guard) && !/\{hand\}|\{other\}/.test(after), at + ' REACTION 한 줄\n' + after);
         assert(!/^GAZE: /m.test(after) && !/^EXPRESSION: /m.test(after) && !after.includes(T.CASUAL.exprTail.lips) && !after.includes(T.EXPR_TAIL.trim()), at + ' 시선 · 표정 줄(꼬리까지)은 반응이 대신');
-        const R0 = TM.forScene(sc, k), Dd = TM.dropSides(R0, sc, !!sc.event);
+        const R0 = TM.forScene(sc, k), Dd = TM.dropSides(R0, sc, !!sc.event, tr2);
         for (const side of Dd.drop) assert(!after.includes(side.toUpperCase() + ' HAND: ') && before.includes(side.toUpperCase() + ' HAND: '), at + ' 대신한 손 줄 ' + side);
         if (Dd.drop.length && !Dd.close) assert(/(Her (right|left) arm|Each arm) is one unbroken arm from shoulder to hand/.test(rx[0]), at + ' 팔 한 줄');
         if (sc.event) { const C2 = ctx.window.AtelierCasualTreeV2, ev = C2.eventRowOf(C2.make(tr2, tr), sc.event);
