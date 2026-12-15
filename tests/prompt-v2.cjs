@@ -418,7 +418,7 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
   /* 옛 재단 꼴(gc_<재단>) 기록으로 본다 — 코스튬 재단 · 실제 옷 후보 연결(2026-12-07) 뒤 계획은 gc_<재단>__<옷> */
   sc0.item = 'gc_' + sc0.cosplay.cut; delete sc0.ostyle;
   const fixed = { ...sc0, color: 'vivid', denier: 'd40', situ: 'strap', cosplay: { game: 'nier_automata', character: '2B', cut: sc0.item.slice(3), round: 1 } };
-  const cutEn = GC.cuts.find(x => x.key === sc0.item.slice(3)).en, want = GC.text.fixed.replace('{character}', '2B').replace('{game}', 'Nier: Automata').replace('{outfit}', GC.games.find(g => g.key === 'nier_automata').outfit).replace('{cut}', cutEn);
+  const cutEn = (c => c.en_adult || c.en)(GC.cuts.find(x => x.key === sc0.item.slice(3))),   /* 성인 캐릭터의 덮는 재단은 en_adult(조립부와 같게 — 2026-12-15 캐릭터 위주 뒤 이 씨앗이 덮는 재단 sporty 를 뽑았다) */ want = GC.text.fixed.replace('{character}', '2B').replace('{game}', 'Nier: Automata').replace('{outfit}', GC.games.find(g => g.key === 'nier_automata').outfit).replace('{cut}', cutEn);
   let nc = 0;
   for (const [st, SJ] of [['kr_drawn_rim_dewy', SX], ['api25', SX], ['mmorpg_cg', SX], ['mmorpg_cg', S], ['kv_kmmo_23d', SX]]) {
     const p = P.casualRecord(D, SJ, '축융', fixed, { world: 'samguk', style: st, tree, tree2, cosplay: GC }, 3).prompt, ol = (p.match(/^Outfit: .*$/m) || [''])[0];

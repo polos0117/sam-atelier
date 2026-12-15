@@ -1,5 +1,13 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-15 · claude · 지시문 검토 1묶음 — 작은 확실한 수정(사용자 「1번부터 시작」)
+- tools/casual-plan.cjs — 직업컷(ownCut) 표정에서 입술 내밀기(EXPR_PRESET_ONLY)를 뺀다 — 자세의 시선 줄과 「눈 감고 입술」 이 부딪혔다(검토 S202 · E024)
+- data/casual-tree-v2.json — 손 hip 글 「rests on her hip」 → 「rests at her waist, elbow out」(허리 위 컷의 「골반은 화면 밖」 과 부딪혔다)
+- lib/prompt-spec.js — 상황 knot · waist_tied 는 허리 위 이상 구도만(frames), waist_tied 의 옷 조건에서 coat · parka · trench 빼기(검토 S008 — 코트 입은 채 허리에도 묶음)
+- lib/prompt-spec.js — 실루엣 줄 「keep its materials」 → 실루엣이 말한 재질이 의상 갑옷 재질을 대신한다(검토 S001 — 비늘 갑옷 + 등나무), kv 낱말 상한 930 안으로 짧게
+- tests/prompt-v2.cjs — 코스프레 Outfit 기대 글을 조립부와 같게(성인의 덮는 재단은 en_adult — 캐릭터 위주 뒤 이 씨앗이 sporty 를 뽑았다)
+- prompt.html · promptapi.html — prompt-spec.js ?v=audit1
+
 ## 2026-12-14 · claude · 동물 무늬 · 가죽 · 페이크 퍼 옷 열일곱(사용자 「레오파드 가죽이랑 털옷 넣어줘. 비슷한 계열 옷 더 넣어도 좋을거 같은데」)
 - data/casual-tree.json · data/casual-tree-v2.json — 화풍공방 공통 원본 동기화(레오파드 아홉 · 지브라 · 파이톤 · 스네이크 · 크록 · 타이거 · 카우 · 화이트 폭스 · 밍크 — 털은 faux-fur, start_median)
 
