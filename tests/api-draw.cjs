@@ -74,6 +74,11 @@ srv.listen(0, async () => {
     r = await run(['casual', path.join(p7, 'one.json'), '--ref', path.join(out, 'samguk-ours1.png'), '--out', out, '--free', fam.n + '=' + path.join(tmp, 'free-ok.txt')]); assert.equal(r.status, 0, r.stdout + r.stderr);
     const fg = JSON.parse(fs.readFileSync(path.join(out, 'fantasy-casual' + fam.n + '_record.json'), 'utf8')).generation;
     assert(fg.design === 'ofree_family' && fg.free_design === filled && fg.free_prompt === tplP.trim().replace(tpl, filled) && !/^(Place|Outfit): …/m.test(fg.free_prompt), '자유 설계 기록 — 채운 덩어리 · 넘긴 지시문(다른 줄은 조립부 그대로)');
+    /* 제출본(2026-12-15 지시문 검토 4묶음) — 그림 모델엔 설계 주문 줄을 뺀 글, 기록 submitted_prompt · prompt_sha256 이 그 글. Framing 이 출력과 다른 비율이면 건너뛴다(I118) */
+    assert(fg.submitted_prompt && !/^(?:FREE DESIGN|Recent scenes to avoid|Outfit family \(required\)): /m.test(fg.submitted_prompt) && /^Place: a rain-swept rooftop greenhouse/m.test(fg.submitted_prompt) && /^Outfit: a sheer/m.test(fg.submitted_prompt)
+      && fg.prompt_sha256 === require('node:crypto').createHash('sha256').update(fg.submitted_prompt).digest('hex'), '자유 설계 — 그림 모델엔 제출본');
+    fs.writeFileSync(path.join(tmp, 'free-ratio.txt'), filled.replace('Framing: waist-up, slightly high angle', 'Framing: waist-up, 3:2 wide landscape'));
+    r = await run(['casual', path.join(p7, 'one.json'), '--ref', path.join(out, 'samguk-ours1.png'), '--out', out, '--free', fam.n + '=' + path.join(tmp, 'free-ratio.txt')]); assert(r.status === 3 && /다른 비율/.test(r.stdout), '자유 설계 컷 — 출력과 다른 비율이면 건너뛴다: ' + r.stdout);
     /* 게임 코스프레 컷(2026-11-15) — 등장인물 많은 게임 1회차는 채운 Outfit 줄을 받아 「Outfit: … (…)」 자리에(게임 이름 · 재단 글 · 이미 쓴 캐릭터 대조), again 이면 계획이 정한 2회차 글, 주인공 하나 게임은 그대로 — 기록 generation.cosplay */
     { const cc = pl7.cuts.find(c => c.cosplay); assert(cc && cc.ofam === 'game_cosplay', '여덟 장 계획 — 게임 코스프레 한 장');
       const GCJ = JSON.parse(fs.readFileSync(path.join(R, 'data/game-cosplay.json'), 'utf8')), cutKey = cc.item.replace(/^gcm?_/, '').split('__')[0],   /* 재단 안 옷 열쇠(gc_<재단>__<옷>, 2026-12-07 코스튬 목록) — lib cosplayCut 과 같게(2026-12-14) */ cutEn = (c => c.en_adult || c.en)(GCJ.cuts.find(x => x.key === cutKey));   /* 계획 칸이 애니 · 수위 낮춤이어도 게임 · 성인 칸으로 바꿔 본다(2026-12-01 — 성인의 덮는 재단은 en_adult) */

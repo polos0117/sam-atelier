@@ -12,6 +12,8 @@
      세계 그림 자리는 우리 1안 <세계>-prompt.txt 와 2안 <세계>-prompt2.txt(+ <세계>-prompt2-ui.json — 설계표 look.alt 가 있을 때, 2026-11-29) · GPT 설계 주문 <세계>-free.txt —
      세계마다 여섯 장(1 · 2 = 1안, 3 · 4 = 2안, 5 = GPT 1, 6 = GPT 2).
      틀린 칸(없는 열쇠 · 표에 없는 값 · 사유 없는 직접 입력 · 그 카드가 안 사는 세계 · 계획에 없는 컷)이 하나라도 있으면 아무것도 쓰지 않고 1 로 끝난다.
+   node tools/prompt-pack.cjs submit <채운 일상컷 지시문 파일> [--out <파일>]
+     자유 설계 칸(2026-12-15) — 「…」 를 채운 지시문에서 설계 주문 줄을 뺀 제출본 <파일>-submit.txt 를 쓴다. 그림은 이 글로 그리고, 기록 generation.free_prompt 에 채운 지시문 통째, submitted_prompt 에 이 글.
 
    자리 — <세계>(세계 그림 — 첨부 없이 한 장씩) · <세계>-casualN(일상컷 — 그 세계 그림 첨부). 화풍은 늘 기본(data/style.json default). 고칠 수 있는 칸:
      worlds.<세계>   variant(1 · 2 — 그 세계에서 고른 우리 설계. 일상컷 · 기록이 이 안으로 지어진다. 처음 값은 설계표 look.pick, 2안(3 · 4번)을 골랐으면 2 로 바꾸고 build) ·
@@ -208,7 +210,7 @@ function build(dir) {
     '**2안(3 · 4번)을 고르면** settings.json 의 `worlds.<세계>.variant` 를 2 로 바꿔 build 를 다시 돌린 뒤 일상컷을 그리고(일상컷의 체형 줄 · 기록이 2안으로), 올릴 기록은 `<세계>-prompt2-ui.json` 에 `generation.design: "ours"` · `generation.variant: "ours2"`(1안이면 `"ours1"`, GPT 설계면 `"gpt1"` · `"gpt2"`)를 더한 것 — 올리면 그림 등록 워크플로의 「고른 안」 단계가 이 칸을 읽어(`python3 tools/sam-design.py picks`) 설계표 `look.pick.<세계>` 를 맞춰 커밋한다 — GPT 세션은 설계표를 손대지 않는다(고치면 글 원본 가드가 되돌린다 — AGENTS.md 7절, API 길은 `tools/api-draw.cjs stage` 가 바로 적는다). ' +
     'GPT 설계 주문(설계 주문 — **2026-11-18 칸 채우기**(사용자 「세계컷은 gpt한테 너무 위임하면 안되겠다」 → 「크게는 우리거를 따르는데, 헤어스타일, 의상은 무조건 다르게. 나머지는 같아도되고, 달라도되고 … 의상만 우리 실루엣 안에서만」): 주문 아래 우리 설계 지시문을 통째로 주고 GPT 는 표시한 칸만 채운다 — [HAIRSTYLE: …](우리와 다르게) · [COSTUME SILHOUETTE: …](역할 목록에서 우리 것 말고 하나, 글 그대로) · Design idea(고사 · 상징 특징 하나를 의상 구조에) 는 반드시, [BUILD: …] 은 우리 체형 목록에서 하나를 글 그대로(우리 것 그대로도 된다 — 2026-11-18 「피부랑 체형까지는 바꿈 허용해줘」), Face 줄은 얼굴 칸 여덟([IMPRESSION] · [SKIN TONE] · [FACE SHAPE] · [EYE SHAPE] · [EYE COLOUR] · [BROWS] · [NOSE] · [LIPS] — 칸마다 우리 목록에서 우리 것 말고 하나를 글 그대로, 두 장도 칸마다 서로 다르게, 웃는 입은 목록에 없다 — 2026-11-19 「Face 쪽은 다 다르게로 하자」), 표정 줄은 고쳐도 되고, Stance and hands · Setting detail 은 채우거나 지운다. 나머지 줄(화풍 · 피부 마감 · 빛 · 색 · 무기 · 노출 · 세계 · 몸 방향 · 구도 · 제약)은 글자 그대로. 첫 줄 SUMMARY:. 두 장은 헤어스타일 · 실루엣이 서로 다르게. `node tools/world-fill-check.cjs <장수> <세계> <채운 글> [--other <다른 장>]` 이 보고, `api-draw free` 는 틀을 안 지킨 글을 그리지 않는다. 같은 날 앞서 넣은 A안 · B안(목록 밖 외곽) · 「얼굴은 우리와 다르게」 는 이것으로 바뀌었다. 2026-11-29 부터 GPT 설계는 우리 1안 · 2안 둘 다와 헤어스타일 · 머리색([HAIR COLOUR: …] — 고정 해제) · 체형(꼭 다르게) · 실루엣 · 얼굴 칸이 다르다 — 피부색 · 눈 색만 우리 것 그대로도 된다, 얼굴 칸에 광대 · 눈 간격 · 눈매 디테일이 더해졌다; 2026-11-29 세계컷 확장 — [COSTUME DETAILS: …] 칸: 부위가 다른 의상 디테일 둘을 목록 글 그대로, 고른 실루엣과 안 부딪치게, 우리 짝 아니게)). 여섯 장을 「1 · 2 우리 1안 / 3 · 4 우리 2안 / 5 GPT 설계 1 / 6 GPT 설계 2」 로 붙여 사용자에게 보이고 **멈추고 묻는다** — 사용자가 고르기 전엔 일상컷으로 넘어가지 않고 세계 그림도 올리지 않는다. 고른 장만 올리고, GPT 설계 장이면 기록 `generation.design: "gpt_free"` · 어느 안인지(`generation.plan: "A"` 첫째 · `"B"` 둘째 — 2026-11-18) · 설계 요약(`generation.summary` — 지시문 첫 줄 `SUMMARY:` 그대로, 다음 주문의 비슷한 등록작 찾기 `tools/design-near.cjs` 가 읽는다) 와 GPT 가 실제로 넘긴 지시문 글(`generation.free_prompt`)을 남긴다(IMAGE_RULES.md 1절).\n\n' +
     '**GPT 설계 세계 그림을 골랐으면 일상컷의 체형 줄을 바꾼다**(2026-11-15). 일상컷 지시문의 `FIGURE: <체형 글> — keep this exact build …` 줄(칸 꼴은 `Figure:`)은 우리 설계 세계 그림 몫이다 — GPT 설계 장을 골랐으면 그 세계 일상컷마다 이 줄 하나만 `FIGURE: keep her exact build from the attached image, neither slimmer nor fuller.`(칸 꼴은 `Figure: …`)로 바꿔 넘기고(다른 줄은 그대로), 기록에 `refDesign: "gpt_free"` 를 적는다. GPT 설계의 몸은 GPT 가 정했으니 설계표 체형 글과 부딪치지 않게 그림의 몸만 지킨다. 이 바꿈은 「프롬프트 임의 수정 금지」 의 정해 둔 사유다.\n\n' +
-    '**일상컷 자유 설계 두 장(옷 자유 · 갈래 자유)** — 계획에 「옷 자유」 · 「갈래 자유」 로 적힌 컷은 장면 줄 대신 `FREE DESIGN` 덩어리다(사용자 2026-11-11 「장소·활동·자세·구도·의상을 자유롭게 설계해줘 …」). 그 장수에게서 출발해 덩어리의 「…」 다섯 줄(Place · Activity · Pose · Framing · Outfit)을 채운 뒤 그린다 — 최근 장면 줄과 겹치지 않게, 옷은 이 묶음의 `outfit-catalog.md`(우리가 이미 쓰는 옷 전부)에 **없는 것**, 갈래 자유 컷은 적힌 옷 갈래 안에서(목록에서 골라도 되나 목록 밖 먼저) 짓고 상황 노출 순간도 직접 짓는다(우리 넷이 아닌 것 먼저). 다른 줄은 그대로, 채운 덩어리는 기록 `generation.free_design`, 실제로 넘긴 글은 `generation.free_prompt`.\n\n' +
+    '**일상컷 자유 설계 두 장(옷 자유 · 갈래 자유)** — 계획에 「옷 자유」 · 「갈래 자유」 로 적힌 컷은 장면 줄 대신 `FREE DESIGN` 덩어리다(사용자 2026-11-11 「장소·활동·자세·구도·의상을 자유롭게 설계해줘 …」). 그 장수에게서 출발해 덩어리의 「…」 다섯 줄(Place · Activity · Pose · Framing · Outfit)을 채운 뒤 그린다 — 최근 장면 줄과 겹치지 않게, 옷은 이 묶음의 `outfit-catalog.md`(우리가 이미 쓰는 옷 전부)에 **없는 것**, 갈래 자유 컷은 적힌 옷 갈래 안에서(목록에서 골라도 되나 목록 밖 먼저) 짓고 상황 노출 순간도 직접 짓는다(우리 넷이 아닌 것 먼저). 다른 줄은 그대로. **그릴 때는 `node tools/prompt-pack.cjs submit <채운 지시문 파일>` 이 쓰는 제출본(`-submit.txt` — 설계 주문 줄을 뺀 글, 2026-12-15 지시문 검토 4묶음)을 그림 모델에 넘긴다** — Framing 이 출력과 다른 비율 · 방향을 말하면 거절하니 고쳐 다시. 채운 덩어리는 기록 `generation.free_design`, 채운 지시문 통째는 `generation.free_prompt`, 넘긴 제출본은 `generation.submitted_prompt`.\n\n' +
     '**게임 코스프레 컷(일상컷 필수 셋째 — 2026-11-15, 상황 노출 자리)** — 아래 표의 컷은 의상 자체가 게임 캐릭터를 드러내는 코스튬 컷이다(그 캐릭터의 코스프레를 입은 그녀 — 얼굴 · 머리색 · 몸은 첨부 그림 그대로. 게임 · 캐릭터 이름이 지시문에 들어간다 — 이 갈래만). **캐릭터는 계획기가 정한다**(2026-11-16 사용자 「오버워치 메르시가 4케릭터안에서 2번이나」 → 「응 그래」 — 등장인물 많은 게임도 목록에서 아직 안 쓰고 예약도 안 된 캐릭터, 쓴 것 = 세 공방의 그린 기록 + 아직 안 그린 계획의 예약): 주인공 하나 게임 · 등장인물 많은 게임(1회차 정해 둔 캐릭터 · 2회차) 모두 지시문 그대로 그린다 — 캐릭터를 바꾸지 않는다. **옛 계획에만 — 1회차 채우기**: 2026-11-16 전에 짜 아직 안 그린 계획의 등장인물 많은 게임 1회차(표의 「옛 1회차 — 고르기」)는 Outfit 줄이 `Outfit: … (…)` 다(다시 짜려면 `node tools/casual-plan.cjs <장수> --recosplay <계획 파일>` — 사용자가 정한다) — 괄호 안 글대로 그 게임의 캐릭터 하나를 골라(이미 쓴 캐릭터는 안 된다 — 세 공방 합친 목록) 「…」 과 괄호를 `Outfit: <캐릭터 이름> from <게임 영문 이름> — <그 의상의 알아볼 색 · 조각>, <괄호 끝의 재단 글 그대로>` 한 줄로 바꿔 넘긴다(다른 줄 · 그 줄 뒤에 붙은 노출 글은 그대로). 더 고를 캐릭터가 없으면 표의 「2회차로 넘길 때」 지시문(`<자리>-again-prompt.txt` — 정해 둔 캐릭터 · 재단의 2회차 글, 구조형도 이 글 그대로)을 대신 낸다(기록 `generation.cosplay` 는 그 캐릭터 · 재단). 그린 뒤 기록에 **`generation.cosplay`**(표의 값 — 1회차는 그린 캐릭터 이름)를 꼭 적는다 — 세 공방(삼국 · 원소 · pkm)이 이 칸으로 쓴 캐릭터 · 재단을 센다. API 길은 Claude 가 채운 줄을 `tools/api-draw.cjs casual … --cosplay N=<줄 파일>`(넘길 때는 `--cosplay N=again`)로.\n\n' + (cosRows.length ? '| 자리 | 게임 | 캐릭터 | 재단 | 기록 generation.cosplay | 2회차로 넘길 때 |\n|---|---|---|---|---|---|\n' + cosRows.join('\n') + '\n\n' : '') +
     '**프롬프트 임의 수정 금지 — 이미지 모델에도 똑같다.** 생성 규칙에 정해진 변경 사유(안전 필터 순서 · 사용자가 직접 시킨 수정 · settings 덧붙임 뒤 build · GPT 임의 설계 주문 `<세계>-free.txt` 로 제 지시문 쓰기 · 일상컷 자유 설계 덩어리 채우기 · 게임 코스프레 1회차 Outfit 줄 채우기 · 2회차로 넘기기 · GPT 설계 세계 그림을 고른 세계의 일상컷 FIGURE 줄 바꾸기) 외에는 낱말 하나도 고치지 않는다. 이미지 모델(image_gen)에도 파일 글을 요약 · 번역 · 다듬기 없이 그대로 넘기고 고쳐 쓰지 말고 그대로 그리게 한다. 고친 사유는 기록에(IMAGE_RULES.md 1절).\n\n' +
     '**노출은 세션이 줄이지 않는다.** 노출 줄을 빼거나 누그러뜨리거나 단계를 미리 낮추지 않는다 — 안전 필터가 실제로 막았을 때만 IMAGE_RULES.md 1절 순서대로. 검수에 `qa.exposure`(match · weaker · stronger), weaker 면 같은 지시문으로 한 번 다시(docs/IMAGE_AUTOMATION.md 4절).\n\n' +
@@ -219,12 +221,25 @@ function build(dir) {
   return 0;
 }
 
+/* 자유 설계 제출본(2026-12-15 지시문 검토 4묶음, 사용자 「4번 묶음 진행」) — 「…」 를 채운 일상컷 지시문 → 그림 모델에 보낼 글(설계 주문 줄 — 머리 · 피할 최근 장면 · 자주 쓴 소품 · 사건 종류 · 기질 · 옷 갈래 … — 을 뺀 것,
+   lib/casual-tree-v2.js freeSubmit). 채운 줄이 빠졌거나 Framing 이 출력과 다른 비율 · 방향을 말하면(freeCheck — 검토 I118) 쓰지 않고 1. 기록: free_prompt = 채운 지시문 통째, submitted_prompt = 이 글 */
+function submit(file, out) {
+  const text = fs.readFileSync(file, 'utf8').replace(/\s+$/, '');
+  if (!/^FREE DESIGN: /m.test(text)) { console.error('FREE DESIGN 덩어리가 없다 — 자유 설계 칸만 제출본을 만든다: ' + file); return 1; }
+  const errs = C2.freeCheck(text);
+  if (errs.length) { console.error('틀림\n  ' + errs.join('\n  ')); return 1; }
+  const sub = C2.freeSubmit(text), dst = out || file.replace(/(\.txt)?$/, '-submit.txt'), w = s => s.split(/\s+/).filter(Boolean).length;
+  fs.writeFileSync(dst, sub + '\n');
+  console.log('→ ' + dst + ' — ' + w(sub) + ' 낱말(채운 지시문 ' + w(text) + ')');
+  return 0;
+}
 function main(argv) {
   const cmd = argv[0], o = { plan: [] };
   for (let i = 1; i < argv.length; i++) {
     if (argv[i] === '--plan') o.plan.push(argv[++i]); else if (argv[i].startsWith('--')) o[argv[i].slice(2)] = argv[++i]; else o.key = argv[i];
   }
-  if (!o.dir || !['init', 'build'].includes(cmd)) { console.error(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 18).join('\n')); return 2; }
+  if (cmd === 'submit') return submit(o.key, o.out);
+  if (!o.dir || !['init', 'build'].includes(cmd)) { console.error(fs.readFileSync(__filename, 'utf8').split('\n').slice(1, 20).join('\n')); return 2; }
   if (cmd === 'build') return build(o.dir);
   const card = cardOf(o.key), f = path.join(o.dir, 'settings.json');
   if (fs.existsSync(f)) { console.error(f + ' 가 이미 있다 — 덮지 않는다'); return 1; }

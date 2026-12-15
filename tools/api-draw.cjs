@@ -13,7 +13,7 @@
                                                                                      고른 세계 그림이 우리 2안이면(참고 그림 옆 기록 variant ours2 · 이름 -altN · --variant 2) 체형 줄 · 기록이 2안으로
                                                                                      일상컷(편집 API) → <세계>-casualN.png. 자유 설계 컷(옷 자유 · 갈래 자유 — 계획의 ofree)은
                                                                                      --free 로 받은 채운 자유 설계 덩어리(FREE DESIGN … Outfit 줄 — 지시문 전체를 줘도 그 덩어리만 쓴다)를
-                                                                                     지시문의 빈 덩어리 자리에 넣는다(2026-11-11 — 다른 줄은 늘 조립부 그대로). 기록 free_design · free_prompt
+                                                                                     지시문의 빈 덩어리 자리에 넣는다(2026-11-11 — 다른 줄은 늘 조립부 그대로). 기록 free_design · free_prompt · submitted_prompt(그림 모델에 보낸 제출본 — 설계 주문 줄을 뺀 것, 2026-12-15)
                                                                                      게임 코스프레 컷(2026-11-15)의 옛 계획 1회차 pick(cosplay.character 빈 칸 — 2026-11-16 부터 새 계획은 계획기가 캐릭터를 정해 이 칸이 없다)은 --cosplay 로 받은
                                                                                      채운 Outfit 줄(「Outfit: <캐릭터 이름> from <게임> — <알아볼 색 · 조각>, <재단 글>」 — 파일의 첫 Outfit: 줄)을
                                                                                      「Outfit: … (…)」 자리에 넣는다(게임 이름 · 재단 글 · 이미 쓴 캐릭터가 아닌지 대조). again 이면 계획이 정해 둔
@@ -34,7 +34,7 @@ const ctx = { window: {}, console }; vm.createContext(ctx);
 for (const f of ['lib/prompt-spec.js', 'lib/look-spec.js', 'lib/casual-tree.js', 'lib/casual-tree-v2.js', 'lib/prompt-sam.js']) vm.runInContext(read(f), ctx);
 /* 기질(2026-12-03, lib/temper.js — 네 공방 같은 사본) — 생성기 화면과 같은 지시문(세계컷 기본 자세 · 계획의 일상 반응). 계획기 · 묶음 도구 · API 도구 · GPT 칸 채우기 검사가 같은 글을 보게 */
 vm.runInContext(read('lib/temper.js'), ctx); ctx.window.AtelierTemper.use({ table: JSON.parse(read('data/temper.json')), cast: JSON.parse(read('data/temper-cast.json')) });
-const P = ctx.window.AtelierPrompt, T = ctx.window.AtelierSpec;
+const P = ctx.window.AtelierPrompt, T = ctx.window.AtelierSpec, C2 = ctx.window.AtelierCasualTreeV2;
 const S = JSON.parse(read('data/style.json'));
 const tree = JSON.parse(read('data/casual-tree.json')), tree2 = JSON.parse(read('data/casual-tree-v2.json'));
 const GC = JSON.parse(read('data/game-cosplay.json')); ctx.window.AtelierGameCosplay = GC; ctx.window.AtelierAnimeCosplay = JSON.parse(read('data/anime-cosplay.json'));   /* 애니 · 만화 코스프레(2026-12-01) — 조립부가 출처로 고른다 */   /* 게임 코스프레 목록(2026-11-15) */
@@ -228,7 +228,11 @@ async function cmdCasual(o) {
       const errs = !tpl ? ['지시문에 자유 설계 덩어리가 없다'] : !block ? ['--free ' + n + ' 글에 FREE DESIGN … Outfit 덩어리가 없다'] : freeBlockErrors(block, tpl);
       if (errs.length) { console.log(name + ' — 자유 설계 덩어리가 틀을 안 지켰다: ' + errs.join(' · ')); blocked.push(name + '(덩어리 틀림)'); continue; }
       prompt = prompt.replace(tpl, () => block);
+      const bad = C2.freeCheck(prompt);   /* 출력과 다른 비율 · 방향(2026-12-15 검토 I118) */
+      if (bad.length) { console.log(name + ' — 자유 설계 덩어리: ' + bad.join(' · ')); blocked.push(name + '(덩어리 틀림)'); continue; }
     }
+    /* 그림 모델에 보낼 글(2026-12-15 지시문 검토 4묶음) — 자유 설계 컷은 설계 주문 줄을 뺀 제출본(lib/casual-tree-v2.js freeSubmit). 채운 지시문 통째는 기록 free_prompt, 보낸 글은 submitted_prompt */
+    const sendOf = () => cut.ofree ? C2.freeSubmit(prompt) : prompt;
     /* 게임 코스프레 컷(2026-11-15) — 등장인물 많은 게임 1회차는 채운 Outfit 줄을 「Outfit: … (…)」 자리에. 기록 generation.cosplay 는 코스프레 컷이면 늘 */
     let cos = null, cosLine = '';
     if (P.isCosplay(cut)) {
@@ -251,9 +255,10 @@ async function cmdCasual(o) {
         }
       } else cos = P.cosplayRecord(cut, GC);
     }
-    const gen = await draw({ model, quality: o.quality, prompt, ref: o.ref, out, name, exposure: exp, refSize: o['ref-size'] == null ? 768 : Number(o['ref-size']), aspect: (rec.scene || {}).aspect });
+    const sent = sendOf();
+    const gen = await draw({ model, quality: o.quality, prompt: sent, ref: o.ref, out, name, exposure: exp, refSize: o['ref-size'] == null ? 768 : Number(o['ref-size']), aspect: (rec.scene || {}).aspect });
     if (gen.blocked) { blocked.push(name); continue; }
-    if (cut.ofree) { gen.design = cut.ofreeFamily ? 'ofree_family' : 'ofree'; gen.free_design = block; gen.free_prompt = prompt; gen.free_by = o.by || 'claude'; }
+    if (cut.ofree) { gen.design = cut.ofreeFamily ? 'ofree_family' : 'ofree'; gen.free_design = block; gen.free_prompt = prompt; gen.submitted_prompt = sent; gen.free_by = o.by || 'claude'; }
     if (cos) { gen.cosplay = JSON.parse(JSON.stringify(cos)); if (cosLine) { gen.cosplay_line = cosLine; gen.cosplay_prompt = prompt; gen.cosplay_by = o.by || 'claude'; } }
     writeRec(out, name, { ...rec, ...(own && ownRec.own ? { own: ownRec.own } : {}), generation: gen });
   }

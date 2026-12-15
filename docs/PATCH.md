@@ -1,5 +1,16 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-15 · claude · 지시문 검토 4묶음 — 자유 설계 제출본 분리 · 비율 · 구도 규칙(사용자 「4번 묶음 진행」)
+- lib/casual-tree-v2.js — 공용 원본 동기화: freeSubmit(채운 자유 설계 지시문에서 설계 주문 줄 — 머리 · 피할 최근 장면 · 자주 쓴 소품 · 사건 종류 · 사건 거리 · 기질 · 옷 갈래 · 같은 묶음 옷 말고 · 열린 상황 목록 — 을 뺀 제출본), freeCheck(안 채운 줄, Framing 이 Output · FRAME 줄과 다른 비율 · 방향 — 검토 I118)
+- lib/prompt-spec.js — FREE_DESIGN.head 자유 설계 머리말 끝에 네 문장 — 한 순간만(검토 C059), 출력 비율로 Framing(I118), 활동 물건이 다 보이는 구도(S216), 그림 모델엔 채운 줄만 간다
+- tools/api-draw.cjs — 자유 설계 컷은 freeCheck 로 거르고 제출본으로 그린다, 기록 submitted_prompt(prompt_sha256 도 보낸 글)
+- lib/api-run.js · api.html — API 생성 탭도 GPT 가 쓴 글의 제출본을 그린다(casual-tree-v2.js 를 읽는다, api-run ?v=10), 기록 submitted_prompt
+- tools/prompt-pack.cjs — submit 명령(채운 지시문 → <파일>-submit.txt, 비율 틀리면 1) · INDEX 자유 설계 절에 「제출본으로 그리고 기록 submitted_prompt」
+- tests/api-draw.cjs — 제출본 · 다른 비율 거절
+- IMAGE_RULES.md · docs/IMAGE_AUTOMATION.md — 제출본 절
+- prompt.html · promptapi.html — prompt-spec · casual-tree-v2 ?v=audit4
+- 최근 장면 목록 자르기는 넣지 않았다 — 계획기가 이미 첫 마디만(firstClause) 써서 장면당 가장 긴 것이 236자
+
 ## 2026-12-15 · claude · 지시문 검토 3묶음 — 구도 범위 + 구도 비율(사용자 「3번 묶음 진행」 · 구도 제안 · 「전신 하나를 줄이고 허리 위를 하나 늘려줘」)
 - lib/casual-tree-v2.js — 공용 원본 동기화: 구도 몫 frameQuota · frameAlloc · frameCap(가까이 13 · 허리 22 · 무릎 25 · 전신 25 · 배경 15 — 여덟 장 1 · 2 · 2 · 2 · 1, 열한 장 1 · 2 · 3 · 3 · 2), 발이 안 보이는 구도면 옷 글에서 신발 조각 빼기(fitOutfit), 얼굴 클로즈업엔 팔 한 줄(armText) 없음, 다리가 특징인 옷(미니 · 반바지 · 높은 트임 · 스타킹)은 가까운 컷에 안 고름(코스프레 빼고)
 - lib/temper.js — 공용 원본 동기화: 얼굴 클로즈업이면 기질 반응의 팔 줄 없음
