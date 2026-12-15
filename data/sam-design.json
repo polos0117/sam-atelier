@@ -66910,6 +66910,11 @@
      "metal": "copper",
      "accent": "rust_brown",
      "why": "동오 계열 석류석 빨강 · 구리 장식 · 일화 · 성정의 피 · 잔혹 → 녹슨 갈색"
+    },
+    "pick": {
+     "samguk": 2,
+     "fantasy": 2,
+     "mecha": 2
     }
    },
    "worlds": {
