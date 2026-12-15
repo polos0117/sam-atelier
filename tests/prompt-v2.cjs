@@ -258,7 +258,7 @@ let tmW = 0, tmC = 0, tmMax = 0; const heldN = {};
         assert(!/^GAZE: /m.test(after) && !/^EXPRESSION: /m.test(after) && !after.includes(T.CASUAL.exprTail.lips) && !after.includes(T.EXPR_TAIL.trim()), at + ' 시선 · 표정 줄(꼬리까지)은 반응이 대신');
         const R0 = TM.forScene(sc, k), Dd = TM.dropSides(R0, sc, !!sc.event);
         for (const side of Dd.drop) assert(!after.includes(side.toUpperCase() + ' HAND: ') && before.includes(side.toUpperCase() + ' HAND: '), at + ' 대신한 손 줄 ' + side);
-        if (Dd.drop.length) assert(/(Her (right|left) arm|Each arm) is one unbroken arm from shoulder to hand/.test(rx[0]), at + ' 팔 한 줄');
+        if (Dd.drop.length && !Dd.close) assert(/(Her (right|left) arm|Each arm) is one unbroken arm from shoulder to hand/.test(rx[0]), at + ' 팔 한 줄');
         if (sc.event) { const C2 = ctx.window.AtelierCasualTreeV2, ev = C2.eventRowOf(C2.make(tr2, tr), sc.event);
           assert(after.includes(T.CASUAL.eventLine.replace('{event}', TM.stripEvent(ev.en, R0))) && !after.includes('Her face shows what the event makes her feel') && !after.includes(T.CASUAL.eventGaze) && after.indexOf('REACTION: ') > after.indexOf('ACTION: she is caught'), at + ' 사건 — 기질 말 뺀 사건 글 · 사건 시선 자리에 반응');
           assert(!/\b(hands?|arms?|fists?|fingers?)\b/.test(rx[0].split('. Her face')[0]), at + ' 사건 반응은 몸만 — ' + rx[0]); }

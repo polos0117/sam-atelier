@@ -543,7 +543,7 @@ function capFits(old, cuts) {
   const base = old.filter(c => !c.ofree), all = [...base, ...cuts.filter(c => !c.ofree)], n = all.length + 1;
   const cnt = (xs, f, v) => xs.filter(c => f(c) === v).length, roomFor = (f, v, most) => !v || cnt(all, f, v) + 1 <= Math.max(most, cnt(base, f, v));
   const actOf = c => (by(tree2.presets, c.preset) || {}).act, lookBack = c => !!(by(tree2.head, c.head) || {}).look_back;
-  return p => roomFor(c => c.frame, p.frame, Math.max(1, Math.ceil(n / FRAMES.length))) && roomFor(c => c.body, p.body, 2) && roomFor(actOf, p.act, ACT_MOST)
+  return p => roomFor(c => c.frame, p.frame, C2.frameCap ? C2.frameCap(T2, n, p.frame) : Math.max(1, Math.ceil(n / FRAMES.length))) && roomFor(c => c.body, p.body, 2) && roomFor(actOf, p.act, ACT_MOST)
     && (!(by(tree2.head, p.head) || {}).look_back || roomFor(lookBack, true, 1));
 }
 /* 묶음 규칙 — 틀린 것 목록. base 는 이미 있는 컷(그 세계): 그것들이 벌써 넘긴 한도는 그만큼 올려 준다 */
@@ -566,7 +566,7 @@ function check(cuts, card, base = [], others = []) {
   over('평상복', c => c.ofam === 'everyday' && c.ofam, 2);
   over('시대', c => c.era, 2);
   if (N.length >= 4) { const eras = new Set(all.map(c => c.era)), want = Math.min(tree.eras.length, all.length); if (eras.size < want) errs.push(`시대가 ${eras.size} 가지뿐이다(${want} 가지 다)`); }
-  over('프레이밍', c => c.frame, Math.max(1, Math.ceil(all.length / FRAMES.length)));
+  for (const f of FRAMES) over('프레이밍', c => c.frame === f && f, C2.frameCap ? C2.frameCap(T2, all.length, f) : Math.max(1, Math.ceil(all.length / FRAMES.length)));   /* 구도 몫 한도(2026-12-15) — 몫보다 하나 더까지, 가까운 둘은 몫 무리 수까지 */
   over('자세 추천', c => c.preset, 1);
   for (const gk of Object.keys(ONCE)) over('한 장까지(' + (ONCE[gk].ko || gk) + ')', c => onceOf(c).includes(gk) && gk, 1);   /* 표 once_groups(2026-11-25) */
   for (const c of cuts) {
@@ -1195,9 +1195,12 @@ function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, 
   const framePool = prune ? FRAMES.filter(f => (tree2.presets || []).some(p => p.frame === f && !usedPresets.has(p.key))) : FRAMES;
   if (!framePool.length) continue;
   for (let attempt = 1; attempt <= 800; attempt++) {   /* 2026-11-15 400 → 800 — 게임 코스프레 칸(장소 일곱 · 재단이 정해짐)이 더해져 옛 묶음이 많은 장수(조조 셋째 세계)가 300 번대까지 걸렸다 */
-    let frames = framePool.filter(f => !oldFrames.has(f)).sort(() => r() - 0.5);
-    if (frames.length < slots.length) frames = frames.concat(framePool.slice().sort(() => r() - 0.5)).slice(0, slots.length);
-    frames = frames.slice(0, slots.length);
+    /* 구도 몫(2026-12-15 사용자 구도 제안 — 하반신이 보이는 구도 75%): 공용 frameQuota 가 묶음 크기에 맞춰 나눈다(여덟 장 가까이 1 · 허리 1 · 무릎 2 · 전신 3 · 배경 1, 열한 장 1 · 1 · 3 · 4 · 2). 옛 꼴(프레이밍 여섯을 고루)은 모듈이 없을 때만 */
+    let frames = C2.frameQuota ? C2.frameQuota(T2, slots.length, old.filter(c => !c.ofree), framePool, r) : framePool.filter(f => !oldFrames.has(f)).sort(() => r() - 0.5);
+    if (!C2.frameQuota) {
+      if (frames.length < slots.length) frames = frames.concat(framePool.slice().sort(() => r() - 0.5)).slice(0, slots.length);
+      frames = frames.slice(0, slots.length);
+    }
     /* 게임 코스프레 칸은 얼굴 클로즈업이 아닌 프레이밍(코스튬이 안 보인다 — 표 costume_required.not_frames) — 다른 칸과 바꾼다 */
     if (cosAt >= 0 && COS_NO_FRAMES.includes(frames[cosAt])) { const j = frames.findIndex((f, i) => i !== cosAt && !COS_NO_FRAMES.includes(f)); if (j < 0) continue; [frames[cosAt], frames[j]] = [frames[j], frames[cosAt]]; }
     /* 칸 나누기 — 정해 둔 칸 뒤를 섞어 갈래 자유 → 그 장수의 물건 → 옷 자유 */
@@ -1208,7 +1211,7 @@ function plan(card, slots, old, { seed = Date.now(), required = '', usage = {}, 
     const outAt = needOut && idx.length ? idx.shift() : -1;
     const isFreeAt = i => i === famAt || i === outAt;
     /* 여덟 장 묶음(2026-11-30) — 장면 컷이 여섯이라 프레이밍 여섯을 한 번씩: 겹친 프레이밍은 자유 설계 칸(그림자)으로 보낸다(코스프레 칸엔 얼굴 클로즈업을 안 준다) */
-    if (N >= CASUAL_N) for (const fi of [famAt, outAt].filter(x => x >= 0)) {
+    if (N >= CASUAL_N && !C2.frameQuota) for (const fi of [famAt, outAt].filter(x => x >= 0)) {
       const dup = frames.findIndex((f, i) => !isFreeAt(i) && frames.some((g, j) => j < i && !isFreeAt(j) && g === f)); if (dup < 0) break;
       if (dup === cosAt && COS_NO_FRAMES.includes(frames[fi])) continue;
       if (frames.some((g, j) => j !== dup && !isFreeAt(j) && g === frames[fi])) continue;
