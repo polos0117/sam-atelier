@@ -27060,6 +27060,10 @@
      "metal": "dark_iron",
      "accent": "plum_wine",
      "why": "동오 계열 진홍 · 검은 쇠 장식 · 일화 · 성정의 술 → 자두주 빛"
+    },
+    "pick": {
+     "samguk": 2,
+     "mecha": 2
     }
    },
    "worlds": {
