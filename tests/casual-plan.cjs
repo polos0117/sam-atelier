@@ -693,3 +693,53 @@ console.log('PASS 코스프레(2026-12-01): 게임 / 애니 · 만화 번갈아 
   assert(nr >= 30 && nown >= 1 && nskip > 0 && nskip < nr, '기질 견본 — 반응 ' + nr + ' · 몫 밖 ' + nskip + ' · 기분 반전 ' + ng + ' · 캐릭터만의 컷 ' + nown);
   console.log('PASS 기질(2026-12-03): 반응 ' + nr + '컷 · 기분 반전 ' + ng + ' · 캐릭터만의 컷 ' + nown + ' · 자유 설계 칸 기질만 · 묶음 규칙 · 기질 없으면 계획 그대로');
 }
+/* 기록 읽기 구멍 막기(2026-12-17 — 일상컷 반복 줄이기 1단계 기록 참조 검증: 사본 · 요약 · 색인 폴더 · 그 날 열린 저장소만 준 목록으로 0컷 · 일부만 읽고 짠 계획이 그림 저장소에 300개 넘게 있었다).
+   ① plan.json read.usage · read.cosplay 에 읽은 폴더 · 폴더마다 센 수 · 합계 ② 없는 폴더 · 일상컷 기록이 없는 폴더 · 저장소 이름 일부만이면 짤 때 멈춘다(--cosplay-usage 를 줘도) ③ 일부러 비우는 길은 none 하나 · --check 는 그대로 */
+{
+  const { spawnSync } = require('node:child_process'), CLI = path.join(__dirname, '../tools/casual-plan.cjs');
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'casual-read-'));
+  try {
+    const rec = path.join(tmp, 'records'), idx = path.join(tmp, 'usage-index'), out = path.join(tmp, 'out');
+    const other = C.cardOf('장비'); other.world = 'samguk'; fs.mkdirSync(path.join(rec, '장비'), { recursive: true });
+    const cuts = C.plan(other, [1, 2, 3], [], { seed: 3 }).cuts;
+    for (const c of cuts) fs.writeFileSync(path.join(rec, '장비', `samguk-casual${c.n}.${C.STYLE}-ui.json`), JSON.stringify(C.record(other, 'samguk', c)));
+    fs.mkdirSync(idx); fs.writeFileSync(path.join(idx, 'casual-index.json'), JSON.stringify({ '장비': { samguk: 3 } }));   /* 색인 — 기록 꼴이 아니다 */
+    /* readGaps — 걸림 글 */
+    assert.deepEqual(C.readGaps([rec], C.sceneFiles, 'x', '--usage'), [], '기록 폴더는 통과');
+    assert(C.readGaps([path.join(tmp, 'nope')], C.sceneFiles, 'x', '--usage').some(e => /없는 폴더/.test(e)), '없는 폴더 — 멈춘다');
+    assert(C.readGaps([idx], C.sceneFiles, 'x', '--usage').some(e => /일상컷 기록.*없다/.test(e)), '색인 폴더 — 「이 폴더에는 일상컷 기록이 없다」');
+    assert(C.readGaps([tmp], C.sceneFiles, 'x', '--usage').some(e => /일상컷 기록.*없다/.test(e)), 'records 위 폴더(저장소 뿌리 꼴) — sceneUsage 가 못 센다');
+    assert(C.readGaps(['sam-atelier-img', 'sam-atelier-img-2'].map(r => path.join(tmp, r, 'records')), () => 1, 'x', '--usage').some(e => /sam-atelier-img-3 · sam-atelier-img-4 · sam-atelier-img-5 의 기록이 목록에 없다/.test(e)), '저장소 이름 일부만 — 멈춘다');
+    assert(C.readGaps([], C.sceneFiles, 'x', '--usage').length, '빈 목록 — 멈춘다');
+    assert.throws(() => C.cosplayReposOk({ 'cosplay-usage': idx }), /일상컷 기록.*없다/, '--cosplay-usage 를 줘도 검사한다(전엔 건너뛰었다)');
+    assert(C.cosplayReposOk({ 'cosplay-usage': rec }), '--cosplay-usage 기록 폴더는 통과');
+    /* sceneUsage — 폴더마다 센 수(셀 수 없는 칸 — 쓴 횟수 꼴은 그대로) */
+    const su = C.sceneUsage([rec, idx], '관우');
+    assert.equal(su.cuts, 3); assert.deepEqual(su.byDir.map(x => x.cuts), [3, 0]); assert(!Object.keys(su).includes('cuts') && !Object.keys(su).includes('byDir'), 'cuts · byDir 은 셀 수 없는 칸');
+    assert.equal(C.sceneUsage([rec], '장비').cuts, 0, '그 장수 기록은 안 센다');
+    /* CLI — 짤 때 */
+    const run = (...a) => spawnSync(process.execPath, [CLI, '관우', '--world', 'samguk', '--slots', '1', '--seed', '3', '--records', path.join(tmp, 'norec'), ...a], { encoding: 'utf8' });
+    let r = run('--usage', rec, '--cosplay-usage', rec, '--pending', 'none', '--out', out);
+    assert.equal(r.status, 0, '기록 폴더로 짠다 ' + r.stderr);
+    const pj = JSON.parse(fs.readFileSync(path.join(out, 'plan.json'), 'utf8')), relOf = d => path.relative(path.join(__dirname, '../..'), d);
+    assert.deepEqual(pj.read.usage, { dirs: [{ dir: relOf(rec), cuts: 3 }], cuts: 3 }, 'read.usage — 폴더 · 센 컷 · 합계 ' + JSON.stringify(pj.read.usage));
+    assert.deepEqual(pj.read.cosplay.dirs.map(x => [x.dir, x.cuts]), [[relOf(rec), 3]], 'read.cosplay — 폴더 · 기록 수 ' + JSON.stringify(pj.read.cosplay));
+    assert.equal(pj.read.cosplay.cuts, 3); assert(Number.isInteger(pj.read.cosplay.cosplay) && Number.isInteger(pj.read.cosplay.reserved), 'read.cosplay — 코스프레 줄 · 예약 수');
+    r = run('--usage', idx, '--cosplay-usage', 'none');
+    assert.equal(r.status, 2, '색인 폴더를 --usage 로 — 멈춘다'); assert(/이 폴더에는 일상컷 기록/.test(r.stderr), r.stderr);
+    r = run('--usage', [rec, path.join(tmp, 'nope')].join(','), '--cosplay-usage', 'none');
+    assert.equal(r.status, 2, '준 폴더 하나가 없으면 — 멈춘다(전엔 조용히 빼고 짰다)'); assert(/없는 폴더/.test(r.stderr), r.stderr);
+    r = run('--usage', path.join(rec, '장비'), '--cosplay-usage', 'none');
+    assert.equal(r.status, 2, '장수 폴더 하나(기록 꼴이 아니다) — 멈춘다');
+    r = run('--usage', rec, '--cosplay-usage', idx);
+    assert.equal(r.status, 2, '색인 폴더를 --cosplay-usage 로 — 멈춘다'); assert(/--cosplay-usage/.test(r.stderr), r.stderr);
+    r = run('--usage', 'none', '--cosplay-usage', 'none', '--out', path.join(tmp, 'out0'));
+    assert.equal(r.status, 0, '일부러 비우는 길 — none ' + r.stderr);
+    const p0 = JSON.parse(fs.readFileSync(path.join(tmp, 'out0', 'plan.json'), 'utf8'));
+    assert.equal(p0.read.usage, 'none'); assert.equal(p0.read.cosplay, 'none');
+    /* --check — 짤 때만 거는 규칙이라 기록 폴더 하나로 그대로(저장소 · --usage 와 무관) */
+    r = spawnSync(process.execPath, [CLI, '장비', '--world', 'samguk', '--check', path.join(rec, '장비'), '--usage', idx, '--cosplay-usage', idx], { encoding: 'utf8' });
+    assert(r.status !== 2 && /일상컷 묶음/.test(r.stdout), '--check 는 읽기 규칙에 안 걸린다 ' + r.stderr);
+  } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
+  console.log('PASS 기록 읽기(2026-12-17): read.usage · read.cosplay 폴더마다 센 수 · 없는 폴더 · 기록 없는 폴더 · 저장소 일부만 → 멈춤(--cosplay-usage 도) · none 만 비움 · --check 그대로');
+}

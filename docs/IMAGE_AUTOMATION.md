@@ -58,7 +58,7 @@ node tools/image-claim.cjs claim <장수> --execution $ATELIER_EXECUTION_ID
 작업 폴더(`$W`)는 세션 임시 자리에 둔다. **세계 셋을 한 번에** 짠다(세계끼리 장면을 돌려쓰지 않게 — `IMAGE_RULES.md` 2절):
 
 ```sh
-node tools/casual-plan.cjs <장수> --world all --out $W      # $W/plan-<세계>/plan.json · 기록 · 지시문 — 기록은 옆의 두 그림 저장소 records/<장수> 를 다 읽는다
+node tools/casual-plan.cjs <장수> --world all --out $W      # $W/plan-<세계>/plan.json · 기록 · 지시문 — 기록은 옆의 그림 저장소 다섯 records 를 다 읽는다(하나라도 없으면 멈춘다)
 node tools/prompt-pack.cjs init <장수> --dir $W/pack --plan $W/plan-samguk/plan.json --plan $W/plan-fantasy/plan.json --plan $W/plan-mecha/plan.json
 node tools/prompt-pack.cjs build --dir $W/pack                                  # 자리마다 <자리>-prompt.txt(세계 그림 1안에 낸다) · <세계>-prompt2.txt(2안) · <세계>-free.txt(GPT 주문) · <자리>-gpt.md(일상컷에 낸다) · <자리>-ui.json · INDEX.md
 ```
@@ -67,6 +67,7 @@ node tools/prompt-pack.cjs build --dir $W/pack                                  
   **세계 사이 같은 장면 금지**(같은 장소 — 세계 안 `nation_*` 장소는 옷 계열까지 같을 때만 · 같은 자세 추천 = 같은 구도) · 다른 장수 기록에서 덜 쓴 트리 먼저. `--usage none` 은 쓰지 않는다.
 - 세계 하나만 남았으면 `--world <세계>` — 다른 세계의 기록은 `--records` 와 그림 저장소(네 곳 모두)에서 읽어 겹침에 넣는다. 아직 안 올린 다른 계획은 `--others a.json,b.json`.
 - 계획기가 읽는 것(2026-12-09 사용자 「중복 조사」): 다른 세계 컷은 `--records` 를 어디로 주든 그림 저장소의 그 카드 기록 · `--out` 계획 폴더(`plan-<세계>`)까지 합쳐 읽는다. 아직 안 그린 다른 카드 계획(기본 `pack/` · `--out` 의 두 칸 위를 네 칸까지, `--pending <뿌리,…>|none`)을 쓴 횟수에 더한다. 그림 저장소가 없으면 멈춘다(일부러 비우려면 `--usage none`). 무엇을 읽었는지는 `plan.json` 의 `read`.
+- **쓴 횟수 기록은 그림 저장소를 받아 기본값으로 읽는다**(2026-12-17 — 일상컷 반복 줄이기 1단계 기록 참조 검증): 사본 · 요약 · 색인 폴더(`usage-index` · `usage-summary` · `data/casual-index.json` 따위)나 그 날 열린 저장소만 `--usage` · `--cosplay-usage` 로 주지 않는다. 그림 저장소 다섯(`tools/img-repos.cjs` — 기록만 받는 sparse 도 된다)을 코드 저장소 옆에 받고 git pull 한 뒤 두 옵션 없이 짠다. 하나라도 빠졌거나 · 준 폴더에 일상컷 기록(`<장수>/<세계>-casualN.<화풍>-ui.json`)이 하나도 없거나 · 저장소 이름이 일부만이면 계획기가 멈춘다(`--cosplay-usage` 를 줘도). 일부러 비우는 길은 `none` 하나(검사용). `plan.json` 의 `read.usage` · `read.cosplay` 에 폴더마다 센 수가 남는다 — 다섯 폴더 · 수천 컷이 아니면 다시 짠다.
 - 옛 묶음을 두고 **더 그리라는 말이 있을 때만** `--fresh`(그 세계의 가장 큰 번호 뒤로 그 판의 묶음 크기 — 새 판 여덟 · 옛 판 일곱 장, 옛 묶음과도 겹치지 않게 — 검사는 `--check … --from <첫 번호>`). 빈 자리 채우기엔 쓰지 않는다.
 - 계획을 손으로 바꾸지 않는다. `settings.json` 은 **비워 둔 채** build 하는 것이 기본 — 고칠 때만 칸을 채우고 직접 입력(덧붙임 글)엔 `why` 를 적는다. 고칠 수 있는 칸은 `tools/prompt-pack.cjs` 머리말에.
 - **GPT 세션은 세계 그림에 `<세계>-prompt.txt`(영문 지시문), 일상컷에 `<세계>-casualN-gpt.md`(구조형)를 낸다.** 세계 그림은 같은 날 구조형을 시험했다가 되돌렸다(사용자 2026-11-03 「예전으로 돌아가자」 — 그림체가 부드러워져 이미 그린 장수 스물다섯과 갈렸다). 일상컷 구조형엔 화풍 칸이 없다 — 마감 · 얼굴은 붙인 세계 그림에서, 몸 볼륨은 그 장수 체형 글에서(첨부 그림의 옷이 몸을 가린다), 어느 각도에서도 작은 턱(같은 날 「일상컷 만드는거는 아까 작업한걸로 … 화풍 지시는 빼고, 체형 정보 남기는 식으로」 — 법정 일상 4판에서 4장 중 3장이 볼륨 · 얼굴이 맞았다). `<세계>-gpt.md`(세계 그림 구조형)는 build 가 만들기만 한다 — 내지 않는다.

@@ -1,5 +1,10 @@
 삼국지 그림·도감 변경 기록입니다. 최신 작업을 위에 추가하며, 이전에 기록한 작업과 검수 내용은 그대로 보존합니다.
 
+## 2026-12-17 · claude · 일상컷 계획기 기록 읽기 구멍 막기(사용자 「같은 옵션이 배정되더라도 장면이 다르게 구성되도록 생성룰을 개선」 → 「opus5.5 에 맡겨서 작업 진행해줘」 — 1단계 기록 참조 검증에서 나온 구멍)
+- tools/casual-plan.cjs — 짤 때 쓴 횟수 기록(`--usage`, 기본 그림 저장소 다섯의 records)이 하나라도 없으면 멈춘다(전엔 하나라도 있으면 없는 것을 조용히 빼고 짰다). 준 폴더에 일상컷 기록 꼴(`<장수>/<세계>-casualN.<화풍>-ui.json`)이 하나도 없거나(사본 · 요약 · 색인 폴더 — 「이 폴더에는 일상컷 기록이 없다」) · 경로의 그림 저장소 이름이 다섯이 다 안 들었거나 · 다른 장수 컷을 0 개 셌으면 멈춘다(`readGaps`). 코스프레 기록(`--cosplay-usage`)도 같은 검사 — 전엔 이 옵션을 주면 저장소 검사를 건너뛰었다. 일부러 비우는 길은 `none` 하나. 그림 저장소 계획 파일 1,276개 가운데 사본 · 요약 폴더 270 · 색인 30 · 그 날 열린 저장소만 약 144개가 이렇게 짜였다. `plan.json` 의 `read` 에 `usage`(폴더마다 센 컷 · 합계 — 신수 공방 꼴) · `cosplay`(폴더마다 기록 수 · 코스프레 줄 · 예약 · 합계)를 남긴다. 쓴 횟수는 세계마다 다시 읽지 않고 한 번만 센다 — 같은 씨앗 계획은 고치기 전과 글자 그대로. `--check`(올린 옛 계획 · 기록 검사)는 이 규칙에 안 걸린다
+- tests/casual-plan.cjs — 「기록 읽기」 칸: read.usage · read.cosplay 꼴 · 없는 폴더 · 색인 폴더 · 저장소 뿌리 · 저장소 이름 일부만 · `--cosplay-usage` 색인 → 멈춤, none 은 그대로, `--check` 는 안 걸린다
+- docs/IMAGE_AUTOMATION.md · AGENTS.md — 사본 · 요약 · 색인 폴더를 `--usage` · `--cosplay-usage` 로 주지 않는다 — 그림 저장소 다섯을 받아(기록만 받는 sparse 도 된다) 기본값으로 짠다, 빠지면 계획기가 멈춘다
+
 ## 2026-12-15 · claude · 검사 고르개 — 바꾼 파일에 걸린 검사만(사용자 「검사 비율 줄여줘」)
 - tools/check.cjs — 새 도구(화풍공방 `shared/tools/` 사본). `node tools/check.cjs` 한 줄이 바꾼 파일(origin/main 과 견줘 커밋한 것 + 아직 안 한 것)에 걸린 검사만 골라 돌린다. 걸린 파일은 검사 글에 적힌 파일 이름을 따라가 찾고(실제로 읽는 파일과 견줘 놓친 것 없음), 같은 입력으로 이미 통과한 검사는 건너뛰고(`.git/atelier-check.json` — 커밋 안 됨), 무거운 검사는 바뀐 파일의 짝일 때만 돌고 나머지는 「미룸」 으로 이름만 알린다(`--heavy` · `--all` · `--list` · `--why`). 전체 36개 490초 — 트리 표(data/casual-tree-v2.json) 하나를 바꾸면 26개 473초 → 16개 57초, 조립기(lib/prompt-sam.js) 20개 433초 → 13개 100초
 - tests/check.json — 이 공방 설정: 무거운 검사(10초 넘는 것) 13개와 잰 시간 · 짝(pair) — lib/prompt-*.js → prompt-* · *.html → screen.cjs · lib/*.css → screen.cjs · lib/tianxia* → tianxia-screen.cjs · lib/draft2/** → draft2-* · 환경 변수가 없으면 건너뛸 검사 — draft2-screen.cjs(PHASER_JS) · 폴더를 통째로 읽는 검사 — words.cjs(*.html lib/*.js)

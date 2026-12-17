@@ -23,6 +23,7 @@ const CO = require('../lib/cosplay-outfits.js');
    --slots 를 안 주면 그 세계에 등록된 것(data/img.json)을 빼고 묶음 크기(새 판 여덟 · 옛 판 일곱)가 되게(옛 판 여섯 장을 다 그린 세계는 일곱째 — 갈래 자유 컷 — 하나만, 새 판에 일곱 장을 그린 세계는 계획 파일 size 8 이 있을 때만 여덟째 — 아니면 다 찬 옛 묶음) — 번호는 세계마다 따로, 비어 있는 가장 작은 것부터.
    --records 를 안 주면 옆의 그림 저장소 모두의 records/<장수>(2026-11-12 둘째 저장소 sam-atelier-img-2 — 한 장수의 기록이 두 저장소에 나뉠 수 있다). --out 을 주면 칸마다 기록 · 지시문과 plan.json 을 쓴다.
    --usage 는 쉼표로 여럿을 줄 수 있다. --cosplay-usage 는 게임 코스프레 쓴 기록 · 계획의 예약을 읽을 records 폴더들(기본 옆의 세 공방 그림 저장소 모두 — COSPLAY_REPOS).
+   2026-12-17: 둘 다 사본 · 요약 · 색인 폴더를 주지 않는다 — 그림 저장소 다섯을 옆에 받아(기록만 받는 sparse 도 된다) 기본값으로. 하나라도 없거나 · 일상컷 기록 꼴이 하나도 없는 폴더거나 · 저장소 이름이 일부만이면 멈춘다(readGaps). 일부러 비우는 길은 none 하나. 읽은 폴더 · 센 수는 plan.json read.usage · read.cosplay
      node tools/casual-plan.cjs <장수> --recosplay <계획 파일> [--out <폴더>] [--seed N] [--style <화풍>]   # 옛 계획의 아직 안 그린 게임 코스프레 칸만 새 규칙으로(2026-11-16)
      node tools/casual-plan.cjs --recosplay-list                                                       # 계획은 있는데 아직 안 그린 pick 칸(카드 · 세계 · 번호)
      node tools/casual-plan.cjs <장수> --world <세계> --check <기록 폴더> [--from N]   # 올리기 전 — 그 세계 묶음이 위 규칙을 다 지키나(다른 세계와 같은 장면도). --from: N 번부터의 새 묶음만, 옛 묶음은 겹침에만
@@ -146,13 +147,48 @@ function chooseCut(rnd, avail, score, modest = false, gameCuts = {}, allCuts = {
    다른 공방과는 같은 캐릭터가 나올 수 있다 · 전엔 세 공방 합쳐 읽었는데 없는 저장소를 조용히 건너뛰어 다른 세션에선 못 막았다). 저장소가 없으면 멈춘다 — cosplayReposOk */
 const COSPLAY_REPOS = ['sam-atelier-img', 'sam-atelier-img-2', 'sam-atelier-img-3', 'sam-atelier-img-4', 'sam-atelier-img-5'];
 const cosplayDirs = () => COSPLAY_REPOS.map(r => path.join(ROOT, '..', r, 'records')).filter(d => fs.existsSync(d));
-/* 이 공방 그림 저장소가 다 있나 — 없으면 쓴 것을 몰라 같은 캐릭터가 겹친다. 계획을 짜기 전에 부른다(--cosplay-usage 를 주면 그 폴더를 믿는다) */
+/* 이 공방 그림 저장소가 다 있나 — 없으면 쓴 것을 몰라 같은 캐릭터가 겹친다. 계획을 짜기 전에 부른다.
+   2026-12-17(일상컷 반복 줄이기 1단계 — 기록 참조 검증): 전엔 --cosplay-usage 를 주면 이 검사를 건너뛰어 사본 · 요약 · 색인 폴더(data/casual-index.json · usage-index …)를
+   주고도 0컷 · 일부만 읽고 짰다. 이제 준 폴더도 readGaps 로 본다 — 없는 폴더 · 일상컷 기록이 하나도 없는 폴더 · 그림 저장소 이름이 일부만인 목록은 멈춘다. 일부러 비우는 길은 none 하나 */
 function cosplayReposOk(opt = {}) {
-  if (opt['cosplay-usage']) return true;
-  const miss = COSPLAY_REPOS.filter(r => !fs.existsSync(path.join(ROOT, '..', r, 'records')));
-  if (miss.length) throw new Error('게임 코스프레 — 이 공방 그림 저장소가 없다: ' + miss.join(' · ') + ' — 옆 폴더에 받은 뒤 다시(쓴 캐릭터를 몰라 겹친다). 일부러 비우려면 --cosplay-usage none');
+  const spec = opt['cosplay-usage'];
+  if (spec === 'none') return true;
+  if (!spec) {
+    const miss = COSPLAY_REPOS.filter(r => !fs.existsSync(path.join(ROOT, '..', r, 'records')));
+    if (miss.length) throw new Error('게임 코스프레 — 이 공방 그림 저장소가 없다: ' + miss.join(' · ') + ' — 옆 폴더에 받은 뒤 다시(쓴 캐릭터를 몰라 겹친다 — 기록만 받는 sparse 도 된다). 일부러 비우려면 --cosplay-usage none');
+  }
+  const errs = readGaps(spec ? String(spec).split(',').filter(Boolean) : cosplayDirs(), recordFiles, '게임 코스프레 기록(--cosplay-usage)', '--cosplay-usage');
+  if (errs.length) throw new Error(errs.join('\n'));
   return true;
 }
+/* 받은 기록 폴더 목록이 온전한가(2026-12-17) → 걸림 글 목록(비면 통과). count(폴더) — 그 폴더의 일상컷 기록 파일 수.
+   ① 없는 폴더 ② 폴더는 있는데 일상컷 기록 꼴이 하나도 없다(사본 · 요약 · 색인 폴더 — 「이 폴더에는 일상컷 기록이 없다」) ③ 경로에 그림 저장소 이름이 보이는데 다섯이 다 안 들었다(그 날 열려 있던 것만 받은 목록) ④ 목록이 비었다 */
+function readGaps(dirs, count, label, flag) {
+  const errs = [], list = [].concat(dirs || []).filter(Boolean), fix = `그림 저장소 다섯(${REPOS.REPOS.join(' · ')})을 코드 저장소 옆에 받고(기록만 받는 sparse 도 된다) git pull 한 뒤 ${flag} 없이 기본값으로 다시. 일부러 비우려면 ${flag} none`;
+  if (!list.length) return [`${label} — 읽을 폴더가 없다 — ${fix}`];
+  const miss = list.filter(d => !fs.existsSync(d));
+  if (miss.length) errs.push(`${label} — 없는 폴더: ${miss.join(' · ')} — ${fix}`);
+  const empty = list.filter(d => fs.existsSync(d) && !count(d));
+  if (empty.length) errs.push(`${label} — 이 폴더에는 일상컷 기록(<장수>/<세계>-casualN.<화풍>-ui.json)이 없다: ${empty.join(' · ')} — 사본 · 요약 · 색인 폴더는 쓴 횟수를 못 센다. ${fix}`);
+  const named = new Set(list.flatMap(d => path.resolve(d).split(path.sep).filter(s => REPOS.REPOS.includes(s))));
+  const lack = named.size ? REPOS.REPOS.filter(r => !named.has(r)) : [];
+  if (lack.length) errs.push(`${label} — 그림 저장소 ${lack.join(' · ')} 의 기록이 목록에 없다(${list.join(' · ')}) — ${fix}`);
+  return errs;
+}
+/* 폴더 아래(깊이 넷) 일상컷 기록 파일 수 — 이름만 본다(cosplayUsage 가 그린 기록으로 치는 꼴 recordKeyOf 와 같다) */
+function recordFiles(dir) {
+  let n = 0;
+  const walk = (d, depth) => { let es; try { es = fs.readdirSync(d, { withFileTypes: true }); } catch (e) { return; } for (const e of es) { if (e.isDirectory()) { if (depth < 4 && e.name !== '.git') walk(path.join(d, e.name), depth + 1); } else if (recordKeyOf(path.join(d, e.name))) n++; } };
+  walk(dir, 0);
+  return n;
+}
+/* sceneUsage 가 세는 꼴(<폴더>/<장수>/<세계>-casualN.<화풍>-ui.json) 파일 수 — 그 장수 것도 센다(폴더가 기록 폴더인지 보려고) */
+function sceneFiles(dir) {
+  let n = 0;
+  try { for (const k of fs.readdirSync(dir, { withFileTypes: true })) if (k.isDirectory()) n += fs.readdirSync(path.join(dir, k.name)).filter(x => SCENE_FILE.test(x)).length; } catch (e) { /* 없음 */ }
+  return n;
+}
+const SCENE_FILE = /-casual\d+\.[a-z0-9_]+-ui\.json$/;
 /* 이름 견주기 — 글자 크기 · 빈칸을 무시한다. 같은 글은 한 번만 다듬는다(2026-12-15 검사 속도 — cosplayTally 가 쓴 줄마다 그 게임의 캐릭터 · 다른 표기를 다 다시 다듬어 견줘, tests/casual-plan.cjs 의 78% 가 여기였다) */
 const NORM_MEMO = new Map();
 const normName = s => { const k = String(s || ''); let v = NORM_MEMO.get(k); if (v === undefined) { v = k.trim().toLowerCase().replace(/\s+/g, ' '); NORM_MEMO.set(k, v); } return v; };
@@ -1356,11 +1392,16 @@ function freeSlots(card, world, want = null, style = STYLE, recDir = null) {
 /* 쓴 횟수 — 그림 저장소의 모든 장수 기록에서(그 장수는 빼고): 소품(그 장수의 물건은 빼고) · 장소 · 옷 · 자세 추천 · 자세 · 표정. dir 은 하나 또는 여럿(그림 저장소마다) */
 function sceneUsage(dirs, skip) {
   const out = EMPTY_USAGE();
+  /* 센 컷 수 — 폴더마다 · 합계(2026-12-17, 신수 공방 read.usage 꼴). 셀 수 없는 칸이라 쓴 횟수 꼴 · mergeUsage 에는 안 섞인다 */
+  const byDir = [];
+  Object.defineProperty(out, 'byDir', { value: byDir, enumerable: false });
+  Object.defineProperty(out, 'cuts', { get: () => byDir.reduce((s, x) => s + x.cuts, 0), enumerable: false });
   const add = (m, k) => { if (k) m[k] = (m[k] || 0) + 1; };
-  for (const dir of dirList(dirs)) for (const k of fs.readdirSync(dir)) {
+  for (const dir of dirList(dirs)) { const here = { dir, cuts: 0 }; byDir.push(here); for (const k of fs.readdirSync(dir)) {
     if (k === skip || !fs.statSync(path.join(dir, k)).isDirectory()) continue;
-    for (const f of fs.readdirSync(path.join(dir, k)).filter(x => /-casual\d+\.[a-z0-9_]+-ui\.json$/.test(x))) {   /* 화풍 열쇠에 숫자도(api25 · kr_drawn_rim_dewy_r2 — 2026-11-29 전엔 [a-z_] 라 api25 기록을 못 셌다) */
+    for (const f of fs.readdirSync(path.join(dir, k)).filter(x => SCENE_FILE.test(x))) {   /* 화풍 열쇠에 숫자도(api25 · kr_drawn_rim_dewy_r2 — 2026-11-29 전엔 [a-z_] 라 api25 기록을 못 셌다) */
       let sc; try { sc = JSON.parse(fs.readFileSync(path.join(dir, k, f), 'utf8')).scene; } catch (e) { continue; }
+      if (sc) here.cuts++;
       if (sc) { const ek = evKind(sc); if (ek) add(out.evkind, ek); if (sc.event) add(out.event, evFamily(sc.event)); }   /* 사건 · 사건 종류(2026-11-29) — 자유 설계 칸의 종류까지 */
       if (!sc || (sc.ofree && 'ofreeRecent' in sc)) continue;   /* 자유 설계 컷(2026-11-11 꼴)의 장면 값은 그림자 — 그리지 않았다 */
       const u = C2.use(T2, sc.use);
@@ -1369,7 +1410,7 @@ function sceneUsage(dirs, skip) {
       add(out.place, sc.place); add(out.item, sc.item); add(out.preset, sc.preset); add(out.posture, sc.posture); add(out.expr, sc.expr); add(out.ofam, sc.ofam);
       if (sc.preset && sc.place) add(out.path, pathKey(sc.preset, sc.place));
     }
-  }
+  } }
   return out;
 }
 const propUsage = (dir, skip) => sceneUsage(dir, skip).prop;
@@ -1542,15 +1583,29 @@ function main(argv) {
   const worlds = opt.world === 'all' ? card.worlds : [opt.world];
   if (!worlds.every(w => card.worlds.includes(w))) { console.error(`${key} 는 ${card.worlds.join(' · ')} 에 산다 — --world 로 하나 또는 all`); return 2; }
   const fresh = 'fresh' in opt, seed0 = Number(opt.seed || Date.now() % 1e9);
-  const usageDir = opt.usage === 'none' ? [] : opt.usage ? opt.usage.split(',') : REPOS.recordDirs();
-  /* 그림 저장소 기록이 없으면 멈춘다(2026-12-09) — 일부러 비우려면 --usage none */
-  if (opt.usage !== 'none' && !dirList(usageDir).length) { console.error(`그림 저장소 기록이 없다(${[].concat(usageDir).join(' · ') || '옆 sam-atelier-img*'}) — 받고 git pull 한 뒤 다시. 일부러 비우려면 --usage none`); return 2; }
+  /* 쓴 횟수를 셀 기록 — 기본은 그림 저장소 다섯의 records(없는 것도 목록에 남겨 아래에서 멈춘다 — 2026-12-17 전엔 REPOS.recordDirs() 가 없는 저장소를 조용히 빼고 짰다) */
+  const usageDir = opt.usage === 'none' ? [] : opt.usage ? opt.usage.split(',').filter(Boolean) : REPOS.REPOS.map(r => path.join(REPOS.sib(r), 'records'));
+  /* 그림 저장소 기록이 없으면 멈춘다(2026-12-09) — 2026-12-17 하나라도 없거나 · 일상컷 기록 꼴이 하나도 없는 폴더(사본 · 요약 · 색인)거나 · 저장소 이름이 일부만이면 멈춘다. 일부러 비우려면 --usage none */
+  if (opt.usage !== 'none') { const errs = readGaps(usageDir, sceneFiles, '쓴 횟수 기록(--usage)', '--usage'); if (errs.length) { for (const e of errs) console.error(e); return 2; } }
+  /* 쓴 횟수는 한 번만 센다(세계마다 같은 답 — 다시 읽지 않는다). 센 컷이 0 이면 멈춘다(그 장수 기록뿐인 폴더 따위) */
+  const baseUsage = sceneUsage(usageDir, key);
+  if (opt.usage !== 'none' && !baseUsage.cuts) { console.error(`쓴 횟수 기록(--usage) — 다른 장수 일상컷을 하나도 못 셌다(${usageDir.join(' · ')}) — 그림 저장소 다섯의 records 를 받고 기본값으로 다시. 일부러 비우려면 --usage none`); return 2; }
+  const rel = d => path.relative(path.join(ROOT, '..'), path.resolve(d)) || '.';
+  const usageRead = opt.usage === 'none' ? 'none' : { dirs: baseUsage.byDir.map(x => ({ dir: rel(x.dir), cuts: x.cuts })), cuts: baseUsage.cuts };   /* plan.json read.usage — 읽은 폴더 · 폴더마다 센 컷 · 합계(신수 공방 꼴, 2026-12-17) */
   const extra = (opt.others || '').split(',').filter(Boolean).flatMap(f => JSON.parse(fs.readFileSync(f, 'utf8')).cuts || []);
   const roots = pendingRoots(opt), pend = usageDir.length ? pendingPlans(roots, key, REPOS.recordDirs()) : [], pendU = pendingUsage(pend, key);
   const readDirs = w => [...new Set([...[].concat(recDir), ...REPOS.recordDirs(key), ...(opt.out ? [path.resolve(opt.out), path.join(path.resolve(opt.out), 'plan-' + w)] : [])])];
   const planned = [];
   /* 게임 코스프레 쓴 기록 — 세 공방 그림 저장소(2026-11-15). 이번에 짠 세계 · --others 계획의 것도 더한다(같은 게임 · 재단이 한 번에 겹치지 않게) */
-  cosplayReposOk(opt); const cosUsed = cosplayUsage(opt['cosplay-usage'] === 'none' ? [] : opt['cosplay-usage'] ? opt['cosplay-usage'].split(',') : null);
+  try { cosplayReposOk(opt); } catch (e) { console.error(e.message); return 2; }
+  const cosDirs = opt['cosplay-usage'] === 'none' ? [] : opt['cosplay-usage'] ? opt['cosplay-usage'].split(',').filter(Boolean) : cosplayDirs();
+  const cosUsed = cosplayUsage(cosDirs);
+  /* plan.json read.cosplay — 읽은 폴더 · 폴더마다 일상컷 기록 수 · 거기서 센 코스프레 줄(그린 것 · 안 그린 계획의 예약) · 합계(2026-12-17) */
+  const cosRead = !cosDirs.length ? 'none' : (() => {
+    const rows = d => { const r = rel(d) + path.sep; return cosUsed.filter(x => String(x.at || '').startsWith(r)); };
+    const dirs = cosDirs.map(d => { const rs = rows(d); return { dir: rel(d), cuts: recordFiles(d), cosplay: rs.filter(x => !x.reserved).length, reserved: rs.filter(x => x.reserved).length }; });
+    return { dirs, cuts: dirs.reduce((s, x) => s + x.cuts, 0), cosplay: cosUsed.filter(x => !x.reserved).length, reserved: cosUsed.filter(x => x.reserved).length };
+  })();
   extra.filter(c => c.cosplay).forEach(c => cosUsed.push({ ...c.cosplay, cut: String(c.item || '').replace(/^gcm?_/, '').split('__')[0] || c.cosplay.cut, source: cosSourceOf(c.cosplay) }));
   /* 옷 색 shade 쓴 수(2026-11-16) — 코스프레와 같은 곳(그린 기록 + 예약) + --others 계획 + 이번 배치의 앞 세계 */
   const shadeUsed = shadeUsage(opt['cosplay-usage'] === 'none' ? [] : opt['cosplay-usage'] ? opt['cosplay-usage'].split(',') : null);
@@ -1567,7 +1622,7 @@ function main(argv) {
     { const lost = registered(card, world).filter(n => !mine.some(c => c.n === n)); if (lost.length && !fresh) console.log(`  ! ${world} 등록된 일상컷 ${lost.join(',')} 의 기록이 ${recDir.join(' · ') || '그림 저장소 records/' + key} 에 없다 — 그림 저장소를 pull 한 뒤 다시(기록 없이는 필수 갈래 · 자유 설계 칸을 셀 수 없다)`); }
     const others = [...card.worlds.filter(w => w !== world).flatMap(w => otherWorldCuts(readDirs(w), card, w)), ...(fresh ? mine : []), ...extra, ...planned];
     const seed = seed0 + worlds.indexOf(world);
-    const res = plan(card, slots, old, { seed, required: opt.required || '', usage: mergeUsage(sceneUsage(usageDir, key), pendU), others, recent: recentScenes(usageDir), often: freeOften(usageDir), cosplayUsed: ownReserved(cosUsed, key, world, slots), shadeUsed });   /* 다시 짜는 칸의 옛 예약은 빼고 */
+    const res = plan(card, slots, old, { seed, required: opt.required || '', usage: mergeUsage(structuredClone(baseUsage), pendU), others, recent: recentScenes(usageDir), often: freeOften(usageDir), cosplayUsed: ownReserved(cosUsed, key, world, slots), shadeUsed });   /* 다시 짜는 칸의 옛 예약은 빼고 */
     planned.push(...res.cuts);
     res.cuts.filter(c => c.cosplay).forEach(c => cosUsed.push({ game: c.cosplay.game, character: c.cosplay.character, outfit: c.cosplay.outfit, cut: String(c.item).replace(/^gcm?_/, '').split('__')[0], source: cosSourceOf(c.cosplay), card: key, world }));   /* card — 다음 세계의 출처 번갈아(2026-12-01) */
     res.cuts.forEach(useShade);
@@ -1583,7 +1638,7 @@ function main(argv) {
         const ag = againScene(c); if (ag) fs.writeFileSync(path.join(out, `${world}-casual${c.n}-again-prompt.txt`), record(card, world, ag).prompt);   /* 코스프레 1회차의 2회차 몫 */
       }
       fs.writeFileSync(path.join(out, 'plan.json'), JSON.stringify({ card: key, world, seed, tree: 2, style: STYLE, size: SET_N, required: res.required, slots, fresh, cosplayRead: opt['cosplay-usage'] || COSPLAY_REPOS.join(','),
-        read: { otherWorlds: Object.fromEntries(card.worlds.filter(w => w !== world).map(w => [w, otherWorldCuts(readDirs(w), card, w).length])), pending: { roots: roots.map(d => path.relative(path.join(ROOT, '..'), d) || '.'), cuts: pend.length } },   /* 무엇을 읽고 짰나(2026-12-09) */
+        read: { otherWorlds: Object.fromEntries(card.worlds.filter(w => w !== world).map(w => [w, otherWorldCuts(readDirs(w), card, w).length])), usage: usageRead, cosplay: cosRead, pending: { roots: roots.map(d => path.relative(path.join(ROOT, '..'), d) || '.'), cuts: pend.length } },   /* 무엇을 읽고 짰나(2026-12-09 · 2026-12-17 usage · cosplay — 폴더마다 센 수) */
         cuts: res.cuts }, null, 1) + '\n');
       console.log('→ ' + out);
     }
@@ -1591,5 +1646,5 @@ function main(argv) {
   }
   return 0;
 }
-module.exports = { worldize, worldPick, worldColor, worldOk, wcolOk, worldKind, WCOL_N, reposeEvents, temperCuts, TM, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, AC, COS_LISTS, cosListOf, cosGame, cosSourceOf, cutsFor, cosChar, cosModest, adultCos, cosItem, chooseCut, COVER_RATE, COVER_WEIGHT, COVERED, cosplaySource, MODEST_EXPOSURE, actTier, actFits, ACT_ITEM_RATE, ACT_FAM_RATE, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, reqLike, isCosplayCut, isCloseEvent, evCosplayOk, SITU_MOMENT_RATE, MOMENT_MAX, momentNotSitu, momentize, CASUAL_N_OLD, SET_N, SIZE, nOf, charEventPossible, TYPE_EVENT_MIN, eventize, eventAmbient, evRow, evKind, evFamily, evWorldOk, evElig, subjectOf, EVENT_MIN, EVENT_N, EVENT_TOTAL, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT_SKIP, refVariant, designFor, aspectOf, cosplayReposOk, recosplay, recosplayList, planCosplay, recordKeyOf, CHAR_WEIGHT, cosplayUsage, cosplayRow, cosplayTally, pickCosplay, cosplayAgain, withAgain, againScene, cosCutOk, SITU_RATE, cosplayPaths, cosplayDirs, COSPLAY_REPOS, GC, COS_FAM, refFree, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, MULTI, SINGLE, shadeize, shadeUsage, SHADE_KEYS, denierize, situate, freeOutfit, recentize, recentScenes, sceneEn, blockScene, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES };
+module.exports = { worldize, worldPick, worldColor, worldOk, wcolOk, worldKind, WCOL_N, reposeEvents, temperCuts, TM, freeScenes, oftenMotifs, freeOften, OFTEN_N, OFTEN_MIN, OFTEN_MAX, AC, COS_LISTS, cosListOf, cosGame, cosSourceOf, cutsFor, cosChar, cosModest, adultCos, cosItem, chooseCut, COVER_RATE, COVER_WEIGHT, COVERED, cosplaySource, MODEST_EXPOSURE, actTier, actFits, ACT_ITEM_RATE, ACT_FAM_RATE, CLOSE_EVENT_FRAMES, CLOSE_EVENT_MAX, reqLike, isCosplayCut, isCloseEvent, evCosplayOk, SITU_MOMENT_RATE, MOMENT_MAX, momentNotSitu, momentize, CASUAL_N_OLD, SET_N, SIZE, nOf, charEventPossible, TYPE_EVENT_MIN, eventize, eventAmbient, evRow, evKind, evFamily, evWorldOk, evElig, subjectOf, EVENT_MIN, EVENT_N, EVENT_TOTAL, REQ_EVENT_MAX, TYPE_EVENT_MAX, EVENT_FRAMES, EXPR_EVENT_SKIP, refVariant, designFor, aspectOf, cosplayReposOk, readGaps, recordFiles, sceneFiles, recosplay, recosplayList, planCosplay, recordKeyOf, CHAR_WEIGHT, cosplayUsage, cosplayRow, cosplayTally, pickCosplay, cosplayAgain, withAgain, againScene, cosCutOk, SITU_RATE, cosplayPaths, cosplayDirs, COSPLAY_REPOS, GC, COS_FAM, refFree, ownCut, ownRow, OWN_N, OWN_LEVELS, ambient, POSE_WEIGHT, cardOf, plan, colorize, MULTI, SINGLE, shadeize, shadeUsage, SHADE_KEYS, denierize, situate, freeOutfit, recentize, recentScenes, sceneEn, blockScene, SITUS, DENIERS, outfitEn, COLORS, check, record, recordRel, oldCuts, freeSlots, registered, requiredType, propUsage, sceneUsage, CASUAL_N, STYLE, WEIGHT_UNUSED, EXPOSE_TYPES };
 if (require.main === module) process.exit(main(process.argv.slice(2)));

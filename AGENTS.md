@@ -167,6 +167,8 @@
 
 그림 저장소는 다섯이다(2026-11-12 — 사용자 「원소쪽은 다른 작업중이라 삼국지 먼저 열자.」 · 「저장소 만들고 토큰 넣었어」, 첫 저장소가 약 1.0 GB 로 찼다): 0 번 `sam-atelier-img` 는 닫힘(이미 있는 이름의 교체만 · 잠금 `records/automation/claims/` · 설계 주문 `free/` · 배경은 그대로 여기), 1 번 `sam-atelier-img-2` 도 닫힘(2026-11-18, 약 1.08 GB — 교체만), 2 번 `sam-atelier-img-3` 도 닫힘(2026-11-30, 약 1 GB — 교체만), 3 번 `sam-atelier-img-4` 도 닫힘(2026-12-14 — 교체만, 2026-11-30 사용자 「삼국지 공방만 이미지 저장소 3번 거의 다 차서 4번으로 옮겨줘. …」 로 열었다), 4 번 `sam-atelier-img-5` 가 열림(2026-12-14 사용자 「원소, 신수, 삼국지 공방의 그림 저장소 윗 버전으로 올려줘. pages랑 secret  작업은 다 해놨어.」) — **새 그림과 그 기록은 `sam-atelier-img-5` 에 올린다**. 차례는 `lib/img.js` 의 BASES · `tools/register-images.py` 의 SHARDS · `tools/img-repos.cjs`(`IMAGE_RULES.md` 3절 「그림 저장소는 여럿이다」). 화면은 `data/img.json` 의 `where` 로 파일마다 제 저장소 주소를 찾는다. `img/` · `img-2/` · `img-3/` · `img-4/` · `img-5/` 는 `.gitignore`. 등록은 `그림 등록` 워크플로(`tools/register-images.py`)가 다섯 저장소를 받아 `data/img.json` 에 적는다 — 손으로 고치지 않는다. 게임의 `images/` 는 게임 것이라 건드리지 않는다.
 
+일상컷 계획기(`tools/casual-plan.cjs`)는 **그림 저장소 다섯의 `records` 를 다 읽고** 짠다(2026-12-17 — 일상컷 반복 줄이기 1단계 기록 참조 검증: 사본 · 요약 · 색인 폴더나 그 날 열린 저장소만 주고 짠 계획이 300개 넘었다). 다섯을 코드 저장소 옆에 받아(기록만 받는 sparse 도 된다) `--usage` · `--cosplay-usage` 없이 기본값으로 짠다 — 사본 · 요약 · 색인 폴더를 주지 않는다. 하나라도 없거나 · 준 폴더에 일상컷 기록이 없거나 · 저장소 이름이 일부만이면 계획기가 멈춘다. 일부러 비우는 길은 `none` 하나(검사용). 읽은 폴더 · 센 수는 `plan.json` 의 `read.usage` · `read.cosplay`.
+
 ### 6. 고쳤으면 적는다
 
 파일을 고쳤으면 `docs/PATCH.md` 맨 위에 한 칸. 날짜 · `claude` 또는 `gpt` · 무엇, 아래 줄에 파일마다 왜. `node tests/patch.cjs` 가 모양을 본다.
