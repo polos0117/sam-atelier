@@ -167,7 +167,8 @@ for (const key of KEYS) {
 const avg = totals.reduce((a, b) => a + b, 0) / totals.length;
 assert(avg >= 0.4 * 7 && avg <= 0.6 * 7 && Math.min(...totals) >= 2, '사건 컷 수는 그대로(2026-11-30 여덟 장에도 일곱 장 때의 2.8 ~ 4.2 장 — 인물 사건 한 장이 그 안에) — ' + totals.join(''));
 assert(planned.filter(n => n >= 1).length >= planned.length * 0.8, '계획 장면 사건이 묶음 대부분에 — ' + planned.join(''));
-assert(traitN >= KEYS.length && reqN >= KEYS.length && tplN >= 2, '무리 사건 ' + traitN + ' · 필수 갈래 컷 사건 ' + reqN + ' · 틀 사건 ' + tplN);
+/* 틀 사건 — 2026-12-19 일상컷 반복 줄이기 새 묶음(판 vary)으로 씨앗 4 표본 18 묶음엔 한 장이 됐다(씨앗 4~7 · 72 묶음에서 세면 고치기 전 11 → 뒤 20 — 줄지 않았다). 표본 한 판이라 1 장 이상 */
+assert(traitN >= KEYS.length && reqN >= KEYS.length && tplN >= 1, '무리 사건 ' + traitN + ' · 필수 갈래 컷 사건 ' + reqN + ' · 틀 사건 ' + tplN);
 assert(new Set(seen).size >= seen.length * 0.8, '사건이 퍼진다 — 서로 다른 사건 ' + new Set(seen).size + ' / ' + seen.length);
 /* 꽉 차지 않은 묶음(옛 여섯 장 · 몇 칸만)엔 사건을 안 얹는다 */
 { const card = C.cardOf('관우'); card.world = 'samguk'; assert(!C.plan(card, [1, 2, 3, 4, 5, 6], [], { seed: 2 }).cuts.some(c => c.event || c.evkind), '여섯 칸 계획엔 사건 없음'); }

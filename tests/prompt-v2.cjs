@@ -257,8 +257,9 @@ let tmW = 0, tmC = 0, tmMax = 0; const heldN = {};
         assert(rx.length === 1 && rx[0].endsWith(TB.lines.guard) && !/\{hand\}|\{other\}/.test(after), at + ' REACTION 한 줄\n' + after);
         assert(!/^GAZE: /m.test(after) && !/^EXPRESSION: /m.test(after) && !after.includes(T.CASUAL.exprTail.lips) && !after.includes(T.EXPR_TAIL.trim()), at + ' 시선 · 표정 줄(꼬리까지)은 반응이 대신');
         const R0 = TM.forScene(sc, k), Dd = TM.dropSides(R0, sc, !!sc.event, tr2);
-        for (const side of Dd.drop) assert(!after.includes(side.toUpperCase() + ' HAND: ') && before.includes(side.toUpperCase() + ' HAND: '), at + ' 대신한 손 줄 ' + side);
-        if (Dd.drop.length && !Dd.close) assert(/(Her (right|left) arm|Each arm) is one unbroken arm from shoulder to hand/.test(rx[0]), at + ' 팔 한 줄');
+        if (sc.staging) assert(!/^(?:RIGHT|LEFT|BOTH) HANDS?: /m.test(after) && !/\b(?:right|left) (?:hand|arm)\b/i.test(rx[0]) && !/is one unbroken arm from shoulder to hand/.test(rx[0]), at + ' 방향형 컷(2026-12-19 일상컷 반복 줄이기 4단계) — 반응도 손 좌우 · 팔 줄 없이 ' + rx[0]);   /* 방향형은 손 줄이 처음부터 없다 */
+        else for (const side of Dd.drop) assert(!after.includes(side.toUpperCase() + ' HAND: ') && before.includes(side.toUpperCase() + ' HAND: '), at + ' 대신한 손 줄 ' + side);
+        if (Dd.drop.length && !Dd.close && !sc.staging) assert(/(Her (right|left) arm|Each arm) is one unbroken arm from shoulder to hand/.test(rx[0]), at + ' 팔 한 줄');
         if (sc.event) { const C2 = ctx.window.AtelierCasualTreeV2, ev = C2.eventRowOf(C2.make(tr2, tr), sc.event);
           assert(after.includes(T.CASUAL.eventLine.replace('{event}', TM.stripEvent(ev.en, R0))) && !after.includes('Her face shows what the event makes her feel') && !after.includes(T.CASUAL.eventGaze) && after.indexOf('REACTION: ') > after.indexOf('ACTION: she is caught'), at + ' 사건 — 기질 말 뺀 사건 글 · 사건 시선 자리에 반응');
           assert(!/\b(hands?|arms?|fists?|fingers?)\b/.test(rx[0].split('. Her face')[0]), at + ' 사건 반응은 몸만 — ' + rx[0]); }
@@ -450,7 +451,7 @@ console.log('PASS 짧은 세계 그림: ' + nw + '장'); }
    shade 없는 옛 장면은 hash(카드|세계|번호)로 결정적, 색 고정 옷엔 색 줄 없음 */
 { const C = require('../tools/casual-plan.cjs'), tree = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree.json'), 'utf8')), tree2 = JSON.parse(fs.readFileSync(path.join(R, 'data/casual-tree-v2.json'), 'utf8'));
   const card = C.cardOf('조조'); card.world = 'samguk'; const base = [5, 6, 7, 8, 9].map(seed => C.plan(card, [1, 2, 3, 4, 5, 6, 7], [], { seed, cosplayUsed: [] }).cuts.find(c => c.color && !c.ofree)).find(Boolean); const { n, ...sc0 } = base;
-  if (sc0.ostyle) { sc0.ostyle = { ...sc0.ostyle }; delete sc0.ostyle.pattern; }   /* 무늬(2026-11-29)는 이 검사 밖 — shade 글만 본다 */
+  if (sc0.ostyle) { sc0.ostyle = { ...sc0.ostyle }; delete sc0.ostyle.pattern; delete sc0.ostyle.placement; }   /* 무늬(2026-11-29) · 색 자리(placement — 2026-12-19 새 묶음 씨앗에서 이 표본이 「colour on the bottom only」 를 골랐다)는 이 검사 밖 — shade 글만 본다 */
   let nc = 0;
   for (const [st, SJ] of [['kr_drawn_rim_dewy', SX], ['api25', SX], ['mmorpg_cg', SX], ['mmorpg_cg', S], ['kv_kmmo_23d', SX]]) {
     const p = P.casualRecord(D, SJ, '조조', { ...sc0, color: 'pastel', shade: 'baby_blue' }, { world: 'samguk', style: st, tree, tree2 }, 3).prompt, ol = (p.match(/^Outfit: .*$/m) || [''])[0];

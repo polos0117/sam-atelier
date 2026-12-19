@@ -1,0 +1,1848 @@
+{
+ "note": "일상컷 반복 줄이기(2026-12-19 — 신수 · 원소 공방에 먼저 들인 다섯 단계를 옮김, 사용자 「같은 옵션이 배정되더라도 장면이 다르게 구성되도록 생성룰을 개선」 → 「일전에 신수, 원소공방에 일상컷 반복을 줄이는 5단계 개선안을 도시, 삼국지, 포켓몬에도 적용해줘.」). 이 표는 삼국 공방 몫 — data/casual-tree.json · casual-tree-v2.json 은 화풍공방 공통 원본이 열쇠 단위로 합쳐지는 표라 새 칸을 따로 둔다. version — 새로 짜는 장면 컷의 판(장면 칸 vary). 판이 적힌 컷에만 아래 규칙이 걸리고 옛 계획 · 옛 기록(vary 없음)은 그대로 통과한다. 0 이나 없으면 꺼진다. 판 1 — 비슷한 장소 · 자세 꼴 · 쏠림 상한 · 보조 축, 판 2 — 방향형 컷(staging), 판 3 — 장소 세부 조각(place_parts)",
+ "version": 3,
+ "staging": {
+  "note": "방향형 컷(2026-12-19 4단계 — 신수 · 원소 공방에서 옮김. 사용자 「캐릭터 외형과 화풍은 엄격하게 고정하고, 장면 연출은 생성 모델에 좀 더 자유를 주는 방향」 → 신수 갓파 스팀펑크 다섯 장면을 두 판으로 그려 본 뒤 「응 4단계도 진행해줘」 · 「4단계에 시키지 않은 소품 방지는 빼줘봐」). 판 2 부터 새로 짜는 장면 컷 가운데 고정형이 아닌 컷에 scene.staging 'free' — 지시문은 두 손 · 다리 · 받침 세부 줄 대신 MOMENT(손동작이 뜻인 추천 — 어느 손인지 말하지 않는다) · STAGING 한 줄, 계획기는 몸 방향 · 머리 · 카메라 높이 · 시선을 다시 뽑는다. 고정형: 사건 · 90번(직업컷 — 묶음 밖) · 자유 설계 · 두 손 소품 동작(코드 — 소품 동작 358 가운데 두 손 170) · 무기 · 갑옷 손질(gear care — 쥐는 법이 뜻) + 아래 갈래(삼국 표 314 추천 · 상황 16 을 세어 정했다)",
+  "fixed_acts": [
+   "sport"
+  ],
+  "note_fixed_acts": "운동 · 놀이 추천 29(운동 컷 cut.sport 도 여기서만 고른다) — 몸 방향 · 쥐는 법이 동작(서브 · 드리블 · 패들)이라 고정형",
+  "fixed_view": true,
+  "note_fixed_view": "구도를 못박는 추천 6(presets[].view — 수조 유리 너머 셋 · 궤도 정거장 창 너머 셋)은 카메라 · 몸이 그 구도의 뜻이라 고정형",
+  "fixed_situ": [
+   "slit",
+   "sheer_light"
+  ],
+  "note_fixed_situ": "자세가 상황의 일부인 상황 — 트임(걷거나 앉은 다리가 열리는 것 · 상황 표 postures) · 역광 실루엣(빛을 등진 몸). 나머지 상황 14 는 방향형이 된다 — 앞에서만 보이는 상황(상황 표 front 다섯 — 풀어 헤친 윗옷 · 묶은 밑단 · 걷은 소매 · 느슨한 끈 · 드라이어 바람)은 front_situ 로 뒤쪽 몸만 뺀다",
+  "front_situ": true,
+  "keep_pose_gaze": true,
+  "note_keep_pose_gaze": "카메라용 몸짓 추천 50(presets[].pose — 쉿 · 브이 · 손 하트 …)은 카메라를 보는 것이 뜻이라 시선은 그대로(몸 · 머리 · 카메라만 다시). 몸이 옆모습으로 다시 뽑히면 「옆모습 + 카메라를 본다」 가 될 수 있다 — 신수에서 사용자 「우선 둬봐」, 삼국도 같게 둔다(막지 않는다)",
+  "keep_rear": true,
+  "note_keep_rear": "뒷모습 · 돌아보기 추천(몸이 뒤 3/4 · 등이거나 머리가 어깨 너머 — 삼국 표에서 같은 갈래)은 그 방향이 추천의 뜻이라 몸 · 머리는 그대로 두고 카메라 · 시선만 다시 뽑는다(「걸어가는 뒷모습」 이 정면으로 다시 뽑히지 않게). 앞쪽 추천이 뒤쪽으로 다시 뽑히는 것은 most · weights 가 다룬다",
+  "cap_keys": [
+   "camera_eye",
+   "gaze_camera",
+   "head_with_body"
+  ],
+  "note_cap_keys": "쏠림 상한(caps) 가운데 다시 뽑는 칸이 정하는 셋 — 방향형 컷에선 상한에 찬 값을 후보에서 뺀다(무게가 아니라 거르기 — 다 빠지면 상한만 푼다). 서기 · 받침 없음은 자세 몫이라 여기서 못 줄인다",
+  "not_bodies": {
+   "face_close": [
+    "rear_3q",
+    "back"
+   ],
+   "chest_up": [
+    "back"
+   ]
+  },
+  "note_not_bodies": "구도마다 다시 뽑지 않는 몸 방향 — 얼굴 클로즈업에 뒷모습 · 뒤 3/4, 가슴 위에 등(얼굴 · 표정이 그 컷의 뜻)",
+  "most": {
+   "body": {
+    "back": 1
+   }
+  },
+  "note_most": "묶음에 그 값 몇 장까지(다시 뽑는 컷만 거른다) — 완전 뒷모습 하나(2026-11-27 사용자 「뒷태구도도 완전 뒤로 나오는 비율을 줄이고, 살짝 틀은 뒷태가 더 많이 나오게」). 신수 첫 재기에서 묶음 안 고르게 뽑기가 등을 2.3% → 8.8% 로 올렸다",
+  "weights": {
+   "camera": {
+    "floor": 0.1,
+    "worm": 0.15,
+    "top": 0.5
+   },
+   "body": {
+    "back": 0.3
+   }
+  },
+  "note_weights": "다시 뽑을 때 값마다 곱하는 무게 — 신수 첫 재기에서 묶음 안에서 고르게만 뽑으니 바닥 · 벌레 눈 카메라가 8.8 · 3.7% → 18.1 · 10.2% 로 몰렸다. 삼국 첫 재기(신수 무게 0.35 그대로)도 바닥 6.9 → 18.1% · 벌레 눈 5.6 → 8.3% 라 바닥 0.1 · 벌레 눈 0.15 로 더 낮췄다(2026-12-19 — 0.2 · 0.25 에서도 바닥 13.9%). 눈높이 · 위 · 아래를 고르게 두고 극단 높이는 가끔. 완전 뒷모습은 BACK_WEIGHT 위에 한 번 더",
+  "note_moment": "순간 글(MOMENT)을 만들지 않는 손 · 좌우가 박힌 두 손 값의 순간 글 · STAGING 줄 글은 지시문 글 표 lib/prompt-spec.js CASUAL(stagingNoMoment · stagingMomentEn · staging) — 생성기 · 묶음 도구 · 계획기가 같은 글을 짓게(이 표는 계획기만 읽는다)"
+ },
+ "similar_places": {
+  "note": "그려 놓으면 같은 곳 — 열쇠는 다른데 그림이 사실상 같은 장소 묶음(장소 글 en · 세계 글 worlds.<세계>.en · 한글 이름을 읽고 손으로 묶었다, 2026-12-19 — 원소 공방 묶음 가운데 삼국 장소 글로도 같은 그림인 것 + 삼국 유산 · 무협 장소). 한 묶음(세계 하나) 장면 컷에 같은 묶음의 장소가 둘 오지 않고, 쓴 횟수 무게는 묶음 다른 식구가 쓴 횟수도 본다. 세계 안(nation_*) 장소는 세계마다 글이 달라(한나라 · 중세 성 · 함선) 그 세계 글이 같은 그림일 때만 묶었다 — worlds 가 있으면 그 세계 묶음에서만",
+  "groups": {
+   "carousel": {
+    "places": [
+     "amuse_carousel",
+     "ride_carousel"
+    ],
+    "why": "회전목마 — 놀이공원 회전목마 · 회전목마 타기, 놋쇠 기둥 목마와 둥근 전구 지붕이 같은 그림"
+   },
+   "swing_ride": {
+    "places": [
+     "ride_pirate",
+     "nation_fair_ride"
+    ],
+    "why": "높이 흔들린 놀이기구 벤치 — 바이킹 · 세계의 장터 놀이기구"
+   },
+   "wave_pool": {
+    "places": [
+     "waterpark_wave",
+     "wave_pool_surf"
+    ],
+    "why": "워터파크 파도풀 · 서핑 풀 — 타일 물가에 밀려오는 기계 파도"
+   },
+   "river_cycle": {
+    "places": [
+     "bike_riverside",
+     "street_bike_path"
+    ],
+    "why": "강변 자전거 길 둘 — 한글 이름까지 같고 갈대 · 낮은 돌담 · 물가 자전거 글이 같다"
+   },
+   "ski_run": {
+    "places": [
+     "ski_slope",
+     "snowboard_slope"
+    ],
+    "why": "눈 덮인 슬로프와 소나무 — 스키 · 스노보드 차이는 장비뿐"
+   },
+   "sled_hill": {
+    "places": [
+     "sled_hill",
+     "nation_snowfield"
+    ],
+    "why": "썰매 타는 눈 언덕과 소나무 줄 — 나라의 눈 언덕은 눈 색만 다르다"
+   },
+   "balloon": {
+    "places": [
+     "balloon_basket",
+     "nation_balloon"
+    ],
+    "why": "열기구 고리버들 바구니 — 위로 풍선, 아래로 구름 · 골짜기"
+   },
+   "glider": {
+    "places": [
+     "glider_launch",
+     "nation_glider"
+    ],
+    "why": "언덕 · 벼랑 위 글라이더 이륙장, 머리 위 날개"
+   },
+   "horse_trail": {
+    "places": [
+     "horse_trail",
+     "nation_horse_ride"
+    ],
+    "why": "제 말 안장에 앉아 걷는 길"
+   },
+   "stable_yard": {
+    "places": [
+     "pet_horse",
+     "nation_stable"
+    ],
+    "why": "열린 마구간 문 앞 마당, 곁에 선 제 말"
+   },
+   "lake_boat": {
+    "places": [
+     "swan_boat",
+     "nation_boat_ride"
+    ],
+    "why": "잔잔한 호수 위 놀잇배"
+   },
+   "cove_board": {
+    "places": [
+     "sup_cove",
+     "nation_waveboard"
+    ],
+    "why": "맑은 만에서 물 위 보드를 탄다"
+   },
+   "car_boot": {
+    "places": [
+     "car_trunk",
+     "nation_carriage"
+    ],
+    "why": "곁에 세운 탈것의 짐칸이 열려 있다"
+   },
+   "flower_market": {
+    "places": [
+     "flower_market",
+     "nation_flower"
+    ],
+    "why": "차양 아래 꽃 노점이 늘어선 꽃 시장"
+   },
+   "magic_library": {
+    "places": [
+     "fx_library",
+     "nation_magic_library"
+    ],
+    "why": "까마득한 서가 · 떠 있는 촛불의 마법 서고"
+   },
+   "book_shelves": {
+    "places": [
+     "street_shop",
+     "record_shop",
+     "bookstore_aisle"
+    ],
+    "why": "빽빽한 선반 사이 작은 가게(서점 · 레코드 · 책 서가)"
+   },
+   "photo_backdrop": {
+    "places": [
+     "fx_studio",
+     "photo_studio",
+     "heritage_studio"
+    ],
+    "why": "이음매 없는 배경지와 조명 스탠드의 촬영 스튜디오 · 한푸 사진관(비단 배경 천과 조명)"
+   },
+   "runway": {
+    "places": [
+     "fx_runway",
+     "stage_show"
+    ],
+    "why": "흰 조명 아래 패션쇼 런웨이"
+   },
+   "grand_stair": {
+    "places": [
+     "fx_castle",
+     "evening_opera"
+    ],
+    "why": "웅장한 대계단 — 옛 성 · 오페라 극장 로비"
+   },
+   "event_photo": {
+    "places": [
+     "stage_event",
+     "stage_convention"
+    ],
+    "why": "코스튬 행사장 포토존 — 소품 · 포토월 · 링 조명"
+   },
+   "city_rooftop": {
+    "places": [
+     "street_rooftop",
+     "night_rooftop"
+    ],
+    "why": "줄 전구와 도시 스카이라인의 옥상"
+   },
+   "rooftop_pool": {
+    "places": [
+     "water_infinity",
+     "pool_party"
+    ],
+    "why": "도시 옥상 수영장 — 인피니티 풀 · 풀 파티"
+   },
+   "subway": {
+    "places": [
+     "street_station",
+     "subway_platform",
+     "subway_car"
+    ],
+    "why": "전철 승강장 · 객차 안 — 「역 · 전철」 이 둘 다 덮는다"
+   },
+   "hot_spring": {
+    "places": [
+     "spa_onsen",
+     "hotspring_pool"
+    ],
+    "why": "김 오르는 바위 가 노천 온천 · 온천 리조트 야외 풀"
+   },
+   "hotel_view": {
+    "places": [
+     "evening_hotel",
+     "evening_penthouse"
+    ],
+    "why": "도시 야경이 보이는 호텔 스위트 · 펜트하우스 창"
+   },
+   "car_wash": {
+    "places": [
+     "car_wash_home",
+     "car_wash"
+    ],
+    "why": "거품 묻은 작은 차 · 양동이 · 감긴 호스 · 젖은 콘크리트"
+   },
+   "mecha_hangar": {
+    "places": [
+     "nation_mech_palm",
+     "nation_mech_catwalk"
+    ],
+    "why": "격납고 안 거대 메카 곁(손바닥 위 · 머리 옆 캣워크)",
+    "worlds": [
+     "mecha"
+    ]
+   },
+   "planet_window": {
+    "places": [
+     "nation_orbit_cupola",
+     "nation_orbit_elevator_top"
+    ],
+    "why": "둥근 창 너머 행성의 곡선과 별 — 궤도 관측창 · 우주 엘리베이터 꼭대기 객차"
+   },
+   "launch_lounge": {
+    "places": [
+     "travel_airport",
+     "nation_spaceport_lounge"
+    ],
+    "why": "활주로 · 발사대가 보이는 높은 창 앞 좌석 줄과 라운지"
+   },
+   "workbench": {
+    "places": [
+     "maintenance_shed",
+     "repair_kiosk",
+     "nation_workshop"
+    ],
+    "why": "긴 작업대 · 벽에 건 공구 · 열린 문의 작업실"
+   },
+   "balcony": {
+    "places": [
+     "home_balcony",
+     "nation_balcony"
+    ],
+    "why": "제 집 발코니 난간 너머 거리"
+   },
+   "market_street": {
+    "places": [
+     "street_market",
+     "nation_market",
+     "stage_festival"
+    ],
+    "why": "노점 · 차양 · 걸린 등불이 늘어선 시장 · 축제 거리"
+   },
+   "small_station": {
+    "places": [
+     "nation_platform",
+     "travel_rural_station"
+    ],
+    "why": "벤치 하나 놓인 작은 역 승강장"
+   },
+   "tide_pools": {
+    "places": [
+     "travel_coast",
+     "rock_pools"
+    ],
+    "why": "갯바위와 물웅덩이의 바닷가"
+   },
+   "forest_path": {
+    "places": [
+     "travel_trail",
+     "nation_forest"
+    ],
+    "why": "숲 오솔길"
+   },
+   "sand_beach": {
+    "places": [
+     "water_beach",
+     "surf_beach"
+    ],
+    "why": "젖은 모래와 밀려오는 파도의 해변"
+   },
+   "yacht": {
+    "places": [
+     "water_yacht",
+     "yacht_helm"
+    ],
+    "why": "흰 요트 갑판 — 앞갑판 · 조타석"
+   },
+   "timber_jetty": {
+    "places": [
+     "water_river",
+     "harbour_jetty"
+    ],
+    "why": "잔잔한 물 위로 뻗은 나무 선착장 · 잔교"
+   },
+   "park_path": {
+    "places": [
+     "street_park",
+     "pet_dog_walk"
+    ],
+    "why": "벤치와 나무가 있는 공원 길"
+   },
+   "living_room": {
+    "places": [
+     "home_living",
+     "pet_cat_home"
+    ],
+    "why": "푹신한 소파와 깔개의 거실"
+   },
+   "cloud_isle": {
+    "places": [
+     "fx_skygarden",
+     "nation_isle_edge",
+     "fx_cloudpavilion",
+     "nation_cliff_pavilion"
+    ],
+    "why": "구름 바다 위에 뜬 땅 — 공중 정원 · 떠 있는 섬 가장자리 · 구름 위 정자 · 세계의 절벽 위 정자(구름바다 위 정자)"
+   },
+   "airship_deck": {
+    "places": [
+     "airship_deck",
+     "nation_skyship"
+    ],
+    "why": "구름 위를 나는 배의 갑판 — 비행선 산책 갑판 · 세계의 하늘배 갑판(세 세계 모두 난간과 구름바다)"
+   },
+   "pottery": {
+    "places": [
+     "studio_art",
+     "pottery_studio"
+    ],
+    "why": "물레 · 흙 묻은 작업대의 도예 공방 — 화실·공방 · 도예 공방(세 세계 글 모두 물레와 작업대)"
+   },
+   "fair_night": {
+    "places": [
+     "amuse_night",
+     "nation_fair"
+    ],
+    "worlds": [
+     "fantasy"
+    ],
+    "why": "불 켠 놀이기구와 노점의 밤 장터 — 판타지의 장터는 나무 회전목마 · 줄무늬 천막 · 등불 줄이라 밤 놀이공원과 같은 그림"
+   },
+   "aquarium_hall": {
+    "places": [
+     "aquarium_tank",
+     "nation_aquarium"
+    ],
+    "worlds": [
+     "fantasy",
+     "mecha"
+    ],
+    "why": "큰 수조 앞 어두운 홀 — 판타지 수정 수조 홀 · 메카 함선 수족관 갑판(삼국의 물고기 정원은 연못 정자라 다른 그림)"
+   },
+   "reading_room": {
+    "places": [
+     "library_reading",
+     "nation_study"
+    ],
+    "worlds": [
+     "fantasy"
+    ],
+    "why": "높은 책장의 열람실 — 판타지의 서재는 수도원 도서관(삼국 죽간 서재 · 메카 자료실은 다른 그림)"
+   },
+   "garden_pond": {
+    "places": [
+     "park_pond",
+     "nation_garden"
+    ],
+    "worlds": [
+     "samguk"
+    ],
+    "why": "돌 가장자리 연못과 작은 다리 — 공원 연못 · 삼국의 정원(연꽃 연못 · 갈지자 돌다리)"
+   },
+   "red_shrine": {
+    "places": [
+     "heritage_shrine",
+     "heritage_wuzhang",
+     "heritage_guandi"
+    ],
+    "why": "붉은 담 · 향 연기 · 비석의 옛 사당 — 무후사 · 오장원 사당 · 관제묘"
+   },
+   "old_street": {
+    "places": [
+     "heritage_lantern",
+     "heritage_festival",
+     "heritage_filmset"
+    ],
+    "why": "홍등 · 깃발이 걸린 옛 거리 — 등불 옛거리 · 삼국지 축제 거리 · 촬영 세트장 거리"
+   },
+   "stone_stair": {
+    "places": [
+     "heritage_gate_stairs",
+     "heritage_baidi",
+     "nation_sect_gate"
+    ],
+    "why": "오래된 긴 돌계단을 오르는 길 — 옛 성문 누각 계단 · 백제성 돌계단 · 산문 앞 돌계단"
+   },
+   "dressing_room": {
+    "places": [
+     "heritage_opera",
+     "backstage_dressing"
+    ],
+    "why": "전구를 두른 거울과 의상 걸이의 분장실 — 경극 분장실 · 공연장 대기실"
+   },
+   "lotus_lake": {
+    "places": [
+     "fx_moonpond",
+     "nation_lotus_lake"
+    ],
+    "why": "연꽃이 뜬 고요한 물 — 달밤 연못(징검돌) · 세계의 연꽃 호수"
+   }
+  }
+ },
+ "similar_presets": {
+  "note": "자세 추천의 보이는 꼴 열쇠 — 이름만 다르고 지시문 줄이 사실상 같은 추천을 한 꼴로(손으로 묶지 않고 셈으로, 신수 · 원소 공방과 같은 잣대). 자세 · 받침은 그대로(앉기 · 기대기 · 눕기가 꼴을 가른다), 몸 방향은 앞(front · front_3q) · 옆 · 뒤(rear_3q · back) 셋, 카메라는 눈높이 · 위(high · top) · 아래(low · worm · floor) 셋, 두 손은 손의 자리(zone — 얼굴 · 가슴 · 허리 · 머리 위 …, 소품은 prop) 짝(좌우 무관), 시선은 카메라 · 딴 데 둘. 구도(frame) · 머리 기울기 · 다리는 뺐다(같은 자세를 무릎 위 · 전신으로 자른 것은 같은 꼴). 계획기가 한 묶음에 같은 꼴 둘을 안 두고, 쓴 횟수 무게도 꼴의 다른 추천 횟수를 본다. 방향형 컷(판 2)은 다시 뽑은 몸 · 카메라 · 시선으로 센다",
+  "fields": [
+   "posture",
+   "support",
+   "body",
+   "camera",
+   "hands",
+   "gaze"
+  ],
+  "body": {
+   "front": "front",
+   "front_3q": "front",
+   "side": "side",
+   "rear_3q": "rear",
+   "back": "rear"
+  },
+  "camera": {
+   "eye": "eye",
+   "high": "high",
+   "top": "high",
+   "low": "low",
+   "worm": "low",
+   "floor": "low"
+  },
+  "gaze": {
+   "camera": "camera",
+   "*": "away"
+  }
+ },
+ "caps": {
+  "note": "쏠림 상한 — 한 묶음 장면 컷(여덟 장 가운데 자유 설계 둘 빼고 여섯)에서 그 꼴이 이 장 수에 차면 그 뒤 컷이 그 꼴을 고를 무게에 weight 를 곱한다(찬 꼴마다, 필수 칸은 그 제곱근). 막지 않는다 — 신수 공방에서 처음엔 막았더니 계획이 두 배 반 느려졌다. 2026-12-19 그림 저장소 기록(기본 화풍 279 묶음 1,674 장면 컷)을 세어 정했다: 서기 54.7%(묶음 평균 3.3장) · 받침 없음 77.4%(4.7) · 눈높이 카메라 45.3%(2.7) · 카메라 보기 44.2%(2.7) · 머리 = 몸 방향 50.7%(3.0) → 평균 언저리 아래로. 필수 칸(노출 · 세계 안 · 코스프레)은 반만 깎는다",
+  "stand": 3,
+  "support_none": 4,
+  "camera_eye": 3,
+  "gaze_camera": 2,
+  "head_with_body": 3,
+  "weight": 0.1
+ },
+ "aux": {
+  "note": "보조 축 늘 고르기 — 판이 적힌 새 장면 컷은 axes 차례로 그 컷에서 되는 값(트리 표 light · spot · depth · view 의 조건, 날씨는 ambience 의 하늘 · 창 · 시간대 · 어색한 옷, 순간은 moments 조건 — 조건은 그대로) 가운데 덜 쓴 것(묶음 → 그 장소 → 그 자세 꼴 → 공방 전체)을 늘 고르고, 되는 값이 없으면 비운다. none: 「없음」 도 돌아가며 고르는 한 값 — 날씨는 비 · 눈 · 안개 같은 사건이 섞였고 시점은 유리 · 문틀 너머라 늘 붙이면 그 구도가 되레 반복이 된다. 사건 컷의 날씨 · 순간은 사건이 정하고, 순간은 코스프레 · 자유 설계 컷엔 없고 상황 노출 컷엔 상황과 겹치는 순간(not_situ) 없이. avoid — 한 컷에 같이 두지 않는 조합(칸 값 목록, '*' 는 비지 않은 아무 값)",
+  "axes": {
+   "weather": {
+    "none": true
+   },
+   "light": {},
+   "depth": {},
+   "view": {
+    "none": true
+   },
+   "spot": {},
+   "moment": {}
+  },
+  "avoid": [
+   {
+    "light": [
+     "back"
+    ],
+    "body": [
+     "rear_3q",
+     "back"
+    ],
+    "why": "뒤 3/4 · 등 돌린 몸에 역광 — 얼굴 · 몸 앞이 그림자로 묻힌다"
+   },
+   {
+    "view": [
+     "glass",
+     "glass_water",
+     "glass_space",
+     "door_frame"
+    ],
+    "depth": [
+     "flat",
+     "layered"
+    ],
+    "why": "유리 · 문틀 너머로 보는 구도에 「바로 뒤 벽」 · 「문 너머 한 겹 더」 — 틀이 둘 겹친다"
+   },
+   {
+    "spot": [
+     "low_small"
+    ],
+    "depth": [
+     "flat"
+    ],
+    "why": "화면 아래 작게 둔 사람 바로 뒤에 벽 — 「장소가 위로 솟는」 구도와 안 맞는다"
+   },
+   {
+    "spot": [
+     "low_small"
+    ],
+    "event": [
+     "*"
+    ],
+    "why": "사건 컷은 몸짓이 읽혀야 한다 — 화면 아래 작게 두지 않는다"
+   },
+   {
+    "light": [
+     "dappled"
+    ],
+    "weather": [
+     "rain",
+     "snow",
+     "fog",
+     "night_snow"
+    ],
+    "why": "햇빛 얼룩 그림자에 비 · 눈 · 안개"
+   },
+   {
+    "light": [
+     "back",
+     "dappled",
+     "two_tone"
+    ],
+    "weather": [
+     "night_snow"
+    ],
+    "why": "낮빛(역광 · 얼룩 그림자 · 두 색 빛)에 눈 오는 밤"
+   }
+  ]
+ },
+ "place_parts": {
+  "note": "장소 세부 조각(2026-12-19 5단계 — 신수 · 원소 공방에서 옮김, 사용자 「같은 옵션이 배정되더라도 장면이 다르게 구성되도록 생성룰을 개선」 → 「일전에 신수, 원소공방에 일상컷 반복을 줄이는 5단계 개선안을 도시, 삼국지, 포켓몬에도 적용해줘.」). 같은 장소가 뽑히면 Place 줄이 늘 같은 한 문장이던 것(재기: 같은 장소 컷끼리 Place 줄 1.00 가지)을 필수(core — 그 공간이 무엇인지, 늘) + 공간 구조(layouts — 하나) + 선택 요소(details — 둘이나 셋)로. 조각은 places.<장소>.<세계|*> — * 는 모든 세계, 세계 열쇠(samguk · fantasy · mecha)는 그 세계 글(트리 장소 worlds.<세계>.en)이 따로 있는 장소의 그 세계 몫. from 은 조각을 나눈 그 장소 글(트리 글 — data/casual-tree*.json 은 화풍공방 공통 원본이 합쳐지는 표라 글이 바뀌면 조각은 안 쓰이고 지금 글 그대로). implied — core 가 이름은 안 대도 품은 장소 특징(벼랑길의 절벽 벽). 판 from 이상이 적힌 새 장면 컷만(계획기 partize — 따로 된 난수, 덜 쓴 조각부터, 묶음 안 같은 곳 · 그려 놓으면 같은 곳은 같은 조각 · 같은 이름 낱말을 피함). 꼭 싣는 것: 그 컷의 자세 · 받침 · 손 · 다리 · 소품 동작 · 추천 · 순간 · 깊이 · 시점 · 빛이 기대는 장소 특징(needs)이 core 에 없으면 그 특징 낱말(feature_words)이 든 조각, 사건 · 순간 · 소품 · 상황 · 자세 · 손 · 시선 글에 이름이 나오는 선택 요소(stop_words 는 이름으로 안 센다). 길이 — 조립한 줄이 지금 문장 낱말 수의 len 몫 안(위는 slack 낱말까지는 늘 된다 — 짧은 문장). 조립 「core, layout — d1, d2 and d3」(마침표 없이 — 이 공방 Place 줄 꼴). 범위(2026-12-19) — 그림 저장소 다섯의 기록 일상컷 가운데 트리 장소를 쓴 장면 컷 6,779 장의 장소(세계 글이 따로 있는 장소는 세계마다) 쓰임 50.5% 를 덮는 53 곳(무대 · 환상 23 · 유산 24 · 집 2 · 밤 · 무대 3 · 세계 안 1 — 원소 공방과 장소 글이 같은 13 곳은 그 조각 그대로)",
+  "from": 3,
+  "details": [
+   2,
+   3
+  ],
+  "len": [
+   0.75,
+   1.25
+  ],
+  "slack": 3,
+  "feature_words": {
+   "wall": "walls?|pillars?|columns?|panelling|bulkheads?|lockers|hedges?",
+   "chair": "chairs?|armchairs?|sofas?|settees?|couch|benches|bench|seats?|stools?|chaise|loungers?|banquettes?|booths?|pews?|thrones?",
+   "lie": "beds?|berths?|bunks?|loungers?|hammocks?|sofas?|couch|daybeds?|chaise|futons?|cushions|mattress|lawns?|moss|bedrolls?",
+   "edge": "ledges?|edge|steps?|rim|kerb|curb|parapet|sills?|stairs|benches|bench|logs?",
+   "rail_waist": "rails?|railings?|balustrades?|counters?|sills?|bar|parapet|ledges?|handrails?",
+   "table": "tables?|desks?",
+   "worktable": "worktables?|workbench(?:es)?|bench|counters?|tables?|desks?",
+   "water": "water|pools?|ponds?|lakes?|sea|river|canal|surf|lagoon|bay|spring|tubs?|bath|fountains?|stream|brook",
+   "deep_water": "water|pools?|ponds?|lakes?|sea|river|canal|surf|lagoon|bay",
+   "shallow_water": "water|pools?|ponds?|shallows|shallow|brine|tubs?|basins?|channel|stream|spring|fountains?|runnels?",
+   "window": "windows?|portholes?|viewports?|panes?",
+   "glass_wall": "glass|windows?",
+   "stairs": "stairs?|staircases?|steps|stairways?",
+   "doorway": "doors?|doorways?|arch(?:es)?|archways?|gates?|hatch(?:way)?",
+   "shelf_high": "shel(?:f|ves)|bookshel(?:f|ves)|racks?|hooks?|line|beams",
+   "stool": "stools?|bench(?:es)?",
+   "bench": "bench(?:es)?",
+   "fire": "fire|hearth|brazier|stove|oven|fireplace|campfire",
+   "hammock": "hammocks?"
+  },
+  "stop_words": [
+   "with",
+   "from",
+   "into",
+   "onto",
+   "over",
+   "under",
+   "above",
+   "below",
+   "along",
+   "behind",
+   "beside",
+   "around",
+   "between",
+   "across",
+   "through",
+   "their",
+   "there",
+   "where",
+   "which",
+   "while",
+   "small",
+   "little",
+   "great",
+   "large",
+   "tall",
+   "long",
+   "wide",
+   "huge",
+   "tiny",
+   "soft",
+   "softly",
+   "warm",
+   "cold",
+   "cool",
+   "white",
+   "black",
+   "green",
+   "blue",
+   "red",
+   "pink",
+   "gold",
+   "golden",
+   "amber",
+   "pale",
+   "dark",
+   "bright",
+   "brass",
+   "wooden",
+   "wood",
+   "timber",
+   "glass",
+   "stone",
+   "iron",
+   "steel",
+   "copper",
+   "silver",
+   "glowing",
+   "light",
+   "lights",
+   "half",
+   "full",
+   "other",
+   "each",
+   "every",
+   "some",
+   "near",
+   "beyond",
+   "inside",
+   "outside",
+   "overhead",
+   "slowly",
+   "gently",
+   "faintly",
+   "them",
+   "they",
+   "that",
+   "this",
+   "more",
+   "just",
+   "like",
+   "only",
+   "still",
+   "open",
+   "back",
+   "side",
+   "front",
+   "down",
+   "away",
+   "toward",
+   "towards",
+   "against",
+   "hand",
+   "hands",
+   "head",
+   "hair",
+   "face",
+   "eyes",
+   "body",
+   "arm",
+   "arms",
+   "foot",
+   "feet",
+   "camera",
+   "frame",
+   "image",
+   "scene",
+   "place",
+   "world",
+   "herself",
+   "around",
+   "almost",
+   "already",
+   "beside",
+   "something",
+   "someone",
+   "nothing",
+   "another"
+  ],
+  "places": {
+   "fx_starstage": {
+    "*": {
+     "from": "a stage under a painted night sky of crystal stars",
+     "core": "a stage under a painted night sky",
+     "layouts": [
+      "at the very center",
+      "on the front steps",
+      "near the wings"
+     ],
+     "details": [
+      "crystal stars",
+      "velvet curtains",
+      "a tin crescent moon",
+      "a row of footlights",
+      "the footlit rim",
+      "cotton clouds",
+      "a silver ladder"
+     ]
+    }
+   },
+   "fx_studio": {
+    "*": {
+     "from": "an editorial photo studio with a seamless backdrop and dramatic lights",
+     "core": "an editorial photo studio",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "out on the white sweep",
+      "between two light stands",
+      "by the open set wall"
+     ],
+     "details": [
+      "a seamless backdrop",
+      "dramatic lights",
+      "a tall softbox",
+      "a posing stool",
+      "a low daybed",
+      "a wind machine",
+      "a rolling clothes rack",
+      "a few low steps"
+     ]
+    }
+   },
+   "heritage_plank": {
+    "*": {
+     "from": "a restored wooden plank road bolted to a sheer cliff in Sichuan, a chain railing and a misty gorge below",
+     "core": "a restored plank road bolted to a sheer Sichuan cliff",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at a bend jutting out over the void",
+      "on a straight stretch hugging the cliffside",
+      "beside a small rest platform"
+     ],
+     "details": [
+      "a chain railing",
+      "a misty gorge far below",
+      "rows of iron bolts",
+      "the open edge of the boards",
+      "pines clinging to the rock",
+      "a thin river in the depths",
+      "a small carved waymarker"
+     ]
+    }
+   },
+   "heritage_redcliff": {
+    "*": {
+     "from": "the riverside park at the Red Cliffs on the Yangtze — the red rock face, shallow water at the stony shore, wide sky",
+     "core": "a riverside park at the Red Cliffs on the Yangtze",
+     "layouts": [
+      "down on the stony shore",
+      "on a grassy rise above the current",
+      "along the waterfront promenade"
+     ],
+     "details": [
+      "the red rock face",
+      "shallow water lapping the pebbles",
+      "a wide open sky",
+      "a carved stone edge along the bank",
+      "moored sightseeing boats",
+      "reeds swaying in the breeze",
+      "willows leaning out"
+     ]
+    }
+   },
+   "heritage_luofeng": {
+    "*": {
+     "from": "a small mountain-path shrine at the Slope of the Fallen Phoenix — a stone tablet among pines, a narrow trail and drifting mist",
+     "core": "a small mountain-path shrine at the Slope of the Fallen Phoenix",
+     "layouts": [
+      "before its low tiled wall",
+      "on the narrow trail just below",
+      "at a turn among the trees"
+     ],
+     "details": [
+      "a weathered stone tablet",
+      "old pines",
+      "drifting mist",
+      "a mossy edge of rock",
+      "a small incense burner",
+      "a carpet of dry needles",
+      "a stone lantern"
+     ]
+    }
+   },
+   "heritage_tea_terrace": {
+    "*": {
+     "from": "terraced tea fields on a misty Sichuan hillside, narrow stone steps and a bamboo rest hut",
+     "core": "terraced tea fields on a Sichuan hillside",
+     "layouts": [
+      "between two rows of tea bushes",
+      "high on an upper terrace",
+      "at the foot of the slope"
+     ],
+     "details": [
+      "narrow stone steps",
+      "a bamboo rest hut",
+      "a low wooden stool",
+      "drifting mist",
+      "woven picking baskets",
+      "a packed-earth edge",
+      "far green ridges",
+      "a straw hat on a post"
+     ]
+    }
+   },
+   "fx_marble_temple": {
+    "*": {
+     "from": "a sunlit white marble temple — tall fluted columns and a terrace above a deep blue sea",
+     "core": "a sunlit marble temple above a deep blue sea",
+     "layouts": [
+      "out on the open terrace",
+      "between two rows of columns",
+      "on the wide front steps"
+     ],
+     "details": [
+      "tall fluted columns",
+      "a low sun-warmed ledge",
+      "draped linen cushions",
+      "a carved frieze",
+      "potted olive trees",
+      "a shallow reflecting pool",
+      "scattered flower petals"
+     ]
+    }
+   },
+   "heritage_festival": {
+    "*": {
+     "from": "a Three Kingdoms festival street — a costume parade, red banners, paper lanterns and stalls along an old-town lane",
+     "core": "a Three Kingdoms festival street in an old-town lane",
+     "layouts": [
+      "in the thick of the crowd",
+      "beside a row of stalls",
+      "at a corner by a carved gate"
+     ],
+     "details": [
+      "a passing costume parade",
+      "plain red banners without writing",
+      "strings of paper lanterns",
+      "snack stall counters",
+      "racks of folding fans",
+      "whitewashed shop walls",
+      "a drum troupe"
+     ]
+    }
+   },
+   "heritage_calligraphy": {
+    "*": {
+     "from": "a calligraphy classroom with low wooden desks, rice paper, brushes and ink stones, finished scrolls drying on a line",
+     "core": "a calligraphy classroom",
+     "layouts": [
+      "at a desk by the window",
+      "at the front by the teacher's table",
+      "along the back wall"
+     ],
+     "details": [
+      "low wooden desks",
+      "sheets of rice paper",
+      "brushes and ink stones",
+      "finished scrolls with no readable writing drying on a line",
+      "low stools",
+      "a wide window sill",
+      "porcelain water droppers",
+      "whitewashed walls"
+     ]
+    }
+   },
+   "heritage_baidi": {
+    "*": {
+     "from": "the long stone stairway of Baidicheng above the Yangtze gorge, worn steps with stone railings, old pines and the river far below",
+     "core": "the long stone stairway of Baidicheng above the Yangtze gorge",
+     "layouts": [
+      "partway up the worn steps",
+      "on a landing halfway",
+      "at the top by the temple gate"
+     ],
+     "details": [
+      "stone railings",
+      "old pines",
+      "the river far below",
+      "a stone bench",
+      "a small stone table",
+      "a whitewashed boundary wall",
+      "a mossy ledge"
+     ]
+    }
+   },
+   "fx_marble_bath": {
+    "*": {
+     "from": "a Roman marble bath hall — columns, mosaic floors and a wide steaming pool lit from high windows",
+     "core": "a Roman marble bath hall with a wide steaming pool",
+     "layouts": [
+      "at the edge of the water",
+      "on the shallow steps leading in",
+      "in a quiet colonnaded alcove"
+     ],
+     "details": [
+      "tall columns",
+      "mosaic floors",
+      "high windows",
+      "a cushioned daybed",
+      "folded towels",
+      "bronze lion spouts",
+      "drifting steam"
+     ]
+    }
+   },
+   "fx_oasis": {
+    "*": {
+     "from": "a desert oasis at golden hour — date palms, a still turquoise pool and silk tents on the dunes",
+     "core": "a desert oasis at golden hour",
+     "layouts": [
+      "on the sand by the water",
+      "in the shade of the palms",
+      "on a rug before the tents"
+     ],
+     "details": [
+      "date palms",
+      "a still turquoise pool",
+      "silk tents on the dunes",
+      "piled floor cushions",
+      "a brass lantern",
+      "clay water jars",
+      "rippled sand"
+     ]
+    }
+   },
+   "fx_pirate_ship": {
+    "*": {
+     "from": "the deck of a tall wooden sailing ship at sea — rigging, a ship's wheel, coiled ropes, wooden stairs up to the quarterdeck and billowing sails",
+     "core": "the deck of a tall sailing ship at sea",
+     "layouts": [
+      "by the great wheel",
+      "at the foot of the quarterdeck stairs",
+      "at the bow rail"
+     ],
+     "details": [
+      "rigging overhead",
+      "coiled ropes",
+      "billowing sails",
+      "a raised edge above the waves",
+      "the main mast",
+      "stacked barrels",
+      "a brass spyglass",
+      "the cabin bulkhead"
+     ]
+    }
+   },
+   "fx_mirror": {
+    "*": {
+     "from": "a mirrored labyrinth of endless reflections and soft coloured light",
+     "core": "a mirrored labyrinth",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at a bend in the corridors",
+      "in a round chamber",
+      "at a dead end"
+     ],
+     "details": [
+      "endless reflections",
+      "soft coloured light",
+      "a velvet bench",
+      "a brass handrail",
+      "glass panels",
+      "rainbow glints",
+      "a hidden door",
+      "a hanging prism"
+     ]
+    }
+   },
+   "fx_moonpond": {
+    "*": {
+     "from": "a moonlit lotus pond with stepping stones and glowing fireflies",
+     "core": "a moonlit lotus pond",
+     "layouts": [
+      "on the low stone steps",
+      "at the grassy bank",
+      "on a little arched bridge"
+     ],
+     "details": [
+      "stepping stones",
+      "glowing fireflies",
+      "broad floating leaves",
+      "pale blossoms",
+      "soft moss",
+      "tall reeds",
+      "a still mirror of water"
+     ]
+    }
+   },
+   "heritage_teahouse": {
+    "*": {
+     "from": "an old Chengdu teahouse with bamboo chairs, covered bowls of tea and a long-spouted copper kettle",
+     "core": "an old Chengdu teahouse",
+     "layouts": [
+      "at a corner table",
+      "by the open lattice window",
+      "near the counter"
+     ],
+     "details": [
+      "bamboo chairs",
+      "covered bowls of tea",
+      "a long-spouted copper kettle",
+      "low square tables",
+      "whitewashed walls",
+      "a birdcage hanging from the eaves",
+      "folding fans",
+      "a hot-water flask"
+     ]
+    }
+   },
+   "heritage_wuzhang": {
+    "*": {
+     "from": "the Zhuge Liang shrine on the Wuzhang Plains plateau — red halls, old cypress trees and a wide view of the open plain",
+     "core": "the Zhuge Liang shrine on the Wuzhang Plains plateau",
+     "layouts": [
+      "in the main courtyard",
+      "on a viewing terrace",
+      "under the long covered gallery"
+     ],
+     "details": [
+      "red halls",
+      "old cypress trees",
+      "a wide view of the open land",
+      "red walls",
+      "a carved stone balustrade",
+      "an offering table",
+      "a stone bench",
+      "a bronze incense burner"
+     ]
+    }
+   },
+   "heritage_studio": {
+    "*": {
+     "from": "a hanfu photo studio with costume racks, painted silk backdrops, props and soft studio lights",
+     "core": "a hanfu photo studio",
+     "layouts": [
+      "in front of a painted backdrop",
+      "by the costume racks",
+      "at the dressing counter"
+     ],
+     "details": [
+      "painted silk backdrops",
+      "a carved wooden stool",
+      "a low platform edge",
+      "soft lights on stands",
+      "a folding screen",
+      "paper umbrellas",
+      "a full-length mirror",
+      "a bare wall in the corner"
+     ]
+    }
+   },
+   "fx_skygarden": {
+    "*": {
+     "from": "a floating sky garden of hanging vines and flowering terraces above the clouds",
+     "core": "a floating sky garden above the clouds",
+     "layouts": [
+      "on a flowering terrace",
+      "at the island's edge",
+      "on a mossy stair"
+     ],
+     "details": [
+      "hanging vines",
+      "flowering terraces",
+      "a soft lawn",
+      "stone steps",
+      "a pergola of beams",
+      "a low wall",
+      "wind chimes",
+      "a cascading waterfall"
+     ]
+    }
+   },
+   "fx_cloudpavilion": {
+    "*": {
+     "from": "an open pavilion floating above a sea of clouds at sunrise",
+     "core": "an open pavilion above the clouds at sunrise",
+     "layouts": [
+      "at the carved railing",
+      "on the bench inside",
+      "under the upturned eaves"
+     ],
+     "details": [
+      "red pillars",
+      "a low bench",
+      "silk curtains",
+      "wind chimes",
+      "a tea table",
+      "trailing ribbons",
+      "a stone floor"
+     ]
+    }
+   },
+   "heritage_lantern": {
+    "*": {
+     "from": "a lantern-lit old-town street at night, red paper lanterns, snack stalls and carved wooden shopfronts",
+     "core": "a lantern-lit old-town street at night",
+     "layouts": [
+      "by a snack stall",
+      "beneath a carved gateway",
+      "at a quiet corner"
+     ],
+     "details": [
+      "red paper lanterns",
+      "food stall counters",
+      "carved shopfronts",
+      "whitewashed walls",
+      "racks of hanging trinkets",
+      "steaming dumpling carts",
+      "a stone well",
+      "tiled eaves"
+     ]
+    }
+   },
+   "heritage_moat": {
+    "*": {
+     "from": "the moat path beneath the old Jingzhou city wall at dusk, a stone railing along the bank, still water reflecting the battlements and willows",
+     "core": "the moat path beneath the old Jingzhou city wall at dusk",
+     "layouts": [
+      "at the water's edge",
+      "under the willows",
+      "by a corner watchtower"
+     ],
+     "details": [
+      "a stone railing along the bank",
+      "still water reflecting the battlements",
+      "lamps glowing on posts",
+      "a moored rowboat",
+      "lily pads",
+      "a small stone bridge",
+      "a low stone ledge"
+     ]
+    }
+   },
+   "fx_retro_home": {
+    "*": {
+     "from": "a retro-futurist home of rounded chrome appliances and soft panels",
+     "core": "a retro-futurist home",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "by the porthole window",
+      "in the sunken lounge",
+      "at the kitchen counter"
+     ],
+     "details": [
+      "rounded chrome appliances",
+      "soft panels",
+      "an egg chair",
+      "a curved sofa",
+      "a tulip table",
+      "a bubble lamp",
+      "a breakfast bar",
+      "a round window"
+     ]
+    }
+   },
+   "fx_lanternriver": {
+    "*": {
+     "from": "a night river covered with floating paper lanterns, stone steps leading down to the water",
+     "core": "a night river covered with floating paper lanterns",
+     "layouts": [
+      "on the steps leading down to the water",
+      "on the grassy bank",
+      "under an arched bridge"
+     ],
+     "details": [
+      "a stone retaining wall",
+      "a patch of soft moss",
+      "willow branches",
+      "a humped footbridge",
+      "rippling reflections",
+      "a few drifting petals",
+      "tiny reed boats"
+     ]
+    }
+   },
+   "fx_library": {
+    "*": {
+     "from": "a vast fantasy library of towering shelves, spiral stairs and floating candles",
+     "core": "a vast fantasy library",
+     "layouts": [
+      "at the foot of a spiral staircase",
+      "on an upper gallery",
+      "in a reading nook between shelves"
+     ],
+     "details": [
+      "towering shelves",
+      "floating candles",
+      "a carved balustrade",
+      "a rolling ladder",
+      "stacks of old books",
+      "a reading lectern",
+      "a deep window ledge",
+      "panelled walls"
+     ]
+    }
+   },
+   "fx_ice": {
+    "*": {
+     "from": "an ice palace hall of carved crystal pillars, frosted light and a grand frozen staircase",
+     "core": "an ice palace hall",
+     "layouts": [
+      "on a grand frozen staircase",
+      "between crystal pillars",
+      "on a frosted balcony"
+     ],
+     "details": [
+      "carved crystal pillars",
+      "shimmering light",
+      "a frozen staircase",
+      "an icicle chandelier",
+      "a clear balustrade",
+      "glassy steps",
+      "a glittering throne",
+      "glowing lanterns"
+     ]
+    }
+   },
+   "fx_observatory": {
+    "*": {
+     "from": "a night observatory under an open dome",
+     "core": "a night observatory",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "beneath the open dome",
+      "on the gallery ring",
+      "at the eyepiece"
+     ],
+     "details": [
+      "a brass telescope",
+      "a star globe",
+      "a curved railing",
+      "a swivel chair",
+      "a slot window",
+      "an orrery",
+      "drifting stardust",
+      "a spiral stair"
+     ]
+    }
+   },
+   "heritage_opera": {
+    "*": {
+     "from": "a Peking opera dressing room — mirrors ringed with bulbs, painted Three Kingdoms opera masks and embroidered costumes on racks",
+     "core": "a Peking opera dressing room",
+     "layouts": [
+      "at a mirror station",
+      "by the costume racks",
+      "near the curtained doorway"
+     ],
+     "details": [
+      "mirrors ringed with bulbs",
+      "painted Three Kingdoms masks",
+      "embroidered costumes",
+      "a makeup counter",
+      "a padded stool",
+      "pots of face paint",
+      "a cluttered table edge",
+      "a wall of hooks"
+     ]
+    }
+   },
+   "heritage_museum": {
+    "*": {
+     "from": "a present-day museum gallery of Three Kingdoms relics — bronze halberds and lacquerware behind glass cases, soft spotlights, a long bench",
+     "core": "a museum gallery of Three Kingdoms relics",
+     "layouts": [
+      "beside a lit display case",
+      "in the middle of the hall",
+      "by the long bench"
+     ],
+     "details": [
+      "bronze halberds behind glass",
+      "lacquerware in glass cases",
+      "soft spotlights",
+      "a long bench",
+      "a low guide rail",
+      "a display table",
+      "a visitor's stool",
+      "plain grey walls"
+     ]
+    }
+   },
+   "fx_forest": {
+    "*": {
+     "from": "a misty enchanted garden of moss, ivy and lanterns",
+     "core": "a misty enchanted garden",
+     "layouts": [
+      "on a mossy path",
+      "beside an old stone arch",
+      "in a fern hollow"
+     ],
+     "details": [
+      "soft moss",
+      "trailing ivy",
+      "hanging lanterns",
+      "a fallen log",
+      "a crumbling wall",
+      "glowing toadstools",
+      "a stone bench",
+      "fireflies"
+     ]
+    }
+   },
+   "heritage_tower": {
+    "*": {
+     "from": "a riverside pavilion tower over the Yangtze, carved railings, upturned eaves and a wide view of the river",
+     "core": "a riverside pavilion tower over the Yangtze",
+     "layouts": [
+      "on the upper balcony",
+      "at the top of the inner stair",
+      "under the eaves of the top floor"
+     ],
+     "details": [
+      "carved railings",
+      "upturned eaves",
+      "a wide view of the river",
+      "red lacquered pillars",
+      "a wooden bench",
+      "a small tea table",
+      "a stone ledge",
+      "wind bells"
+     ]
+    }
+   },
+   "fx_jungle_ruins": {
+    "*": {
+     "from": "overgrown jungle temple ruins — mossy stone steps, hanging vines and shafts of light through the canopy",
+     "core": "overgrown jungle temple ruins",
+     "layouts": [
+      "on the mossy steps",
+      "inside a crumbling archway",
+      "on a fallen block in the clearing"
+     ],
+     "details": [
+      "hanging vines",
+      "fallen beams",
+      "shafts of sunlight",
+      "a thick moss carpet",
+      "a weathered wall of carvings",
+      "a crumbling ledge",
+      "giant roots",
+      "the canopy overhead"
+     ]
+    }
+   },
+   "heritage_shrine": {
+    "*": {
+     "from": "the Wuhou Shrine in Chengdu — red walls, bamboo corridors, incense smoke and stone tablets",
+     "core": "the Wuhou Shrine in Chengdu",
+     "layouts": [
+      "in a narrow lane between red walls",
+      "in a covered corridor",
+      "in the main courtyard"
+     ],
+     "details": [
+      "red walls",
+      "bamboo groves",
+      "curling incense smoke",
+      "weathered stone tablets",
+      "an offering table",
+      "a stone bench",
+      "a carved balustrade",
+      "old ginkgo trees"
+     ]
+    }
+   },
+   "fx_spa": {
+    "*": {
+     "from": "a futuristic spa of white curves and soft light",
+     "core": "a futuristic spa",
+     "layouts": [
+      "beside the plunge pool",
+      "in a curved alcove",
+      "on the lounging deck"
+     ],
+     "details": [
+      "white curves",
+      "soft light",
+      "a heated lounger",
+      "a pool rim",
+      "folded towels",
+      "floating orbs",
+      "a waterfall wall",
+      "a steam vent"
+     ]
+    }
+   },
+   "fx_chapel": {
+    "*": {
+     "from": "an old stone chapel lit by candles",
+     "core": "an old stone chapel",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "at the altar steps",
+      "along the pews",
+      "under a rose window"
+     ],
+     "details": [
+      "flickering candles",
+      "wooden pews",
+      "a stained-glass window",
+      "an arched doorway",
+      "worn steps",
+      "flower garlands",
+      "stone pillars",
+      "a small organ"
+     ]
+    }
+   },
+   "fx_ballroom": {
+    "*": {
+     "from": "a chandelier ballroom at a masquerade",
+     "core": "a masquerade ballroom",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "on the dance floor",
+      "by the balustrade",
+      "beneath the gallery"
+     ],
+     "details": [
+      "crystal chandeliers",
+      "gilded chairs",
+      "marble balustrades",
+      "masked dancers",
+      "tall mirrors",
+      "musicians",
+      "silk drapes",
+      "candelabra"
+     ]
+    }
+   },
+   "fx_circus": {
+    "*": {
+     "from": "a circus tent ring under a striped canopy",
+     "core": "a circus tent ring",
+     "implied": [
+      "wall"
+     ],
+     "layouts": [
+      "by the curtain",
+      "at the center pole",
+      "beside the low rim"
+     ],
+     "details": [
+      "a striped canopy",
+      "sawdust",
+      "a trapeze",
+      "a star-painted pedestal",
+      "hoops",
+      "a rope ladder",
+      "a spotlight beam",
+      "a padded curb"
+     ]
+    }
+   },
+   "heritage_guandi": {
+    "*": {
+     "from": "a Guan Yu temple — red walls, a great bronze incense burner smoking in the courtyard and a statue hall behind carved doors",
+     "core": "a Guan Yu temple",
+     "layouts": [
+      "in the courtyard",
+      "before the carved doors of the statue hall",
+      "on the worn front steps"
+     ],
+     "details": [
+      "red walls",
+      "a bronze incense burner",
+      "curls of smoke",
+      "an offering table",
+      "a stone bench",
+      "a carved balustrade",
+      "hanging red lanterns",
+      "old cypress trees"
+     ]
+    }
+   },
+   "home_living": {
+    "*": {
+     "from": "her living room with a deep sofa, floor cushions and a low table",
+     "core": "her living room",
+     "layouts": [
+      "on the rug by the sofa",
+      "near the window",
+      "by the low table"
+     ],
+     "details": [
+      "a deep sofa",
+      "floor cushions",
+      "a low table",
+      "a tall window",
+      "a reading lamp",
+      "a houseplant",
+      "a framed print on the wall",
+      "a soft throw blanket"
+     ]
+    }
+   },
+   "fx_underwater": {
+    "*": {
+     "from": "an underwater palace hall behind great glass arches, a sweeping coral-stone staircase, rippling blue light and drifting bubbles outside",
+     "core": "an underwater palace hall behind great glass arches",
+     "layouts": [
+      "at the foot of the staircase",
+      "beside a great glass pane",
+      "on a landing of the staircase"
+     ],
+     "details": [
+      "a sweeping coral-stone staircase",
+      "rippling blue light",
+      "drifting bubbles outside",
+      "shell-carved pillars",
+      "a pearl balustrade",
+      "a low coral ledge",
+      "a passing school of fish",
+      "a round viewport"
+     ]
+    }
+   },
+   "home_bedroom": {
+    "*": {
+     "from": "her bedroom, an unmade bed and soft window light",
+     "core": "her bedroom",
+     "layouts": [
+      "by the window",
+      "at the edge of the bed",
+      "by the dresser"
+     ],
+     "details": [
+      "an unmade bed",
+      "soft window light",
+      "rumpled pillows",
+      "a bedside lamp",
+      "sheer curtains",
+      "a full-length mirror",
+      "a pale bare wall",
+      "a knitted throw"
+     ]
+    }
+   },
+   "heritage_inkshop": {
+    "*": {
+     "from": "an old brush-and-ink shop in a heritage quarter, racks of hanging brushes, ink sticks and rolls of paper, a worn wooden counter",
+     "core": "an old brush-and-ink shop in a heritage quarter",
+     "layouts": [
+      "behind the worn counter",
+      "by the lattice window",
+      "between tall display racks"
+     ],
+     "details": [
+      "racks of hanging brushes",
+      "ink sticks",
+      "rolls of rice paper",
+      "a worn wooden counter",
+      "a tall stool",
+      "a low tea table",
+      "plaster walls",
+      "carved seal stones"
+     ]
+    }
+   },
+   "heritage_gate_stairs": {
+    "*": {
+     "from": "the stone stairway up to an old city gate tower, red lanterns under the eaves and the town roofs below",
+     "core": "the stone stairway up to an old city gate tower",
+     "layouts": [
+      "halfway up the steps",
+      "at the top beside the archway",
+      "on a side landing"
+     ],
+     "details": [
+      "red lanterns under the eaves",
+      "the town roofs below",
+      "a crenellated wall",
+      "a stone handrail",
+      "a worn step",
+      "a bronze bell",
+      "pigeons on the ledge"
+     ]
+    }
+   },
+   "heritage_changban": {
+    "*": {
+     "from": "the Changban Bridge memorial — an arched stone bridge over a stream with a carved stone railing and a memorial stele",
+     "core": "an arched stone bridge at the Changban memorial",
+     "layouts": [
+      "at the crown of the arch",
+      "on the bank where the span lands",
+      "beside the stele"
+     ],
+     "details": [
+      "a carved railing",
+      "an old stone stele",
+      "a clear stream below",
+      "a worn stone edge",
+      "a low garden wall",
+      "weeping willows",
+      "a small stone lion"
+     ]
+    }
+   },
+   "stage_convention": {
+    "*": {
+     "from": "a convention photo zone under ring lights",
+     "core": "a convention photo zone",
+     "layouts": [
+      "in front of the backdrop wall",
+      "beside the ring light",
+      "near a vendor table"
+     ],
+     "details": [
+      "ring lights",
+      "a seamless backdrop",
+      "a folding chair",
+      "cosplayers in the distance",
+      "a tripod",
+      "balloon arches",
+      "plain banners without writing",
+      "taped floor marks"
+     ]
+    }
+   },
+   "heritage_filmset": {
+    "*": {
+     "from": "a Three Kingdoms film-set street — painted Han-style gates, banners on poles, prop carts and set lights between takes",
+     "core": "a Three Kingdoms film-set street",
+     "layouts": [
+      "under a painted gate",
+      "beside a prop cart",
+      "by the set lights"
+     ],
+     "details": [
+      "painted Han-style gates",
+      "plain banners on poles without writing",
+      "prop carts",
+      "set lights on stands",
+      "plywood house fronts",
+      "a wooden hitching rail",
+      "plaster walls",
+      "folding director's chairs"
+     ]
+    }
+   },
+   "arcade_hall": {
+    "*": {
+     "from": "a neon-lit game arcade — rows of glowing cabinets, a claw machine and a dance-game stage, coloured light on the floor",
+     "core": "a neon-lit game arcade",
+     "layouts": [
+      "between rows of cabinets",
+      "by the claw machine",
+      "at the dance-game stage"
+     ],
+     "details": [
+      "glowing cabinets",
+      "a claw machine",
+      "coloured light on the floor",
+      "racing-game seats",
+      "a mirrored wall",
+      "the stage edge",
+      "a prize counter",
+      "token cups"
+     ]
+    }
+   },
+   "fx_runway": {
+    "*": {
+     "from": "a fashion runway under white spotlights",
+     "core": "a fashion runway",
+     "layouts": [
+      "at the turn",
+      "midway down",
+      "by the stage steps"
+     ],
+     "details": [
+      "white spotlights",
+      "a glossy floor",
+      "rows of seats",
+      "camera flashes",
+      "a mirror wall",
+      "confetti",
+      "a light haze",
+      "velvet ropes"
+     ]
+    }
+   },
+   "night_karaoke": {
+    "*": {
+     "from": "a private karaoke room with spinning coloured lights",
+     "core": "a private karaoke room",
+     "layouts": [
+      "on the long sofa",
+      "standing by the screen",
+      "beside the low table"
+     ],
+     "details": [
+      "spinning coloured lights",
+      "a padded sofa",
+      "a low table of drinks",
+      "a blank glowing screen",
+      "two microphones",
+      "a tambourine",
+      "soundproofed walls",
+      "a disco ball"
+     ]
+    }
+   },
+   "heritage_boat": {
+    "*": {
+     "from": "the open deck of a wooden sightseeing boat on the Yangtze, a low rail, benches and cliffs sliding past",
+     "core": "the deck of a sightseeing boat on the Yangtze",
+     "layouts": [
+      "at the bow",
+      "at the low rail",
+      "on the benches midship"
+     ],
+     "details": [
+      "a low rail",
+      "wooden benches",
+      "cliffs sliding past",
+      "a lifebuoy",
+      "a canvas awning",
+      "a string of red lanterns",
+      "a churning wake",
+      "a scuffed edge of planking"
+     ]
+    }
+   },
+   "heritage_archery": {
+    "*": {
+     "from": "a traditional archery ground beside a temple wall, straw targets, a bow rack and a shaded bench",
+     "core": "a traditional archery ground beside a temple wall",
+     "layouts": [
+      "at the shooting line",
+      "by the bow rack",
+      "under the shade awning"
+     ],
+     "details": [
+      "straw targets",
+      "a bow rack",
+      "a shaded bench",
+      "a low stool",
+      "quivers of arrows",
+      "packed earth",
+      "old pines",
+      "a signal drum"
+     ]
+    }
+   },
+   "nation_bath": {
+    "fantasy": {
+     "from": "a castle bathhouse with a stone pool, arched columns and rose petals on the water",
+     "core": "a castle bathhouse with a stone pool",
+     "layouts": [
+      "at the water's edge",
+      "on the shallow steps",
+      "beneath the arches"
+     ],
+     "details": [
+      "arched columns",
+      "rose petals on the water",
+      "candles in niches",
+      "rising steam",
+      "folded linen towels",
+      "a carved lion spout",
+      "a tapestry on the wall"
+     ]
+    }
+   },
+   "heritage_wall": {
+    "*": {
+     "from": "the top of a restored ancient city wall, a crenellated parapet with a waist-high rail, a watchtower and the old town roofs below",
+     "core": "the top of a restored ancient city wall",
+     "layouts": [
+      "at the parapet",
+      "by the watchtower",
+      "on the wide walkway"
+     ],
+     "details": [
+      "a crenellated parapet",
+      "a waist-high rail",
+      "a watchtower",
+      "the old town roofs below",
+      "plain red flags without writing",
+      "a stone ledge",
+      "a bronze drum",
+      "worn paving stones"
+     ]
+    }
+   }
+  }
+ }
+}
