@@ -67987,6 +67987,10 @@
      "metal": "bronze",
      "accent": "ash_grey",
      "why": "동오 계열 주사 붉은색 · 청동 장식 · 일화 · 성정의 쇠 · 방패 → 잿빛"
+    },
+    "pick": {
+     "mecha": 2,
+     "samguk": 2
     }
    },
    "worlds": {
