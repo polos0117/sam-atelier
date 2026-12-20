@@ -66157,6 +66157,10 @@
      "metal": "dark_iron",
      "accent": "ash_grey",
      "why": "촉한 계열 비취 · 검은 쇠 장식 · 일화 · 성정의 쇠 · 방패 → 잿빛"
+    },
+    "pick": {
+     "mecha": 2,
+     "samguk": 2
     }
    },
    "worlds": {
