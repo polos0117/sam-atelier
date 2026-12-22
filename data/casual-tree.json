@@ -3709,6 +3709,37 @@
    "start_median": true
   },
   {
+   "key": "sea_pool",
+   "group": "water",
+   "ko": "바다 풀",
+   "en": "a seaside tidal swimming pool cut into the rocky shore — calm clear sea water, a broad stone deck with a low edge, steps with a handrail and small waves breaking beyond the outer wall",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "swimwear",
+    "resort",
+    "active",
+    "everyday",
+    "outdoor"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "산호 바다 풀",
+     "en": "a high-fantasy tidal swimming pool ringed by pale coral stone — calm luminous sea water, a broad stone deck with a low edge, steps with a carved handrail and small waves breaking beyond the outer wall"
+    },
+    "mecha": {
+     "ko": "해안 정착지 바다 풀",
+     "en": "a tidal swimming pool on the shore of a coastal colony — calm clear sea water, a broad white deck with a low edge, steps with a handrail and small waves breaking beyond the curved outer wall"
+    },
+    "samguk": {
+     "ko": "돌둑 바다 못",
+     "en": "a Han-era sea-water bathing pool walled off from the rocky shore with cut stone — calm clear water, a broad stone deck with a low edge, steps with a wooden handrail and small waves breaking beyond the outer wall"
+    }
+   },
+   "start_median": true
+  },
+  {
    "key": "hotspring_pool",
    "group": "spa",
    "ko": "온천 리조트 야외 풀",
@@ -4030,6 +4061,106 @@
    "start_median": true
   },
   {
+   "key": "ferry_terminal",
+   "group": "travel",
+   "ko": "페리 대합실",
+   "en": "a waterfront ferry waiting hall — long polished benches, tall windows onto the moored boats, a waist-high rail by the boarding gate and a big round clock",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "streetwear",
+    "dongtan",
+    "winter_knit",
+    "traditional"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "하늘배 나루 대합실",
+     "en": "a high-fantasy river-ferry waiting hall — long carved benches, tall arched windows onto the moored sail ferries, a waist-high rail by the boarding gate and spirit lights in glass globes"
+    },
+    "mecha": {
+     "ko": "셔틀 페리 대합실",
+     "en": "a colony shuttle-ferry waiting hall — long white moulded benches, tall windows onto the docked shuttles, a waist-high rail by the boarding gate and a round status clock without readable text"
+    },
+    "samguk": {
+     "ko": "강나루 대기 전각",
+     "en": "a Han-era riverside ferry pavilion — long low wooden benches, open lattice windows onto the moored river boats, a waist-high carved rail by the landing steps and hanging paper lanterns"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "funicular_car",
+   "group": "travel",
+   "ko": "푸니쿨라 객차",
+   "en": "inside a hillside funicular car climbing a steep green slope — stepped rows of wooden bench seats, polished grab poles and wide windows looking down over the rooftops and the bay",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "streetwear",
+    "dongtan",
+    "winter_knit",
+    "traditional"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "덩굴 언덕 열차",
+     "en": "inside a high-fantasy hillside rail carriage drawn up a steep flowering slope by glowing cables — stepped rows of carved bench seats, polished grab poles and wide windows looking down over the spired rooftops and the bay"
+    },
+    "mecha": {
+     "ko": "돔 사면 열차",
+     "en": "inside a white inclined rail car climbing the inner slope of a colony dome — stepped rows of padded bench seats, grab poles and wide windows looking down over the settlement rooftops and the reservoir"
+    },
+    "samguk": {
+     "ko": "밧줄 언덕 수레",
+     "en": "inside a Han-era roofed hill carriage hauled up a steep mountain slope by thick ropes — stepped rows of low wooden bench seats, carved wooden posts and wide open windows looking down over the tiled rooftops and the river"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "dining_car",
+   "group": "travel",
+   "ko": "기차 식당칸",
+   "en": "the dining car of a long-distance train — small tables with white cloths beside wide windows, upholstered booth seats, a narrow aisle and a little service counter at the far end, the landscape rushing past",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "evening",
+    "office",
+    "dongtan",
+    "traditional",
+    "winter_knit",
+    "roleplay"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "하늘 다리 열차 식당칸",
+     "en": "the dining carriage of a high-fantasy crystal-rail express — small tables with embroidered cloths beside wide arched windows, carved booth seats, a narrow aisle and a little service counter at the far end, floating valleys gliding past"
+    },
+    "mecha": {
+     "ko": "궤도 순환 열차 식당칸",
+     "en": "the dining car of a colony ring train — small white tables beside wide panoramic windows, padded booth seats, a narrow aisle and a little service counter at the far end, dome gardens rushing past"
+    },
+    "samguk": {
+     "ko": "강 누선 식사 선실",
+     "en": "the dining cabin of a Han-era tower ship — small lacquered tables with silk runners beside wide open lattice windows, cushioned bench seats, a narrow aisle and a little serving counter at the far end, the river cliffs gliding past"
+    }
+   },
+   "start_median": true
+  },
+  {
    "key": "suite_balcony",
    "group": "evening",
    "ko": "호텔 스위트 발코니",
@@ -4159,6 +4290,38 @@
     "samguk": {
      "ko": "누각 위 다락방",
      "en": "a cosy Han-era upper loft room under a sloped timber roof — a square opening to the sky above a low bed piled with quilted covers, wooden beams, a floor cushion and a shelf of bamboo scrolls"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "breakfast_corner",
+   "group": "home",
+   "ko": "아침 식탁 창가",
+   "en": "a sunlit breakfast corner in the early morning — a cushioned bench under a wide window, a small round table laid with a teapot, toast and fruit, and glass doors open to a little terrace",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "homewear",
+    "everyday",
+    "lingerie",
+    "retro",
+    "dongtan",
+    "winter_knit"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "덩굴창 아침 식탁",
+     "en": "a sunlit breakfast corner of a high-fantasy cottage in the early morning — a cushioned window bench under a vine-framed arched window, a small round carved table laid with a teapot, bread and berries, and doors open to a little flower terrace"
+    },
+    "mecha": {
+     "ko": "정착지 숙소 아침 식탁",
+     "en": "a bright breakfast corner of a colony residence in the early morning — a padded white bench under a wide curved window onto the dome gardens, a small round table laid with a teapot, toast and fruit, and a sliding door open to a little balcony"
+    },
+    "samguk": {
+     "ko": "한나라 저택의 아침상",
+     "en": "a sunlit breakfast corner of a Han-era residence in the early morning — a low cushioned bench under an open lattice window, a small round lacquered table laid with a clay teapot, steamed buns and fruit, and sliding doors open to a little courtyard terrace"
     }
    },
    "start_median": true
@@ -4551,6 +4714,71 @@
    "start_median": true
   },
   {
+   "key": "puppet_theatre",
+   "group": "play",
+   "ko": "인형극장",
+   "en": "a small puppet theatre — a few short rows of wooden benches facing a little curtained stage, marionettes hanging from a rail at its side and warm footlights along the stage lip",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "evening",
+    "subculture",
+    "gothic",
+    "dongtan",
+    "streetwear"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "살아 있는 꼭두 극장",
+     "en": "a small high-fantasy puppet theatre — a few short rows of carved benches facing a little curtained stage, enchanted marionettes hanging from a rail at its side and tiny spirit footlights along the stage lip"
+    },
+    "mecha": {
+     "ko": "정착지 인형극장",
+     "en": "a small colony puppet theatre — a few short rows of white benches facing a little curtained stage, little robot marionettes hanging from a rail at its side and small footlights along the stage lip"
+    },
+    "samguk": {
+     "ko": "꼭두극 전각",
+     "en": "a small Han-era puppet-show hall — a few short rows of low wooden benches facing a little silk-curtained stage, painted wooden puppets hanging from a rail at its side and oil-lamp footlights along the stage lip"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "mini_golf",
+   "group": "play",
+   "ko": "미니 골프장",
+   "en": "a playful indoor miniature golf course — winding strips of green carpet with low wooden borders, a tiny windmill and a little tunnel hazard, a waist-high rail and a bench under warm lights",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "active",
+    "retro",
+    "streetwear",
+    "dongtan",
+    "subculture"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "요정 정원 미니 골프",
+     "en": "a playful high-fantasy miniature golf course inside a glass garden — winding strips of soft moss with low rune-carved borders, a tiny enchanted windmill and a little root tunnel hazard, a waist-high rail and a bench under spirit lights"
+    },
+    "mecha": {
+     "ko": "휴게 갑판 미니 골프",
+     "en": "a playful miniature golf course on a colony recreation deck — winding strips of green turf with low white borders, a tiny radar-dish windmill and a little tunnel hazard, a waist-high rail and a bench under bright panels"
+    },
+    "samguk": {
+     "ko": "궁정 실내 공치기",
+     "en": "a playful Han-era indoor ball-putting course in a palace hall — winding strips of green felt with low lacquered borders, a tiny model watchtower and a little arched bridge hazard, a waist-high carved rail and a bench under paper lanterns"
+    }
+   },
+   "start_median": true
+  },
+  {
    "key": "nation_snowfield",
    "group": "winter",
    "ko": "세계의 눈 언덕",
@@ -4635,6 +4863,40 @@
     "mecha": {
      "ko": "함선 단장실",
      "en": "a starship grooming suite — a mirror wall ringed with soft light, a sleek chair and a vanity console"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "listening_room",
+   "group": "shop",
+   "ko": "음악 감상실",
+   "en": "a hushed music listening room — deep armchairs and a long sofa facing a pair of tall wooden speakers, a turntable on a low cabinet, a wall of record sleeves without readable text and amber lamps",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "evening",
+    "office",
+    "subculture",
+    "gothic",
+    "dongtan",
+    "winter_knit"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "노래 수정 감상실",
+     "en": "a hushed high-fantasy listening chamber — deep carved armchairs and a long sofa facing a tall singing crystal, a low cabinet of humming shells, a wall of shelved song crystals and amber spirit lamps"
+    },
+    "mecha": {
+     "ko": "함내 음악 감상실",
+     "en": "a hushed music lounge aboard a colony ship — deep padded armchairs and a long sofa facing a pair of tall white speakers, an old turntable on a low cabinet, a wall of record sleeves without readable text and soft amber lights"
+    },
+    "samguk": {
+     "ko": "금 소리 듣는 방",
+     "en": "a hushed Han-era music chamber — deep cushioned couches and a long low daybed facing a raised stand with a guqin and a rack of bronze bells, a low table, a wall of shelved bamboo scrolls and amber oil lamps"
     }
    },
    "start_median": true
@@ -5914,6 +6176,39 @@
    "start_median": true
   },
   {
+   "key": "sculpture_park",
+   "group": "street",
+   "ko": "조각 공원",
+   "en": "an open-air sculpture park — a wide lawn with tall smooth stone arches and curved abstract forms, a huge bronze listening bowl as high as a person that throws sound back, a gravel path and a long stone bench",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "streetwear",
+    "dongtan",
+    "outdoor",
+    "winter_knit"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "노래하는 돌 정원",
+     "en": "a high-fantasy sculpture garden — a wide lawn with tall rune-carved stone arches and flowing crystal forms, a huge bronze listening bowl as high as a person that throws sound back, a pale gravel path and a long stone bench"
+    },
+    "mecha": {
+     "ko": "돔 조각 공원",
+     "en": "a sculpture park inside a colony garden dome — a wide lawn with tall white arches and curved hull-metal forms, a huge antenna-like listening bowl as high as a person that throws sound back, a pale path and a long moulded bench"
+    },
+    "samguk": {
+     "ko": "돌짐승 정원",
+     "en": "a Han-era stone garden — a wide lawn with tall carved stone gateways and smooth stone beasts, a huge bronze listening bowl as high as a person that throws sound back, a raked gravel path and a long stone bench"
+    }
+   },
+   "start_median": true
+  },
+  {
    "key": "dojang",
    "group": "sports",
    "ko": "태권도 · 유도 도장",
@@ -6447,7 +6742,9 @@
     "golf_cart",
     "nation_games",
     "rooftop_cinema",
-    "planetarium"
+    "planetarium",
+    "puppet_theatre",
+    "listening_room"
    ],
    "en": "resting on a seat for a moment, catching her breath",
    "seat": [
@@ -6497,7 +6794,10 @@
     "ginkgo_avenue",
     "lighthouse_cliff",
     "harbour_jetty",
-    "lighthouse_stair"
+    "lighthouse_stair",
+    "ferry_terminal",
+    "funicular_car",
+    "breakfast_corner"
    ],
    "en": "looking out at the view, one hand resting on the nearest ledge"
   },
@@ -6655,7 +6955,8 @@
     "nation_boat_ride",
     "nation_games",
     "harbour_jetty",
-    "rock_pools"
+    "rock_pools",
+    "sculpture_park"
    ],
    "en": "taking a photo of the scenery with a small camera"
   },
@@ -6806,7 +7107,8 @@
     "campus_lawn",
     "boardgame_cafe",
     "piano_room",
-    "skylight_attic"
+    "skylight_attic",
+    "breakfast_corner"
    ],
    "en": "reading an unlettered book, one page about to turn"
   },
@@ -6939,7 +7241,8 @@
     "record_shop",
     "vintage_shop",
     "wine_cellar",
-    "candle_workshop"
+    "candle_workshop",
+    "listening_room"
    ],
    "en": "browsing a shelf and pulling one item out for a closer look"
   },
@@ -7068,7 +7371,8 @@
     "lavender_field",
     "blossom_lane",
     "ginkgo_avenue",
-    "lighthouse_cliff"
+    "lighthouse_cliff",
+    "sculpture_park"
    ],
    "en": "sketching the scenery in a small notebook"
   },
@@ -7165,7 +7469,8 @@
     "wave_pool_surf",
     "sup_cove",
     "jetski_jetty",
-    "sea_cave_skylight"
+    "sea_cave_skylight",
+    "sea_pool"
    ],
    "en": "swimming breaststroke, her head and shoulders above the water",
    "outfits": [
@@ -7215,7 +7520,8 @@
     "beach_club",
     "surf_beach",
     "rock_pools",
-    "sea_cave_skylight"
+    "sea_cave_skylight",
+    "sea_pool"
    ],
    "en": "walking along the water's edge, shallow water at her ankles",
    "hands": "free"
@@ -7247,7 +7553,8 @@
     "waterpark_slide",
     "jetski_jetty",
     "yacht_helm",
-    "harbour_jetty"
+    "harbour_jetty",
+    "sea_pool"
    ],
    "en": "sitting on the edge with her feet over the water",
    "seat": [
@@ -7340,7 +7647,8 @@
     "banana_boat",
     "raft_river",
     "jetski_jetty",
-    "sup_cove"
+    "sup_cove",
+    "sea_pool"
    ],
    "en": "pushing her wet hair back with both hands"
   },
@@ -7414,7 +7722,8 @@
     "street_office",
     "fx_marble_bath",
     "ryokan_room",
-    "boudoir_set"
+    "boudoir_set",
+    "breakfast_corner"
    ],
    "en": "pouring herbal tea, relaxed and unhurried",
    "seat": [
@@ -7935,7 +8244,8 @@
    "ko": "촛불 만찬",
    "family": "sit",
    "places": [
-    "evening_gala"
+    "evening_gala",
+    "dining_car"
    ],
    "en": "seated at a candlelit table, raising a champagne glass",
    "prefer": [
@@ -8005,7 +8315,8 @@
     "travel_lookout",
     "nation_camp",
     "travel_airport",
-    "fx_oasis"
+    "fx_oasis",
+    "ferry_terminal"
    ],
    "en": "comparing a folded map with the way ahead"
   },
@@ -8099,7 +8410,8 @@
     "nation_square",
     "nation_harbor",
     "travel_rural_station",
-    "travel_ferry"
+    "travel_ferry",
+    "ferry_terminal"
    ],
    "en": "looking back once before leaving, bag on her shoulder",
    "hands": "free"
@@ -9134,7 +9446,8 @@
     "amuse_night",
     "amuse_parade",
     "nation_fair",
-    "festival_booth"
+    "festival_booth",
+    "dining_car"
    ],
    "en": "nibbling a sweet treat from a paper sleeve, a little sugar on her lip"
   },
@@ -9194,7 +9507,8 @@
     "ballpark_stands",
     "football_stands",
     "esports_arena",
-    "nation_theatre"
+    "nation_theatre",
+    "puppet_theatre"
    ],
    "en": "checking her ticket before going in, glancing around for the right gate"
   },
@@ -9217,7 +9531,8 @@
     "football_stands",
     "esports_arena",
     "pc_bang",
-    "ice_rink"
+    "ice_rink",
+    "mini_golf"
    ],
    "en": "cheering a great moment with both fists up and a wide grin",
    "hands": "free",
@@ -9504,7 +9819,8 @@
    "ko": "퍼팅 라인 읽기",
    "family": "low",
    "places": [
-    "golf_course"
+    "golf_course",
+    "mini_golf"
    ],
    "en": "crouching to read the line of a putt on the green"
   },

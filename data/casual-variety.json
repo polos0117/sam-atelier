@@ -448,6 +448,13 @@
      "nation_lotus_lake"
     ],
     "why": "연꽃이 뜬 고요한 물 — 달밤 연못(징검돌) · 세계의 연꽃 호수"
+   },
+   "hill_car": {
+    "places": [
+     "travel_cablecar",
+     "funicular_car"
+    ],
+    "why": "산비탈을 오르며 창밖을 내려다보는 객차 — 케이블카 · 푸니쿨라"
    }
   }
  },
