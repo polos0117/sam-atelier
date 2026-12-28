@@ -325,7 +325,7 @@ function W0(k) { return ctx0.window.W(k); }
       await pg.click('[data-open="ofam"]'); await pg.click('#panel .opt[data-pick="homewear"]'); await toDone(pg);
       assert.equal(await pg.locator('.hchip[data-open="shade"]').count(), 0, '옷 색 묶음 전엔 색 칸이 없다');
       await pg.click('[data-open="color"]'); await pg.click('#panel .opt[data-pick="pastel"]'); assert.equal(await openOf(pg), 'shade', '옷 색 다음 색');
-      assert.equal(await pg.locator('#panel .opt[data-pick]').count(), 7, '자동 + 파스텔 shade 여섯');
+      assert.equal(await pg.locator('#panel .opt[data-pick]').count(), P.shadesOf('pastel').length + 1, '자동 + 파스텔 구체 색 전부');
       const sa = P.shadeAuto('pastel', P.shadeSeed('관우', 'mecha', (await state(pg)).casualN || 1), P.hairHue(D, '관우', 'mecha'));
       assert(lineOf(await promptOf(pg), 'Outfit: ').includes(' — in ' + sa.en + '; the outfit colour reads clearly'), '자동 — 결정 규칙 shade ' + sa.key);
       await pg.click('#panel .opt[data-pick="baby_blue"]'); await toDone(pg);

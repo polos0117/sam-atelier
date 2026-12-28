@@ -4,7 +4,7 @@
 - data/casual-tree.json · data/casual-tree-v2.json — 사용자 「일상컷 의상이랑 색상등도 더 늘려줘. … 드레스, 털옷,털모자,목도리,귀마개,장갑 등등」. 화풍공방 공통 표에서 옮긴 옷 69 · 꾸밈 42 · 겨울 자리 표(winter_wear)
 - lib/casual-tree-v2.js — 겨울 옷 · 겨울 소품은 물가 · 목욕 · 더운 철에 안 붙는다(화풍공방 사본)
 - lib/prompt-spec.js — 옷 색 묶음 셋과 구체 색을 더한 casual-colors 블록(화풍공방 shared/sync-casual.cjs 가 쓴다)
-- tests/casual-expand.cjs · tests/casual-plan.cjs — 구체 색 수는 모자라지 않은지만, 색 고르기 기대값은 색 표에서 센다
+- tests/casual-expand.cjs · tests/casual-plan.cjs · tests/screen.cjs — 구체 색 수는 모자라지 않은지만, 색 고르기 기대값은 색 표에서 센다
 - prompt.html · promptapi.html · api.html — 바뀐 js 의 캐시 번호 wear1
 
 ## 2026-12-22 · claude · 일상컷 — GPT 세션이 지은 장면에서 장소 열 · 사건 열, 피하기 소재 넷

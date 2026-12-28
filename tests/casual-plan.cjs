@@ -451,7 +451,7 @@ try {
   /* 표 — 묶음 열둘 · 열쇠 겹침 없음 · hue 는 정한 갈래 · 글엔 「such as」 없음 */
   assert.equal(G.length, 19);   /* 열아홉 — 2026-12-28 공통 색 셋(소르베 · 겨울톤 · 오로라), 2026-11-29 메탈릭 · 네온 · 더스티 · 딥 다크, 2026-12-07 여러 색 넷(투톤 · 톤온톤 · 포인트 · 컬러 블록) */ assert.equal(new Set(all.map(x => x.key)).size, all.length, 'shade 열쇠 겹침 없음');
   assert(all.length >= 96, 'shade 아흔여섯 넘게(70 + 여러 색 26 + 2026-12-28 공통 색)');
-  const inG = k => G.find(g => g.key === k).shades, huesX = x => x.hues || [x.hue], left = (k, hue) => inG(k).filter(x => !huesX(x).includes(hue)).map(x => x.key).sort();   /* 기대 값은 표에서 센다 */
+  const inG = k => G.find(g => g.key === k).shades, huesX = x => x.hues || [x.hue], left = (k, hue) => [...inG(k).filter(x => !huesX(x).includes(hue)).map(x => x.key)].sort();   /* 기대 값은 표에서 센다 */
   for (const x of all) assert(TS.CASUAL.hues.includes(x.hue) && x.en && x.ko && !/such as|\bor\b/.test(x.en.replace(/ piece or trim$/, '')), 'shade ' + x.key);   /* 포인트 묶음의 「piece or trim」 은 색 나열이 아니다 */
   /* 여러 색 묶음(2026-12-07) — multi · line({color} 하나), shade 의 hues 는 정한 갈래 · 첫 것이 hue. 무늬도 multi(line 없이 colorLine) */
   for (const k of ['pattern', 'twotone', 'tonal', 'pop', 'block']) { const g = G.find(x => x.key === k); assert(g && g.multi === true && !g.weight && (k === 'pattern' ? !g.line : (g.line.match(/\{color\}/g) || []).length === 1), '여러 색 묶음 ' + k); }
