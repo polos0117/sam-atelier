@@ -449,8 +449,9 @@ try {
 {
   const G = TS.CASUAL.colors, all = G.flatMap(g => g.shades), hueOf = k => all.find(x => x.key === k).hue;
   /* 표 — 묶음 열둘 · 열쇠 겹침 없음 · hue 는 정한 갈래 · 글엔 「such as」 없음 */
-  assert.equal(G.length, 16);   /* 열여섯 — 2026-11-29 메탈릭 · 네온 · 더스티 · 딥 다크, 2026-12-07 여러 색 넷(투톤 · 톤온톤 · 포인트 · 컬러 블록) */ assert.equal(new Set(all.map(x => x.key)).size, all.length, 'shade 열쇠 겹침 없음');
-  assert.equal(all.length, 96, 'shade 아흔여섯(70 + 여러 색 26)');
+  assert.equal(G.length, 19);   /* 열아홉 — 2026-12-28 공통 색 셋(소르베 · 겨울톤 · 오로라), 2026-11-29 메탈릭 · 네온 · 더스티 · 딥 다크, 2026-12-07 여러 색 넷(투톤 · 톤온톤 · 포인트 · 컬러 블록) */ assert.equal(new Set(all.map(x => x.key)).size, all.length, 'shade 열쇠 겹침 없음');
+  assert(all.length >= 96, 'shade 아흔여섯 넘게(70 + 여러 색 26 + 2026-12-28 공통 색)');
+  const inG = k => G.find(g => g.key === k).shades, huesX = x => x.hues || [x.hue], left = (k, hue) => inG(k).filter(x => !huesX(x).includes(hue)).map(x => x.key).sort();   /* 기대 값은 표에서 센다 */
   for (const x of all) assert(TS.CASUAL.hues.includes(x.hue) && x.en && x.ko && !/such as|\bor\b/.test(x.en.replace(/ piece or trim$/, '')), 'shade ' + x.key);   /* 포인트 묶음의 「piece or trim」 은 색 나열이 아니다 */
   /* 여러 색 묶음(2026-12-07) — multi · line({color} 하나), shade 의 hues 는 정한 갈래 · 첫 것이 hue. 무늬도 multi(line 없이 colorLine) */
   for (const k of ['pattern', 'twotone', 'tonal', 'pop', 'block']) { const g = G.find(x => x.key === k); assert(g && g.multi === true && !g.weight && (k === 'pattern' ? !g.line : (g.line.match(/\{color\}/g) || []).length === 1), '여러 색 묶음 ' + k); }
@@ -459,27 +460,27 @@ try {
   assert.deepEqual([...C.MULTI].sort(), ['block', 'pattern', 'pop', 'tonal', 'twotone']);
   /* 머리색 → hue(정규식, 위에서부터) */
   assert.equal(P.hueOf('cherry-blossom pink hair'), 'pink'); assert.equal(P.hueOf('black hair fading to crimson at the tips'), 'red'); assert.equal(P.hueOf('silver-white hair'), 'white'); assert.equal(P.hueOf('ink-black hair with a deep green sheen'), 'green'); assert.equal(P.hueOf('mystery hair'), '');
-  /* 분포 — 빈 기록에서 1000번: 묶음 여섯 shade 가 고르게(각 1/6 ± 0.06) */
+  /* 분포 — 빈 기록에서 1000번: 묶음 shade 가 고르게(각 1/개수 ± 0.06) */
   const mk = () => [{ n: 1, color: 'pastel' }];
   { let x = 7; const rnd = () => (x = (x * 9301 + 49297) % 233280) / 233280, cnt = {};
     for (let i = 0; i < 1000; i++) { const [c] = C.shadeize(mk(), [], '', {}, rnd); cnt[c.shade] = (cnt[c.shade] || 0) + 1; }
-    for (const sx of G.find(g => g.key === 'pastel').shades) assert(Math.abs((cnt[sx.key] || 0) / 1000 - 1 / 6) < 0.06, '고르게 ' + sx.key + ' ' + cnt[sx.key]);
-    /* 앞서 많이 쓴 shade 는 덜 — 파우더 핑크를 3 번 쓴 기록이면 다른 다섯이 먼저(1000번 중 0) */
+    for (const sx of G.find(g => g.key === 'pastel').shades) assert(Math.abs((cnt[sx.key] || 0) / 1000 - 1 / inG('pastel').length) < 0.06, '고르게 ' + sx.key + ' ' + cnt[sx.key]);
+    /* 앞서 쓴 shade 는 덜 — 파우더 핑크 · 베이비 블루를 쓴 기록이면 나머지가 먼저(1000번 중 0) */
     const c2 = {}; for (let i = 0; i < 1000; i++) { const [c] = C.shadeize(mk(), [], '', { powder_pink: 3, baby_blue: 1 }, rnd); c2[c.shade] = (c2[c.shade] || 0) + 1; }
-    assert(!c2.powder_pink && !c2.baby_blue && Object.keys(c2).length === 4, '덜 쓴 shade 먼저 ' + JSON.stringify(c2));
+    assert(!c2.powder_pink && !c2.baby_blue && Object.keys(c2).length === inG('pastel').length - 2, '덜 쓴 shade 먼저 ' + JSON.stringify(c2));
     /* 머리색 갈래 피함 — 분홍 머리면 분홍(파우더 핑크)이 안 나온다, 다 피하면(데님은 모두 blue) 피하지 않는다 */
     const c3 = {}; for (let i = 0; i < 1000; i++) { const [c] = C.shadeize(mk(), [], 'pink', {}, rnd); c3[c.shade] = (c3[c.shade] || 0) + 1; }
-    assert(!c3.powder_pink && Object.keys(c3).length === 5, '분홍 머리에 분홍 옷 없음 ' + JSON.stringify(c3));
+    assert(!c3.powder_pink && Object.keys(c3).sort().join() === left('pastel', 'pink').join(), '분홍 머리에 분홍 옷 없음 ' + JSON.stringify(c3));
     const [dn0] = C.shadeize([{ n: 1, color: 'denim' }], [], 'blue', {}, rnd); assert(dn0.shade, '다 피하면 피하지 않는다');
     /* (b) 여러 색 shade — hues 에 머리 갈래가 든 것은 피한다(분홍 머리면 초콜릿 · 파우더 핑크 · 버건디 · 블러시 없음, 하얀 머리면 컬러 블록 탠저린 · 레드 · 머스터드 없음) — 계획기 · 조립부 둘 다 */
     const c4 = {}; for (let i = 0; i < 1000; i++) { const [c] = C.shadeize([{ n: 1, color: 'twotone' }], [], 'pink', {}, rnd); c4[c.shade] = (c4[c.shade] || 0) + 1; }
-    assert(!c4.choc_pink && !c4.burgundy_blush && Object.keys(c4).length === 6, '분홍 머리 — 투톤의 분홍 든 shade 피함 ' + JSON.stringify(c4));
+    assert(!c4.choc_pink && !c4.burgundy_blush && Object.keys(c4).sort().join() === left('twotone', 'pink').join(), '분홍 머리 — 투톤의 분홍 든 shade 피함 ' + JSON.stringify(c4));
     const c5 = {}; for (let i = 0; i < 600; i++) { const [c] = C.shadeize([{ n: 1, color: 'block' }], [], 'white', {}, rnd); c5[c.shade] = 1; }
-    assert.deepEqual(Object.keys(c5).sort(), ['block_fuchsia', 'block_mint'], '하얀 머리 — 컬러 블록의 흰색 든 shade 피함 ' + Object.keys(c5));
+    assert.deepEqual(Object.keys(c5).sort(), left('block', 'white'), '하얀 머리 — 컬러 블록의 흰색 든 shade 피함 ' + Object.keys(c5));
     for (let i = 0; i < 200; i++) { const a = P.shadeAuto('pop', 'x|samguk|' + i, 'pink'); assert(a && !a.hues.includes('pink'), '조립부 자동 shade 도 hues 로 피함 ' + a.key); const b = P.shadeAuto('tonal', 'y|' + i, 'green'); assert(b.key !== 'tonal_green'); }
     /* 묶음 안 같은 hue 피하기도 hues — 앞 컷이 네이비 · 화이트면 뒤 투톤은 blue · white 없는 것 먼저 */
     const tw = C.shadeize([{ n: 2, color: 'twotone' }], [{ n: 1, color: 'twotone', shade: 'navy_white' }], '', {}, rnd)[0];
-    assert(!['navy_white', 'red_cream', 'green_ivory', 'cobalt_lemon'].includes(tw.shade), '묶음 안 hues 겹침 피함 ' + tw.shade);
+    assert(!huesX(inG('twotone').find(x => x.key === tw.shade)).some(h => h === 'blue' || h === 'white'), '묶음 안 hues 겹침 피함 ' + tw.shade);
     /* 한 묶음 안 같은 shade 두 번 금지 · 같은 hue 되도록 피함 — 옛 컷(old)의 shade 도 */
     const many = C.shadeize([{ n: 2, color: 'earth' }, { n: 3, color: 'earth' }, { n: 4, color: 'earth' }], [{ n: 1, color: 'neutral', shade: 'oatmeal' }], '', {}, rnd);
     assert.equal(new Set(many.map(c => c.shade)).size, 3); assert(new Set(many.map(c => hueOf(c.shade))).size === 3 && !many.some(c => hueOf(c.shade) === 'brown'), '같은 hue 되도록 피함(옛 컷 오트밀 brown 까지) ' + many.map(c => c.shade));
