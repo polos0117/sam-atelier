@@ -514,7 +514,7 @@ try {
     const plain = { ...oldSc, outfit: 'a relaxed knit cardigan over a camisole and wide trousers' }, pr = (color, shade) => C.record(cd, 'samguk', { ...plain, color, shade }).prompt.match(/^Outfit: .*$/m)[0];
     for (const [k, sk] of [['twotone', 'navy_white'], ['tonal', 'tonal_blue'], ['pop', 'white_red'], ['block', 'block_mint']]) {
       const g = G.find(x => x.key === k), shx = g.shades.find(x => x.key === sk), o = pr(k, sk);
-      assert(o.includes(colorLineOf(g, shx.en, plain)) && !o.includes('the outfit colour reads clearly') && !o.includes(g.en), '여러 색 line ' + k + ' — ' + o.slice(0, 200)); }
+      assert(o.includes(colorLineOf(g, shx.en, { ...plain, color: k })) && !o.includes('the outfit colour reads clearly') && !o.includes(g.en), '여러 색 line ' + k + ' — ' + o.slice(0, 200)); }
     assert(pr('twotone', 'navy_white').includes(' — in two clearly contrasting colours, navy blue and crisp white'), '투톤 글');
     assert(pr('pastel', 'mint').includes(' — in soft pastel mint green'), '단색 묶음은 colorLine 그대로');
     const fixedOl = C.record(cd, 'samguk', { ...plain, outfit: 'a classic black maid dress with a white apron', color: 'twotone', shade: 'navy_white' }).prompt.match(/^Outfit: .*$/m)[0];
