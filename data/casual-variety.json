@@ -455,6 +455,27 @@
      "funicular_car"
     ],
     "why": "산비탈을 오르며 창밖을 내려다보는 객차 — 케이블카 · 푸니쿨라"
+   },
+   "cm_lamp_bench": {
+    "places": [
+     "jewel_bench",
+     "clock_repair"
+    ],
+    "why": "작은 등 아래 세밀한 손일 책상 — 보석 세공대 · 시계방"
+   },
+   "cm_glow_furnace": {
+    "places": [
+     "smithy_visit",
+     "glass_workshop"
+    ],
+    "why": "난간 너머 주황빛 가마 — 대장간 · 유리 공방"
+   },
+   "cm_bottle_shelves": {
+    "places": [
+     "perfume_lab",
+     "candle_workshop"
+    ],
+    "why": "작은 병 선반과 은은한 향의 작업실 — 조향실 · 향초 공방"
    }
   }
  },

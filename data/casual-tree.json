@@ -1006,6 +1006,229 @@
    "start_median": true
   },
   {
+   "key": "weaving_studio",
+   "group": "studio",
+   "ko": "직조 · 염색 공방",
+   "en": "a bright weaving and dyeing studio — a tall wooden floor loom with a half-finished cloth and a low bench, skeins of dyed yarn hanging along the wall, a worktable of thread bobbins and a wide window of daylight",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "homewear",
+    "retro",
+    "streetwear",
+    "dongtan",
+    "winter_knit"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "무지개 실 직조방",
+     "en": "a high-fantasy weaving studio — a tall carved floor loom with a half-finished shimmering cloth and a low bench, skeins of faintly glowing dyed yarn hanging along the wall, a worktable of wooden bobbins and a wide arched window of daylight"
+    },
+    "mecha": {
+     "ko": "정착지 직물실",
+     "en": "a textile bay in a colony craft deck — a tall white frame loom with a half-finished cloth and a low bench, skeins of dyed yarn hanging along the wall, a worktable of bobbins and a wide viewport of soft daylight"
+    },
+    "samguk": {
+     "ko": "한나라 비단 직조방",
+     "en": "a Han-era silk-weaving room — a tall wooden loom with a half-finished patterned silk and a low bench, skeins of dyed silk hanging along the wall, a worktable of bobbins and a wide lattice window of daylight"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "smithy_visit",
+   "group": "studio",
+   "ko": "대장간 체험 공방",
+   "en": "a tidy hands-on smithy — a glowing brick forge behind a low rail, an anvil on a wooden block, a worktable laid out with small finished hooks and bells, hammers hanging in rows on the wall and a tall open window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "retro",
+    "streetwear",
+    "dongtan"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "마을 대장간",
+     "en": "a high-fantasy village smithy — a glowing stone forge behind a low rail, a rune-carved anvil on a wooden block, a worktable laid out with small finished charms and bells, hammers hanging in rows on the wall and a tall arched window"
+    },
+    "mecha": {
+     "ko": "기체 정비 대장간",
+     "en": "a small forge bay beside a mech hangar — a compact glowing forge behind a low rail, an anvil on an alloy block, a worktable laid out with small finished hooks and bells, hammers hanging in rows on the wall and a tall viewport"
+    },
+    "samguk": {
+     "ko": "한나라 대장간",
+     "en": "a Han-era smithy — a glowing clay forge behind a low rail, an iron anvil on a wooden block, a worktable laid out with small finished bronze hooks and bells, hammers hanging in rows on the wall and a tall lattice window"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "jewel_bench",
+   "group": "studio",
+   "ko": "보석 세공 공방",
+   "en": "a small jeweller's studio — a curved wooden bench with a stool and a bright angled lamp, trays of loose coloured stones, a glass cabinet of finished rings along the wall and a tall window of soft daylight",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "dongtan",
+    "streetwear",
+    "workwear"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "마법석 세공방",
+     "en": "a high-fantasy gemcutter's studio — a curved carved bench with a stool and a floating light-crystal lamp, trays of softly glowing coloured stones, a glass cabinet of finished rings along the wall and a tall arched window"
+    },
+    "mecha": {
+     "ko": "결정 세공실",
+     "en": "a crystal-cutting room in an orbital colony — a curved white bench with a stool and an angled lamp, trays of loose coloured crystals, a glass cabinet of finished rings along the wall and a tall viewport"
+    },
+    "samguk": {
+     "ko": "한나라 옥 세공방",
+     "en": "a Han-era jade carver's room — a curved wooden bench with a stool and a bronze oil lamp, trays of loose jade and coloured stones, a lacquered cabinet of finished rings and pendants along the wall and a tall lattice window"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "doll_hospital",
+   "group": "studio",
+   "ko": "인형 수선실",
+   "en": "a cosy doll and teddy-bear repair shop — shelves of mended bears and porcelain dolls waiting in rows, a worktable with buttons in jars, thread and stuffing, a cushioned stool and a warm lamp by the window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "homewear",
+    "retro",
+    "streetwear",
+    "dongtan",
+    "winter_knit"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "움직이는 인형 수선실",
+     "en": "a high-fantasy doll mender's room — shelves of mended bears and little wooden puppets waiting in rows, a worktable with buttons in jars, silver thread and stuffing, a cushioned stool and a warm lantern by the arched window"
+    },
+    "mecha": {
+     "ko": "정착지 인형 수선실",
+     "en": "a cosy toy-mending room in a colony — shelves of mended bears and small plush robots waiting in rows, a worktable with buttons in jars, thread and stuffing, a cushioned stool and a warm lamp by the viewport"
+    },
+    "samguk": {
+     "ko": "한나라 인형 만드는 방",
+     "en": "a Han-era doll maker's room — shelves of cloth tigers and painted wooden figures waiting in rows, a worktable with silk scraps, thread and stuffing, a cushioned stool and a warm oil lamp by the lattice window"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "wood_shop",
+   "group": "studio",
+   "ko": "목공방",
+   "en": "a sunlit woodworking studio — a long workbench with a vice and a half-finished chair, chisels and planes hanging in rows on the wall, pale curls of wood shavings on the floor, a tall stool and a wide window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "retro",
+    "streetwear",
+    "dongtan"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "숲의 목공방",
+     "en": "a high-fantasy woodworker's studio inside a great tree — a long workbench with a half-finished carved chair, chisels and planes hanging in rows on the wall, pale curls of wood shavings on the floor, a tall stool and a wide round window"
+    },
+    "mecha": {
+     "ko": "정착지 목공실",
+     "en": "a woodworking bay in a colony garden deck — a long white workbench with a vice and a half-finished chair of pale wood, chisels and planes hanging in rows on the wall, curls of wood shavings on the floor, a tall stool and a wide viewport"
+    },
+    "samguk": {
+     "ko": "한나라 목수의 방",
+     "en": "a Han-era carpenter's workshop — a long wooden workbench with a half-finished low table, chisels and planes hanging in rows on the wall, pale curls of wood shavings on the floor, a tall stool and a wide lattice window"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "glass_workshop",
+   "group": "studio",
+   "ko": "유리 공방",
+   "en": "a glassblowing studio open to visitors — a round furnace mouth glowing orange behind a waist-high rail, shelves of coloured glass vases and floats catching the light, a cooling table of small ornaments and a high window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "workwear",
+    "retro",
+    "streetwear",
+    "dongtan"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "요정 불 유리 공방",
+     "en": "a high-fantasy glassblowing studio — a round furnace mouth glowing with golden fire behind a waist-high rail, shelves of coloured glass bottles and floats catching the light, a cooling table of small ornaments and a high arched window"
+    },
+    "mecha": {
+     "ko": "정착지 유리 공방",
+     "en": "a glassblowing bay in a colony craft deck — a round furnace mouth glowing orange behind a waist-high rail, shelves of coloured glass vases and floats catching the light, a cooling table of small ornaments and a high viewport"
+    },
+    "samguk": {
+     "ko": "한나라 유리 공방",
+     "en": "a Han-era glassmaker's workshop — a round clay furnace mouth glowing orange behind a waist-high rail, shelves of coloured glass cups and beads catching the light, a cooling table of small ornaments and a high lattice window"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "radio_booth",
+   "group": "studio",
+   "ko": "라디오 부스",
+   "en": "a small radio booth at night — a round table with a big studio microphone on a swing arm, foam-panelled walls, a padded chair, a small red lamp above the door and a wide glass window onto the control room",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "streetwear",
+    "retro",
+    "office",
+    "dongtan",
+    "winter_knit"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "목소리 수정 방송실",
+     "en": "a high-fantasy story-telling booth — a round table with a large voice-carrying crystal on a curved silver arm, quilted velvet walls, a padded chair, a small red lantern above the door and a wide window onto the scribes' room"
+    },
+    "mecha": {
+     "ko": "함선 방송실",
+     "en": "a small ship's broadcast booth in an orbital colony — a round table with a microphone on a swing arm, pale padded walls, a padded chair, a small red lamp above the door and a wide glass window onto the control room"
+    },
+    "samguk": {
+     "ko": "이야기꾼의 방",
+     "en": "a Han-era storyteller's room — a round table with a large bronze echo bowl on a wooden stand, silk-hung walls, a cushioned chair, a small red lantern above the door and a wide lattice window onto the listeners' hall"
+    }
+   },
+   "start_median": true
+  },
+  {
    "key": "water_pool",
    "group": "water",
    "ko": "수영장",
@@ -4901,6 +5124,100 @@
    "start_median": true
   },
   {
+   "key": "clock_repair",
+   "group": "shop",
+   "ko": "시계방",
+   "en": "an old clock shop — dozens of wall clocks and tall pendulum clocks ticking along dark wood panels, a narrow counter with an open pocket watch under a small lamp, a high stool and a bay window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "dongtan",
+    "winter_knit"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "달과 별 시계방",
+     "en": "a high-fantasy clock shop — dozens of wall clocks with moon and star faces and tall pendulum clocks along carved wood panels, a narrow counter with an open pocket watch under a small light-crystal, a high stool and a bay window"
+    },
+    "mecha": {
+     "ko": "함선 시계실",
+     "en": "a chronometer shop in an orbital colony — dozens of round ship's clocks and tall pendulum clocks along pale panels, a narrow counter with an open pocket watch under a small lamp, a high stool and a wide viewport"
+    },
+    "samguk": {
+     "ko": "한나라 물시계 방",
+     "en": "a Han-era timekeeper's room — tall bronze water clocks and sundial plates along dark wood panels, a narrow counter with an open bronze gauge beside a small oil lamp, a high stool and a wide lattice window"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "herb_shop",
+   "group": "shop",
+   "ko": "약초방",
+   "en": "an old herbalist's shop — a whole wall of small wooden drawers, bundles of dried herbs hanging overhead, a long counter with a brass scale and paper packets, a tall stool and a sunny shopfront window",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "homewear",
+    "dongtan",
+    "winter_knit",
+    "office"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "마녀의 약초방",
+     "en": "a high-fantasy herbalist's shop — a whole wall of small wooden drawers, bundles of faintly glowing dried herbs hanging overhead, a long counter with a brass scale and paper packets, a tall stool and a sunny round window"
+    },
+    "mecha": {
+     "ko": "정착지 약초실",
+     "en": "a herbalist's shop in a colony garden dome — a whole wall of small white drawers, bundles of dried herbs hanging overhead, a long counter with a small scale and paper packets, a tall stool and a sunny viewport"
+    },
+    "samguk": {
+     "ko": "한나라 약방",
+     "en": "a Han-era herbalist's shop — a whole wall of small wooden drawers, bundles of dried herbs hanging overhead, a long counter with a bronze hand scale and folded cloth packets, a tall stool and a sunny lattice window"
+    }
+   },
+   "start_median": true
+  },
+  {
+   "key": "perfume_lab",
+   "group": "shop",
+   "ko": "조향실",
+   "en": "a perfumer's studio — tiered shelves of small amber bottles curving around a semicircular desk, a fan of paper scent strips in a glass, a velvet stool and tall sheer curtains glowing with daylight",
+   "eras": [
+    "now"
+   ],
+   "outfits": [
+    "everyday",
+    "retro",
+    "office",
+    "dongtan",
+    "homewear"
+   ],
+   "worlds": {
+    "fantasy": {
+     "ko": "꽃의 정수 조향실",
+     "en": "a high-fantasy perfumer's studio — tiered shelves of small glowing flower-essence bottles curving around a semicircular carved desk, a fan of paper scent strips in a glass, a velvet stool and tall sheer curtains glowing with daylight"
+    },
+    "mecha": {
+     "ko": "정착지 조향실",
+     "en": "a perfumer's studio in a colony garden deck — tiered white shelves of small amber bottles curving around a semicircular desk, a fan of paper scent strips in a glass, a velvet stool and tall sheer curtains glowing with daylight"
+    },
+    "samguk": {
+     "ko": "한나라 향방",
+     "en": "a Han-era incense blender's room — tiered lacquered shelves of small ceramic jars curving around a semicircular desk, a fan of thin wooden scent slips in a cup, a cushioned stool and tall gauze curtains glowing with daylight"
+    }
+   },
+   "start_median": true
+  },
+  {
    "key": "car_kerb",
    "group": "ride",
    "ko": "길가에 세운 차",
@@ -6955,7 +7272,10 @@
     "nation_games",
     "harbour_jetty",
     "rock_pools",
-    "sculpture_park"
+    "sculpture_park",
+    "smithy_visit",
+    "glass_workshop",
+    "radio_booth"
    ],
    "en": "taking a photo of the scenery with a small camera"
   },
@@ -7241,7 +7561,15 @@
     "vintage_shop",
     "wine_cellar",
     "candle_workshop",
-    "listening_room"
+    "listening_room",
+    "weaving_studio",
+    "smithy_visit",
+    "jewel_bench",
+    "doll_hospital",
+    "clock_repair",
+    "glass_workshop",
+    "herb_shop",
+    "perfume_lab"
    ],
    "en": "browsing a shelf and pulling one item out for a closer look"
   },
@@ -7371,7 +7699,10 @@
     "blossom_lane",
     "ginkgo_avenue",
     "lighthouse_cliff",
-    "sculpture_park"
+    "sculpture_park",
+    "smithy_visit",
+    "jewel_bench",
+    "wood_shop"
    ],
    "en": "sketching the scenery in a small notebook"
   },
@@ -7430,7 +7761,8 @@
    "ko": "그림 그리기",
    "family": "stand",
    "places": [
-    "studio_art"
+    "studio_art",
+    "wood_shop"
    ],
    "en": "painting at an easel, brush raised"
   },
@@ -8600,7 +8932,9 @@
    "family": "stand",
    "places": [
     "street_grocery",
-    "record_shop"
+    "record_shop",
+    "clock_repair",
+    "herb_shop"
    ],
    "en": "picking up a small parcel at the counter"
   },
@@ -8623,7 +8957,13 @@
     "home_kitchen",
     "street_shop",
     "nation_kitchen",
-    "pottery_studio"
+    "pottery_studio",
+    "weaving_studio",
+    "doll_hospital",
+    "wood_shop",
+    "clock_repair",
+    "herb_shop",
+    "perfume_lab"
    ],
    "en": "reaching up for a box on a high shelf"
   },
@@ -8759,7 +9099,9 @@
     "studio_art",
     "street_cafe",
     "street_diner",
-    "street_office"
+    "street_office",
+    "jewel_bench",
+    "doll_hospital"
    ],
    "en": "threading beads into a small charm with tidy craft tools",
    "seat": [
@@ -8777,7 +9119,8 @@
     "studio_sound",
     "street_park",
     "piano_room",
-    "conductor_podium"
+    "conductor_podium",
+    "radio_booth"
    ],
    "en": "practising a small acoustic instrument"
   },
@@ -8854,7 +9197,8 @@
     "home_living",
     "home_bedroom",
     "travel_lodge",
-    "nation_room"
+    "nation_room",
+    "weaving_studio"
    ],
    "en": "knitting a soft scarf, a ball of yarn in a basket at her side",
    "seat": [
@@ -9705,7 +10049,8 @@
    "ko": "그림 감상",
    "family": "stand",
    "places": [
-    "gallery_white"
+    "gallery_white",
+    "glass_workshop"
    ],
    "en": "standing before a large painting, head tilted as she takes it in"
   },
@@ -9716,7 +10061,8 @@
    "places": [
     "flower_shop",
     "flower_market",
-    "nation_flower"
+    "nation_flower",
+    "perfume_lab"
    ],
    "en": "choosing stems from the buckets of fresh flowers"
   },
